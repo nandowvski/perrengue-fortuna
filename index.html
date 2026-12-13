@@ -1054,15 +1054,16 @@
    `gain`%, gastos sobem `loss`% (negativo = desconto) e a felicidade
    muda `happy`. salaryDelta entra no salário do Ano Novo.          */
 var CLASSES = [
-  { id:'viajante', char:'Theo', name:'Viajante do Tempo', icon:'🕰️',
+  { id:'viajante', char:'Nando', name:'Viajante do Tempo', icon:'🕰️',
     story:'Veio de 2087, não sabe como o mundo funciona hoje, mas já viu esse filme antes. Literalmente.',
     money:4000, happy:55, salaryDelta:0, abilityUses:2,
     forte:'Premonição: às vezes prevê qual opção tende a dar bom antes de escolher.',
-    fraqueza:'Paga 20% mais caro em tudo que é moderno (celular, Pix, cripto…).',
+    fraqueza:'Paga 12% mais caro em tudo que é moderno (celular, Pix, cripto…) — mas já está aprendendo.',
     ability:'Escudo Temporal', abilityDesc:'Anula a próxima perda de dinheiro que você sofreria.',
-    mods:[{tags:['moderno','tech'], gain:0, loss:20, happy:0, txt:'🕰️ Viajante: pagou mais caro por não entender o mundo de hoje'}],
+    mods:[{tags:['moderno','tech'], gain:0, loss:12, happy:0, txt:'🕰️ Nando, o Viajante: pagou um pouco mais caro por ainda estar aprendendo o mundo de hoje'},
+          {tags:['social'], gain:10, loss:-10, happy:3, txt:'🕰️ Nando, o Viajante: já conhecia esse povo de outra época e se enturmou rapidinho'}],
     portrait:{skin:'#e8b08a', hair:'#5b4636', style:'messy', shirt:'#118ab2', bg:'#bde7f5', acc:'clock'} },
-  { id:'nerd', char:'Nina', name:'Nerd de Tecnologia', icon:'💻',
+  { id:'nerd', char:'Gustavo', name:'Nerd da Tecnologia', icon:'💻',
     story:'Sabe tudo de computador, conserta o Wi-Fi da família inteira, mas trava numa conversa de elevador.',
     money:5500, happy:40, salaryDelta:300, abilityUses:2,
     forte:'+40% de ganho e 20% de desconto em casas de tecnologia.',
@@ -1070,8 +1071,8 @@ var CLASSES = [
     ability:'Hackear o Sistema', abilityDesc:'Vira a noite programando: +R$ 700, −4 de felicidade.',
     mods:[{tags:['tech'], gain:40, loss:-20, happy:3, txt:'💻 Nerd: dominou a tecnologia e saiu no lucro'},
           {tags:['social','esporte'], gain:0, loss:25, happy:-4, txt:'💻 Nerd: fora do elemento, gastou mais e ficou desconfortável'}],
-    portrait:{skin:'#8a5a3b', hair:'#1d1d1d', style:'long', shirt:'#7b5ea7', bg:'#e4dbf7', acc:'glasses'} },
-  { id:'gala', char:'Rafa', name:'Galã Malandro', icon:'🌹',
+    portrait:{skin:'#8a5a3b', hair:'#1d1d1d', style:'short', shirt:'#4361ee', bg:'#dbe7ff', acc:'glasses', beard:true} },
+  { id:'gala', char:'Mercer', name:'Galã Malandro', icon:'🌹',
     story:'Muito bonito, sorriso de comercial de pasta de dente. Trabalhar que é bom, nada — vive de charme e conversa.',
     money:3000, happy:70, salaryDelta:-800, abilityUses:2,
     forte:'Paga 25% menos em negociações e casas sociais, no puro charme.',
@@ -1087,7 +1088,7 @@ var CLASSES = [
     ability:'Rede de Apoio', abilityDesc:'A família e as vizinhas se juntam: +R$ 500 e +16 de felicidade.',
     mods:[{tags:['familia','casa'], gain:25, loss:-25, happy:6, txt:'💪 Mãe Guerreira: fez render como só ela sabe'}],
     portrait:{skin:'#6e4525', hair:'#241a12', style:'bun', shirt:'#ff9f1c', bg:'#ffe9b0', acc:'earrings'} },
-  { id:'cowboy', char:'Zé', name:'Cowboy', icon:'🤠',
+  { id:'cowboy', char:'Romanelli', name:'Cowboy', icon:'🤠',
     story:'Acorda com o galo, conhece cada boi pelo nome e resolve tudo no laço e na conversa mansa.',
     money:4500, happy:60, salaryDelta:0, abilityUses:2,
     forte:'+30% de ganho e 20% de desconto no interior e com animais.',
@@ -1095,8 +1096,8 @@ var CLASSES = [
     ability:'Laço Certeiro', abilityDesc:'Seu próximo rolamento anda 3 casas a mais.',
     mods:[{tags:['interior','animal'], gain:30, loss:-20, happy:5, txt:'🤠 Cowboy: no mato ele é rei'},
           {tags:['cidade'], gain:0, loss:20, happy:-3, txt:'🤠 Cowboy: a cidade grande cobrou caro'}],
-    portrait:{skin:'#d99a68', hair:'#3a2614', style:'short', shirt:'#2a9d8f', bg:'#d8f3dc', acc:'cowboy'} },
-  { id:'chef', char:'Bia', name:'Chef de Boteco', icon:'🍳',
+    portrait:{skin:'#d99a68', hair:'#3a2614', style:'short', shirt:'#2a9d8f', bg:'#d8f3dc', acc:'cowboy', chubby:true, mustache:true} },
+  { id:'chef', char:'Laura', name:'Chef de Boteco', icon:'🍳',
     story:'O torresmo dela já salvou casamento e fechou negócio. Se tem comida, tem festa — e tem ela no comando.',
     money:4500, happy:58, salaryDelta:200, abilityUses:2,
     forte:'+35% de ganho e +6 de felicidade em comida, churrasco e festa.',
@@ -1105,7 +1106,7 @@ var CLASSES = [
     mods:[{tags:['comida','festa'], gain:35, loss:-15, happy:6, txt:'🍳 Chef: tempero certo, lucro certo'},
           {tags:['saude','dieta'], gain:0, loss:20, happy:-5, txt:'🍳 Chef: dieta pra quem cozinha assim é castigo'}],
     portrait:{skin:'#f0c39a', hair:'#7a3b12', style:'bun', shirt:'#e63946', bg:'#ffe5d9', acc:'chef'} },
-  { id:'atleta', char:'Léo', name:'Atleta Amador', icon:'🏃',
+  { id:'atleta', char:'Juninho', name:'Atleta Amador', icon:'🏃',
     story:'Corre 10 km antes do trabalho, posta o treino, e jura que segunda-feira começa a dieta pra valer.',
     money:5000, happy:62, salaryDelta:0, abilityUses:2,
     forte:'+30% de ganho, desconto e felicidade em esporte e saúde.',
@@ -1114,7 +1115,7 @@ var CLASSES = [
     mods:[{tags:['esporte','saude'], gain:30, loss:-20, happy:6, txt:'🏃 Atleta: corpo em dia, bolso também'},
           {tags:['comida','festa'], gain:0, loss:15, happy:-5, txt:'🏃 Atleta: saiu da dieta e pagou por isso'}],
     portrait:{skin:'#a06a42', hair:'#141414', style:'short', shirt:'#06d6a0', bg:'#d3f9ee', acc:'headband'} },
-  { id:'musico', char:'Caio', name:'Músico de Barzinho', icon:'🎸',
+  { id:'musico', char:'Samuel', name:'Músico de Barzinho', icon:'🎸',
     story:'Toca de MPB a sertanejo universitário, conhece todo mundo da noite, mas CLT ele só viu de longe.',
     money:3500, happy:68, salaryDelta:-400, abilityUses:3,
     forte:'+35% de ganho e +6 de felicidade em festa, bar e vida social.',
@@ -1129,7 +1130,7 @@ function classById(id){ for(var i=0;i<CLASSES.length;i++) if(CLASSES[i].id===id)
 /* Atributos do gráfico do lobby (0–100). Dinheiro e felicidade vêm dos
    valores reais de início; os demais resumem forte/fraqueza de cada classe. */
 var CLASS_ATTRS = {
-  viajante:{ sorte:85, negociacao:35, tecnologia:20, social:45, resistencia:70 },
+  viajante:{ sorte:85, negociacao:35, tecnologia:38, social:62, resistencia:70 },
   nerd:    { sorte:45, negociacao:40, tecnologia:98, social:25, resistencia:55 },
   gala:    { sorte:60, negociacao:95, tecnologia:35, social:92, resistencia:35 },
   mae:     { sorte:50, negociacao:70, tecnologia:40, social:75, resistencia:95 },
@@ -2759,29 +2760,35 @@ function portraitSVG(cls){
   else if(p.acc==='rose') acc = '<g transform="translate(76,78)"><path d="M0 14 Q-3 4 0 -4" stroke="#078a63" stroke-width="3" fill="none"/><circle cx="0" cy="-8" r="7" fill="#e63946"/><circle cx="-3" cy="-10" r="3.4" fill="#ff7b93"/></g>';
   else if(p.acc==='clock') acc = '<g transform="translate(78,30)"><circle r="12" fill="#fff8e9" stroke="#b06f00" stroke-width="3"/><path d="M0 0 L0 -7 M0 0 L5 3" stroke="#17231d" stroke-width="2.6" stroke-linecap="round"/></g>';
   else if(p.acc==='music') acc = '<text x="74" y="42" font-size="24" fill="#0d6e91" font-weight="bold">♪</text><text x="12" y="34" font-size="18" fill="#ef476f" font-weight="bold">♫</text>';
+  var faceRx = p.chubby ? 22.5 : 19;
+  var earL = 50-faceRx, earR = 50+faceRx;
+  var body = p.chubby ? 'M4 100 Q8 70 50 68 Q92 70 96 100Z' : 'M12 100 Q16 74 50 72 Q84 74 88 100Z';
+  var beard = p.beard ? '<path d="M32.5 54 Q34 74.5 50 75.5 Q66 74.5 67.5 54 Q65.5 69.5 50 70.5 Q34.5 69.5 32.5 54Z" fill="'+p.hair+'" opacity=".5"/>' : '';
+  var mustache = p.mustache ? '<path d="M50 62.6 Q43.5 59 39.8 62 Q43 66.4 50 64.8 Q57 66.4 60.2 62 Q56.5 59 50 62.6Z" fill="'+p.hair+'"/>' : '';
   var gid = 'pg-'+cls.id;
-  return '<svg viewBox="0 0 100 100" role="img" aria-label="'+esc(cls.name)+'">'
+  return '<svg viewBox="0 0 100 100" role="img" aria-label="'+esc(cls.char)+', '+esc(cls.name)+'">'
     + '<defs><linearGradient id="'+gid+'" x1="0" y1="0" x2="0" y2="1">'
     + '<stop offset="0" stop-color="'+p.bg+'"/><stop offset="1" stop-color="#ffffff" stop-opacity=".55"/></linearGradient></defs>'
     + '<rect width="100" height="100" fill="url(#'+gid+')"/>'
     + '<circle cx="82" cy="16" r="13" fill="#ffd93c" opacity=".75"/><circle cx="82" cy="16" r="9" fill="#ffe873"/>'
     + '<ellipse cx="18" cy="20" rx="15" ry="6" fill="#ffffff" opacity=".8"/>'
     + '<path d="M0 88 Q26 72 52 84 Q78 96 100 82 L100 100 L0 100Z" fill="rgba(14,122,77,.35)"/>'
-    + '<path d="M12 100 Q16 74 50 72 Q84 74 88 100Z" fill="'+p.shirt+'"/>'
+    + '<path d="'+body+'" fill="'+p.shirt+'"/>'
     + '<path d="M38 74 L50 86 L62 74 L56 72 L50 78 L44 72Z" fill="rgba(255,255,255,.75)"/>'
     + '<rect x="43" y="63" width="14" height="15" rx="5" fill="'+p.skin+'"/>'
     + '<path d="M43 68 Q50 73 57 68 L57 64 L43 64Z" fill="rgba(0,0,0,.14)"/>'
-    + '<circle cx="31" cy="54" r="4.4" fill="'+p.skin+'"/><circle cx="69" cy="54" r="4.4" fill="'+p.skin+'"/>'
-    + '<ellipse cx="50" cy="52" rx="19" ry="21" fill="'+p.skin+'"/>'
+    + '<circle cx="'+earL+'" cy="54" r="4.4" fill="'+p.skin+'"/><circle cx="'+earR+'" cy="54" r="4.4" fill="'+p.skin+'"/>'
+    + '<ellipse cx="50" cy="52" rx="'+faceRx+'" ry="21" fill="'+p.skin+'"/>'
     + '<ellipse cx="43" cy="42" rx="9" ry="7" fill="rgba(255,255,255,.20)"/>'
-    + hair + acc
+    + hair + acc + beard
     + '<path d="M38 49 Q43 46.5 48 49" stroke="#17231d" stroke-width="1.9" fill="none" stroke-linecap="round"/>'
     + '<path d="M52 49 Q57 46.5 62 49" stroke="#17231d" stroke-width="1.9" fill="none" stroke-linecap="round"/>'
     + '<circle cx="43" cy="54" r="2.5" fill="#17231d"/><circle cx="57" cy="54" r="2.5" fill="#17231d"/>'
     + '<circle cx="43.9" cy="53.1" r=".85" fill="#ffffff"/><circle cx="57.9" cy="53.1" r=".85" fill="#ffffff"/>'
     + '<path d="M50 56 Q51.6 59.5 49.6 61" stroke="rgba(0,0,0,.35)" stroke-width="1.7" fill="none" stroke-linecap="round"/>'
     + '<path d="M42.5 64.5 Q50 71 57.5 64.5" stroke="#17231d" stroke-width="2.5" fill="none" stroke-linecap="round"/>'
-    + '<circle cx="36.5" cy="61" r="3.6" fill="rgba(239,71,111,.38)"/><circle cx="63.5" cy="61" r="3.6" fill="rgba(239,71,111,.38)"/>'
+    + '<circle cx="'+(p.chubby?34.5:36.5)+'" cy="61" r="'+(p.chubby?4.6:3.6)+'" fill="rgba(239,71,111,.38)"/><circle cx="'+(p.chubby?65.5:63.5)+'" cy="61" r="'+(p.chubby?4.6:3.6)+'" fill="rgba(239,71,111,.38)"/>'
+    + mustache
     + '</svg>';
 }
 
