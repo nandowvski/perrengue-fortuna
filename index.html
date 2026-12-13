@@ -733,6 +733,149 @@
     .tile.corner .ticon{font-size:21px;}
     .pcard{padding:12px 14px;}
   }
+  /* ---------- FASES DO TABULEIRO: o mapa evolui com as voltas ---------- */
+  .phase-badge{display:inline-block;vertical-align:middle;margin-left:8px;background:linear-gradient(180deg,#ffd93c,#ff9f1c);
+    color:#5a3b00;font-family:'Nunito',sans-serif;font-weight:900;font-size:13px;letter-spacing:.02em;
+    border-radius:999px;padding:4px 13px;box-shadow:0 4px 12px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.6);
+    white-space:nowrap;}
+  body.board-phase-2 .phase-badge{background:linear-gradient(180deg,#7be3ff,#118ab2);color:#04263b;}
+  body.board-phase-3 .phase-badge{background:linear-gradient(180deg,#2b2135,#120a1e);color:#ffd93c;
+    border:1.5px solid #ffc93c;box-shadow:0 4px 16px rgba(0,0,0,.5), 0 0 18px rgba(255,201,60,.45);}
+  /* fase 2: cidade grande, azul e neon */
+  body.in-game.board-phase-2 .board{border-color:#0d4d6e;outline-color:#1aa3cf;
+    background:repeating-linear-gradient(45deg, rgba(13,77,110,.07) 0 10px, transparent 10px 20px),
+      linear-gradient(145deg,#e8f6ff,#bfe0f2);
+    box-shadow:0 34px 80px rgba(0,0,0,.58), 0 0 44px rgba(17,138,178,.5), inset 0 0 0 3px #eaf7ff, inset 0 0 60px rgba(13,77,110,.22);}
+  body.in-game.board-phase-2 .tile{background:linear-gradient(165deg,#ffffff,#e3f2fb);}
+  body.in-game.board-phase-2 .tile.corner{background:radial-gradient(circle at 50% 32%, rgba(255,255,255,.95), transparent 58%),
+      linear-gradient(150deg,#cdeaff,#7be3ff);}
+  body.in-game.board-phase-2 .board-center{filter:saturate(1.25) hue-rotate(-8deg);}
+  body.in-game.board-phase-2 .turn-banner{background:linear-gradient(180deg,#0d6e91,#04263b);}
+  body.board-phase-2:not(.realm-dark):not(.realm-abyss):not(.realm-whisper):not(.realm-blessed) .scene{
+    filter:saturate(1.3) hue-rotate(-10deg) brightness(1.02);}
+  /* fase 3: preto e dourado, realidade de rico */
+  body.in-game.board-phase-3 .board{border-color:#1a1206;outline-color:#c9971c;
+    background:repeating-linear-gradient(45deg, rgba(201,151,28,.10) 0 10px, transparent 10px 20px),
+      linear-gradient(145deg,#fff6da,#ecd28a);
+    box-shadow:0 34px 80px rgba(0,0,0,.65), 0 0 54px rgba(255,201,60,.55), inset 0 0 0 3px #fff8e9, inset 0 0 70px rgba(122,84,10,.30);}
+  body.in-game.board-phase-3 .tile{background:linear-gradient(165deg,#fffdf4,#f7e7bb);border-color:#d9bd72;}
+  body.in-game.board-phase-3 .tile.corner{background:radial-gradient(circle at 50% 32%, rgba(255,255,255,.95), transparent 58%),
+      linear-gradient(150deg,#ffeeb8,#ffc93c);}
+  body.in-game.board-phase-3 .board-center{filter:sepia(.28) saturate(1.35) brightness(1.03);}
+  body.in-game.board-phase-3 .board-center .logo{color:#3d2c00;}
+  body.in-game.board-phase-3 .turn-banner{background:linear-gradient(180deg,#2b2135,#120a1e);color:#ffe9b0;
+    border:1.5px solid #ffc93c;}
+  body.board-phase-3:not(.realm-dark):not(.realm-abyss):not(.realm-whisper):not(.realm-blessed) .scene{
+    filter:sepia(.32) saturate(1.25) brightness(.94);}
+  /* reino sombrio continua mandando no clima, mesmo na fase dourada */
+  body.in-game.realm-dark.board-phase-3 .board,body.in-game.realm-abyss.board-phase-3 .board{
+    border-color:#2a1440;outline-color:#7b2cbf;
+    box-shadow:0 24px 60px rgba(0,0,0,.7), 0 0 46px rgba(123,44,191,.6), 0 0 30px rgba(255,201,60,.3), inset 0 0 0 3px #3a1c5c;}
+  /* virada de fase: as casinhas viram uma a uma */
+  .board.phase-flip .tile{animation:tileFlip .7s cubic-bezier(.2,1.5,.4,1) both;}
+  @keyframes tileFlip{0%{transform:rotateY(88deg) scale(.82);filter:brightness(1.9);}
+    55%{transform:rotateY(-14deg) scale(1.06);}
+    100%{transform:rotateY(0) scale(1);filter:none;}}
+  .milestone-banner.phase-banner{background:linear-gradient(180deg,#123a52,#071c2c);color:#eaf7ff;border-color:#1aa3cf;
+    box-shadow:0 22px 54px rgba(0,0,0,.65), 0 0 50px rgba(17,138,178,.65);}
+  .milestone-banner.phase-banner-3{background:linear-gradient(180deg,#2b2135,#120a1e);color:#ffe9b0;border-color:#ffc93c;
+    box-shadow:0 22px 54px rgba(0,0,0,.75), 0 0 60px rgba(255,201,60,.65);}
+  .milestone-banner .m-kicker{font-size:12px;font-weight:900;letter-spacing:.16em;text-transform:uppercase;opacity:.85;}
+  .tile.dark-tile{background:linear-gradient(165deg,#3a2a4d,#241833);color:#f3eafd;border-color:#6d28d9;}
+  .tile.dark-tile .tname{color:#f3eafd;}
+  .risk.ilegal{background:#6a0dad;}
+  /* ---------- ALERTA DE VEZ: impossível não perceber ---------- */
+  .turn-alert{position:fixed;left:50%;top:18%;transform:translateX(-50%) scale(.6) rotate(-3deg);z-index:67;
+    font-family:'Fredoka',sans-serif;font-weight:700;font-size:clamp(38px,9vw,84px);line-height:1;
+    color:#5a3b00;background:linear-gradient(180deg,#ffe873,#ffc93c 55%,#ff9f1c);
+    border:5px solid #fff;border-radius:28px;padding:18px 42px 14px;text-align:center;
+    box-shadow:0 26px 70px rgba(0,0,0,.6), 0 0 60px rgba(255,201,60,.8);
+    opacity:0;pointer-events:none;white-space:normal;text-align:center;max-width:94vw;}
+  .turn-alert.show{animation:turnAlertPop 2.6s cubic-bezier(.2,1.6,.4,1) forwards;}
+  @keyframes turnAlertPop{
+    0%{opacity:0;transform:translateX(-50%) scale(.5) rotate(-6deg);}
+    12%{opacity:1;transform:translateX(-50%) scale(1.12) rotate(2deg);}
+    22%{transform:translateX(-50%) scale(1) rotate(-1.5deg);}
+    34%{transform:translateX(-50%) scale(1.07) rotate(1deg);filter:brightness(1.18);}
+    46%{transform:translateX(-50%) scale(1) rotate(-1deg);}
+    58%{transform:translateX(-50%) scale(1.06) rotate(1deg);filter:brightness(1.15);}
+    78%{opacity:1;transform:translateX(-50%) scale(1) rotate(0);}
+    100%{opacity:0;transform:translateX(-50%) scale(.92) translateY(-26px);}
+  }
+  .roll-btn.my-turn-pulse{animation:rollPulse .85s ease-in-out infinite alternate;}
+  @keyframes rollPulse{
+    from{box-shadow:0 7px 0 rgba(0,0,0,.30), 0 0 0 0 rgba(255,201,60,.9), 0 18px 38px rgba(224,123,0,.48);filter:brightness(1);}
+    to{box-shadow:0 7px 0 rgba(0,0,0,.30), 0 0 0 18px rgba(255,201,60,0), 0 22px 54px rgba(255,159,28,.95);filter:brightness(1.16);}
+  }
+  .pcard.turn{animation:cardTurnPulse 1s ease-in-out infinite alternate;}
+  @keyframes cardTurnPulse{
+    from{box-shadow:0 20px 44px rgba(0,0,0,.46), 0 0 0 3px rgba(255,201,60,.55), 0 0 18px rgba(255,201,60,.35);}
+    to{box-shadow:0 20px 44px rgba(0,0,0,.46), 0 0 0 5px rgba(255,159,28,.9), 0 0 44px rgba(255,201,60,.85);}
+  }
+  .badge.your-turn{background:#ff9f1c;color:#3d2400;animation:badgeBlink .7s steps(2,start) infinite;}
+  @keyframes badgeBlink{50%{filter:brightness(1.5);}}
+  /* ---------- CHAT ZOEIRA: itens jogados na tela do alvo ---------- */
+  .throw-box{margin-top:10px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);
+    border-radius:16px;padding:10px;}
+  .throw-title{font-weight:900;color:#fff;font-size:.92rem;margin-bottom:8px;}
+  .throw-title span{font-weight:700;color:rgba(255,255,255,.65);font-size:.8rem;}
+  #throw-target{width:100%;padding:9px 10px;border-radius:10px;border:2px solid rgba(255,255,255,.25);
+    background:#123a52;color:#fff;font-weight:800;margin-bottom:8px;}
+  .throw-items{display:flex;flex-wrap:wrap;gap:6px;}
+  .throw-btn{border:2px solid rgba(255,255,255,.25);background:rgba(255,255,255,.1);color:#fff;
+    border-radius:999px;padding:7px 11px;font-weight:900;cursor:pointer;font-size:.86rem;}
+  .throw-btn:hover:not(:disabled){background:rgba(255,201,60,.35);border-color:#ffc93c;}
+  .throw-btn:disabled{opacity:.45;cursor:not-allowed;}
+  .throw-hint{color:rgba(255,255,255,.72);font-size:.8rem;font-weight:700;margin-top:8px;}
+  .throw-layer{position:fixed;inset:0;z-index:68;pointer-events:none;overflow:hidden;display:none;}
+  .throw-layer.show{display:block;}
+  .throw-label{position:absolute;left:50%;top:9%;transform:translateX(-50%) rotate(-2deg);
+    font-family:'Fredoka',sans-serif;font-weight:700;font-size:clamp(22px,5vw,44px);color:#3d2400;
+    background:linear-gradient(180deg,#fff3b0,#ffc93c);border:4px solid #fff;border-radius:22px;
+    padding:12px 26px;box-shadow:0 20px 55px rgba(0,0,0,.55);white-space:normal;text-align:center;max-width:94vw;
+    animation:throwLabel 2s ease forwards;}
+  @keyframes throwLabel{0%{opacity:0;transform:translateX(-50%) scale(.6) rotate(-6deg);}
+    14%{opacity:1;transform:translateX(-50%) scale(1.08) rotate(1deg);}
+    24%,80%{opacity:1;transform:translateX(-50%) scale(1) rotate(-1deg);}
+    100%{opacity:0;transform:translateX(-50%) scale(.94) translateY(-18px);}}
+  .throw-actor{position:absolute;line-height:1;filter:drop-shadow(0 10px 14px rgba(0,0,0,.4));}
+  .throw-hop{animation:throwHop 1.9s ease-in-out forwards;}
+  @keyframes throwHop{0%{transform:translateY(30vh) scale(.6);}22%{transform:translateY(-6vh) scale(1.15) rotate(-8deg);}
+    42%{transform:translateY(12vh) scale(1);}62%{transform:translateY(-4vh) scale(1.1) rotate(8deg);}
+    82%{transform:translateY(10vh);}100%{transform:translateY(34vh);opacity:.2;}}
+  .throw-rocket{animation:throwRocket 1.9s ease-in forwards;}
+  @keyframes throwRocket{0%{transform:translateY(0) rotate(-18deg);opacity:1;}
+    80%{opacity:1;}100%{transform:translateY(-105vh) rotate(14deg);opacity:0;}}
+  .throw-boom{left:50%;top:42%;transform:translate(-50%,-50%);animation:throwBoom 1.9s ease forwards;}
+  @keyframes throwBoom{0%{transform:translate(-50%,-50%) scale(.2) rotate(-20deg);opacity:0;}
+    18%{transform:translate(-50%,-50%) scale(1.5) rotate(8deg);opacity:1;}
+    45%{transform:translate(-50%,-50%) scale(1.15) rotate(-4deg);}
+    80%{opacity:1;}100%{transform:translate(-50%,-50%) scale(1.3);opacity:0;}}
+  .throw-splat{animation:throwSplat 1.9s ease forwards;}
+  @keyframes throwSplat{0%{transform:scale(2.6) rotate(-24deg);opacity:0;}
+    16%{transform:scale(1) rotate(6deg);opacity:1;}
+    30%{transform:scale(1.12) rotate(-3deg);}
+    82%{opacity:1;}100%{transform:scale(1) translateY(26px);opacity:0;}}
+  .throw-rain{animation:throwRain 1.9s linear forwards;}
+  /* beque: fumacinha verde, folhinhas e tela ondulando devagar */
+  .throw-smoke{border-radius:50%;background:radial-gradient(circle,rgba(140,230,140,.55),rgba(60,160,80,.18) 60%,transparent 72%);
+    filter:blur(6px);animation:throwSmoke 3.4s ease-out forwards;}
+  @keyframes throwSmoke{0%{transform:translateY(24vh) scale(.6);opacity:0;}
+    20%{opacity:.95;}100%{transform:translateY(-58vh) translateX(6vw) scale(1.9);opacity:0;}}
+  .throw-leaf{animation:throwLeaf 3.4s ease-in-out forwards;}
+  @keyframes throwLeaf{0%{transform:translate(0,16vh) rotate(0);opacity:0;}
+    15%{opacity:1;}50%{transform:translate(7vw,-14vh) rotate(190deg);}
+    100%{transform:translate(-4vw,-44vh) rotate(380deg);opacity:0;}}
+  #screen-game.beque-wave{animation:bequeWave 3.4s ease-in-out;}
+  @keyframes bequeWave{
+    0%,100%{transform:none;filter:none;}
+    18%{transform:rotate(.7deg) scale(1.012);filter:hue-rotate(18deg) saturate(1.25);}
+    38%{transform:rotate(-.8deg) translateY(4px);filter:hue-rotate(-12deg) saturate(1.35) blur(.6px);}
+    58%{transform:rotate(.6deg) scale(1.015);filter:hue-rotate(22deg) saturate(1.3);}
+    78%{transform:rotate(-.4deg);filter:hue-rotate(8deg) saturate(1.15);}
+  }
+  @keyframes throwRain{0%{transform:translateY(-16vh) rotate(0);opacity:1;}
+    85%{opacity:1;}100%{transform:translateY(104vh) rotate(340deg);opacity:.3;}}
   /* partículas */
   .particles-layer{position:absolute;inset:0;z-index:30;pointer-events:none;overflow:hidden;border-radius:26px;}
   .particle{position:absolute;left:50%;top:46%;font-size:24px;line-height:1;pointer-events:none;
@@ -852,9 +995,9 @@
         <div class="field">
           <label for="sel-laps">Ritmo até o bilhão 💸</label>
           <select id="sel-laps">
-            <option value="12">⚡ Corrida rápida — economia acelera forte</option>
-            <option value="9" selected>🎲 Normal — rumo ao bilhão</option>
-            <option value="7">🏆 Maratona — crescimento mais lento</option>
+            <option value="3.4">⚡ Corrida rápida — economia acelera forte</option>
+            <option value="2.8" selected>🎲 Normal — rumo ao bilhão, passando pelas 3 fases do tabuleiro</option>
+            <option value="2.3">🏆 Maratona — crescimento mais lento, fases com calma</option>
           </select>
         </div>
         <p style="margin:0;font-weight:700;color:var(--muted);font-size:14px;line-height:1.5">
@@ -914,6 +1057,7 @@
         <li><b>Efeitos futuros:</b> muita decisão cobra (ou recompensa) daqui a alguns turnos. A faculdade forma depois da greve, o primo pode ficar rico, o Monza pode fundir o motor…</li>
         <li><b>Dinheiro, felicidade e patrimônio:</b> comprar casa vira patrimônio; ficar no vermelho paga juros no Ano Novo.</li>
         <li><b>Passou pelo início?</b> Ano novo: salário no bolso, patrimônio valorizando e investimentos rendendo. A cada volta os valores do jogo crescem — de milhares pra milhões, de milhões pra bilhões.</li>
+        <li><b>🗺️ O tabuleiro evolui:</b> pra não ficar repetitivo, o mapa muda conforme <b>todos</b> os jogadores passam pelo Ano Novo. <b>Fase 1 · Vida de Adulto</b> (Monza, faculdade, primo distante). Quando todos completarem <b>3 voltas</b>, vira a <b>Fase 2 · Império em Construção</b>: apartamentos, concessionárias, prédios, franquias grandes — e o lado ilegal (puteiro de luxo, salão de festas da noite, contrabando de cigarro, esquema de drogas) pagando alto e cobrando caro. Depois de mais <b>4 voltas de todos</b>, a <b>Fase 3 · Vida de Rico</b>: mansões, iates, jatos, ilha particular, empresa aérea, time de futebol, fundação, lobby — valores de milhões, ainda na realidade, com o lado sombrio em escala maior.</li>
         <li><b>💸 Só termina no bilhão:</b> a partida continua até alguém juntar <b>R$ 1.000.000.000</b> de fortuna (dinheiro + patrimônio). Marcos de 100 mil, 1 milhão, 10 milhões, 100 milhões e 500 milhões são comemorados no caminho.</li>
         <li><b>Faliu?</b> Calma: o banco libera empréstimo de recuperação e você continua no jogo. Ninguém sai da corrida pelo bilhão.</li>
         <li><b>Sorte e Revés:</b> cartas clássicas de zoeira — restituição do Imposto de Renda ou a geladeira que quebrou no pior dia.</li>
@@ -949,9 +1093,9 @@
         <div class="field" id="lobby-laps-field">
           <label for="sel-lobby-laps">Ritmo até o bilhão (anfitrião escolhe)</label>
           <select id="sel-lobby-laps">
-            <option value="12">⚡ Corrida rápida — economia acelera forte</option>
-            <option value="9" selected>🎲 Normal — rumo ao bilhão</option>
-            <option value="7">🏆 Maratona — crescimento mais lento</option>
+            <option value="3.4">⚡ Corrida rápida — economia acelera forte</option>
+            <option value="2.8" selected>🎲 Normal — rumo ao bilhão, passando pelas 3 fases do tabuleiro</option>
+            <option value="2.3">🏆 Maratona — crescimento mais lento, fases com calma</option>
           </select>
         </div>
         <div class="field" id="lobby-timer-field">
@@ -976,10 +1120,11 @@
   <!-- ================= GAME ================= -->
   <section id="screen-game" class="hidden">
     <div class="game-head">
-      <div class="title">Perrengue <span class="amp">&amp;</span> Fortuna <span id="head-code" style="font-size:.62em;color:var(--gold)"></span></div>
+      <div class="title">Perrengue <span class="amp">&amp;</span> Fortuna <span id="head-code" style="font-size:.62em;color:var(--gold)"></span><span class="phase-badge" id="phase-badge">🏠 Fase 1/3 · Vida de Adulto</span></div>
       <div class="head-btns">
         <button class="btn btn-gold btn-small" id="btn-score">🏆 Placar (TAB)</button>
-        <button class="btn btn-ghost btn-small" id="btn-sound">🔊 Som</button>
+        <button class="btn btn-ghost btn-small" id="btn-music">🎵 Música</button>
+        <button class="btn btn-ghost btn-small" id="btn-sound">🔊 Efeitos</button>
         <button class="btn btn-ghost btn-small" id="btn-rules">📖 Regras</button>
         <button class="btn btn-ghost btn-small" id="btn-quit">🚪 Sair</button>
       </div>
@@ -1051,7 +1196,7 @@
               <path d="M70 566 h64"/><path d="M226 582 h84"/><path d="M330 556 h52"/>
             </g>
           </svg>
-          <div class="logo">Perrengue <span class="amp">&amp;</span> Fortuna<small>o jogo da vida de adulto</small></div>
+          <div class="logo">Perrengue <span class="amp">&amp;</span> Fortuna<small id="phase-subtitle">o jogo da vida de adulto</small></div>
           <div class="turn-banner" id="turn-banner">Preparando…</div>
           <div class="dice-row">
             <div class="die" id="die1"></div>
@@ -1095,6 +1240,12 @@
               <input id="inp-chat" maxlength="140" placeholder="Manda uma zoeira pra galera…">
               <button class="btn btn-blue btn-small" id="btn-chat">Enviar</button>
             </div>
+            <div class="throw-box">
+              <div class="throw-title">🎯 Jogar zoeira em alguém <span>(só visual, não muda o jogo)</span></div>
+              <select id="throw-target" aria-label="Escolher quem vai receber a zoeira"></select>
+              <div class="throw-items" id="throw-items"></div>
+              <div class="throw-hint" id="throw-hint">Escolhe o alvo e o item. Quem recebe vê a tela cheia por 2 segundos!</div>
+            </div>
           </div>
         </div>
         <div class="panel hidden" id="host-panel" style="padding:14px 16px">
@@ -1111,6 +1262,8 @@
 <div class="overlay" id="overlay"><div class="modal" id="modal"></div></div>
 <div class="score-overlay" id="score-overlay"><div class="score-modal" id="score-modal"></div></div>
 <div class="milestone-banner" id="milestone-banner"></div>
+<div class="turn-alert" id="turn-alert" aria-live="polite"></div>
+<div class="throw-layer" id="throw-layer" aria-hidden="true"></div>
 <canvas id="confetti"></canvas>
 <div class="toast" id="toast"></div>
 
@@ -1510,6 +1663,588 @@ var TILES = [
       {w:1,m:0,h:10,p:0,txt:'Você dormiu antes da meia-noite e acordou novo no dia 1º.',f:[2,900,8,0,'Começar o ano descansado e com reserva rendeu frutos rapidinho.']}]) )
 ];
 
+/* ---------- FASE 2: Império em Construção ----------
+   Mesmas posições/tipos da fase 1, outra realidade: comprar
+   apartamentos, concessionárias, prédios e franquias grandes —
+   e o lado ilegal pagando alto (puteiro, salão da noite,
+   contrabando, drogas), com reputação, prisão e cobrança.
+   Opção ilegal: desfechos com rep bem negativo (marca everDark). */
+var TILES_P2 = [
+  {type:'start', name:'Ano Novo', icon:'🎆', color:'#ffc93c', tags:[], q:'Ano novo de empresário: salário, aluguéis e a promessa de que agora o império decola.'},
+
+  D('Comprar Apartamentos','🏢','#118ab2',['casa','negociacao','dinheiro'],
+    'Um prédio inteiro em leilão, vários apartamentos de uma vez. É o salto de inquilino pra dono de prédio:',
+    O('Comprar o prédio inteiro','Assinar, reformar e colocar tudo pra alugar.',[
+      {w:6,m:-7000,h:14,p:9500,txt:'Prédio seu! Os aluguéis começaram a pingar e o síndico agora é você.',f:[5,6500,12,1500,'Os apartamentos valorizaram e a fila de inquilinos só cresce. Renda passiva de verdade!']},
+      {w:4,m:-7000,h:4,p:7500,txt:'Prédio comprado… com encanamento de 1970 e um inquilino que não paga desde o ano passado.',f:[3,-3500,-10,500,'Reforma do telhado e despejo judicial: ser dono de prédio também é perrengue, só que maior.']} ] ),
+    O('Comprar um apartamento só','Começar menor, sem se endividar até o pescoço.',[
+      {w:1,m:-3000,h:10,p:4200,txt:'Um apartamento seu, alugado rapidinho. Passo firme rumo ao império.',f:[4,2800,8,600,'O inquilino é ótimo e o bairro valorizou.']} ] )),
+
+  {type:'sorte', name:'Sorte Grande', icon:'💸', color:'#06d6a0', tags:[]},
+
+  D('Concessionária','🚘','#e63946',['negociacao','cidade','moderno'],
+    'Uma concessionária de carros à venda, com pátio cheio e vendedor de terno sorrindo:',
+    O('Comprar a concessionária','Virar dono do pátio, da oficina e das metas de venda.',[
+      {w:5,m:-8000,h:12,p:9000,txt:'Concessionária sua! O sino das vendas toca toda semana.',f:[6,11000,16,2000,'O modelo novo bombou e sua concessionária virou a maior da região!']},
+      {w:5,m:-8000,h:2,p:6500,txt:'Você comprou… bem no mês em que os juros subiram e ninguém financia carro.',f:[4,-4500,-14,-500,'Pátio cheio, cliente sumido. O banco do financiamento virou seu sócio involuntário.']} ] ),
+    O('Comprar só uma frota pra alugar','Carros pra locação, sem o peso da loja.',[
+      {w:1,m:-3500,h:8,p:4000,txt:'Frota rodando e rendendo todo fim de semana.',f:[4,3200,6,0,'A locação de fim de semana virou uma renda fiel.']} ] )),
+
+  D('Prédios pra Alugar','🏙️','#0d6e91',['casa','dinheiro','negociacao'],
+    'Salas comerciais no centro, empresas querendo endereço bonito:',
+    O('Comprar o prédio comercial','Andares inteiros rendendo aluguel de empresa.',[
+      {w:6,m:-7500,h:10,p:10000,txt:'Prédio comercial seu, placa com seu nome na portaria.',f:[5,7000,10,1800,'Uma empresa grande alugou três andares de uma vez. Contrato longo, sono tranquilo.']},
+      {w:4,m:-7500,h:2,p:8000,txt:'Prédio comprado, mas o home office esvaziou o centro.',f:[4,-3000,-8,0,'Andares vazios e condomínio caro. Você reinventou: coworking!']} ] ),
+    O('Alugar salas e sublocar','Intermediar sem comprar: risco menor, lucro menor.',[
+      {w:1,m:-1500,h:6,p:0,txt:'Você virou o rei do coworking sem gastar uma fortuna.',f:[3,2600,8,0,'As salas lotaram de startups pagando em dia.']} ] )),
+
+  D('Franquia Gigante','🍔','#e07b00',['comida','trabalho','negociacao'],
+    'A marca famosa quer você como franqueado master da região inteira:',
+    O('Abrir a rede de franquias','Dez lojas, gerente em cada uma, você no comando.',[
+      {w:5,m:-6500,h:12,p:7000,txt:'Rede aberta! Fila no almoço em todas as lojas.',f:[6,12000,18,2500,'Sua rede virou referência nacional e a marca quer você em outros estados!']},
+      {w:5,m:-6500,h:0,p:4500,txt:'As lojas abriram… e o shopping do lado fechou, levando o movimento.',f:[4,-5000,-16,-1000,'Franquia cara, ponto fraco. Lição de empresário, daquelas que doem.']} ] ),
+    O('Abrir uma loja só, bem localizada','Uma loja caprichada em vez de dez medianas.',[
+      {w:1,m:-2800,h:10,p:3200,txt:'Loja única, fila na porta e lucro limpo.',f:[4,3400,10,500,'A loja virou a queridinha do bairro.']} ] )),
+
+  D('Salão de Festas','🎉','#7b5ea7',['festa','social','sombrio'],
+    'Um salão de festas enorme, perfeito pra casamento de dia… e pra outras coisas de noite:',
+    O('Alugar pra casamentos e formaturas','Festa bonita, contrato assinado, tudo legal.',[
+      {w:6,m:-4500,h:14,p:5500,txt:'Salão seu, agenda lotada de casamento todo sábado.',f:[5,6000,14,1000,'O salão virou o mais disputado da cidade. Noiva nenhuma casa sem passar por você.']},
+      {w:4,m:-4500,h:6,p:4500,txt:'Salão comprado, mas a vizinhança reclama do barulho todo fim de semana.',f:[3,-2200,-8,0,'Multa de som e isolamento acústico: custo de ser o dono da festa.']} ] ),
+    O('Alugar de noite, sem fazer perguntas','De madrugada o salão vira outra coisa: festa clandestina e droga rolando. O aluguel é o triplo.',[
+      {w:5,m:6500,h:8,p:2000,rep:-12,txt:'O salão da noite lota toda madrugada e o dinheiro entra em espécie, sem nota.',f:[4,-9000,-18,-1000,'A polícia fez uma batida no salão: multa gigante, nome no jornal e reputação no chão.']},
+      {w:5,m:6500,h:2,p:2000,rep:-12,prison:1,txt:'A festa clandestina rendeu muito — até a viatura parar na porta com a sirene ligada.',f:[3,-7000,-16,0,'Processo, advogado e vizinho filmando tudo. O salão da noite saiu caríssimo.']} ] )),
+
+  D('Puteiro de Luxo','🌃','#ef476f',['festa','social','sombrio'],
+    'Um casarão com neon na porta, fila de carro importado e um sócio sussurrando: "é só assinar, patrão".',
+    O('Transformar em casa de shows legal','Comprar o ponto e fazer show, stand-up e festa com alvará.',[
+      {w:6,m:-5000,h:16,p:6000,rep:4,txt:'Você virou o ponto e fez a casa de shows mais legal da cidade, tudo com alvará.',f:[5,6500,16,1200,'Show lotado toda semana e a prefeitura te deu até prêmio de revitalização do bairro.']},
+      {w:4,m:-5000,h:8,p:4800,rep:4,txt:'Casa de shows aberta, mas o público ainda procura o neon antigo.',f:[3,-1800,-4,0,'Meses de divulgação até a casa pegar. Pegou.']} ] ),
+    O('Comprar o puteiro e tocar o negócio','Neon, contabilidade criativa e dinheiro que não pode aparecer no banco.',[
+      {w:5,m:8000,h:10,p:2500,rep:-14,txt:'O puteiro de luxo virou a casa mais lucrativa da noite. Ninguém pergunta de onde vem o dinheiro.',f:[4,-11000,-20,-1500,'Batida policial, imprensa na porta e seu nome na manchete. O luxo virou escândalo.']},
+      {w:5,m:8000,h:4,p:2500,rep:-14,prison:1,txt:'Lucro alto, sono leve: toda sirene na rua faz seu coração parar.',f:[3,-8500,-18,0,'Um sócio sumiu com o caixa e a polícia quer conversar com você. Que fase.']} ] )),
+
+  D('Contrabando de Cigarro','🚬','#5d6d61',['dinheiro','sombrio','interior'],
+    'Um conhecido cruza a fronteira toda semana: cigarro barato de outro país, vendido aqui pelo triplo, sem imposto.',
+    O('Importar produto legal com nota','Trazer mercadoria declarada, pagar imposto e dormir tranquilo.',[
+      {w:6,m:-3000,h:8,p:2500,rep:4,txt:'Importação legal, margem menor, consciência limpa e cliente fiel.',f:[4,4200,10,500,'Seu canal de importação virou referência de preço justo.']},
+      {w:4,m:-3000,h:4,p:2000,rep:4,txt:'A alfândega segurou sua carga por semanas, mas liberou tudo certinho.',f:[3,-1200,-6,0,'Taxa de armazenagem comeu parte do lucro. Vida de importador honesto.']} ] ),
+    O('Bancar o contrabando de cigarro','Caixas sem nota cruzando a fronteira de madrugada. Lucro rápido, risco de prisão.',[
+      {w:5,m:7500,h:6,p:0,rep:-13,txt:'As caixas cruzaram, venderam tudo em dias e o lucro foi absurdo.',f:[4,-10000,-18,0,'A Receita Federal mapeou a rota: multa, apreensão e seu nome na lista.']},
+      {w:5,m:7500,h:0,p:0,rep:-13,prison:1,txt:'Na terceira viagem, a blitz estava esperando na estrada.',f:[3,-8000,-20,0,'Carga apreendida, processo nas costas e o "sócio" sumiu do mapa.']} ] )),
+
+  D('Esquema de Drogas Ilícitas','💊','#6a0dad',['dinheiro','sombrio','cidade'],
+    'Um contato do submundo oferece sociedade: "você só entra com o dinheiro, a gente cuida do resto".',
+    O('Recusar e denunciar anonimamente','Você não entra nessa. E ainda avisa a polícia, sem se expor.',[
+      {w:6,m:0,h:14,p:0,rep:7,txt:'Você recusou e denunciou. O bairro dorme mais tranquilo e sua consciência também.',f:[4,2500,12,0,'A comunidade reconheceu sua coragem e um empresário honesto te ofereceu sociedade limpa.']},
+      {w:4,m:-500,h:8,p:0,rep:7,txt:'Você recusou, mas ficou com medo de retaliação por um tempo.',f:[3,1500,10,0,'Nada aconteceu — e sua reputação de gente decente só cresceu.']} ] ),
+    O('Entrar no esquema','Dinheiro rápido de verdade. E todos os riscos que vêm com ele.',[
+      {w:4,m:11000,h:8,p:0,rep:-16,txt:'O esquema pagou como prometido: uma bolada que nenhum trabalho honesto pagaria tão rápido.',f:[4,-14000,-22,0,'A polícia desmontou a rede e seu nome apareceu na investigação. Advogado caro, sono perdido.']},
+      {w:6,m:11000,h:2,p:0,rep:-16,prison:2,txt:'O dinheiro veio, mas junto veio gente perigosa cobrando favores.',f:[3,-12000,-24,0,'Você pagou pra sair do esquema — e mesmo assim a polícia bateu na sua porta.']} ] )),
+
+  D('Férias de Empresário','🏝️','#ffc93c',['festa','social'],
+    'Você virou empresário e as férias agora têm outro nível:',
+    O('Resort all-inclusive com a família','Pulseirinha, piscina infinita e zero e-mail.',[
+      {w:1,m:-3500,h:30,p:0,txt:'Férias de patrão! Você voltou bronzeado e com ideias novas.',f:[3,3000,10,0,'Descansado, você fechou o melhor negócio do ano logo na volta.']} ] ),
+    O('Alugar uma casa na praia e rentabilizar','Comprar a casa, curtir uma semana e alugar o resto do ano.',[
+      {w:6,m:-5500,h:18,p:7000,txt:'Casa na praia sua: férias nela e aluguel o ano todo.',f:[5,5000,12,1200,'A casa virou queridinha dos aplicativos de aluguel. Férias que se pagam!']},
+      {w:4,m:-5500,h:12,p:6000,txt:'Casa comprada, mas a maresia cobra manutenção sem dó.',f:[3,-2500,-6,0,'Telhado, pintura e bomba da piscina: casa na praia é um segundo emprego.']} ] )),
+
+  D('Startup Milionária','🦄','#4361ee',['tech','moderno','dinheiro'],
+    'Uma startup quer seu dinheiro pra "revolucionar o mercado". O pitch é lindo:',
+    O('Investir pesado e virar sócio','Entrar com a bolada e acompanhar de perto.',[
+      {w:4,m:-6000,h:12,p:5000,txt:'Você entrou. O aplicativo começou a crescer que nem mato.',f:[6,15000,22,3000,'A STARTUP EXPLODIU! Rodada de investimento milionária e sua parte vale uma fortuna!']},
+      {w:6,m:-6000,h:2,p:1500,txt:'Você entrou. O aplicativo revolucionou… o gasto com servidor.',f:[4,-4000,-16,-1000,'A startup queimou o caixa e fechou. O pitch era lindo, o produto nem tanto.']} ] ),
+    O('Investir pouco, só pra testar','Uma graninha de teste, sem comprometer o império.',[
+      {w:5,m:-1500,h:6,p:1200,txt:'Teste feito, aprendizado garantido.',f:[5,4500,12,0,'A startup cresceu e seu teste virou um belo lucro.']},
+      {w:5,m:-1500,h:2,p:300,txt:'A startup não vingou, mas o prejuízo foi pequeno.',f:[3,0,-4,0,'Você aprendeu a ler pitch com outros olhos.']} ] )),
+
+  D('Bolsa de Valores','📈','#0d6e91',['tech','dinheiro','moderno'],
+    'Seu dinheiro agora é grande o bastante pra bolsa sentir sua falta:',
+    O('All-in na ação da moda','Concentrar tudo na empresa que todo mundo fala.',[
+      {w:4,m:-5000,h:12,p:4000,txt:'Você comprou e a ação só sobe. Gênio ou sorte?',f:[4,12000,20,0,'A ação disparou e você vendeu no topo. O grupo da família pede dica agora.']},
+      {w:6,m:-5000,h:0,p:1500,txt:'Você comprou no topo. O gráfico fez o que gráficos fazem.',f:[3,-4500,-18,-800,'A ação despencou com um escândalo. Diversificar era o nome do jogo.']} ] ),
+    O('Carteira diversificada e paciente','Um pouco de cada coisa, rebalanceando sem emoção.',[
+      {w:1,m:-4000,h:8,p:4500,txt:'Carteira montada, dividendos pingando todo trimestre.',f:[5,5500,10,800,'O juro composto fez o trabalho silencioso dele.']} ] )),
+
+  {type:'reves', name:'Revés Caro', icon:'🌧️', color:'#ef476f', tags:[]},
+
+  D('Contratar Equipe','👥','#2a9d8f',['trabalho','negociacao'],
+    'O império cresceu e você não dá mais conta sozinho:',
+    O('Contratar executivos caros','Gente de terno, MBA e salário de outro planeta.',[
+      {w:5,m:-4500,h:8,p:3000,txt:'A equipe nova profissionalizou tudo. Você finalmente tira férias.',f:[5,8000,14,1000,'Os executivos dobraram o faturamento. Caro, mas valeu.']},
+      {w:5,m:-4500,h:0,p:1500,txt:'Os executivos gastam mais em reunião do que geram em resultado.',f:[3,-3500,-12,0,'Você demitiu metade e voltou a meter a mão na massa.']} ] ),
+    O('Formar gente da casa','Promover quem já estava com você desde o começo.',[
+      {w:6,m:-2000,h:16,p:2000,rep:4,txt:'A equipe antiga cresceu junto e veste a camisa de verdade.',f:[5,6000,16,800,'Lealdade não se compra: sua equipe virou família e o negócio decolou.']},
+      {w:4,m:-2000,h:10,p:1500,rep:4,txt:'Formar gente leva tempo, mas o clima da empresa é outro.',f:[4,3500,10,0,'Aos poucos, cada um virou especialista no que faz.']} ] )),
+
+  D('Influenciador Parceiro','📱','#ef476f',['moderno','social','tech'],
+    'Um influenciador de milhões de seguidores quer divulgar seu negócio:',
+    O('Pagar o cachê gigante','Um post dele e a fila dobra a esquina.',[
+      {w:5,m:-4000,h:12,p:2500,txt:'O post viralizou e seu negócio virou febre nacional!',f:[4,9000,16,1000,'A febre virou clientela fiel. Melhor investimento de marketing da sua vida.']},
+      {w:5,m:-4000,h:2,p:800,txt:'O post saiu… no mesmo dia de uma polêmica dele. Ninguém viu seu produto.',f:[3,-2000,-10,0,'Cachê perdido e lição aprendida: fama alugada é risco.']} ] ),
+    O('Crescer no orgânico, com a comunidade','Conteúdo honesto, cliente virando fã.',[
+      {w:1,m:-800,h:14,p:600,rep:3,txt:'Crescimento lento, sólido e com a sua cara.',f:[5,5000,14,500,'A comunidade virou sua maior propaganda — e de graça.']} ] )),
+
+  D('Escola Particular dos Filhos','🎒','#ff9f1c',['familia','casa'],
+    'Agora dá pra dar aos filhos a escola que você nunca teve:',
+    O('Escola particular top, bilíngue','Mensalidade de outro planeta, futuro garantido.',[
+      {w:6,m:-3500,h:20,p:0,txt:'Os filhos amaram a escola nova e você chora na reunião de pais, de orgulho.',f:[6,4000,18,0,'Os filhos cresceram, passaram em tudo e um deles já ajuda nos negócios!']},
+      {w:4,m:-3500,h:14,p:0,txt:'Escola ótima, mas a mensalidade reajusta todo ano sem piedade.',f:[4,-2500,6,0,'Você apertou o cinto, mas ver os filhos bem não tem preço.']} ] ),
+    O('Escola boa do bairro e investir o resto','Educação de qualidade sem mensalidade absurda.',[
+      {w:1,m:-1200,h:14,p:1500,txt:'Filhos bem, bolso respirando e reserva crescendo.',f:[5,3800,12,600,'O dinheiro investido rendeu mais que a mensalidade economizada.']} ] )),
+
+  D('Almoço com Investidores','🍽️','#118ab2',['negociacao','comida','social'],
+    'Investidores de terno querem ouvir seu plano de expansão:',
+    O('Fazer o pitch da sua vida','Slides, números e confiança de quem já venceu.',[
+      {w:5,m:6000,h:14,p:3000,txt:'Os investidores assinaram na hora. Capital novo no caixa!',f:[5,8000,12,1500,'Com o capital, você expandiu pra três cidades de uma vez.']},
+      {w:5,m:-1000,h:-8,p:0,txt:'O pitch foi bem… até perguntarem do fluxo de caixa.',f:[3,2000,4,0,'Você arrumou a casa e um investidor menor entrou depois.']} ] ),
+    O('Recusar e crescer com o próprio caixa','Sem sócio, sem pressão, no seu ritmo.',[
+      {w:1,m:0,h:10,p:1000,rep:2,txt:'Você manteve 100% do negócio e dorme tranquilo.',f:[5,4500,10,800,'Crescendo devagar, mas sem dever satisfação pra ninguém.']} ] )),
+
+  D('Virar Sócio da Empresa','🤝','#0d6e91',['trabalho','negociacao'],
+    'A empresa onde você começou quer você como sócio majoritário:',
+    O('Comprar a maioria das cotas','De funcionário a dono: a volta completa.',[
+      {w:6,m:-6500,h:18,p:8000,txt:'Você virou dono da empresa onde um dia bateu ponto. Filme da sua vida!',f:[6,10000,16,2000,'Sob seu comando, a empresa dobrou de tamanho.']},
+      {w:4,m:-6500,h:8,p:6000,txt:'Você comprou a maioria… e herdou as dívidas escondidas também.',f:[4,-4000,-12,0,'Anos pagando dívida dos outros sócios. Dono, mas cansado.']} ] ),
+    O('Ficar como diretor bem pago','Salário alto, risco baixo, sem comprar briga.',[
+      {w:1,m:2500,h:10,p:0,txt:'Diretor com bônus anual e zero dívida no nome.',f:[4,3500,8,0,'O bônus veio gordo de novo. Vida boa sem ser dono.']} ] )),
+
+  D('Cassino Clandestino','🎰','#6a0dad',['festa','sombrio','dinheiro'],
+    'Nos fundos de um restaurante, uma porta sem placa: roleta, pôquer e gente apostando alto.',
+    O('Só olhar e ir embora','Você viu, entendeu o risco e saiu de fininho.',[
+      {w:1,m:0,h:8,p:0,rep:4,txt:'Você foi embora e dormiu com o dinheiro (e a liberdade) intactos.',f:[3,1800,8,0,'No dia seguinte, o cassino foi fechado pela polícia. Você escapou por pouco!']} ] ),
+    O('Apostar alto a noite toda','Fichas, uísque e a sensação de que hoje é seu dia.',[
+      {w:4,m:9000,h:16,p:0,rep:-8,txt:'NOITE LENDÁRIA! Você saiu do cassino com uma mala de dinheiro.',f:[4,-8000,-16,0,'O dono do cassino quer revanche — e mandou um recado nada amigável.']},
+      {w:6,m:-7000,h:-14,p:0,rep:-8,prison:1,txt:'Você perdeu tudo e ainda estava lá quando a polícia entrou.',f:[3,-6000,-18,0,'Processo por jogo ilegal e a vergonha de sair no jornal local.']} ] )),
+
+  D('Receita Federal de Olho','🦁','#ffc93c',['dinheiro','trabalho','sombrio'],
+    'Com o império crescendo, o leão farejou sua empresa. O contador pergunta como você quer declarar:',
+    O('Declarar tudo, com planejamento legal','Pagar o imposto certo e dormir sem medo de carta registrada.',[
+      {w:6,m:-3000,h:10,p:1000,rep:6,txt:'Tudo declarado, certidões negativas em dia. O banco te ama.',f:[4,5000,12,0,'Com nome limpo, você ganhou uma licitação pública gigante!']},
+      {w:4,m:-3000,h:6,p:800,rep:6,txt:'Imposto pago, doeu, mas a empresa está blindada.',f:[3,2500,8,0,'Restituição e crédito aprovado: honestidade também rende.']} ] ),
+    O('Sonegar e esconder no caixa dois','Nota fria, empresa de fachada e lucro "invisível".',[
+      {w:5,m:7000,h:6,p:1500,rep:-13,txt:'O caixa dois engordou e ninguém percebeu. Por enquanto.',f:[5,-12000,-20,-1000,'MALHA FINA EMPRESARIAL: multa, juros e seu nome no cadastro de devedores.']},
+      {w:5,m:7000,h:0,p:1500,rep:-13,prison:1,txt:'Um ex-funcionário denunciou o esquema por vingança.',f:[3,-9500,-18,0,'Fiscalização, apreensão de documentos e meses de advogado.']} ] )),
+
+  D('Carro de Luxo','🏎️','#e63946',['moderno','cidade','social'],
+    'O Monza ficou pra história. Agora a vitrine é outra:',
+    O('Comprar o supercarro dos sonhos','Motor que ronca, vizinho que filma, você que sorri.',[
+      {w:5,m:-6000,h:24,p:3500,txt:'Supercarro na garagem! Você chega em qualquer lugar como celebridade.',f:[4,-3000,8,-800,'Seguro, revisão e pneu de supercarro custam um carro popular por ano.']},
+      {w:5,m:-6000,h:16,p:2800,txt:'O carro é lindo, mas a rua da sua casa tem lombada a cada dez metros.',f:[3,-2500,-6,-500,'Você raspa o fundo do carro toda semana. Luxo com trilha sonora de raspão.']} ] ),
+    O('Comprar carros pra frota da empresa','Luxo que trabalha: frota executiva pra alugar.',[
+      {w:1,m:-5000,h:10,p:5500,txt:'Frota executiva rendendo com casamento e evento corporativo.',f:[4,5200,8,800,'A frota virou um negócio dentro do negócio.']} ] )),
+
+  D('Restaurante Famoso','🍽️','#e07b00',['comida','trabalho','social'],
+    'Um chef famoso quer abrir restaurante com você de sócio:',
+    O('Abrir o restaurante badalado','Fila de espera, crítica gastronômica e prato de três dígitos.',[
+      {w:5,m:-5500,h:14,p:6000,txt:'Restaurante lotado, chef celebridade e reserva pra daqui a dois meses.',f:[5,9500,16,1500,'O restaurante entrou na lista dos melhores do país!']},
+      {w:5,m:-5500,h:4,p:3800,txt:'O chef brigou com a equipe inteira e saiu levando os clientes.',f:[4,-4200,-14,-600,'Você reinventou o cardápio e salvou o ponto no sufoco.']} ] ),
+    O('Investir em delivery premium','Sem salão, sem garçom: só cozinha e aplicativo.',[
+      {w:1,m:-2500,h:8,p:3000,txt:'Delivery premium bombando no bairro nobre.',f:[4,4800,10,500,'O aplicativo colocou sua marca na tela inicial.']} ] )),
+
+  D('Viagem Internacional','✈️','#118ab2',['festa','social'],
+    'Agora a viagem da galera é pra fora do país, com passaporte carimbado:',
+    O('Europa com tudo que tem direito','Paris, Roma, vinho bom e foto em cada esquina.',[
+      {w:1,m:-4000,h:30,p:0,txt:'Viagem inesquecível! Você voltou falando "bonjour" pra tudo.',f:[3,2500,12,0,'Na viagem você conheceu um parceiro comercial europeu. Mundo pequeno!']} ] ),
+    O('Viagem de negócios com lazer no fim','Feira internacional, contatos novos e dois dias de turista.',[
+      {w:6,m:-2500,h:16,p:1500,txt:'Negócios fechados e ainda deu pra conhecer a cidade.',f:[4,6500,12,800,'O contato da feira virou seu maior cliente internacional.']},
+      {w:4,m:-2500,h:10,p:800,txt:'A feira foi fraca, mas a cidade era linda.',f:[3,1500,6,0,'Um contato pequeno rendeu um contrato modesto depois.']} ] )),
+
+  {type:'sorte', name:'Sorte Grande', icon:'💸', color:'#06d6a0', tags:[]},
+
+  D('Fatura do Cartão Black','💳','#2b2135',['dinheiro','moderno'],
+    'O cartão agora é black, o limite é outro — e a fatura também:',
+    O('Pagar a fatura inteira, sem piscar','Quem tem império não paga juros de cartão.',[
+      {w:1,m:-3500,h:10,p:0,txt:'Fatura zerada e milhas acumulando pra próxima viagem.',f:[3,2000,8,0,'As milhas pagaram uma passagem pra família inteira.']} ] ),
+    O('Parcelar e empurrar pra frente','O limite é alto, o mês que vem a gente vê…',[
+      {w:6,m:-600,h:4,p:0,txt:'Você parcelou e respirou. Os juros, porém, trabalham 24h.',f:[3,-5200,-16,0,'Os juros do black são tão luxuosos quanto o cartão. Pagou o dobro.']},
+      {w:4,m:-600,h:6,p:0,txt:'Você negociou com o banco usando seu nome de empresário.',f:[3,-2400,-4,0,'Negociação feita, fatura domada. Nome limpo tem valor.']} ] )),
+
+  D('Empresa da Família','🏭','#7b5ea7',['familia','trabalho','negociacao'],
+    'A empresa da família precisa de um sucessor — ou de um comprador:',
+    O('Assumir e profissionalizar','Você no comando, família no conselho, empresa no rumo.',[
+      {w:6,m:-5000,h:16,p:7500,rep:4,txt:'Você assumiu e a empresa da família nunca esteve tão bem.',f:[6,9000,16,1800,'Três gerações trabalhando juntas e o faturamento dobrando.']},
+      {w:4,m:-5000,h:6,p:6000,rep:4,txt:'Assumir foi fácil; convencer o tio a sair da sala da presidência, nem tanto.',f:[4,-3000,-8,0,'Briga de família em reunião de diretoria. No fim, todo mundo se acertou.']} ] ),
+    O('Vender sua parte e seguir seu império','Dinheiro na mão, sem briga de família no almoço de domingo.',[
+      {w:1,m:5500,h:10,p:0,txt:'Você vendeu sua parte por um ótimo preço e manteve a paz familiar.',f:[4,3000,8,0,'Investiu a grana no seu negócio e ele rendeu ainda mais.']} ] )),
+
+  D('MBA no Exterior','🎓','#0d6e91',['trabalho','moderno'],
+    'Uma escola de negócios famosa te aceitou. Um ano fora, diploma de peso:',
+    O('Fazer o MBA presencial','Rede de contatos global e sotaque novo.',[
+      {w:6,m:-5500,h:16,p:2000,txt:'MBA concluído! Você voltou com diploma, contatos e ideias.',f:[6,11000,16,1500,'Os contatos do MBA abriram portas que dinheiro nenhum abria.']},
+      {w:4,m:-5500,h:10,p:1200,txt:'O MBA foi ótimo, mas seu negócio sentiu sua falta por um ano.',f:[4,4000,6,0,'Na volta, você arrumou a casa com tudo que aprendeu.']} ] ),
+    O('Curso executivo online, sem sair do país','Aprender sem abandonar o império.',[
+      {w:1,m:-1500,h:10,p:800,txt:'Curso feito nas noites, negócio intacto.',f:[4,4200,10,400,'As ideias do curso viraram lucro em poucos meses.']} ] )),
+
+  {type:'reves', name:'Revés Caro', icon:'🌧️', color:'#ef476f', tags:[]},
+
+  D('Aposta Esportiva Grande','⚽','#2a9d8f',['social','esporte','dinheiro'],
+    'Final de campeonato e seus amigos empresários querem apostar alto:',
+    O('Apostar uma bolada no seu time','Agora a aposta é de empresário, não de trocado.',[
+      {w:5,m:8000,h:22,p:0,txt:'SEU TIME GANHOU! Você lucrou alto e ainda pagou a festa da torcida.',f:[3,2000,10,0,'A fama de pé-quente te rendeu convites pra todo camarote da cidade.']},
+      {w:5,m:-5000,h:-18,p:0,txt:'Seu time perdeu nos pênaltis. A aposta doeu no bolso e na alma.',f:[3,-1500,-8,0,'Você jurou nunca mais apostar. Até a próxima final.']} ] ),
+    O('Patrocinar o time da várzea','Em vez de apostar, colocar sua marca na camisa.',[
+      {w:1,m:-2000,h:18,p:1200,rep:5,txt:'O time da várzea virou sua paixão e sua melhor propaganda no bairro.',f:[4,3500,14,500,'O time subiu de divisão e sua marca apareceu na TV local!']} ] )),
+
+  D('Crise dos 40','🎂','#ffc93c',['social','cidade'],
+    'Quarenta anos, império de pé e aquela pergunta: "é só isso?"',
+    O('Comprar a moto esportiva dos sonhos','Capacete novo, estrada aberta, alma de 20 anos.',[
+      {w:1,m:-4500,h:24,p:2500,txt:'Você cruzou o estado de moto e voltou outra pessoa.',f:[3,-1500,10,-300,'Manutenção de moto esportiva é cara, mas a liberdade não tem preço.']} ] ),
+    O('Terapia, coach e um ano sabático parcial','Cuidar da cabeça de quem carrega um império.',[
+      {w:1,m:-2000,h:20,p:0,txt:'Você organizou a vida, delegou o que dava e voltou a dormir bem.',f:[4,4500,14,0,'Com a cabeça no lugar, o negócio rendeu mais com você trabalhando menos.']} ] )),
+
+  D('Fazenda Produtiva','🚜','#2a9d8f',['interior','casa','trabalho'],
+    'Uma fazenda grande à venda, com gado, plantação e rio no fundo:',
+    O('Comprar a fazenda inteira','Terra, gado e o título de fazendeiro da família.',[
+      {w:6,m:-7000,h:16,p:9500,txt:'Fazenda sua! O gado engorda e a plantação promete.',f:[6,10000,16,2000,'Safra recorde e gado valorizado: a fazenda virou sua mina de ouro verde.']},
+      {w:4,m:-7000,h:8,p:8000,txt:'Fazenda comprada, mas a seca apertou no primeiro ano.',f:[4,-4000,-10,0,'Você investiu em irrigação e virou o jogo na safra seguinte.']} ] ),
+    O('Arrendar terra e plantar sem comprar','Produzir sem imobilizar uma fortuna.',[
+      {w:1,m:-2500,h:10,p:2000,txt:'Plantação arrendada rendendo sem o peso da compra.',f:[4,4800,10,400,'A colheita pagou o arrendamento e sobrou lucro.']} ] )),
+
+  D('Rede de Lojas','🛍️','#ef476f',['trabalho','cidade','negociacao'],
+    'Sua loja virou rede e os shoppings disputam você:',
+    O('Expandir pra todos os shoppings','Loja em cada shopping da capital.',[
+      {w:5,m:-6500,h:12,p:7500,txt:'Rede expandida, marca em todo lugar.',f:[6,11500,16,2000,'Sua rede virou a mais lembrada do estado.']},
+      {w:5,m:-6500,h:2,p:5000,txt:'Aluguel de shopping é um sócio que não trabalha.',f:[4,-4800,-14,-800,'Você fechou as lojas fracas e salvou a rede no sufoco.']} ] ),
+    O('Virar e-commerce nacional','Loja física vira vitrine, o Brasil inteiro vira cliente.',[
+      {w:6,m:-3500,h:12,p:4500,txt:'O site bombou e os pedidos chegam de todo o país.',f:[5,9000,14,1200,'Black Friday histórica: seu e-commerce quebrou recordes.']},
+      {w:4,m:-3500,h:6,p:3000,txt:'O site caiu bem na Black Friday. Que vergonha.',f:[3,-2000,-8,0,'Você trocou de plataforma e voltou mais forte.']} ] )),
+
+  {type:'sorte', name:'Sorte Grande', icon:'💸', color:'#06d6a0', tags:[]},
+
+  D('Casa no Condomínio Fechado','🏡','#118ab2',['casa','familia'],
+    'Portaria 24h, lago, quadra e a casa dos sonhos no condomínio:',
+    O('Comprar a casa dos sonhos','Cinco suítes, piscina e churrasqueira de revista.',[
+      {w:6,m:-6500,h:24,p:9000,txt:'Casa nova! A família inteira chorou na entrega das chaves.',f:[5,4000,16,2500,'O condomínio valorizou e sua casa virou referência do bairro.']},
+      {w:4,m:-6500,h:16,p:8000,txt:'Casa linda, mas a taxa de condomínio é um segundo financiamento.',f:[3,-2800,-6,0,'Você negociou, cortou gastos e manteve o sonho de pé.']} ] ),
+    O('Comprar pra alugar pra executivos','Casa em condomínio aluga caro pra empresa.',[
+      {w:1,m:-6000,h:10,p:8500,txt:'Alugada pra um executivo estrangeiro, em dólar.',f:[4,6000,8,1200,'Contrato longo, aluguel alto e zero dor de cabeça.']} ] )),
+
+  D('Aniversário VIP','🎉','#ff9f1c',['festa','social','comida'],
+    'Seu aniversário agora tem lista, pulseira e show particular:',
+    O('Festão com show particular','Seu cantor favorito tocando no seu quintal.',[
+      {w:1,m:-4000,h:30,p:0,txt:'Festa lendária! Até hoje falam dela no grupo da família.',f:[3,3000,12,0,'Na festa você fechou dois negócios grandes entre um parabéns e outro.']} ] ),
+    O('Comemorar com a equipe e doar o resto','Festa boa pra quem trabalha com você e doação pra comunidade.',[
+      {w:1,m:-2500,h:26,p:0,rep:6,txt:'Equipe feliz, comunidade agradecida e você de coração cheio.',f:[4,4500,14,0,'A reputação de patrão gente boa atraiu os melhores profissionais da cidade.']} ] )),
+
+  D('Empresa de Logística','🚚','#0d6e91',['trabalho','cidade','moderno'],
+    'Caminhões, galpão e contratos de entrega pra todo o estado:',
+    O('Comprar a transportadora','Frota sua, galpão seu, rota sua.',[
+      {w:5,m:-7000,h:10,p:8500,txt:'Transportadora rodando e contrato grande assinado.',f:[6,10500,14,1800,'Você virou o nome das entregas na região inteira.']},
+      {w:5,m:-7000,h:2,p:6500,txt:'Diesel subiu, pedágio subiu, e a margem sumiu.',f:[4,-4500,-12,-500,'Você renegociou contratos e salvou a operação.']} ] ),
+    O('Montar operação de entregas rápidas','Motoboys, aplicativo e entrega em 30 minutos.',[
+      {w:6,m:-3000,h:12,p:4000,txt:'Entrega rápida bombando na capital.',f:[5,7500,12,800,'Um grande varejista fechou contrato exclusivo com você.']},
+      {w:4,m:-3000,h:6,p:2800,txt:'A operação começou bagunçada, com entrega trocada todo dia.',f:[3,-1800,-6,0,'Você organizou as rotas e a coisa engrenou.']} ] )),
+
+  D('Cripto Milionária','🪙','#4361ee',['tech','moderno','dinheiro'],
+    'Agora você tem dinheiro pra brincar de cripto em outro nível:',
+    O('All-in na moeda do momento','Apostar alto na moeda que todo mundo jura que vai explodir.',[
+      {w:4,m:-5500,h:14,p:3000,txt:'Você entrou e a moeda só sobe. O gráfico virou seu papel de parede.',f:[4,14000,22,0,'A MOEDA EXPLODIU! Você vendeu e virou lenda do grupo de investidores.']},
+      {w:6,m:-5500,h:0,p:800,txt:'Você comprou no topo, de novo. A moeda fez o que moedas fazem.',f:[3,-5000,-20,-500,'Despencou 80% numa semana. Lição cara, de novo.']} ] ),
+    O('Fundo cripto diversificado','Profissional cuidando, você só acompanhando o relatório.',[
+      {w:1,m:-4000,h:8,p:4500,txt:'Fundo montado, risco controlado.',f:[5,6000,10,700,'O fundo rendeu bem sem tirar seu sono.']} ] )),
+
+  {type:'reves', name:'Revés Caro', icon:'🌧️', color:'#ef476f', tags:[]},
+
+  D('Réveillon em Noronha','🎆','#06d6a0',['festa','social'],
+    'Virada de ano em Fernando de Noronha, do jeito que empresário merece:',
+    O('Festa na ilha com tudo pago','Pousada top, barco, champanhe e o mar mais bonito do Brasil.',[
+      {w:1,m:-3800,h:30,p:0,txt:'Réveillon perfeito! Você pulou as ondas de Noronha e fez promessas grandes.',f:[3,3200,12,0,'Você voltou inspirado e fechou o ano com o melhor negócio da sua vida.']} ] ),
+    O('Alugar sua casa pra turistas e lucrar','Enquanto todo mundo gasta, sua casa fatura.',[
+      {w:1,m:2800,h:14,p:500,txt:'Casa alugada por um preço absurdo na virada. Você comemorou em casa, rico e descansado.',f:[3,2200,8,0,'A temporada inteira rendeu uma fortuna em aluguel.']} ] ) )
+];
+
+/* ---------- FASE 3: Vida de Rico ----------
+   Ainda é a realidade — só que a realidade de quem tem mansão,
+   iate, jato e ilha. E o lado sombrio em escala maior: fundação
+   de fachada, propina, offshore, lavagem e manipulação. */
+var TILES_P3 = [
+  {type:'start', name:'Ano Novo', icon:'🎆', color:'#ffc93c', tags:[], q:'Ano novo de rico: champanhe, fogos particulares e a fortuna trabalhando por você.'},
+
+  D('Mansão','🏰','#c9971c',['casa','familia','social'],
+    'Uma mansão com piscina infinita, cinema em casa e um jardim maior que o bairro onde você nasceu:',
+    O('Comprar a mansão pra morar','O endereço que prova que você venceu na vida.',[
+      {w:6,m:-8000,h:26,p:11000,txt:'MANSÃO SUA! Você ainda se perde nos corredores, de tão grande.',f:[5,3000,16,3000,'O bairro de luxo valorizou e sua mansão virou capa de revista de arquitetura.']},
+      {w:4,m:-8000,h:18,p:9500,txt:'Mansão comprada, mas manter jardim, piscina e equipe custa uma empresa por mês.',f:[3,-4500,-6,0,'Folha de funcionários da casa: mordomo, jardineiro, piscineiro… luxo tem custo fixo.']} ] ),
+    O('Comprar pra alugar pra eventos e filmagens','Mansão trabalhando: casamento, comercial e série de TV.',[
+      {w:1,m:-7500,h:12,p:10500,txt:'Sua mansão virou cenário de novela e casamento de celebridade.',f:[4,8500,10,1500,'A agenda de locação está lotada por um ano. Mansão que se paga sozinha!']} ] )),
+
+  {type:'sorte', name:'Sorte de Rico', icon:'💎', color:'#06d6a0', tags:[]},
+
+  D('Iate','🛥️','#118ab2',['festa','social','moderno'],
+    'Um iate branco, capitão de uniforme e o mar inteiro como quintal:',
+    O('Comprar o iate','Seu nome na popa e champanhe na geladeira de bordo.',[
+      {w:5,m:-7000,h:26,p:8000,txt:'IATE SEU! Você agora cumprimenta outros iates com um aceno de rico.',f:[4,-3500,12,-800,'Marina, manutenção e tripulação: o iate cobra aluguel de você todo mês.']},
+      {w:5,m:-7000,h:20,p:7000,txt:'Iate comprado, mas você enjoa em alto-mar. Detalhe importante.',f:[3,-3000,-4,-600,'Você usa o iate ancorado, como restaurante flutuante. Funciona.']} ] ),
+    O('Comprar pra fretar pra festas','Outros ricos pagam sua festa no mar.',[
+      {w:6,m:-6500,h:14,p:8500,txt:'Seu iate vive fretado por celebridade e empresa.',f:[5,9000,12,1200,'Fretamento de fim de ano pagou metade do iate. Negócio flutuante!']},
+      {w:4,m:-6500,h:8,p:7000,txt:'Um cliente fez uma festa que destruiu o convés inteiro.',f:[3,-3200,-8,0,'Reforma do convés e regra nova: festa só com caução gigante.']} ] )),
+
+  D('Jato Particular','✈️','#0d6e91',['moderno','social','trabalho'],
+    'Chega de fila de aeroporto: um jato com seu nome na fuselagem:',
+    O('Comprar o jato','Decolar quando quiser, pra onde quiser.',[
+      {w:5,m:-9000,h:24,p:9500,txt:'JATO SEU! Você almoça em São Paulo e janta em Miami.',f:[4,-4000,10,-800,'Hangar, piloto e combustível: o jato é um apartamento voador que cobra condomínio.']},
+      {w:5,m:-9000,h:18,p:8500,txt:'Jato comprado, mas a agenda de manutenção vive cheia.',f:[3,-3500,-4,0,'Você voa menos do que imaginava e paga como se voasse todo dia.']} ] ),
+    O('Fretamento compartilhado','Horas de voo sem comprar o avião inteiro.',[
+      {w:1,m:-3000,h:18,p:1500,txt:'Você voa de jato quando precisa e não paga hangar nenhum.',f:[4,3500,10,0,'Os contatos feitos nos voos fecharam negócios enormes.']} ] )),
+
+  D('Ilha Particular','🏝️','#06d6a0',['festa','social','interior'],
+    'Uma ilha inteira à venda: praia só sua, coqueiro só seu, pôr do sol só seu:',
+    O('Comprar a ilha pra você','Seu país particular, com bandeira e tudo.',[
+      {w:6,m:-8500,h:28,p:11500,txt:'ILHA SUA! Você plantou uma bandeira e declarou feriado todo dia.',f:[5,2500,18,3000,'A ilha virou o destino mais desejado dos ricos — e vale o dobro agora.']},
+      {w:4,m:-8500,h:20,p:10000,txt:'Ilha comprada, mas tudo chega de barco e custa o triplo.',f:[3,-4000,-4,0,'Gerador, dessalinizador e barco de suprimentos: paraíso tem logística.']} ] ),
+    O('Transformar em resort exclusivo','Poucos hóspedes, diária astronômica.',[
+      {w:5,m:-8000,h:16,p:11000,txt:'Resort aberto: lista de espera de celebridades.',f:[6,13000,16,2500,'Seu resort entrou na lista dos melhores do mundo!']},
+      {w:5,m:-8000,h:8,p:9000,txt:'Uma tempestade destruiu o píer na primeira temporada.',f:[4,-5000,-10,-500,'Reconstrução cara, mas o resort voltou ainda mais bonito.']} ] )),
+
+  D('Empresa Aérea','🛫','#4361ee',['trabalho','moderno','negociacao'],
+    'Uma companhia aérea regional à venda, com aviões, rotas e dívidas:',
+    O('Comprar a companhia aérea','Seu nome na cauda dos aviões cruzando o país.',[
+      {w:4,m:-9500,h:14,p:11000,txt:'Companhia sua! Os aviões decolam com a sua marca.',f:[6,16000,18,3000,'Novas rotas, aviões cheios e sua empresa virou orgulho nacional!']},
+      {w:6,m:-9500,h:4,p:8000,txt:'Você comprou… e o combustível subiu, o dólar subiu, tudo subiu.',f:[4,-7000,-16,-1200,'Companhia aérea é o jeito mais rápido de transformar fortuna em fumaça de querosene.']} ] ),
+    O('Investir numa frota de aviões pra arrendar','Comprar aviões e alugar pras companhias.',[
+      {w:1,m:-7000,h:10,p:9500,txt:'Seus aviões voam pelo mundo pagando aluguel em dólar.',f:[5,9000,10,1500,'Arrendamento de avião: renda alta, risco baixo, sono tranquilo.']} ] )),
+
+  D('Time de Futebol','⚽','#2a9d8f',['esporte','social','sombrio'],
+    'Um time grande, estádio cheio e uma torcida que agora vai gritar seu nome — ou te xingar:',
+    O('Comprar e gerir com responsabilidade','Base forte, finanças limpas e paciência com a torcida.',[
+      {w:5,m:-9000,h:20,p:10500,rep:5,txt:'Time seu! A torcida te abraçou e o estádio lota todo jogo.',f:[6,14000,22,2500,'CAMPEÃO! O título veio, a cidade parou e seu nome virou canto de torcida!']},
+      {w:5,m:-9000,h:8,p:8500,rep:5,txt:'Time comprado, mas o elenco é caro e a bola não entra.',f:[4,-6000,-14,-800,'Rebaixamento rondando e torcida protestando na porta do CT.']} ] ),
+    O('Manipular resultado e apostar por fora','Esquema com apostador e jogador comprado. Dinheiro sujo, risco gigante.',[
+      {w:4,m:13000,h:10,p:3000,rep:-16,txt:'O esquema pagou alto e ninguém percebeu. Por enquanto.',f:[4,-16000,-22,-2000,'A investigação esportiva estourou: seu nome em todas as manchetes do país.']},
+      {w:6,m:13000,h:2,p:3000,rep:-16,prison:2,txt:'Um jogador gravou a conversa e entregou pra polícia.',f:[3,-14000,-24,0,'Processo, banimento do esporte e a torcida queimando sua camisa.']} ] )),
+
+  D('Fundação de Caridade','❤️','#ef476f',['familia','social','dinheiro'],
+    'Com sua fortuna, dá pra mudar a vida de muita gente — ou fingir que muda:',
+    O('Criar uma fundação de verdade','Escola, hospital e bolsa de estudo com seu nome na placa.',[
+      {w:6,m:-5000,h:28,p:2000,rep:10,txt:'Sua fundação inaugurou uma escola e você chorou cortando a fita.',f:[5,6000,20,0,'O trabalho da fundação atraiu doadores e parceiros do mundo todo. Nome limpo vale ouro.']},
+      {w:4,m:-5000,h:22,p:1500,rep:10,txt:'Fundação criada, burocracia vencida, primeira turma formada.',f:[4,3500,16,0,'Uma criança da sua escola passou em medicina. Você guarda a carta dela até hoje.']} ] ),
+    O('Fundação de fachada pra lavar dinheiro','Caridade no papel, dinheiro sujo limpo no caixa.',[
+      {w:5,m:10000,h:8,p:2500,rep:-15,txt:'A fundação "recebe doações" misteriosas e seu dinheiro sujo sai limpo.',f:[5,-15000,-20,-1500,'A Receita e a polícia federal bateram juntas: fundação fechada e nome destruído.']},
+      {w:5,m:10000,h:2,p:2500,rep:-15,prison:2,txt:'Um jornalista investigou as "doações" e publicou tudo.',f:[3,-12000,-22,0,'Escândalo nacional: até sua família ficou com vergonha.']} ] )),
+
+  D('Lobby Político','🏛️','#7b5ea7',['negociacao','social','sombrio'],
+    'Seus negócios agora dependem de lei, licença e caneta de político:',
+    O('Lobby legal e transparente','Associação do setor, audiência pública e argumento bom.',[
+      {w:6,m:-3500,h:12,p:3000,rep:6,txt:'Você defendeu seu setor na audiência e a lei saiu justa.',f:[5,8000,12,1200,'Com regras claras, seu negócio cresceu sem medo de fiscalização surpresa.']},
+      {w:4,m:-3500,h:8,p:2000,rep:6,txt:'O processo é lento, mas anda sem envelope por baixo da mesa.',f:[4,4000,8,0,'A licença saiu, limpa e definitiva.']} ] ),
+    O('Propina pra acelerar tudo','Envelope, intermediário e a caneta anda sozinha.',[
+      {w:5,m:11000,h:8,p:4000,rep:-16,txt:'Licenças liberadas em tempo recorde. Que eficiência misteriosa…',f:[5,-17000,-22,-2000,'OPERAÇÃO POLICIAL: gravações, delação e seu nome no centro do escândalo.']},
+      {w:5,m:11000,h:2,p:4000,rep:-16,prison:2,txt:'O intermediário foi preso e começou a falar nomes. O seu foi o primeiro.',f:[3,-13000,-24,0,'Advogados caríssimos e a fortuna congelada pela justiça.']} ] )),
+
+  D('Férias no Caribe','🍹','#ffc93c',['festa','social'],
+    'Férias de rico de verdade: Caribe, iate e zero preocupação:',
+    O('Tour pelo Caribe de iate','Uma ilha por dia, champanhe no pôr do sol.',[
+      {w:1,m:-4500,h:32,p:0,txt:'As melhores férias da sua vida. Você voltou bronzeado e zen.',f:[3,4000,14,0,'Descansado, você tomou as melhores decisões do ano.']} ] ),
+    O('Comprar uma casa de férias no Caribe','Seu endereço fora do país, pra fugir quando quiser.',[
+      {w:6,m:-7000,h:22,p:9500,txt:'Casa no Caribe sua! Inverno nunca mais.',f:[5,5000,14,2000,'A casa valorizou e aluga por uma fortuna na alta temporada.']},
+      {w:4,m:-7000,h:16,p:8500,txt:'Casa comprada, mas furacão é o vizinho barulhento do Caribe.',f:[3,-3800,-6,0,'Seguro e reforma pós-tempestade: paraíso também tem boleto.']} ] )),
+
+  D('Coleção de Arte','🎨','#e07b00',['social','dinheiro','cidade'],
+    'Leilão de arte, quadros de milhões e gente de terno levantando plaquinha:',
+    O('Colecionar obras-primas','Quadros que valem mais que prédio, na sua parede.',[
+      {w:5,m:-6500,h:18,p:9000,txt:'Sua coleção virou assunto nos jantares da alta sociedade.',f:[6,10000,14,3000,'Um quadro seu triplicou de valor. Arte é o investimento mais bonito que existe.']},
+      {w:5,m:-6500,h:10,p:7000,txt:'Você comprou um quadro famoso… que era uma cópia muito bem feita.',f:[4,-5000,-14,-1500,'Perícia confirmou: falsificação. Vergonha cara e lição eterna.']} ] ),
+    O('Abrir uma galeria e museu particular','Arte pra cidade ver, com seu nome na entrada.',[
+      {w:1,m:-5000,h:24,p:6500,rep:7,txt:'Seu museu virou ponto turístico e orgulho da cidade.',f:[5,6000,16,1200,'Exposições lotadas e patrocinadores disputando sua galeria.']} ] )),
+
+  D('Banco Digital','🏦','#0d6e91',['tech','moderno','dinheiro','sombrio'],
+    'Fundar um banco digital: milhões de clientes no celular — e tentações do mesmo tamanho:',
+    O('Banco limpo, cliente feliz','Conta sem taxa, aplicativo lindo e compliance rigoroso.',[
+      {w:5,m:-8000,h:14,p:10000,rep:5,txt:'Seu banco digital explodiu em clientes!',f:[6,15000,16,3000,'IPO bilionário no horizonte: seu banco virou unicórnio de verdade.']},
+      {w:5,m:-8000,h:6,p:7000,rep:5,txt:'O banco cresceu, mas o custo de captar cliente é brutal.',f:[4,-4500,-10,-500,'Você ajustou o modelo e o banco entrou no azul.']} ] ),
+    O('Banco pra lavar dinheiro do submundo','Contas fantasmas e dinheiro sujo virando "investimento".',[
+      {w:4,m:14000,h:8,p:4000,rep:-17,txt:'O banco virou a lavanderia favorita do crime organizado. Lucro absurdo.',f:[5,-18000,-24,-2500,'BANCO CENTRAL INTERVIU: liquidação, prisão e fortuna congelada.']},
+      {w:6,m:14000,h:2,p:4000,rep:-17,prison:2,txt:'Um funcionário denunciou o esquema com provas.',f:[3,-15000,-24,0,'Você virou réu no maior escândalo financeiro do ano.']} ] )),
+
+  {type:'reves', name:'Revés de Rico', icon:'🌧️', color:'#ef476f', tags:[]},
+
+  D('Segurança e Blindados','🛡️','#5d6d61',['cidade','familia'],
+    'Rico chama atenção: segurança virou item do orçamento:',
+    O('Equipe de segurança profissional','Carro blindado, escolta discreta e família tranquila.',[
+      {w:1,m:-3500,h:16,p:1000,txt:'Família protegida e você dormindo sem sobressalto.',f:[4,2500,10,0,'A tranquilidade rendeu foco total nos negócios.']} ] ),
+    O('Viver discreto, sem ostentar','Nada de carro chamativo: perfil baixo é a melhor segurança.',[
+      {w:6,m:-800,h:14,p:500,rep:3,txt:'Você vive como gente comum e ninguém imagina sua fortuna.',f:[4,3000,12,0,'Discrição economizou uma fortuna em segurança e dor de cabeça.']},
+      {w:4,m:-800,h:8,p:500,rep:3,txt:'Discreto você é, mas um paparazzo te reconheceu no mercado.',f:[3,-1500,-8,0,'Foto sua comprando pão virou matéria de revista de fofoca.']} ] )),
+
+  D('Casamento na Ilha','💍','#ef476f',['familia','festa','social'],
+    'Casamento de rico: ilha, convidados de jato e bolo do tamanho de um carro:',
+    O('Casamento dos sonhos na sua ilha','Três dias de festa que viram lenda.',[
+      {w:1,m:-6000,h:34,p:1000,txt:'O casamento mais bonito que seus convidados já viram. Você chorou no altar.',f:[4,4000,18,0,'Os presentes de casamento de rico são outro nível: até um barco veio.']} ] ),
+    O('Cerimônia íntima e doar o resto','Pouca gente, muito amor e uma doação gigante.',[
+      {w:1,m:-3000,h:30,p:0,rep:8,txt:'Casamento simples, coração gigante e uma escola construída com o resto.',f:[4,5000,18,0,'A história do casamento solidário correu o país e seu nome virou sinônimo de generosidade.']} ] )),
+
+  D('Herdeiros e Testamento','📜','#7b5ea7',['familia','dinheiro'],
+    'Fortuna grande pede planejamento: quem fica com o quê quando você se for?',
+    O('Planejamento sucessório completo','Holding familiar, testamento claro e paz garantida.',[
+      {w:1,m:-2500,h:18,p:3000,rep:4,txt:'Tudo organizado: família protegida e imposto economizado legalmente.',f:[5,6000,12,1000,'A holding familiar virou máquina de proteger patrimônio.']} ] ),
+    O('Deixar pra depois, "sou jovem ainda"','Testamento pra quê? Você vai viver pra sempre, né?',[
+      {w:5,m:0,h:6,p:0,txt:'Você empurrou com a barriga e seguiu curtindo a fortuna.',f:[4,-6000,-16,0,'Uma briga de família por herança quase destruiu tudo que você construiu.']} ,
+      {w:5,m:0,h:10,p:0,txt:'Nada aconteceu e você economizou o advogado.',f:[4,2000,6,0,'Você finalmente fez o testamento, depois de um susto de saúde.']} ] )),
+
+  D('Jantar com Bilionários','🍽️','#c9971c',['social','negociacao','comida'],
+    'Você foi convidado pro jantar mais exclusivo do país. Só bilionário na mesa:',
+    O('Ir e fazer networking de outro nível','Entre um prato e outro, negócios de nove dígitos.',[
+      {w:5,m:7000,h:16,p:3000,txt:'Você saiu do jantar com dois sócios novos e um negócio gigante.',f:[5,10000,14,1500,'A sociedade do jantar virou seu investimento mais lucrativo.']},
+      {w:5,m:-1500,h:6,p:500,txt:'O jantar foi ótimo, mas você só ouviu histórias de iate maior que o seu.',f:[3,2500,6,0,'Um contato do jantar rendeu um contrato meses depois.']} ] ),
+    O('Trocar pelo churrasco da família','Bilionário nenhum faz o churrasco do seu pai.',[
+      {w:1,m:-600,h:26,p:0,rep:3,txt:'Churrasco em família, pé no chão e coração cheio. Rico de verdade é isso.',f:[3,2000,14,0,'Seu pai te deu um conselho simples que salvou um negócio inteiro.']} ] )),
+
+  D('IPO na Bolsa','📈','#4361ee',['tech','dinheiro','moderno'],
+    'Sua empresa pode abrir capital e valer bilhões na bolsa:',
+    O('Abrir o capital (IPO)','Sino da bolsa, manchete e sua fortuna multiplicada.',[
+      {w:5,m:9000,h:20,p:6000,txt:'IPO HISTÓRICO! As ações dispararam no primeiro dia.',f:[5,12000,16,2500,'Sua empresa virou uma das mais valiosas do país.']},
+      {w:5,m:-3000,h:-6,p:3000,txt:'O IPO saiu no pior mês da bolsa e as ações caíram.',f:[4,5000,4,800,'Com o tempo, o mercado reconheceu o valor e as ações se recuperaram.']} ] ),
+    O('Manter a empresa fechada e sua','Sem acionista cobrando, sem relatório trimestral.',[
+      {w:1,m:2500,h:14,p:4000,txt:'Empresa sua, lucro seu, ritmo seu.',f:[5,7000,12,1200,'Crescendo sem plateia, a empresa dobrou de tamanho.']} ] )),
+
+  D('Cassino em Las Vegas','🎰','#e63946',['festa','social','dinheiro'],
+    'Las Vegas, mesa VIP e fichas que valem um apartamento:',
+    O('Apostar como bilionário','Roleta, pôquer e a adrenalina de quem pode perder.',[
+      {w:4,m:12000,h:24,p:0,txt:'NOITE DE SORTE EM VEGAS! Você saiu do cassino aplaudido.',f:[3,3000,12,0,'O cassino te deu suíte vitalícia pra tentar recuperar o dinheiro.']},
+      {w:6,m:-9000,h:-16,p:0,txt:'Vegas venceu. O cassino sempre vence, mas que noite foi essa…',f:[3,-3000,-10,0,'Você jurou que foi a última vez. O gerente do cassino sorriu, sabendo que não.']} ] ),
+    O('Só assistir aos shows e jantar bem','Vegas sem apostar: show, jantar e foto na placa famosa.',[
+      {w:1,m:-2500,h:24,p:0,txt:'Você curtiu Vegas inteira e voltou com o dinheiro (quase) intacto.',f:[3,2000,10,0,'Descansado e inspirado, você teve a ideia do seu próximo negócio.']} ] )),
+
+  D('Imposto de Rico','🦁','#ffc93c',['dinheiro','trabalho','sombrio'],
+    'Fortuna de outro nível, imposto de outro nível. O contador apresenta os caminhos:',
+    O('Planejamento tributário legal','Estrutura inteligente, tudo dentro da lei.',[
+      {w:6,m:-4000,h:10,p:2000,rep:6,txt:'Imposto pago do jeito certo, com economia legal e nome limpo.',f:[4,7000,12,0,'Com certidões perfeitas, você ganhou contratos com o governo e bancos.']},
+      {w:4,m:-4000,h:6,p:1500,rep:6,txt:'Doeu pagar, mas a estrutura protegeu seu patrimônio.',f:[3,3500,8,0,'Restituição e crédito barato: o leão respeita quem declara.']} ] ),
+    O('Offshore secreta pra sonegar','Paraíso fiscal, empresa de fachada e fortuna "invisível".',[
+      {w:5,m:12000,h:8,p:4000,rep:-16,txt:'A offshore escondeu uma fortuna e o imposto sumiu.',f:[6,-20000,-24,-2500,'VAZAMENTO INTERNACIONAL: seu nome na lista dos sonegadores globais.']},
+      {w:5,m:12000,h:2,p:4000,rep:-16,prison:2,txt:'O banco do paraíso fiscal foi investigado e entregou os clientes.',f:[3,-16000,-24,0,'Multa histórica e processo em dois países ao mesmo tempo.']} ] )),
+
+  D('Supercarro de Coleção','🏎️','#e63946',['moderno','social','cidade'],
+    'Leilão de carros clássicos: um modelo raro, um lance, uma lenda:',
+    O('Arrematar o clássico raro','O carro que todo colecionador queria, na sua garagem.',[
+      {w:5,m:-7000,h:24,p:9000,txt:'Você arrematou! O carro virou capa de revista especializada.',f:[6,8000,14,3000,'O clássico valorizou absurdamente. Colecionar virou investimento.']},
+      {w:5,m:-7000,h:16,p:7500,txt:'Carro lindo, mas peça de reposição só existe em museu.',f:[3,-3500,-4,-600,'Manter um clássico raro custa outro clássico por ano.']} ] ),
+    O('Coleção de carros que trabalham','Frota de luxo pra casamento e evento de rico.',[
+      {w:1,m:-6000,h:14,p:8500,txt:'Sua frota de luxo vive alugada pra casamento de celebridade.',f:[4,7500,10,1200,'A frota virou referência de eventos de alto padrão.']} ] )),
+
+  D('Hotel de Luxo','🏨','#118ab2',['trabalho','social','negociacao'],
+    'Um hotel cinco estrelas à venda na orla mais cara do país:',
+    O('Comprar o hotel','Suíte presidencial com seu nome e vista pro mar.',[
+      {w:5,m:-8500,h:16,p:11000,txt:'Hotel seu! Hóspede famoso toda semana.',f:[6,13000,16,2500,'Seu hotel virou o mais bem avaliado do país.']},
+      {w:5,m:-8500,h:6,p:9000,txt:'Hotel comprado, mas a reforma das suítes custa uma fortuna.',f:[4,-5500,-10,-800,'Depois da reforma, o hotel voltou a lotar.']} ] ),
+    O('Rede de pousadas boutique','Pequenas, charmosas e em todos os paraísos do Brasil.',[
+      {w:6,m:-5500,h:18,p:8000,txt:'Suas pousadas viraram o segredo mais bem guardado dos viajantes ricos.',f:[5,9500,14,1500,'Lista de espera de meses em todas as pousadas.']},
+      {w:4,m:-5500,h:10,p:6500,txt:'Uma pousada sofreu com a temporada de chuva.',f:[3,-2800,-6,0,'Você diversificou os destinos e equilibrou o ano.']} ] )),
+
+  D('Viagem Espacial','🚀','#4361ee',['moderno','tech','social'],
+    'Turismo espacial: poucos minutos no espaço, preço de mansão:',
+    O('Ir pro espaço','Ver a Terra de fora e voltar outra pessoa.',[
+      {w:1,m:-7000,h:34,p:1000,txt:'VOCÊ FOI PRO ESPAÇO! Viu a Terra azul e chorou dentro do capacete.',f:[4,5000,18,0,'Sua história espacial virou palestra disputada e livro best-seller.']} ] ),
+    O('Investir em satélites','Em vez de ir, lucrar com quem vai.',[
+      {w:5,m:-6500,h:14,p:9000,txt:'Seus satélites entraram em órbita e os contratos chovem.',f:[6,14000,16,2500,'Internet via satélite sua cobrindo o país inteiro!']},
+      {w:5,m:-6500,h:6,p:6500,txt:'Um lançamento falhou e o satélite virou fogos de artifício caros.',f:[4,-5000,-12,-800,'O seguro cobriu parte e o próximo lançamento deu certo.']} ] )),
+
+  {type:'sorte', name:'Sorte de Rico', icon:'💎', color:'#06d6a0', tags:[]},
+
+  D('Cartão Black Infinito','💳','#2b2135',['dinheiro','moderno','social'],
+    'O banco te deu o cartão sem limite. Sem limite mesmo:',
+    O('Gastar como se não houvesse amanhã','Relógio, viagem, festa: o cartão aguenta.',[
+      {w:5,m:-6000,h:26,p:2500,txt:'Você viveu um mês de filme. As fotos são inacreditáveis.',f:[3,-4500,-12,-500,'A fatura chegou e nem rico gosta de ver aquele número.']} ,
+      {w:5,m:-6000,h:20,p:2000,txt:'Você gastou muito, mas cada centavo virou memória boa.',f:[3,2500,10,0,'As milhas do cartão pagaram férias pra família inteira.']} ] ),
+    O('Disciplina de quem construiu a fortuna','Cartão black na carteira, pé no chão na cabeça.',[
+      {w:1,m:1500,h:14,p:2000,rep:3,txt:'Você usa o cartão pelas milhas e paga tudo em dia.',f:[4,5000,10,800,'O banco te ofereceu crédito ainda mais barato. Nome limpo é luxo.']} ] )),
+
+  D('Mídia e TV','📺','#7b5ea7',['moderno','social','sombrio'],
+    'Um canal de TV e um portal de notícias à venda. Informação é poder:',
+    O('Comprar e fazer jornalismo de verdade','Imprensa livre, audiência fiel e nome respeitado.',[
+      {w:5,m:-8000,h:16,p:10000,rep:6,txt:'Seu canal virou referência de jornalismo no país.',f:[6,12000,16,2000,'Audiência recorde e prêmios internacionais de jornalismo.']},
+      {w:5,m:-8000,h:8,p:8000,rep:6,txt:'TV é um negócio caro e a audiência migrou pro streaming.',f:[4,-5000,-10,-800,'Você reinventou o canal como streaming e voltou a crescer.']} ] ),
+    O('Comprar pra manipular e silenciar','Notícia só a que te convém, escândalo seu nunca sai.',[
+      {w:5,m:11000,h:8,p:5000,rep:-15,txt:'Seu canal virou máquina de propaganda e seus negócios agradecem.',f:[5,-16000,-22,-2000,'Jornalistas vazaram as ordens de censura: escândalo nacional.']},
+      {w:5,m:11000,h:2,p:5000,rep:-15,prison:1,txt:'Uma reportagem proibida vazou e o país inteiro viu.',f:[3,-12000,-20,0,'Processos, boicote de anunciantes e sua imagem destruída.']} ] )),
+
+  D('Instituto com Seu Nome','🎓','#0d6e91',['trabalho','social','familia'],
+    'Eternizar o nome: um instituto de educação e pesquisa:',
+    O('Fundar o instituto de verdade','Bolsa pra estudante pobre e pesquisa de ponta.',[
+      {w:6,m:-5500,h:26,p:3000,rep:9,txt:'Instituto inaugurado! Seu nome na fachada e orgulho no peito.',f:[6,7000,20,0,'Alunos do seu instituto ganharam prêmios mundiais. Legado de verdade.']},
+      {w:4,m:-5500,h:20,p:2500,rep:9,txt:'O instituto começou pequeno, mas com coração gigante.',f:[4,4000,14,0,'A primeira turma se formou e você chorou na colação.']} ] ),
+    O('Comprar diploma honorário e vaidade','Título comprado, foto na parede, zero aluno formado.',[
+      {w:5,m:-3000,h:14,p:1000,rep:-4,txt:'Você ganhou o título e a foto saiu em todas as revistas.',f:[4,-4000,-14,0,'Descobriram que o título foi comprado. Vergonha pública e piada nacional.']},
+      {w:5,m:-3000,h:10,p:1000,rep:-4,txt:'O título impressionou nos jantares por um tempo.',f:[3,-2000,-8,0,'Um jornalista perguntou sua tese. Silêncio constrangedor.']} ] )),
+
+  {type:'reves', name:'Revés de Rico', icon:'🌧️', color:'#ef476f', tags:[]},
+
+  D('Patrocínio Global','🏟️','#2a9d8f',['esporte','social','moderno'],
+    'Seu nome pode estar no estádio, na camisa e na TV do mundo inteiro:',
+    O('Naming rights do estádio','O estádio agora tem o nome da sua empresa.',[
+      {w:5,m:-6500,h:20,p:7000,txt:'Estádio com seu nome! Toda transmissão fala de você.',f:[5,11000,16,1800,'O patrocínio pagou sozinho em um ano de exposição global.']},
+      {w:5,m:-6500,h:10,p:5500,txt:'O time do estádio caiu de divisão e a exposição murchou.',f:[4,-4000,-10,-600,'Você renegociou o contrato e salvou o investimento.']} ] ),
+    O('Patrocinar atletas e causas','Esporte olímpico, base e projeto social.',[
+      {w:1,m:-3500,h:24,p:3000,rep:8,txt:'Seus atletas ganharam medalha e te abraçaram no pódio.',f:[5,6000,18,0,'Sua marca virou sinônimo de esporte e generosidade.']} ] )),
+
+  D('Crise do Bilionário','🎂','#ffc93c',['social','cidade'],
+    'Você tem tudo. E mesmo assim acorda perguntando: "e agora?"',
+    O('Comprar uma vinícola na Toscana','Uva, pôr do sol e vinho com seu nome no rótulo.',[
+      {w:1,m:-6500,h:28,p:8500,txt:'Sua vinícola produz o vinho que você serve pros amigos. Vida completa.',f:[5,6000,16,1500,'Seu vinho ganhou prêmio internacional!']} ] ),
+    O('Retiro espiritual e volta às origens','Um mês sem celular, visitando onde tudo começou.',[
+      {w:1,m:-1500,h:30,p:0,rep:4,txt:'Você voltou pro bairro onde nasceu, ajudou todo mundo e lembrou quem você é.',f:[4,4500,18,0,'Com a alma leve, você tomou as melhores decisões da sua vida.']} ] )),
+
+  D('Vinícola e Fazenda de Luxo','🍇','#7b2cbf',['interior','comida','social'],
+    'Uma vinícola premiada, com adega de pedra e o pôr do sol mais bonito da serra:',
+    O('Comprar a vinícola inteira','Seu nome no rótulo e a safra levando seu sobrenome.',[
+      {w:5,m:-6500,h:22,p:9000,txt:'Vinícola sua! A primeira safra com seu nome já nasceu premiada.',f:[6,9000,16,2000,'Seu vinho virou o mais disputado dos restaurantes de luxo do país.']},
+      {w:5,m:-6500,h:14,p:7800,txt:'Vinícola comprada, mas a geada pegou a primeira safra.',f:[4,-4200,-10,-600,'A safra seguinte compensou tudo, com juros de uva boa.']} ] ),
+    O('Hotel fazenda de luxo na vinícola','Hóspede rico dormindo entre as parreiras.',[
+      {w:1,m:-6000,h:18,p:8500,txt:'Hotel fazenda lotado todo fim de semana, com degustação guiada por você.',f:[5,8500,14,1500,'O hotel virou destino de lua de mel de celebridade.']} ] )),
+
+  D('Shopping Center','🛍️','#ef476f',['trabalho','cidade','negociacao'],
+    'Um shopping inteiro à venda, com cinema, praça de alimentação e 200 lojas:',
+    O('Comprar o shopping','Você é dono do lugar onde a cidade inteira passeia.',[
+      {w:5,m:-9000,h:14,p:11500,txt:'Shopping seu! Natal lotado e aluguel de loja pingando.',f:[6,14000,16,2500,'Seu shopping virou o mais lucrativo do estado.']},
+      {w:5,m:-9000,h:6,p:9500,txt:'O e-commerce esvaziou os corredores por um tempo.',f:[4,-5500,-10,-800,'Você transformou o shopping em centro de experiência e ele voltou a lotar.']} ] ),
+    O('Centro comercial de bairro','Menor, fiel e sem o custo de um shopping gigante.',[
+      {w:1,m:-5000,h:12,p:7500,txt:'Centro comercial bombando com o comércio local.',f:[4,7000,10,1000,'Os lojistas te adoram: aluguel justo e movimento garantido.']} ] )),
+
+  {type:'sorte', name:'Sorte de Rico', icon:'💎', color:'#06d6a0', tags:[]},
+
+  D('Cobertura em Nova York','🗽','#118ab2',['casa','social','moderno'],
+    'Uma cobertura com vista pro Central Park, do tamanho de uma casa:',
+    O('Comprar a cobertura','Seu endereço em Nova York, do jeito que você sonhava vendo filme.',[
+      {w:6,m:-8000,h:24,p:10500,txt:'COBERTURA SUA! Café da manhã olhando o Central Park.',f:[5,4000,14,3000,'O imóvel nova-iorquino valorizou em dólar. Patrimônio global!']},
+      {w:4,m:-8000,h:18,p:9500,txt:'Cobertura linda, mas o condomínio em dólar é um segundo aluguel de mansão.',f:[3,-4200,-6,0,'Você aluga a cobertura quando não está lá e equilibra as contas.']} ] ),
+    O('Portfólio de imóveis pelo mundo','Um apartamento em cada capital que você ama.',[
+      {w:1,m:-7500,h:18,p:10000,txt:'Paris, Lisboa, Miami: você tem chave em três continentes.',f:[5,8000,12,2000,'Os aluguéis internacionais pagam suas viagens pelo mundo.']} ] )),
+
+  D('Festa de Aniversário Lendária','🎉','#ff9f1c',['festa','social','comida'],
+    'Seu aniversário virou evento social do ano, com lista de espera:',
+    O('Festa com show internacional','Seu artista favorito, só pra seus convidados.',[
+      {w:1,m:-5500,h:32,p:0,txt:'A festa que ninguém vai esquecer. Até o artista pediu pra voltar.',f:[3,4500,14,0,'Na festa você fechou o negócio do ano entre um brinde e outro.']} ] ),
+    O('Festa beneficente gigante','Comemorar arrecadando pra quem precisa.',[
+      {w:1,m:-4000,h:30,p:0,rep:9,txt:'Sua festa arrecadou uma fortuna pra caridade e você dançou a noite toda.',f:[4,6000,16,0,'Empresários do país inteiro querem ser seus sócios depois dessa noite.']} ] )),
+
+  D('Frota de Helicópteros','🚁','#0d6e91',['moderno','cidade','trabalho'],
+    'Trânsito nunca mais: helicóptero pra você e frota pra alugar:',
+    O('Comprar a frota de táxi aéreo','Executivos pagando caro pra fugir do trânsito.',[
+      {w:5,m:-7500,h:16,p:10000,txt:'Sua frota cruza a cidade o dia todo, faturando alto.',f:[6,12000,14,2000,'Você virou o nome do táxi aéreo no país.']},
+      {w:5,m:-7500,h:8,p:8500,txt:'Manutenção de helicóptero é o pesadelo de qualquer dono.',f:[4,-5200,-10,-700,'Você profissionalizou a manutenção e a frota voltou a lucrar.']} ] ),
+    O('Um helicóptero só pra você','Pousar no prédio, almoçar na praia, voltar pro jantar.',[
+      {w:1,m:-6000,h:26,p:7000,txt:'Você agora mede distância em minutos de voo, não em trânsito.',f:[4,-2800,10,-500,'Piloto, hangar e combustível: liberdade tem custo fixo.']} ] )),
+
+  D('Fundo de Investimento','💼','#4361ee',['dinheiro','tech','moderno'],
+    'Criar seu próprio fundo: dinheiro dos outros trabalhando com seu nome:',
+    O('Criar o fundo e captar bilhões','Investidores disputando uma cota com seu nome.',[
+      {w:5,m:8000,h:16,p:7000,txt:'Fundo lançado e captou mais que o esperado!',f:[6,15000,18,2500,'Seu fundo virou referência do mercado financeiro.']},
+      {w:5,m:-3500,h:-4,p:4000,txt:'O fundo estreou num ano ruim de bolsa.',f:[4,6000,4,800,'Com paciência, o fundo se recuperou e superou o mercado.']} ] ),
+    O('Aplicar em fundos globais diversificados','Seu dinheiro trabalhando no mundo inteiro, sem você gerir nada.',[
+      {w:1,m:-6000,h:10,p:8000,txt:'Portfólio global montado, dividendos em dólar.',f:[5,9000,12,1500,'O juro composto global fez sua fortuna crescer dormindo.']} ] )),
+
+  {type:'reves', name:'Revés de Rico', icon:'🌧️', color:'#ef476f', tags:[]},
+
+  D('Réveillon em Dubai','🎆','#c9971c',['festa','social'],
+    'Virada de ano em Dubai: fogos no prédio mais alto do mundo e champanhe de ouro:',
+    O('Festa no topo de Dubai','Você no andar mais alto, vendo o ano virar sobre as nuvens.',[
+      {w:1,m:-5500,h:32,p:0,txt:'Réveillon surreal! Você fez promessas à altura da sua fortuna.',f:[3,5000,14,0,'Você voltou com contatos de sheiks e um negócio internacional fechado.']} ] ),
+    O('Alugar seu iate pra festa dos outros','Enquanto Dubai gasta, seu iate fatura.',[
+      {w:1,m:6000,h:16,p:1000,txt:'Seu iate foi o palco da festa mais cara da virada. Você comemorou em casa, rindo à toa.',f:[3,3500,10,0,'A temporada de fretamento de luxo rendeu uma fortuna.']} ] ) )
+];
+
 var SORTE = [
   {txt:'Caiu a restituição do Imposto de Renda! O leão devolveu.', m:1200, h:10, tags:['dinheiro']},
   {txt:'Você achou dinheiro esquecido no bolso de uma calça velha.', m:250, h:8, tags:[]},
@@ -1537,6 +2272,56 @@ var REVES = [
   {txt:'Dor de dente às 2h da manhã. Dentista de emergência custa caro.', m:-850, h:-16, tags:['saude']},
   {txt:'O chuveiro queimou no dia mais frio do ano.', m:-450, h:-12, tags:['casa']},
   {txt:'Você esqueceu de cancelar o teste grátis do aplicativo. Cobrou o ano todo.', m:-550, h:-10, tags:['tech','moderno']}
+];
+/* Sorte/Revés da Fase 2: valores e problemas de empresário */
+var SORTE_P2 = [
+  {txt:'Um cliente grande pagou adiantado, sem você pedir. Caixa respirando!', m:3200, h:14, tags:['trabalho','negociacao']},
+  {txt:'Sua empresa saiu numa matéria positiva e o telefone não para de tocar.', m:2800, h:16, tags:['social','moderno']},
+  {txt:'Restituição de imposto da empresa caiu na conta. O leão devolveu!', m:2600, h:12, tags:['dinheiro']},
+  {txt:'Um inquilino antigo pagou todos os atrasados de uma vez, com juros.', m:3000, h:12, tags:['casa']},
+  {txt:'Seu produto viralizou num vídeo de um cliente satisfeito.', m:3800, h:18, tags:['tech','moderno','social']},
+  {txt:'O banco aprovou crédito barato pelo seu nome limpo. Juros de amigo!', m:2200, h:10, rep:2, tags:['dinheiro']},
+  {txt:'Um concorrente fechou e os clientes dele migraram pra você.', m:3400, h:12, tags:['negociacao']},
+  {txt:'Aquele sócio antigo finalmente pagou o que devia, com vergonha e juros.', m:2400, h:10, tags:['social']},
+  {txt:'Sua franquia ganhou prêmio de melhor atendimento da rede.', m:2000, h:16, tags:['comida','trabalho']},
+  {txt:'Você achou um galpão perfeito por metade do aluguel do mercado.', m:1800, h:12, tags:['cidade','negociacao']}
+];
+var REVES_P2 = [
+  {txt:'Fiscalização trabalhista na empresa: multa e papelada infinita.', m:-2800, h:-14, tags:['trabalho']},
+  {txt:'Um funcionário de confiança pediu demissão e levou dois clientes.', m:-2400, h:-12, tags:['trabalho','social']},
+  {txt:'O aluguel do ponto comercial reajustou sem dó nem piedade.', m:-2200, h:-10, tags:['cidade','casa']},
+  {txt:'Fornecedor atrasou a entrega bem na semana de maior venda.', m:-2600, h:-14, tags:['negociacao']},
+  {txt:'Um inquilino destruiu o apartamento e sumiu do mapa.', m:-3000, h:-16, tags:['casa']},
+  {txt:'O carro da empresa bateu. Seguro cobre, mas a franquia dói.', m:-1800, h:-10, tags:['cidade','moderno']},
+  {txt:'Processo de cliente insatisfeito virou bola de neve jurídica.', m:-3200, h:-16, tags:['negociacao']},
+  {txt:'A energia do galpão caiu por dois dias e estragou estoque.', m:-2400, h:-12, tags:['trabalho']},
+  {txt:'Um sócio minoritário quer sair e ser comprado agora, caro.', m:-3400, h:-12, tags:['dinheiro','social']},
+  {txt:'Golpe do boleto falso pegou seu financeiro desprevenido.', m:-2600, h:-16, tags:['tech','moderno','dinheiro']}
+];
+/* Sorte/Revés da Fase 3: problemas e sortes de gente rica */
+var SORTE_P3 = [
+  {txt:'Um quadro da sua coleção foi avaliado pelo triplo do que você pagou.', m:6000, h:16, tags:['social','dinheiro']},
+  {txt:'Dividendos das suas empresas caíram juntos, numa semana perfeita.', m:7500, h:16, tags:['dinheiro','tech']},
+  {txt:'Seu nome entrou na lista dos mais influentes do país. Convites chovem.', m:4500, h:18, rep:3, tags:['social']},
+  {txt:'Um imóvel seu no exterior valorizou em dólar, sem você fazer nada.', m:6500, h:14, tags:['casa','dinheiro']},
+  {txt:'Sua fundação recebeu uma doação gigante de um admirador anônimo.', m:4000, h:20, rep:4, tags:['familia','social']},
+  {txt:'O iate fretou a temporada inteira pra uma família de sheiks.', m:7000, h:14, tags:['festa','social']},
+  {txt:'Uma startup que você apoiou no começo foi vendida por uma fortuna.', m:9000, h:20, tags:['tech','moderno']},
+  {txt:'Restituição milionária: o planejamento tributário legal funcionou.', m:5500, h:12, rep:2, tags:['dinheiro']},
+  {txt:'Seu time vendeu um jogador da base por uma bolada histórica.', m:8000, h:18, tags:['esporte']},
+  {txt:'Um jantar beneficente seu arrecadou recorde e ainda fechou negócios.', m:5000, h:20, rep:4, tags:['social','comida']}
+];
+var REVES_P3 = [
+  {txt:'Paparazzi acampou na porta da mansão por uma semana. Privacidade zero.', m:-2500, h:-18, tags:['social','cidade']},
+  {txt:'Manutenção do jato: uma peça, um preço de apartamento.', m:-6500, h:-12, tags:['moderno']},
+  {txt:'Um ex-sócio entrou com processo pedindo metade de tudo.', m:-8000, h:-18, tags:['negociacao','dinheiro']},
+  {txt:'Tempestade danificou o iate na marina. Seguro cobre metade.', m:-6000, h:-14, tags:['festa','social']},
+  {txt:'Funcionário de confiança desviou dinheiro por meses sem ninguém ver.', m:-7500, h:-20, tags:['trabalho','dinheiro']},
+  {txt:'A bolsa caiu forte e seu portfólio sentiu o baque.', m:-7000, h:-14, tags:['tech','dinheiro']},
+  {txt:'Reforma da mansão estourou o orçamento pelo dobro. De novo.', m:-5500, h:-12, tags:['casa']},
+  {txt:'Um parente distante apareceu pedindo "só um empréstimo de rico".', m:-3500, h:-10, tags:['familia','social']},
+  {txt:'Fiscalização internacional pediu explicação de cada centavo no exterior.', m:-5000, h:-16, tags:['dinheiro']},
+  {txt:'Seu nome saiu numa lista de fofoca de revista. Nada grave, só vergonha.', m:-2000, h:-16, tags:['social']}
 ];
 
 /* ---------- Sobrenatural: cartas místicas e bênçãos ----------
@@ -1686,6 +2471,89 @@ var MILESTONES = [
   { v:BILLION, label:'R$ 1 BILHÃO' }
 ];
 
+/* ---------- Fases do tabuleiro ----------
+   Pra partida não ficar repetitiva, o mapa EVOLUI conforme TODOS
+   os jogadores passam pelo Ano Novo (a casa inicial):
+   Fase 1 Vida de Adulto -> todos com 3 voltas -> Fase 2 Império
+   em Construção -> mais 4 voltas de todos (7 no total) -> Fase 3
+   Vida de Rico. O gatilho é o jogador mais atrasado em voltas,
+   nunca um jogador sozinho. Quem desconectou não trava o mapa.
+   mult escala todos os valores da fase (casas, salário, ativos). */
+var BOARD_PHASES = [
+  { id:1, name:'Vida de Adulto', icon:'🏠', laps:0, mult:1,
+    subtitle:'o jogo da vida de adulto',
+    banner:'Monza ou faculdade, gato ou casa, primo distante… a vida como ela é.',
+    logTxt:'Casas da vida real, valores de gente comum e o bilhão lá longe.' },
+  { id:2, name:'Império em Construção', icon:'🏙️', laps:3, mult:1.5,
+    subtitle:'fase 2 · império em construção',
+    banner:'Todos completaram 3 voltas! Agora é apartamento, concessionária, prédio e franquia grande — e o lado ilegal pagando alto: puteiro de luxo, salão da noite, contrabando de cigarro e esquema de drogas. Valores maiores, riscos maiores.',
+    logTxt:'O tabuleiro mudou pra todo mundo: negócios grandes, dinheiro maior e o submundo chamando pelo nome.' },
+  { id:3, name:'Vida de Rico', icon:'👑', laps:7, mult:2.6,
+    subtitle:'fase 3 · vida de rico',
+    banner:'Mais 4 voltas de todos! Mansões, iates, jatos, ilha particular, empresa aérea e time de futebol. Valores de milhões, ainda na realidade — só que na realidade de gente rica. E o lado sombrio, em escala maior.',
+    logTxt:'O mapa virou o clube dos ricos: decisões de milhões, legado, poder — e tentações do tamanho da fortuna.' }
+];
+function boardPhaseInfo(state){
+  var id = state && state.boardPhase ? state.boardPhase : 1;
+  return BOARD_PHASES[Math.max(0, Math.min(2, id-1))];
+}
+function phaseMult(state){ return boardPhaseInfo(state).mult; }
+function currentTiles(state){
+  var id = state && state.boardPhase ? state.boardPhase : 1;
+  return id===3 ? TILES_P3 : id===2 ? TILES_P2 : TILES;
+}
+function tileAt(state, pos){ return currentTiles(state)[pos]; }
+function sorteDeck(state){
+  var id = state && state.boardPhase ? state.boardPhase : 1;
+  return id===3 ? SORTE_P3 : id===2 ? SORTE_P2 : SORTE;
+}
+function revesDeck(state){
+  var id = state && state.boardPhase ? state.boardPhase : 1;
+  return id===3 ? REVES_P3 : id===2 ? REVES_P2 : REVES;
+}
+/* voltas do jogador mais atrasado (quem está jogando) */
+function minLaps(state){
+  var ps = state.players.filter(function(p){ return p.connected!==false; });
+  if(!ps.length) ps = state.players;
+  if(!ps.length) return 0;
+  return Math.min.apply(null, ps.map(function(p){ return p.laps||0; }));
+}
+function boardPhaseForLaps(laps){
+  if(laps>=BOARD_PHASES[2].laps) return 3;
+  if(laps>=BOARD_PHASES[1].laps) return 2;
+  return 1;
+}
+/* Anfitrião chama ao cruzar o Ano Novo: se todos completaram as
+   voltas, o tabuleiro muda pra todo mundo ao mesmo tempo (o estado
+   sincroniza online; o banner aparece em todas as telas). */
+function checkBoardPhase(state){
+  if(!state || !state.players.length) return false;
+  if(state.phase==='lobby' || state.phase==='over') return false;
+  var target = boardPhaseForLaps(minLaps(state));
+  if(target <= (state.boardPhase||1)) return false;
+  state.boardPhase = target;
+  state.boardPhaseSeq = (state.boardPhaseSeq||0)+1;
+  var info = BOARD_PHASES[target-1];
+  state.boardPhaseNotice = { seq:state.boardPhaseSeq, phase:target,
+    name:info.name, icon:info.icon, txt:info.banner };
+  log(state, info.icon+' <b>O TABULEIRO MUDOU! Fase '+target+'/3 — '+info.name+'.</b> '+info.logTxt, 'good');
+  return true;
+}
+/* texto de progresso pra próxima fase (placar, regras, HUD) */
+function phaseProgressText(state){
+  var info = boardPhaseInfo(state);
+  var head = info.icon+' Fase '+info.id+'/3 · '+info.name;
+  if(info.id>=3) return head+' — fase final do tabuleiro, rumo ao bilhão!';
+  var next = BOARD_PHASES[info.id];
+  var ml = minLaps(state);
+  var behind = state.players.filter(function(p){
+    return p.connected!==false && (p.laps||0) < next.laps;
+  }).map(function(p){ return p.name+' ('+(p.laps||0)+'/'+next.laps+' voltas)'; });
+  return head+' — o tabuleiro vira '+next.icon+' '+next.name+' quando TODOS completarem '
+    +next.laps+' voltas pelo Ano Novo (menor volta agora: '+ml+')'
+    +(behind.length ? '. Faltando: '+behind.join(', ')+'.' : '.');
+}
+
 function fmt(n){ var s = Math.abs(Math.round(n)).toString().replace(/\B(?=(\d{3})+(?!\d))/g,'.'); return (n<0?'-R$ ':'R$ ')+s; }
 function fmtShort(n){
   var a = Math.abs(n), sign = n<0?'-':'';
@@ -1736,11 +2604,46 @@ var ASSETS = [
     bonus:['gala','musico'], desc:'Funciona atrás de uma porta sem placa. Lucro rápido, sono leve.' },
   { id:'contrabando', icon:'📦', name:'Contrabando de Muamba', base:100000, yield:.65, risk:'extremo', eventChance:.10, dark:true, raid:.24,
     bonus:['cowboy'], desc:'Caixas sem nota cruzando a fronteira de madrugada.' },
-  { id:'casanoturna', icon:'🌃', name:'Casa Noturna de Luxo', base:150000, yield:.50, risk:'extremo', eventChance:.10, dark:true, raid:.18,
+  { id:'casanoturna', icon:'🌃', name:'Puteiro de Luxo', base:20000, yield:.55, risk:'extremo', eventChance:.10, dark:true, raid:.20, phase:2,
     bonus:['gala','musico'], desc:'Neon, fila na porta e uma contabilidade… criativa.' },
   { id:'entregas', icon:'🚤', name:'Entregas Misteriosas', base:250000, yield:.70, risk:'extremo', eventChance:.10, dark:true, raid:.26,
-    bonus:['cowboy','gala'], desc:'Ninguém pergunta o que tem na caixa. Ninguém.' }
+    bonus:['cowboy','gala'], desc:'Ninguém pergunta o que tem na caixa. Ninguém.' },
+  /* ----- Fase 2: Império em Construção (desbloqueia na fase 2) ----- */
+  { id:'concessionaria', icon:'🚘', name:'Concessionária de Carros', base:22000, yield:.18, risk:'médio', eventChance:.12, phase:2,
+    bonus:['gala','cowboy'], desc:'Pátio cheio, sino de vendas e financiamento pra todo mundo.' },
+  { id:'salaofestas', icon:'🎉', name:'Salão de Festas', base:15000, yield:.16, risk:'médio', eventChance:.10, phase:2,
+    bonus:['chef','musico'], desc:'Casamento todo sábado, formatura toda sexta. Agenda lotada.' },
+  { id:'redefranquias', icon:'🍔', name:'Rede de Franquias', base:30000, yield:.19, risk:'médio', eventChance:.12, phase:2,
+    bonus:['chef','mae'], desc:'Dez lojas com sua marca e fila no almoço em todas.' },
+  { id:'logistica', icon:'🚚', name:'Empresa de Logística', base:26000, yield:.17, risk:'médio', eventChance:.13, phase:2,
+    bonus:['cowboy','nerd'], desc:'Caminhões, galpão e contrato de entrega pro estado inteiro.' },
+  { id:'cigarro', icon:'🚬', name:'Contrabando de Cigarro', base:18000, yield:.68, risk:'extremo', eventChance:.10, dark:true, raid:.28, phase:2,
+    bonus:['cowboy'], desc:'Cigarro barato de outro país, vendido aqui sem imposto. A fronteira cobra pedágio.' },
+  { id:'drogas', icon:'💊', name:'Esquema de Drogas Ilícitas', base:24000, yield:.78, risk:'extremo', eventChance:.10, dark:true, raid:.32, phase:2,
+    bonus:['gala'], desc:'Você só entra com o dinheiro. O resto… é o resto. Retorno absurdo, risco absurdo.' },
+  /* ----- Fase 3: Vida de Rico (desbloqueia na fase 3) ----- */
+  { id:'iate', icon:'🛥️', name:'Iate pra Fretar', base:11000, yield:.15, risk:'médio', eventChance:.10, phase:3,
+    bonus:['gala','musico'], desc:'Celebridade fretando seu iate todo fim de semana.' },
+  { id:'jato', icon:'✈️', name:'Jato pra Fretar', base:14000, yield:.16, risk:'médio', eventChance:.11, phase:3,
+    bonus:['viajante','nerd'], desc:'Executivos pagando caro pra não enfrentar fila de aeroporto.' },
+  { id:'ilha', icon:'🏝️', name:'Ilha Resort', base:17000, yield:.18, risk:'alto', eventChance:.13, phase:3,
+    bonus:['chef','gala'], desc:'Diária astronômica, lista de espera de celebridades.' },
+  { id:'timegrande', icon:'⚽', name:'Time de Futebol Grande', base:15000, yield:.17, risk:'alto', eventChance:.18, phase:3,
+    bonus:['atleta','musico'], desc:'Estádio cheio, patrocínio global e torcida que te ama (quase sempre).' },
+  { id:'hotelluxo', icon:'🏨', name:'Hotel de Luxo', base:14000, yield:.16, risk:'baixo', eventChance:.09, phase:3,
+    bonus:['mae','chef'], desc:'Suíte presidencial, hóspede famoso e diária de outro planeta.' },
+  { id:'aerea', icon:'🛫', name:'Empresa Aérea', base:18000, yield:.20, risk:'alto', eventChance:.20, phase:3,
+    bonus:['viajante','nerd'], desc:'Seu nome na cauda dos aviões cruzando o país.' },
+  { id:'offshore', icon:'🏝️', name:'Offshore Secreta', base:12000, yield:.72, risk:'extremo', eventChance:.10, dark:true, raid:.30, phase:3,
+    bonus:['nerd','gala'], desc:'Paraíso fiscal, empresa de fachada e fortuna "invisível". Até vazar.' },
+  { id:'fachada', icon:'❤️', name:'Fundação de Fachada', base:9000, yield:.66, risk:'extremo', eventChance:.10, dark:true, raid:.28, phase:3,
+    bonus:['mae','gala'], desc:'Caridade no papel, lavagem no caixa. O jornalista já está investigando.' },
+  { id:'bancolavagem', icon:'🏦', name:'Banco pra Lavar Dinheiro', base:16000, yield:.80, risk:'extremo', eventChance:.10, dark:true, raid:.34, phase:3,
+    bonus:['nerd'], desc:'Contas fantasmas e dinheiro sujo virando "investimento". O Banco Central observa.' }
 ];
+function assetAvailable(state, asset){
+  return (asset.phase||1) <= (state && state.boardPhase ? state.boardPhase : 1);
+}
 function assetById(id){ for(var i=0;i<ASSETS.length;i++) if(ASSETS[i].id===id) return ASSETS[i]; return null; }
 function eraOf(state, p){
   var richest = 0;
@@ -1749,11 +2652,11 @@ function eraOf(state, p){
   [60000,600000,6000000,60000000,600000000].forEach(function(t){ if(richest>=t) tier++; });
   return Math.max(p ? p.laps : 0, tier);
 }
-function scaleFor(state, p){ return Math.pow(state.growth||9, Math.min(10, eraOf(state,p))); }
+function scaleFor(state, p){ return Math.pow(state.growth||2.8, Math.min(10, eraOf(state,p))) * phaseMult(state); }
 function marketScale(state){
   var era = 0;
   state.players.forEach(function(pl){ era = Math.max(era, eraOf(state,pl)); });
-  return Math.pow(state.growth||9, Math.min(10, era));
+  return Math.pow(state.growth||2.8, Math.min(10, era)) * phaseMult(state);
 }
 function assetPrice(state, asset, buyer){
   var idx = (state.market && state.market[asset.id]) || 1;
@@ -1883,6 +2786,7 @@ function checkBillionaire(state){
 }
 function buyAsset(state, p, assetId){
   var asset = assetById(assetId); if(!asset) return false;
+  if(!assetAvailable(state, asset)) return false; /* ainda não desbloqueou nesta fase */
   var price = assetPrice(state, asset, p);
   if(p.money < price) return false;
   p.money -= price;
@@ -2040,12 +2944,13 @@ function newPlayer(id, name, classId, idx, opts){
 function newState(code, growth){
   var market = {};
   ASSETS.forEach(function(a){ market[a.id] = 1; });
-  return { v:0, code:code||'', phase:'lobby', growth:[12,9,7].indexOf(growth)>=0?growth:9,
+  return { v:0, code:code||'', phase:'lobby', growth:[3.4,2.8,2.3].indexOf(growth)>=0?growth:2.8,
     players:[], currentIdx:0, dice:[1,1], doubles:false, pendingSteps:0,
     pendingTile:-1, choiceHint:'', result:null, futureNotes:[],
     log:[], rollId:0, resultId:0, turnNumber:1, ranking:null, lastEvent:'', event:null, eventSeq:0, pendingSkip:false,
     notice:null, noticeSeq:0, market:market, billionaire:null, milestone:null, milestoneSeq:0,
-    decisionSecs:0, choiceDeadline:0, choiceSeq:0, pendingMystic:null, realmNotice:null, realmSeq:0 };
+    decisionSecs:0, choiceDeadline:0, choiceSeq:0, pendingMystic:null, realmNotice:null, realmSeq:0,
+    boardPhase:1, boardPhaseSeq:0, boardPhaseNotice:null };
 }
 function cur(state){ return state.players[state.currentIdx]; }
 function log(state, txt, kind){
@@ -2133,9 +3038,10 @@ function startGame(state){
   });
   state.currentIdx = 0; state.turnNumber = 1; state.ranking = null; state.result = null; state.event = null; state.pendingSkip = false;
   state.billionaire = null; state.milestone = null; state.pendingMystic = null; state.realmNotice = null;
+  state.boardPhase = 1; state.boardPhaseSeq = (state.boardPhaseSeq||0)+1; state.boardPhaseNotice = null;
   state.market = {}; ASSETS.forEach(function(a){ state.market[a.id]=1; });
   state.log = [];
-  log(state, '🎲 A partida começou! '+state.players.length+' jogadores na corrida: <b>quem juntar R$ 1 BILHÃO de fortuna primeiro vence</b>. Invista na loja 🏢 antes de rolar, fuja dos perrengues e cuidado com o Lado Sombrio 🌑.', 'info');
+  log(state, '🎲 A partida começou! '+state.players.length+' jogadores na corrida: <b>quem juntar R$ 1 BILHÃO de fortuna primeiro vence</b>. Invista na loja 🏢 antes de rolar, fuja dos perrengues e cuidado com o Lado Sombrio 🌑. 🗺️ O tabuleiro evolui: quando TODOS completarem 3 voltas pelo Ano Novo, vira a Fase 2 (Império em Construção); com 7 voltas de todos, a Fase 3 (Vida de Rico).', 'info');
   beginTurn(state, state.players[0]);
 }
 function beginTurn(state, p){
@@ -2260,7 +3166,8 @@ function processAnoNovo(state, p, rng){
   });
   p.assets = survivors;
   /* notícia da bolsa: um ativo oscila pra todo mundo */
-  var pick = ASSETS[Math.floor(rng()*ASSETS.length)];
+  var marketPool = ASSETS.filter(function(a){ return assetAvailable(state,a); });
+  var pick = marketPool[Math.floor(rng()*marketPool.length)];
   var swing = (pick.id==='cripto'||pick.id==='acoes') ? 0.45 : 0.28;
   var change = (rng()*2-1)*swing;
   state.market[pick.id] = Math.max(0.15, Math.min(6, (state.market[pick.id]||1)*(1+change)));
@@ -2294,6 +3201,7 @@ function stepOnce(state, rng){
   p.pos = (p.pos+1)%40;
   if(p.pos===0){
     p.laps++;
+    checkBoardPhase(state); /* todos completaram? o mapa muda já, no meio do caminho */
     processAnoNovo(state, p, rng);
   }
   return state.pendingSteps>0;
@@ -2311,7 +3219,7 @@ function expectedValue(opt){
    Sombrio (ou abençoado) uma carta mística pode tomar o lugar dela.
    Fica no state, então sincroniza online igual pra todo mundo. */
 function currentTile(state){
-  return state.pendingMystic || TILES[state.pendingTile];
+  return state.pendingMystic || tileAt(state, state.pendingTile);
 }
 function pickRealmCard(state, p, rng){
   var realm = realmOf(p);
@@ -2322,7 +3230,7 @@ function pickRealmCard(state, p, rng){
   return card;
 }
 function resolveLanding(state, rng){
-  var p = cur(state), tile = TILES[p.pos];
+  var p = cur(state), tile = tileAt(state, p.pos);
   state.pendingTile = p.pos;
   state.pendingMystic = null;
   var realm = realmOf(p);
@@ -2372,12 +3280,14 @@ function resolveLanding(state, rng){
       checkRealm(state,p);
       return;
     }
-    var deck = tile.type==='sorte' ? SORTE : REVES;
+    var deck = tile.type==='sorte' ? sorteDeck(state) : revesDeck(state);
     var card = deck[Math.floor(rng()*deck.length)];
     var d = applyDeltas(state, p, card, card.tags);
+    if(card.rep) p.rep = Math.max(0, Math.min(100, (p.rep==null?100:p.rep)+card.rep));
+    var cardFuture = scheduleFuture(p, card.f, card.tags, tile.name);
     state.phase = 'card'; state.resultId++;
-    state.result = { title:(tile.type==='sorte'?'🍀 Sorte!':'🌧️ Revés!'), icon:tile.icon, txt:card.txt,
-      dm:d.dm, dh:d.dh, dp:d.dp, notes:d.notes, futureTxt:'', kind:tile.type };
+    state.result = { title:(tile.icon+' '+tile.name+'!'), icon:tile.icon, txt:card.txt,
+      dm:d.dm, dh:d.dh, dp:d.dp, notes:d.notes, futureTxt:cardFuture, kind:tile.type };
     log(state, tile.icon+' <b>'+p.name+'</b>: '+card.txt, tile.type==='sorte'?'good':'bad');
   } else { /* start exato */
     var d2 = applyDeltas(state, p, {m:500,h:10,p:0}, []);
@@ -2403,6 +3313,14 @@ function applyChoice(state, optIdx, rng){
     tile.type==='mystic' ? '🔮 '+tile.name : tile.type==='blessed' ? '✨ '+tile.name : tile.name);
   /* efeitos sobrenaturais do desfecho */
   if(out.rep) p.rep = Math.max(0, Math.min(100, (p.rep==null?100:p.rep)+out.rep));
+  /* opção ilegal das fases 2/3 (puteiro, contrabando, propina…):
+     entra pro Lado Sombrio de verdade — agiota aparece, bênção some */
+  var illegalChoice = tile.type!=='mystic' && tile.type!=='blessed' && (out.rep||0)<=-5;
+  if(illegalChoice){
+    if(!p.everDark) log(state, '🌑 <b>'+p.name+'</b> entrou pro Lado Sombrio com "'+opt.label+'". O agiota já sabe o nome dele(a)…', 'bad');
+    p.everDark = true;
+    if(p.stats) p.stats.darkBuys++;
+  }
   if(out.shield) p.shield = true;
   if(out.extraSteps) p.extraSteps = (p.extraSteps||0)+out.extraSteps;
   if(out.prison) p.prison = (p.prison||0)+out.prison;
@@ -2420,7 +3338,7 @@ function applyChoice(state, optIdx, rng){
   if(p.stats){
     var net = d.dm + d.dp;
     var hasDarkNow = (p.assets||[]).some(function(e){ var a=assetById(e.assetId); return a && a.dark; });
-    if(hasDarkNow) p.stats.darkDecisions++; else p.stats.honestDecisions++;
+    if(hasDarkNow || illegalChoice) p.stats.darkDecisions++; else p.stats.honestDecisions++;
     if(tile.tags.indexOf('familia')>=0 || tile.tags.indexOf('social')>=0){
       p.stats.helps++;
       p.rep = Math.min(100,(p.rep==null?100:p.rep)+2);
@@ -2496,7 +3414,7 @@ function gameOver(state){
   state.phase = 'over';
   state.ranking = state.players.map(function(p){
     return { id:p.id, name:p.name, classId:p.classId, color:p.color, money:p.money,
-      happy:p.happy, pat:p.pat, assetsValue:assetsValue(state,p),
+      happy:p.happy, pat:p.pat, laps:p.laps, assetsValue:assetsValue(state,p),
       fortune:fortuneOf(state,p), score:scoreOf(state,p),
       rep:(p.rep==null?100:p.rep), realm:realmOf(p), decisions:p.decisions, stats:p.stats||freshStats(),
       shamed:!!p.shamed, everDark:!!p.everDark, title:repTitle(state,p),
@@ -2525,7 +3443,7 @@ function lifeSummary(r){
    Se o evento mover o jogador, a casa de destino resolve normal
    (um evento por rolagem, sem loop). O anfitrião sorteia e todos
    veem a mesma animação.                                        */
-var EVENT_CHANCE = 0.20;
+var EVENT_CHANCE = 0.15; /* + evento pós-jogada: frequência total equilibrada */
 var EVENTS = [
   {id:'aviao', icon:'✈️', anim:'plane', good:true, title:'Aviãozinho de presente!',
    txt:'Um aviãozinho passou por cima do tabuleiro e dropou uma caixa de presente com dinheiro!',
@@ -2591,34 +3509,305 @@ var EVENTS = [
    dm:3000, dh:16, shield:true},
   {id:'arcoiris', icon:'🌈', anim:'pop', good:true, blessedOnly:true, title:'Arco-íris duplo!',
    txt:'Um arco-íris duplo apontou pro jogador: oportunidade de ouro e coração leve.',
-   dm:3500, dh:18, move:1}
+   dm:3500, dh:18, move:1},
+  /* fase 2: vida de empresário */
+  {id:'influencer-loja', icon:'📱', anim:'pop', good:true, phaseMin:2, title:'Influenciador na sua loja!',
+   txt:'Um influenciador famoso entrou na sua loja, gravou tudo e a fila dobrou a esquina!',
+   dm:3200, dh:14},
+  {id:'fiscal-empresa', icon:'🧾', anim:'slide', good:false, phaseMin:2, title:'Fiscal na empresa!',
+   txt:'O fiscal apareceu na sua empresa pedindo nota de tudo. Multa e papelada!',
+   dm:-2600, dh:-12},
+  {id:'socio-volta', icon:'🤝', anim:'run', good:true, phaseMin:2, title:'Sócio voltou com cliente!',
+   txt:'Seu sócio apareceu correndo com um contrato gigante assinado!',
+   dm:3600, dh:12},
+  /* fase 3: vida de rico */
+  {id:'paparazzi', icon:'📸', anim:'pop', good:false, phaseMin:3, title:'Paparazzi na porta!',
+   txt:'Um paparazzi fotografou você de pijama comprando pão. Saiu em todas as revistas!',
+   dm:-1500, dh:-14},
+  {id:'helicoptero-carona', icon:'🚁', anim:'plane', good:true, phaseMin:3, title:'Carona de helicóptero!',
+   txt:'Um amigo bilionário pousou do nada e te deu carona por cima do trânsito!',
+   move:3, dh:12},
+  {id:'convite-gala', icon:'🥂', anim:'pop', good:true, phaseMin:3, title:'Convite de gala!',
+   txt:'Você foi convidado pro jantar mais exclusivo do país e fechou negócio entre um prato e outro!',
+   dm:5200, dh:16}
+];
+
+/* ---------- Eventos pós-jogada ----------
+   Depois que o jogador termina a jogada (resolveu a carta e vai
+   encerrar a vez), a vida acontece: polícia pedindo documento,
+   meteoro na cidade dos pais, herança, dívida herdada… Pode cair
+   pra qualquer jogador (target:'random'), interage com reputação,
+   caminho legal/sombrio e fase do tabuleiro. Frequência equilibrada
+   (POST_EVENT_CHANCE), pesos (w) pros eventos raros e gigantes.
+   Efeitos: dm/dh/dp, skip (perde o próximo turno), prison, rep,
+   shield, future, allMoney/allHappy. Condicionais resolvidos pelo
+   anfitrião no sorteio: police/fiscal (limpo x sombrio). */
+var POST_EVENT_CHANCE = 0.20;
+var POST_EVENTS = [
+  /* --- os pedidos do jogador --- */
+  {id:'policia-documento', icon:'🚔', anim:'slide', good:false, w:6, sfx:'siren', police:true,
+   title:'Polícia parou você!',
+   txt:'A viatura encostou e o policial pediu: "Documento, por favor." O coração disparou…'},
+  {id:'meteoro-pais', icon:'☄️', anim:'drop', good:false, w:2, sfx:'boom', target:'random',
+   title:'METEORO na cidade dos pais!',
+   txt:'Um meteoro caiu na cidade dos pais de um jogador! Ninguém se machucou, mas a casa ficou sem telhado e ele(a) teve que viajar correndo pra ajudar — gastando uma grana e perdendo o próximo turno.',
+   dm:-4500, dh:-14, skip:true},
+  {id:'pais-divida', icon:'📜', anim:'pop', good:false, w:2, sfx:'sad', target:'random',
+   title:'Herança… de dívida!',
+   txt:'Os pais de um jogador faleceram e deixaram uma dívida enorme escondida: empréstimo, cartão e um carnê que ninguém conhecia. A herança veio com boleto.',
+   dm:-9000, dh:-22, future:[4,-4000,-10,0,'A dívida herdada dos pais cobrou outra parcela, com juros e saudade.']},
+  {id:'pais-heranca', icon:'🏡', anim:'pop', good:true, w:2, sfx:'fanfare', target:'random',
+   title:'Herança de família!',
+   txt:'Os pais de um jogador deixaram um bem de muito valor guardado na família: um imóvel que ninguém sabia que valia tanto. Ele(a) ficou rico(a) de herança!',
+   dm:7000, dh:14, dp:6000},
+  {id:'pais-loteria', icon:'🎟️', anim:'rain', good:true, w:3, target:'random',
+   title:'Os pais ganharam na loteria!',
+   txt:'Os pais de um jogador acertaram a quina e dividiram o prêmio com a família inteira, chorando de alegria no telefone.',
+   dm:5000, dh:22},
+  {id:'mae-ajuda', icon:'👵', anim:'run', good:false, w:5, target:'random',
+   title:'Mãe pediu ajuda!',
+   txt:'A mãe de um jogador ligou: precisa de ajuda com uma conta grande. Filho bom não diz não — e a reputação agradece.',
+   dm:-2200, dh:8, rep:4},
+  {id:'mae-marmita', icon:'🍲', anim:'pop', good:true, w:5, target:'random',
+   title:'Marmita da mãe!',
+   txt:'A mãe de um jogador apareceu com marmita, bolo e aquele abraço que resolve qualquer perrengue.',
+   dm:600, dh:20},
+  /* --- blitz, fiscal e reputação --- */
+  {id:'blitz-lei-seca', icon:'🚨', anim:'slide', good:false, w:4, sfx:'siren', police:true,
+   title:'Blitz da Lei Seca!',
+   txt:'Blitz na avenida, bafômetro na mão do policial e você bem no meio da fila…'},
+  {id:'fiscal-receita', icon:'🦁', anim:'slide', good:false, w:4, fiscal:true,
+   title:'A Receita bateu na porta!',
+   txt:'Carta registrada da Receita Federal: querem explicações sobre o seu dinheiro.'},
+  {id:'video-ajudando', icon:'📱', anim:'pop', good:true, w:4, repMin:65,
+   title:'Vídeo viralizou!',
+   txt:'Gravaram você ajudando um desconhecido e o vídeo viralizou. Choveu cliente, convite e elogio!',
+   dm:3000, dh:18, rep:4},
+  {id:'video-vazou', icon:'🎥', anim:'pop', good:false, w:4, repMax:55,
+   title:'Vídeo vazou!',
+   txt:'Um vídeo seu fazendo coisa errada vazou no grupo da família e chegou nos clientes. Vergonha nacional.',
+   dm:-2800, dh:-18, rep:-4},
+  {id:'homenagem-bairro', icon:'🏅', anim:'pop', good:true, w:3, repMin:75,
+   title:'Homenagem do bairro!',
+   txt:'A associação do bairro te homenageou como exemplo de gente boa. Teve placa, bolo e discurso da vizinha.',
+   dm:2000, dh:20, rep:3},
+  {id:'agiota-recado', icon:'🦈', anim:'slide', good:false, w:4, darkOnly:true,
+   title:'Recado do agiota!',
+   txt:'Um carro preto parou do seu lado e baixou o vidro: "O patrão mandou lembranças… e a conta."',
+   dm:-3200, dh:-16, future:[3,-3000,-12,0,'O agiota cobrou o recado de novo, dessa vez sem sorriso.']},
+  {id:'policia-investigando', icon:'🕵️', anim:'slide', good:false, w:3, darkOnly:true, sfx:'siren',
+   title:'Polícia investigando!',
+   txt:'Um investigador andou perguntando de você pelo bairro. Hora de pagar advogado e ficar quietinho.',
+   dm:-3800, dh:-16, rep:-5},
+  /* --- família e vida real --- */
+  {id:'primo-voltou', icon:'🧑‍🤝‍🧑', anim:'run', good:true, w:4, target:'random',
+   title:'O primo distante voltou!',
+   txt:'O primo distante de um jogador reapareceu — dessa vez com dinheiro e gratidão, pagando tudo que devia.',
+   dm:4200, dh:16},
+  {id:'irmao-emprestimo', icon:'👨‍👩‍👧', anim:'pop', good:false, w:4, target:'random',
+   title:'Irmão pediu emprestado!',
+   txt:'O irmão de um jogador pediu um empréstimo "rapidinho". Família é família: emprestou, torcendo pra voltar.',
+   dm:-2400, dh:4, rep:3, future:[5,2800,12,0,'O irmão pagou o empréstimo com juros de gratidão e um churrasco!']},
+  {id:'caramelo-filhotes', icon:'🐕', anim:'run', good:true, w:4,
+   title:'O caramelo teve filhotes!',
+   txt:'O cachorro caramelo apareceu com cinco filhotinhos e escolheu sua casa. Gasto com ração, ganho infinito de fofura.',
+   dm:-900, dh:24},
+  {id:'tio-loteria', icon:'👴', anim:'rain', good:true, w:3, target:'random',
+   title:'Tio ganhou na loteria!',
+   txt:'O tio de um jogador ganhou um prêmio e bancou churrasco, presente e uma graninha pra família toda.',
+   dm:2800, dh:20, allHappy:5},
+  {id:'encanamento', icon:'🚿', anim:'rain', good:false, w:5,
+   title:'Encanamento estourou!',
+   txt:'Um cano estourou de madrugada e alagou a casa inteira. Encanador de emergência custa um rim.',
+   dm:-2400, dh:-14},
+  {id:'golpe-pix', icon:'📱', anim:'pop', good:false, w:5,
+   title:'Golpe do Pix!',
+   txt:'Mensagem do "banco" pedindo pra confirmar dados… e o dinheiro voou antes de você perceber.',
+   dm:-3000, dh:-16},
+  {id:'banco-preaprovado', icon:'🏦', anim:'pop', good:true, w:4, repMin:70,
+   title:'Banco te ligou!',
+   txt:'O gerente ligou oferecendo crédito pré-aprovado com juros baixíssimos, pelo seu nome limpo.',
+   dm:3600, dh:10},
+  {id:'nome-negativado', icon:'📄', anim:'pop', good:false, w:3,
+   title:'Nome negativado por homônimo!',
+   txt:'Um homônimo seu fez dívida e negativaram o SEU nome. Meses de papelada pra limpar.',
+   dm:-2000, dh:-14},
+  {id:'gripe-derrubou', icon:'🤒', anim:'pop', good:false, w:4, target:'random',
+   title:'Gripe derrubou!',
+   txt:'Uma gripe forte derrubou um jogador: cama, chá e o próximo turno perdido se recuperando.',
+   dm:-700, dh:-12, skip:true},
+  {id:'chefe-domingo', icon:'📞', anim:'pop', good:false, w:4,
+   title:'Chefe ligou no domingo!',
+   txt:'O chefe ligou no domingo pedindo "só uma coisinha". Você fez, ganhou hora extra e perdeu o descanso.',
+   dm:1800, dh:-12},
+  {id:'bonus-surpresa', icon:'🎁', anim:'drop', good:true, w:5,
+   title:'Bônus surpresa!',
+   txt:'Caiu um bônus inesperado na conta: meta batida, cliente grande ou pura sorte.',
+   dm:3400, dh:16},
+  {id:'carro-oficina', icon:'🔧', anim:'slide', good:false, w:5,
+   title:'Carro na oficina!',
+   txt:'O carro fez um barulho novo e o mecânico fez aquela cara. A conta veio salgada.',
+   dm:-2600, dh:-12},
+  {id:'chuva-alagou', icon:'⛈️', anim:'rain', good:false, w:4,
+   title:'Chuva alagou tudo!',
+   txt:'Temporal alagou a rua, você perdeu compromisso e ainda pagou guincho.',
+   dm:-1600, dh:-12, skip:false},
+  {id:'vizinho-festa', icon:'🎉', anim:'pop', good:true, w:4, allHappy:6,
+   title:'Festa do vizinho!',
+   txt:'O vizinho fez festa e chamou a rua inteira. Todo mundo comeu, dançou e esqueceu os boletos por uma noite.',
+   dm:-500, dh:18},
+  {id:'rifa-ganhou', icon:'🎟️', anim:'pop', good:true, w:4,
+   title:'Ganhou a rifa!',
+   txt:'Você ganhou a rifa da escola/bairro/empresa: prêmio bom e foto com o cheque gigante.',
+   dm:2600, dh:16},
+  {id:'dentista-emergencia', icon:'🦷', anim:'pop', good:false, w:4,
+   title:'Dente quebrou!',
+   txt:'Mordeu uma azeitona com caroço e o dente foi junto. Dentista de emergência, conta de emergência.',
+   dm:-2200, dh:-16},
+  /* --- fase 2: empresário --- */
+  {id:'socio-sumiu', icon:'🏃', anim:'run', good:false, w:4, phaseMin:2,
+   title:'Sócio sumiu com o caixa!',
+   txt:'Seu sócio minoritário sumiu levando o caixa da semana e deixando um bilhete de desculpas.',
+   dm:-4200, dh:-16},
+  {id:'concorrente-abriu', icon:'🏪', anim:'pop', good:false, w:4, phaseMin:2,
+   title:'Concorrente abriu do lado!',
+   txt:'Um concorrente gigante abriu bem do lado da sua loja, com promoção agressiva.',
+   dm:-3200, dh:-10, future:[4,2600,8,0,'Você se reinventou, fidelizou os clientes e o concorrente sentiu o golpe.']},
+  {id:'contrato-grande', icon:'📋', anim:'pop', good:true, w:5, phaseMin:2,
+   title:'Contrato gigante assinado!',
+   txt:'Uma empresa grande assinou contrato com você por um ano inteiro. Caixa garantido!',
+   dm:5200, dh:16},
+  {id:'batida-salao', icon:'🚨', anim:'slide', good:false, w:3, phaseMin:2, darkOnly:true, sfx:'siren',
+   title:'Batida no seu negócio!',
+   txt:'A polícia fez uma batida surpresa num dos seus negócios sombrios. Multa, apreensão e manchete.',
+   dm:-6500, dh:-18, rep:-8, prison:1},
+  {id:'premio-empresario', icon:'🏆', anim:'pop', good:true, w:3, phaseMin:2, repMin:60,
+   title:'Prêmio de empresário do ano!',
+   txt:'Você foi eleito empresário do ano da cidade. Troféu, entrevista e cliente novo chegando.',
+   dm:4200, dh:20, rep:4},
+  /* --- fase 3: rico --- */
+  {id:'processo-exsocio', icon:'⚖️', anim:'pop', good:false, w:4, phaseMin:3,
+   title:'Processo de ex-sócio!',
+   txt:'Um ex-sócio entrou com processo pedindo uma fatia da sua fortuna. Advogados caríssimos em ação.',
+   dm:-8000, dh:-16},
+  {id:'colecao-valorizou', icon:'🎨', anim:'pop', good:true, w:4, phaseMin:3,
+   title:'Coleção valorizou!',
+   txt:'Especialistas avaliaram sua coleção: vale o dobro do que você imaginava.',
+   dm:3000, dh:14, dp:6000},
+  {id:'jate-manutencao', icon:'✈️', anim:'plane', good:false, w:4, phaseMin:3,
+   title:'Manutenção do jato!',
+   txt:'Revisão obrigatória do jato: uma peça, um preço de mansão.',
+   dm:-7000, dh:-10},
+  {id:'convite-benefico', icon:'🥂', anim:'pop', good:true, w:4, phaseMin:3, repMin:55,
+   title:'Noite beneficente!',
+   txt:'Você foi a estrela de uma noite beneficente e saiu de lá com sócios novos e nome ainda mais limpo.',
+   dm:5500, dh:18, rep:5},
+  {id:'vazamento-lista', icon:'📰', anim:'pop', good:false, w:3, phaseMin:3, darkOnly:true,
+   title:'Seu nome vazou numa lista!',
+   txt:'Uma lista de contas secretas vazou na imprensa e seu nome estava lá. Crise de imagem gigante.',
+   dm:-9000, dh:-20, rep:-10},
+  {id:'herdeiro-nasceu', icon:'👶', anim:'pop', good:true, w:3, phaseMin:3, target:'random',
+   title:'Nasceu um herdeiro!',
+   txt:'Nasceu um bebê na família de um jogador! Festa, presente caro e um futuro dono de império no berço.',
+   dm:-2500, dh:28, allHappy:6},
+  /* --- sobrenatural / abençoado --- */
+  {id:'espirito-pos', icon:'👻', anim:'slide', good:false, w:4, mysticOnly:true,
+   title:'O espírito cobrador voltou!',
+   txt:'Depois da jogada, o ar esfriou e uma voz sussurrou seu nome. O além veio cobrar uma parcela.',
+   dm:-5500, dh:-16, rep:-3},
+  {id:'anjo-pos', icon:'😇', anim:'drop', good:true, w:4, blessedOnly:true,
+   title:'Anjo da guarda de plantão!',
+   txt:'Um prejuízo enorme foi desviado do seu caminho sem você nem saber. Só sobrou a sensação de proteção.',
+   dm:3500, dh:16, shield:true}
 ];
 function boardDistance(a,b){ var d=Math.abs(a-b); return Math.min(d, 40-d); }
+function isDarkPlayer(state, p){
+  var rep = p.rep==null?100:p.rep;
+  var hasDark = (p.assets||[]).some(function(e){ var a=assetById(e.assetId); return a && a.dark; });
+  return { dark: hasDark || !!p.everDark || rep<45, hasDarkAsset:hasDark, rep:rep };
+}
+function eventEligible(state, e, p){
+  var realm = realmOf(p), rep = p.rep==null?100:p.rep;
+  var bp = state.boardPhase||1;
+  if(e.phaseMin && bp<e.phaseMin) return false;
+  if(e.phaseMax && bp>e.phaseMax) return false;
+  if(e.repMin!=null && rep<e.repMin) return false;
+  if(e.repMax!=null && rep>e.repMax) return false;
+  if(e.mysticOnly && realm!=='sombrio') return false;
+  if(e.blessedOnly && realm!=='abencoado') return false;
+  if(e.darkOnly && !isDarkPlayer(state,p).dark) return false;
+  if(e.cleanOnly && isDarkPlayer(state,p).dark) return false;
+  return true;
+}
+function pickWeighted(pool, rng){
+  var total = 0;
+  pool.forEach(function(e){ total += (e.w||5); });
+  var r = rng()*total;
+  for(var i=0;i<pool.length;i++){ r -= (pool[i].w||5); if(r<0) return pool[i]; }
+  return pool[pool.length-1];
+}
+/* Resolve o efeito concreto (polícia/fiscal dependem do caminho
+   do jogador: limpo só perde tempo, sombrio/com contrabando dá ruim).
+   O anfitrião resolve e o efeito viaja no estado sincronizado. */
+function resolveEventEffect(state, ev, recipient){
+  var fx = { dm:ev.dm||0, dh:ev.dh||0, dp:ev.dp||0, rep:ev.rep||0,
+    prison:ev.prison||0, skip:!!ev.skip, shield:!!ev.shield,
+    future:ev.future||null, seizeDark:false, good:ev.good, txt:ev.txt };
+  var d = isDarkPlayer(state, recipient);
+  if(ev.police){
+    if(d.dark){
+      fx.dm = -6000; fx.dh = -15; fx.rep = -10; fx.prison = 1; fx.good = false;
+      fx.seizeDark = d.hasDarkAsset;
+      fx.txt = ev.txt+' E deu ruim: '+(d.hasDarkAsset
+        ? 'acharam contrabando/negócio ilegal ligado a '+recipient.name+'! Multa, apreensão, reputação no chão e um turno preso.'
+        : 'o nome de '+recipient.name+' já era conhecido na delegacia. Multa, reputação no chão e um turno preso.');
+    } else {
+      fx.dm = 0; fx.dh = -6; fx.rep = 2; fx.good = false;
+      fx.txt = ev.txt+' Documento em ordem, tudo limpo: '+recipient.name+' só perdeu tempo na abordagem e foi liberado(a) com um "boa viagem".';
+    }
+  } else if(ev.fiscal){
+    if(d.dark || d.rep<55){
+      fx.dm = -7000; fx.dh = -14; fx.rep = -8; fx.good = false;
+      fx.txt = ev.txt+' E a explicação não colou: multa pesada e reputação arranhada pra '+recipient.name+'.';
+    } else {
+      fx.dm = 2500; fx.dh = 8; fx.rep = 3; fx.good = true;
+      fx.txt = ev.txt+' Tudo declarado e certinho: em vez de multa, caiu uma restituição pra '+recipient.name+'!';
+    }
+  }
+  return fx;
+}
+function triggerEvent(state, ev, recipient, post, rng){
+  var p = cur(state);
+  var fx = resolveEventEffect(state, ev, recipient);
+  state.eventSeq++;
+  state.event = { seq:state.eventSeq, id:ev.id, icon:ev.icon, anim:ev.anim, good:fx.good,
+    mystic:!!ev.mysticOnly, blessed:!!ev.blessedOnly, post:!!post, sfx:ev.sfx||'',
+    title:ev.title, txt:fx.txt, playerId:p.id, playerName:p.name,
+    recipientId:recipient.id, recipientName:recipient.name,
+    fromPos:p.pos, move:post?0:(ev.move||0), fx:fx, applied:false };
+  state.phase = 'event';
+  log(state, ev.icon+' <b>'+(post?'EVENTO PÓS-JOGADA:':'EVENTO:')+'</b> '+ev.title+' '+fx.txt, fx.good?'good':'bad');
+  return state.event;
+}
 function maybeTriggerEvent(state, rng){
   var p = cur(state);
   var realm = realmOf(p);
   /* no Reino Sombrio o mapa fica mais estranho: evento é mais provável */
-  var chance = realm==='sombrio' ? 0.34 : realm==='sussurro' ? 0.26
-    : realm==='abencoado' ? 0.26 : EVENT_CHANCE;
+  var chance = realm==='sombrio' ? 0.28 : realm==='sussurro' ? 0.22
+    : realm==='abencoado' ? 0.22 : EVENT_CHANCE;
   if(rng() >= chance) return null;
   /* evento de virada: quem está muito atrás tem mais chance de evento bom */
   var leaderF = Math.max.apply(null, state.players.map(function(pl){ return fortuneOf(state,pl); }));
   var trailing = leaderF>0 && fortuneOf(state,p) < leaderF*0.35;
-  var myRep = p.rep==null?100:p.rep;
-  var gated = EVENTS.filter(function(e){
-    if(e.repMin!=null && myRep<e.repMin) return false;
-    if(e.repMax!=null && myRep>e.repMax) return false;
-    if(e.mysticOnly && realm!=='sombrio') return false;
-    if(e.blessedOnly && realm!=='abencoado') return false;
-    return true;
-  });
+  var gated = EVENTS.filter(function(e){ return eventEligible(state,e,p); });
   var pool = gated;
   /* quem vive no sobrenatural vê evento sobrenatural com frequência */
   if(realm==='sombrio' && rng()<0.65) pool = gated.filter(function(e){ return e.mysticOnly; });
   else if(realm==='abencoado' && rng()<0.5) pool = gated.filter(function(e){ return e.blessedOnly; });
   else if(trailing && rng()<0.75) pool = gated.filter(function(e){ return e.good; });
   if(!pool.length) pool = gated;
-  var ev = pool[Math.floor(rng()*pool.length)];
+  if(!pool.length) return null;
+  var ev = pickWeighted(pool, rng);
   var recipient = p;
   if(ev.drop){
     /* a caixa cai perto de quem estiver mais perto da casa do jogador da vez */
@@ -2629,26 +3818,52 @@ function maybeTriggerEvent(state, rng){
       if(d<best){ best=d; recipient=pl; }
     });
   }
-  state.eventSeq++;
-  state.event = { seq:state.eventSeq, id:ev.id, icon:ev.icon, anim:ev.anim, good:ev.good,
-    mystic:!!ev.mysticOnly, blessed:!!ev.blessedOnly,
-    title:ev.title, txt:ev.txt, playerId:p.id, playerName:p.name,
-    recipientId:recipient.id, recipientName:recipient.name,
-    fromPos:p.pos, move:ev.move||0, applied:false };
-  state.phase = 'event';
-  log(state, ev.icon+' <b>EVENTO:</b> '+ev.title+' '+ev.txt, ev.good?'good':'bad');
-  return state.event;
+  return triggerEvent(state, ev, recipient, false, rng);
 }
-function applyPendingEvent(state){
+/* Evento pós-jogada: depois do benefício/malefício da carta, ao
+   encerrar a vez. Pode cair pra qualquer jogador. */
+function maybeTriggerPostEvent(state, rng){
+  rng = rng || Math.random;
+  if(!state || state.phase==='over' || state.phase==='lobby') return null;
+  var p = cur(state);
+  var realm = realmOf(p);
+  var chance = realm==='sombrio' ? 0.26 : realm==='abencoado' ? 0.24 : POST_EVENT_CHANCE;
+  if(rng() >= chance) return null;
+  var gated = POST_EVENTS.filter(function(e){ return eventEligible(state,e,p); });
+  if(state.lastPostEventId && gated.length>1)
+    gated = gated.filter(function(e){ return e.id!==state.lastPostEventId; });
+  var leaderF = Math.max.apply(null, state.players.map(function(pl){ return fortuneOf(state,pl); }));
+  var trailing = leaderF>0 && fortuneOf(state,p) < leaderF*0.35;
+  var pool = gated;
+  if(realm==='sombrio' && rng()<0.45) pool = gated.filter(function(e){ return e.mysticOnly || e.darkOnly || e.police; });
+  else if(realm==='abencoado' && rng()<0.4) pool = gated.filter(function(e){ return e.blessedOnly || e.good; });
+  else if(trailing && rng()<0.6) pool = gated.filter(function(e){ return e.good; });
+  if(!pool.length) pool = gated;
+  if(!pool.length) return null;
+  var ev = pickWeighted(pool, rng);
+  state.lastPostEventId = ev.id;
+  var recipient = p;
+  if(ev.target==='random' && state.players.length>1){
+    var candidates = state.players.filter(function(pl){ return pl.connected!==false; });
+    if(!candidates.length) candidates = state.players;
+    recipient = candidates[Math.floor(rng()*candidates.length)];
+  }
+  return triggerEvent(state, ev, recipient, true, rng);
+}
+function applyPendingEvent(state, rng){
+  rng = rng || Math.random;
   var e = state.event; if(!e || e.applied) return;
   var ev = null;
-  EVENTS.forEach(function(x){ if(x.id===e.id) ev=x; });
+  EVENTS.concat(POST_EVENTS).forEach(function(x){ if(x.id===e.id) ev=x; });
+  if(!ev) return;
   var p = cur(state);
+  var rec = state.players.filter(function(pl){return pl.id===e.recipientId;})[0] || p;
+  var fx = e.fx || resolveEventEffect(state, ev, rec);
   e.applied = true;
   if(ev.drop){
-    var rec = state.players.filter(function(pl){return pl.id===e.recipientId;})[0] || p;
     var dropVal = Math.round(ev.drop * scaleFor(state,rec));
     rec.money += dropVal; rec.happy = clampHappy(rec.happy+10);
+    e.dm = dropVal; e.dh = 10;
     e.effectTxt = '🎁 '+rec.name+' pegou a caixa: +'+fmtShort(dropVal)+'!';
     log(state, '🎁 <b>'+rec.name+'</b> estava perto e pegou a caixa do avião: +'+fmtShort(dropVal)+'!', 'good');
     checkMilestones(state,rec);
@@ -2658,30 +3873,58 @@ function applyPendingEvent(state){
     checkMilestones(state,pl);
   });
   if(ev.allHappy) state.players.forEach(function(pl){ pl.happy = clampHappy(pl.happy+ev.allHappy); });
-  if(ev.dm || ev.dh){
-    var d = applyDeltas(state, p, {m:ev.dm||0, h:ev.dh||0, p:0}, []);
-    e.dm = d.dm; e.dh = d.dh; e.notes = d.notes;
+  if(fx.dm || fx.dh || fx.dp){
+    var d = applyDeltas(state, rec, {m:fx.dm||0, h:fx.dh||0, p:fx.dp||0}, ev.tags||[]);
+    e.dm = d.dm; e.dh = d.dh; e.dp = d.dp; e.notes = d.notes;
   }
-  if(ev.skip) p.skipNext = true;
-  if(ev.rollAgain) state.doubles = true;
-  if(ev.shield) p.shield = true;
-  if(ev.rep) p.rep = Math.max(0, Math.min(100, (p.rep==null?100:p.rep)+ev.rep));
-  if(ev.future) scheduleFuture(p, ev.future, ev.mysticOnly?['mistico']:['bencao'],
-    (ev.mysticOnly?'🔮 ':'✨ ')+ev.title);
-  if(p.stats && ev.mysticOnly){ p.stats.mysticCards++; if(!ev.good) p.stats.curses++; }
-  if(p.stats && ev.blessedOnly) p.stats.blessings++;
-  checkRealm(state,p);
-  if(ev.move){
+  if(fx.seizeDark){
+    var darkEntry = (rec.assets||[]).filter(function(en){
+      var a=assetById(en.assetId); return a && a.dark;
+    })[0];
+    if(darkEntry){
+      var seizedAsset = assetById(darkEntry.assetId);
+      darkEntry.qty--;
+      if(darkEntry.qty<=0) rec.assets = rec.assets.filter(function(x){ return x!==darkEntry; });
+      if(rec.stats) rec.stats.raids++;
+      log(state, '🚨 A polícia apreendeu '+seizedAsset.icon+' <b>'+seizedAsset.name+'</b> de <b>'+rec.name+'</b>!', 'bad');
+      e.seizedTxt = '🚨 Apreendido: '+seizedAsset.icon+' '+seizedAsset.name;
+    }
+  }
+  if(fx.skip) rec.skipNext = true;
+  if(fx.prison) rec.prison = (rec.prison||0) + fx.prison;
+  if(ev.rollAgain && !e.post) state.doubles = true;
+  if(fx.shield) rec.shield = true;
+  if(fx.rep) rec.rep = Math.max(0, Math.min(100, (rec.rep==null?100:rec.rep)+fx.rep));
+  if(fx.future) scheduleFuture(rec, fx.future, ev.mysticOnly?['mistico']:(ev.tags||[]),
+    (ev.mysticOnly?'🔮 ':'⚡ ')+ev.title);
+  if(rec.stats && ev.mysticOnly){ rec.stats.mysticCards++; if(!fx.good) rec.stats.curses++; }
+  if(rec.stats && ev.blessedOnly) rec.stats.blessings++;
+  if(!e.effectTxt){
+    var bits = [];
+    if(e.dm) bits.push((e.dm>0?'+':'')+fmtShort(e.dm));
+    if(e.dp) bits.push((e.dp>0?'+':'')+fmtShort(e.dp)+' patrimônio');
+    if(e.dh) bits.push((e.dh>0?'+':'')+e.dh+' felicidade');
+    if(fx.rep) bits.push((fx.rep>0?'+':'')+fx.rep+' reputação');
+    if(fx.skip) bits.push('perde o próximo turno');
+    if(fx.prison) bits.push(fx.prison+' turno(s) preso');
+    if(e.seizedTxt) bits.push(e.seizedTxt);
+    if(ev.allMoney || ev.allHappy) bits.push('todo mundo foi afetado');
+    e.effectTxt = rec.name+(bits.length ? ': '+bits.join(' · ') : ': só perdeu tempo mesmo.');
+  }
+  checkRealm(state,rec);
+  checkMilestones(state,rec);
+  if(ev.move && !e.post){
     var steps = Math.abs(ev.move), dir = ev.move>0?1:-1;
     for(var i=0;i<steps;i++){
       p.pos = (p.pos+dir+40)%40;
       if(dir>0 && p.pos===0){
         p.laps++;
-        processAnoNovo(state, p, Math.random);
+        checkBoardPhase(state);
+        processAnoNovo(state, p, rng);
       }
     }
     e.toPos = p.pos;
-    log(state, ev.icon+' <b>'+p.name+'</b> '+(ev.move>0?'avançou '+ev.move:'voltou '+(-ev.move))+' casas e caiu em <b>'+TILES[p.pos].name+'</b>.', ev.good?'good':'bad');
+    log(state, ev.icon+' <b>'+p.name+'</b> '+(ev.move>0?'avançou '+ev.move:'voltou '+(-ev.move))+' casas e caiu em <b>'+tileAt(state,p.pos).name+'</b>.', fx.good?'good':'bad');
   }
 }
 function ackFuture(state){
@@ -2697,11 +3940,11 @@ function aiInvest(state, p, rng, easy){
     if(rng() < 0.35) return; /* nem sempre investe */
     if(p.everDark && rng() < (realmOf(p)==='sombrio' ? 0.45 : 0.25)) borrowMoney(state,p,'agiota',0.5);
     if(rng() < (realmOf(p)==='sombrio' ? 0.4 : 0.18)){
-      var darks = ASSETS.filter(function(a){ return a.dark && assetPrice(state,a) <= p.money*0.6; });
+      var darks = ASSETS.filter(function(a){ return a.dark && assetAvailable(state,a) && assetPrice(state,a) <= p.money*0.6; });
       if(darks.length){ buyAsset(state,p,darks[Math.floor(rng()*darks.length)].id); return; }
     }
     var cheap = ASSETS.filter(function(a){
-      return !a.dark && assetPrice(state,a) <= p.money*0.35;
+      return !a.dark && assetAvailable(state,a) && assetPrice(state,a) <= p.money*0.35;
     }).sort(function(a,b){ return a.yield-b.yield; }); /* prefere o mais fraquinho */
     if(cheap.length) buyAsset(state,p,cheap[Math.floor(rng()*Math.min(3,cheap.length))].id);
     return;
@@ -2709,7 +3952,7 @@ function aiInvest(state, p, rng, easy){
   var guard = 0;
   while(guard++<4){
     var affordable = ASSETS.filter(function(a){
-      return !a.dark && assetPrice(state,a) <= p.money*0.75;
+      return !a.dark && assetAvailable(state,a) && assetPrice(state,a) <= p.money*0.75;
     }).sort(function(a,b){ return (b.yield*classAssetBonus(p,b))-(a.yield*classAssetBonus(p,a)); });
     if(!affordable.length) break;
     var pick = affordable[Math.floor(rng()*Math.min(3,affordable.length))];
@@ -2743,15 +3986,29 @@ function simulateGame(numPlayers, growth, seed){
       resolveLanding(state, rng);
     }
     else if(state.phase==='choice'){ applyChoice(state, rng()<0.5?0:1, rng); }
-    else if(state.phase==='result' || state.phase==='card' || state.phase==='skipped'){ endTurn(state); }
+    else if(state.phase==='result' || state.phase==='card' || state.phase==='skipped'){
+      if(state.phase!=='skipped' && maybeTriggerPostEvent(state, rng)){
+        applyPendingEvent(state, rng);
+        state.event = null;
+        if(checkBillionaire(state)) break;
+      }
+      endTurn(state);
+    }
     else throw new Error('fase inesperada: '+state.phase);
   }
   if(state.phase!=='over') throw new Error('jogo não terminou (ninguém virou bilionário)');
   if(!state.billionaire) throw new Error('terminou sem bilionário');
-  return { turns:state.turnNumber, ranking:state.ranking, billionaire:state.billionaire };
+  return { turns:state.turnNumber, ranking:state.ranking, billionaire:state.billionaire,
+    boardPhase:state.boardPhase||1, minLaps:minLaps(state) };
 }
 if(typeof module!=='undefined' && module.exports){
-  module.exports = { CLASSES:CLASSES, TILES:TILES, SORTE:SORTE, REVES:REVES, EVENTS:EVENTS, ASSETS:ASSETS, MYSTIC_CARDS:MYSTIC_CARDS, MYSTIC_FATE:MYSTIC_FATE, BLESSED_CARDS:BLESSED_CARDS, BLESSED_FATE:BLESSED_FATE, realmOf:realmOf, resolveLanding:resolveLanding, applyChoice:applyChoice, currentTile:currentTile,
+  module.exports = { CLASSES:CLASSES, TILES:TILES, TILES_P2:TILES_P2, TILES_P3:TILES_P3,
+    BOARD_PHASES:BOARD_PHASES, boardPhaseInfo:boardPhaseInfo, checkBoardPhase:checkBoardPhase,
+    minLaps:minLaps, phaseProgressText:phaseProgressText, currentTiles:currentTiles, tileAt:tileAt,
+    SORTE:SORTE, REVES:REVES, SORTE_P2:SORTE_P2, REVES_P2:REVES_P2, SORTE_P3:SORTE_P3, REVES_P3:REVES_P3,
+    EVENTS:EVENTS, POST_EVENTS:POST_EVENTS, maybeTriggerPostEvent:maybeTriggerPostEvent,
+    applyPendingEvent:applyPendingEvent, ASSETS:ASSETS, assetAvailable:assetAvailable,
+    MYSTIC_CARDS:MYSTIC_CARDS, MYSTIC_FATE:MYSTIC_FATE, BLESSED_CARDS:BLESSED_CARDS, BLESSED_FATE:BLESSED_FATE, realmOf:realmOf, resolveLanding:resolveLanding, applyChoice:applyChoice, currentTile:currentTile,
     newState:newState, newPlayer:newPlayer, startGame:startGame, simulateGame:simulateGame,
     scoreOf:scoreOf, fortuneOf:fortuneOf, BILLION:BILLION };
 }
@@ -2768,6 +4025,8 @@ var pickDragging = false, pickDragX = 0, pickSuppressClick = false, seenNoticeSe
 var soundOn = true, chatMsgs = [], lastModalKey = '', localModalOpen = false;
 var shownEventKey = '', confettiDoneFor = '', aiScheduledKey = '';
 var shopOpen = false, scoreOpen = false, seenMilestoneSeq = 0, seenRepSeq = 0, seenRealmSeq = 0, armedDark = '';
+var seenBoardPhaseSeq = 0, renderedBoardPhase = 1, lastTurnAlertKey = '', titleFlashTimer = null;
+var throwTargetId = '', throwCooldownUntil = 0, throwBarSig = '', throwLayerTimer = null, throwCooldowns = {};
 var prevSnap = { rollId:0, resultId:0, eventSeq:0, positions:{} };
 var hostTimers = [], diceAnimTimer = null;
 
@@ -2881,6 +4140,38 @@ function tone(freq, dur, type, vol, delay){
   o.connect(g); g.connect(audioCtx.destination);
   o.start(t); o.stop(t+dur+0.02);
 }
+var noiseBuf = null;
+function noiseBurst(dur, vol, delay, freqFrom, freqTo){
+  if(!soundOn || !audioCtx) return;
+  if(!noiseBuf){
+    noiseBuf = audioCtx.createBuffer(1, audioCtx.sampleRate*1.2, audioCtx.sampleRate);
+    var data = noiseBuf.getChannelData(0);
+    for(var i=0;i<data.length;i++) data[i] = Math.random()*2-1;
+  }
+  var t = audioCtx.currentTime + (delay||0);
+  var src = audioCtx.createBufferSource(); src.buffer = noiseBuf;
+  var f = audioCtx.createBiquadFilter(); f.type = 'lowpass';
+  f.frequency.setValueAtTime(freqFrom||3000, t);
+  f.frequency.exponentialRampToValueAtTime(Math.max(40,freqTo||300), t+dur);
+  var g = audioCtx.createGain();
+  g.gain.setValueAtTime(vol||0.12, t);
+  g.gain.exponentialRampToValueAtTime(0.001, t+dur);
+  src.connect(f); f.connect(g); g.connect(audioCtx.destination);
+  src.start(t); src.stop(t+dur+0.02);
+}
+function sweep(freqFrom, freqTo, dur, type, vol, delay){
+  if(!soundOn || !audioCtx) return;
+  var t = audioCtx.currentTime + (delay||0);
+  var o = audioCtx.createOscillator(), g = audioCtx.createGain();
+  o.type = type||'square';
+  o.frequency.setValueAtTime(freqFrom, t);
+  o.frequency.exponentialRampToValueAtTime(Math.max(30,freqTo), t+dur);
+  g.gain.setValueAtTime(vol||0.09, t);
+  g.gain.exponentialRampToValueAtTime(0.001, t+dur);
+  o.connect(g); g.connect(audioCtx.destination);
+  o.start(t); o.stop(t+dur+0.02);
+}
+/* Efeitos 32 bits: cada evento tem seu barulho reconhecível */
 function sfx(name){
   ensureAudio(); if(!audioCtx || !soundOn) return;
   if(name==='dice'){ for(var i=0;i<7;i++) tone(180+Math.random()*260, .05, 'square', .05, i*.09); }
@@ -2895,6 +4186,225 @@ function sfx(name){
   else if(name==='blessed'){ [784,988,1175,1568].forEach(function(f,i){ tone(f,.3,'sine',.09,i*.12); }); }
   else if(name==='splash'){ [320,240,180].forEach(function(f,i){ tone(f,.14,'triangle',.08,i*.07); }); }
   else if(name==='pick'){ tone(880,.09,'triangle',.08); tone(1175,.13,'triangle',.08,.07); }
+  else if(name==='yourturn'){ /* SUA VEZ: fanfarra chiptune inconfundível */
+    [659,784,1047,1319].forEach(function(f,i){ tone(f,.14,'square',.11,i*.09); });
+    tone(1568,.34,'square',.11,.38); tone(2093,.3,'triangle',.07,.38);
+    noiseBurst(.08,.03,.38,6000,2000);
+  }
+  else if(name==='siren'){ for(var si=0;si<6;si++) tone(si%2?659:880,.16,'square',.09,si*.16); }
+  else if(name==='boom'){ sweep(320,38,.7,'square',.14); noiseBurst(.8,.22,0,2600,60); }
+  else if(name==='meteor'){ sweep(1900,90,.75,'square',.09); noiseBurst(.9,.24,.62,3000,50); sweep(240,34,.8,'triangle',.16,.62); }
+  else if(name==='bomb'){ sweep(1500,220,.55,'square',.08); noiseBurst(.65,.2,.5,2400,60); }
+  else if(name==='bite'){ /* jacaré mordendo: duas bocadas secas */
+    noiseBurst(.09,.2,0,1800,200); tone(140,.09,'square',.13);
+    noiseBurst(.11,.22,.22,1600,160); tone(110,.11,'square',.14,.22);
+  }
+  else if(name==='fanfare'){ [523,659,784,1047,784,1047].forEach(function(f,i){ tone(f,.16,'square',.09,i*.11); }); tone(1319,.4,'square',.1,.68); }
+  else if(name==='inheritance'){ /* herança caindo do céu: harpa de moedas */
+    [1047,1319,1568,2093,1568,2093].forEach(function(f,i){ tone(f,.18,'triangle',.1,i*.1); });
+    noiseBurst(.3,.04,.55,7000,3000);
+  }
+  else if(name==='shark'){ [196,185,196,147].forEach(function(f,i){ tone(f,.3,'sawtooth',.09,i*.22); }); tone(98,.5,'square',.12,.9); }
+  else if(name==='bank'){ tone(988,.12,'square',.08); tone(1319,.12,'square',.08,.13); tone(1568,.3,'triangle',.1,.26); }
+  else if(name==='sad'){ [392,370,349,311].forEach(function(f,i){ tone(f,.32,'triangle',.1,i*.24); }); }
+  else if(name==='bark'){ tone(520,.07,'square',.1); tone(430,.07,'square',.1,.11); tone(520,.07,'square',.1,.24); }
+  else if(name==='whoosh'){ noiseBurst(.6,.12,0,500,4200); }
+  else if(name==='engine'){ sweep(90,420,.5,'sawtooth',.07); sweep(420,140,.35,'sawtooth',.06,.5); }
+  else if(name==='thud'){ sweep(160,45,.3,'square',.14); noiseBurst(.25,.14,0,900,80); }
+  else if(name==='stamp'){ noiseBurst(.07,.18,0,1200,200); tone(220,.1,'square',.1,.02); tone(880,.14,'square',.07,.16); }
+  else if(name==='shutter'){ noiseBurst(.04,.14,0,7000,3000); noiseBurst(.04,.12,.09,7000,3000); tone(1568,.08,'square',.05,.18); }
+  else if(name==='rotor'){ for(var ri=0;ri<10;ri++) noiseBurst(.05,.09,ri*.09,900,300); }
+  else if(name==='fall'){ sweep(1200,300,.6,'square',.07); noiseBurst(.2,.08,.58,1600,200); }
+  else if(name==='frog'){ [0,.18,.36].forEach(function(d){ sweep(180,70,.14,'square',.12,d); }); }
+  else if(name==='rocket'){ sweep(300,1800,.7,'square',.07); noiseBurst(.5,.14,.62,2600,300); tone(1568,.25,'triangle',.08,.68); }
+  else if(name==='splat'){ noiseBurst(.18,.2,0,1400,150); sweep(500,120,.25,'square',.08,.05); }
+  else if(name==='pie'){ sweep(900,240,.35,'square',.07); noiseBurst(.22,.22,.32,1200,120); }
+  else if(name==='reggae'){ /* reggaezinho lento chiptune: baixo e acordes no contratempo */
+    var roots=[110,98,87.3,98];
+    roots.forEach(function(root,bar){
+      var t0=bar*0.85;
+      tone(root,.5,'triangle',.13,t0); tone(root*1.5,.4,'triangle',.08,t0+.42);
+      [0.21,0.64].forEach(function(off){
+        tone(root*2,.16,'square',.045,t0+off);
+        tone(root*2.52,.16,'square',.04,t0+off);
+        tone(root*3,.16,'square',.035,t0+off);
+      });
+    });
+    noiseBurst(.3,.03,.2,5000,2000);
+  }
+  else if(name==='phase'){ [392,523,659,784,1047,1319,1568].forEach(function(f,i){ tone(f,.2,'square',.1,i*.12); }); noiseBurst(.5,.05,.8,6000,2500); }
+}
+
+/* ---------- Trilha sonora chiptune 32 bits (100% original) ----------
+   Músicas compostas aqui, sintetizadas no navegador: nenhuma
+   melodia de música famosa. Várias faixas alternando (pop,
+   romântica, hip hop e funk/disco anos 80), volume baixo de fundo,
+   botão próprio separado dos efeitos. O clima muda com a fase do
+   tabuleiro e escurece no Reino Sombrio. */
+var musicOn = true, musicMood = null, musicTimer = null, musicGain = null;
+var musicStep = 0, musicNextTime = 0, musicTrackIdx = 0, musicLoops = 0;
+var CHORD_TONES = { maj:[0,4,7], min:[0,3,7], maj7:[0,4,7,11], min7:[0,3,7,10], dom7:[0,4,7,10] };
+var MUSIC_TRACKS = {
+  pop:{ name:'Pop Anos 80', bpm:118, style:'pop',
+    chords:[[45,'min7'],[41,'maj7'],[48,'maj'],[43,'dom7']],
+    lead:[[0,76,2],[2,72,2],[4,69,2],[6,72,2],[8,76,4],[12,74,2],[14,72,2],
+          [16,77,2],[18,76,2],[20,74,2],[22,72,2],[24,74,4],[28,72,2],[30,69,2],
+          [32,72,2],[34,76,2],[36,79,2],[38,76,2],[40,81,4],[44,79,2],[46,76,2],
+          [48,74,2],[50,71,2],[52,74,2],[54,79,2],[56,76,6],[62,72,2]] },
+  romantica:{ name:'Romântica Anos 80', bpm:82, style:'romantica',
+    chords:[[50,'min7'],[46,'maj7'],[53,'maj7'],[48,'dom7']],
+    lead:[[0,74,6],[8,72,4],[12,69,4],[16,70,6],[24,74,4],[28,72,4],
+          [32,77,6],[40,76,4],[44,74,4],[48,72,6],[56,71,4],[60,69,4]] },
+  hiphop:{ name:'Hip Hop Anos 80', bpm:92, style:'hiphop',
+    chords:[[45,'min7'],[45,'min7'],[41,'maj7'],[40,'dom7']],
+    lead:[[0,69,2],[6,72,2],[10,76,2],[16,74,2],[22,72,2],[26,69,2],
+          [32,77,2],[38,76,2],[42,72,2],[48,71,2],[54,74,2],[58,76,3]] },
+  funk:{ name:'Funk / Disco Dançante', bpm:112, style:'funk',
+    chords:[[40,'min7'],[40,'min7'],[48,'maj7'],[50,'dom7']],
+    lead:[[0,76,2],[4,79,2],[8,76,2],[12,74,2],[16,72,2],[20,76,2],[24,79,3],[28,76,2],
+          [32,81,2],[36,79,2],[40,76,2],[44,74,2],[48,74,2],[52,78,2],[56,79,4],[60,76,2]] },
+  sombrio:{ name:'Reino Sombrio', bpm:74, style:'sombrio',
+    chords:[[38,'min'],[38,'min'],[41,'min'],[37,'maj']],
+    lead:[[0,74,6],[8,73,4],[12,69,4],[16,70,6],[24,69,4],[28,66,4],
+          [32,77,6],[40,74,4],[44,73,4],[48,69,8],[58,66,4]] }
+};
+var MUSIC_MOODS = {
+  fase1:['pop','romantica','funk','hiphop'],
+  fase2:['hiphop','funk','pop','romantica'],
+  fase3:['funk','romantica','pop','hiphop'],
+  abencoado:['romantica','pop','funk'],
+  sussurro:['hiphop','sombrio'],
+  sombrio:['sombrio']
+};
+function midiFreq(m){ return 440*Math.pow(2,(m-69)/12); }
+function musicNote(midi, time, dur, type, vol){
+  var o = audioCtx.createOscillator(), g = audioCtx.createGain();
+  o.type = type; o.frequency.setValueAtTime(midiFreq(midi), time);
+  g.gain.setValueAtTime(0.0001, time);
+  g.gain.exponentialRampToValueAtTime(vol, time+0.015);
+  g.gain.exponentialRampToValueAtTime(0.0001, time+dur);
+  o.connect(g); g.connect(musicGain);
+  o.start(time); o.stop(time+dur+0.03);
+}
+function musicDrum(kind, time, vol){
+  if(kind==='kick'){
+    var o = audioCtx.createOscillator(), g = audioCtx.createGain();
+    o.type='sine'; o.frequency.setValueAtTime(150,time);
+    o.frequency.exponentialRampToValueAtTime(45,time+0.12);
+    g.gain.setValueAtTime(vol,time);
+    g.gain.exponentialRampToValueAtTime(0.0001,time+0.16);
+    o.connect(g); g.connect(musicGain); o.start(time); o.stop(time+0.2);
+  } else {
+    if(!noiseBuf){
+      noiseBuf = audioCtx.createBuffer(1, audioCtx.sampleRate*1.2, audioCtx.sampleRate);
+      var data = noiseBuf.getChannelData(0);
+      for(var i=0;i<data.length;i++) data[i] = Math.random()*2-1;
+    }
+    var src = audioCtx.createBufferSource(); src.buffer = noiseBuf;
+    var f = audioCtx.createBiquadFilter();
+    f.type = kind==='hat' ? 'highpass' : 'bandpass';
+    f.frequency.value = kind==='hat' ? 7000 : 1800;
+    var g2 = audioCtx.createGain();
+    var dur = kind==='hat' ? 0.045 : 0.14;
+    g2.gain.setValueAtTime(vol,time);
+    g2.gain.exponentialRampToValueAtTime(0.0001,time+dur);
+    src.connect(f); f.connect(g2); g2.connect(musicGain);
+    src.start(time); src.stop(time+dur+0.02);
+  }
+}
+function currentTrack(){
+  var list = MUSIC_MOODS[musicMood] || MUSIC_MOODS.fase1;
+  return MUSIC_TRACKS[list[musicTrackIdx % list.length]];
+}
+function scheduleMusicStep(step, time){
+  var track = currentTrack();
+  var bar = Math.floor(step/16)%4, s16 = step%16;
+  var chord = track.chords[bar], root = chord[0], tones = CHORD_TONES[chord[1]];
+  var stepDur = 60/track.bpm/4;
+  /* bateria por estilo */
+  if(track.style==='pop' || track.style==='funk'){
+    if(s16%4===0) musicDrum('kick', time, 0.5);
+    if(s16===4 || s16===12) musicDrum('snare', time, 0.32);
+    if(track.style==='funk' ? true : s16%2===0) musicDrum('hat', time, s16%4===2?0.16:0.08);
+  } else if(track.style==='hiphop'){
+    if([0,7,10].indexOf(s16)>=0) musicDrum('kick', time, 0.55);
+    if(s16===4 || s16===12) musicDrum('snare', time, 0.4);
+    if(s16%2===0) musicDrum('hat', time, 0.1);
+  } else if(track.style==='romantica'){
+    if(s16===0 || s16===8) musicDrum('kick', time, 0.28);
+    if(s16===4 || s16===12) musicDrum('hat', time, 0.07);
+  } else { /* sombrio: coração batendo */
+    if(s16===0 || s16===3 || s16===8 || s16===11) musicDrum('kick', time, 0.42);
+    if(s16===14) musicDrum('hat', time, 0.05);
+  }
+  /* baixo */
+  var bassNote = null;
+  if(track.style==='funk') bassNote = root + (s16%4===2 ? 12 : (s16%8===7 ? 10 : 0));
+  else if(track.style==='pop'){ if(s16%2===0) bassNote = root + (s16%8===6 ? 7 : 0); }
+  else if(track.style==='hiphop'){ if([0,3,6,10,12].indexOf(s16)>=0) bassNote = root + (s16===10?3:0); }
+  else if(track.style==='romantica'){ if(s16===0) bassNote = root; else if(s16===8) bassNote = root+7; }
+  else if(s16===0 || s16===8) bassNote = root-12+12;
+  if(bassNote!=null) musicNote(bassNote, time, stepDur*1.8, 'triangle', 0.34);
+  /* arpejo / acordes */
+  if(track.style==='pop' && s16%2===0)
+    musicNote(root+24+tones[(s16/2)%tones.length], time, stepDur*1.6, 'square', 0.075);
+  else if(track.style==='romantica' && s16%4===0)
+    tones.forEach(function(t){ musicNote(root+12+t, time, stepDur*7, 'triangle', 0.07); });
+  else if(track.style==='funk' && (s16===2 || s16===7 || s16===10 || s16===15))
+    tones.forEach(function(t){ musicNote(root+24+t, time, stepDur*1.2, 'square', 0.055); });
+  else if(track.style==='hiphop' && (s16===0 || s16===10))
+    tones.forEach(function(t){ musicNote(root+24+t, time, stepDur*3, 'square', 0.06); });
+  else if(track.style==='sombrio' && s16%4===0)
+    musicNote(root+24+tones[(tones.length-1-((s16/4)%tones.length)+tones.length)%tones.length], time, stepDur*3.4, 'square', 0.06);
+  /* melodia original da faixa */
+  track.lead.forEach(function(n){
+    if(n[0]===step%64) musicNote(n[1], time, stepDur*n[2]*0.92,
+      track.style==='romantica' ? 'triangle' : 'square', track.style==='sombrio'?0.13:0.16);
+  });
+}
+function musicScheduler(){
+  if(!musicOn || !musicMood || !audioCtx) return;
+  while(musicNextTime < audioCtx.currentTime + 0.28){
+    scheduleMusicStep(musicStep, musicNextTime);
+    var track = currentTrack();
+    musicNextTime += 60/track.bpm/4;
+    musicStep++;
+    if(musicStep>=64){ /* 4 compassos = 1 volta da faixa; 2 voltas e troca */
+      musicStep = 0; musicLoops++;
+      if(musicLoops>=2){ musicLoops = 0; musicTrackIdx++; }
+    }
+  }
+}
+function startMusic(){
+  if(!musicOn || !musicMood) return;
+  ensureAudio(); if(!audioCtx) return;
+  if(!musicGain){
+    musicGain = audioCtx.createGain();
+    musicGain.gain.value = 0.42; /* fundo baixo, sem cobrir os efeitos */
+    musicGain.connect(audioCtx.destination);
+  }
+  if(musicTimer) return;
+  musicStep = 0; musicLoops = 0;
+  musicNextTime = audioCtx.currentTime + 0.08;
+  musicTimer = setInterval(musicScheduler, 90);
+  musicScheduler();
+}
+function stopMusic(){
+  if(musicTimer){ clearInterval(musicTimer); musicTimer = null; }
+}
+function setMusicMood(mood){
+  if(mood===musicMood){ if(mood) startMusic(); return; }
+  musicMood = mood;
+  musicTrackIdx = 0; musicLoops = 0; musicStep = 0;
+  stopMusic();
+  if(mood) startMusic();
+}
+function musicMoodFor(state, realm){
+  if(!state || state.phase==='lobby' || state.phase==='over') return null;
+  if(realm==='sombrio') return 'sombrio';
+  if(realm==='sussurro') return 'sussurro';
+  if(realm==='abencoado') return 'abencoado';
+  return 'fase'+(state.boardPhase||1);
 }
 
 /* ---------- Menu: prévia das classes e nomes locais ---------- */
@@ -3082,16 +4592,27 @@ function tileCoord(i){
   return {row:1+(i-30), col:11};
 }
 function tileSide(i){ return i<10?'side-b':i<20?'side-l':i<30?'side-t':'side-r'; }
-function buildBoard(){
-  $('board').innerHTML = TILES.map(function(t,i){
+function buildBoard(animateFlip){
+  var tiles = currentTiles(state);
+  var board = $('board');
+  board.innerHTML = tiles.map(function(t,i){
     var c = tileCoord(i), corner = (i%10===0);
-    return '<div class="tile '+tileSide(i)+(corner?' corner':'')+(t.type==='sorte'||t.type==='reves'?' special '+t.type:'')+'"'
-      + ' id="tile-'+i+'" style="grid-row:'+c.row+';grid-column:'+c.col+';--tc:'+t.color+'" title="'+esc(t.name)+'">'
+    var dark = (t.tags||[]).indexOf('sombrio')>=0;
+    return '<div class="tile '+tileSide(i)+(corner?' corner':'')+(t.type==='sorte'||t.type==='reves'?' special '+t.type:'')+(dark?' dark-tile':'')+'"'
+      + ' id="tile-'+i+'" style="grid-row:'+c.row+';grid-column:'+c.col+';--tc:'+t.color
+      + (animateFlip?';animation-delay:'+(i*22)+'ms':'')+'" title="'+esc(t.name)+(dark?' (lado ilegal)':'')+'">'
       + '<span class="strip"></span><span class="ticon">'+t.icon+'</span><span class="tname">'+esc(t.name)+'</span></div>';
   }).join('');
-  TILES.forEach(function(t,i){
+  tiles.forEach(function(t,i){
     $('tile-'+i).addEventListener('click', function(){ showTileInfo(i); });
   });
+  renderedBoardPhase = state && state.boardPhase ? state.boardPhase : 1;
+  if(animateFlip){
+    board.classList.remove('phase-flip');
+    void board.offsetWidth; /* reinicia a animação de virada */
+    board.classList.add('phase-flip');
+    setTimeout(function(){ board.classList.remove('phase-flip'); }, 1800);
+  }
 }
 function pawnCenter(pos){
   var c = tileCoord(pos);
@@ -3143,7 +4664,7 @@ function renderPawns(){
   Array.prototype.forEach.call(layer.children, function(el){
     if(!seen[el.id.replace('pawn-','')]) el.remove();
   });
-  TILES.forEach(function(t,i){
+  currentTiles(state).forEach(function(t,i){
     var el = $('tile-'+i);
     if(el) el.classList.toggle('current-tile', state.players[state.currentIdx] && state.players[state.currentIdx].pos===i && state.phase!=='over');
   });
@@ -3229,6 +4750,8 @@ function renderPlayers(){
     var badges = '';
     if(p.isHost) badges += ' <span class="badge">anfitrião</span>';
     if(p.isAI) badges += ' <span class="badge ai">simulado</span>';
+    if(idx===state.currentIdx && state.phase!=='over')
+      badges += ' <span class="badge your-turn">🎲 '+(session.mode==='local' || p.id===session.myId ? 'SUA VEZ!' : 'vez dele(a)')+'</span>';
     if(fortune===leader && fortune>0 && state.players.length>1) badges += ' <span class="badge ready">👑 líder</span>';
     var realm = realmOf(p);
     if(realm==='sombrio') badges += ' <span class="badge mystic">🔮 Reino Sombrio</span>';
@@ -3276,7 +4799,7 @@ function renderCenter(){
       ? 'Sua vez! Invista na loja 🏢, use a habilidade e depois role. TAB mostra o placar.'
       : 'Aguardando '+c.name+' jogar… aproveita pra olhar o placar (TAB) e seu portfólio.';
     else if(state.phase==='moving') hint = c.name+' rolou '+state.dice[0]+' + '+state.dice[1]+' e está andando casa por casa…';
-    else if(state.phase==='event') hint = '⚡ EVENTO ALEATÓRIO no tabuleiro!';
+    else if(state.phase==='event') hint = state.event && state.event.post ? '⚡ EVENTO PÓS-JOGADA! A vida aconteceu…' : '⚡ EVENTO ALEATÓRIO no tabuleiro!';
     else if(state.phase==='choice') hint = state.pendingMystic
       ? (state.pendingMystic.type==='mystic' ? '🔮 CARTA MÍSTICA! O sobrenatural entrou no jogo de '+c.name+'.'
                                              : '✨ Carta de Bênção! O universo retribuindo '+c.name+'.')
@@ -3287,9 +4810,14 @@ function renderCenter(){
   }
   $('turn-banner').innerHTML = banner;
   $('center-hint').textContent = hint;
+  var pinfo = boardPhaseInfo(state);
+  $('phase-badge').textContent = pinfo.icon+' Fase '+pinfo.id+'/3 · '+pinfo.name;
+  $('phase-subtitle').textContent = pinfo.subtitle;
   var btn = $('btn-roll');
-  btn.disabled = !(state.phase==='roll' && isMyTurn());
-  btn.textContent = state.phase==='roll' && isMyTurn() ? '🎲 Rolar os dados' : '🎲 '+(c?('Vez de '+c.name):'Aguarde');
+  var myRoll = state.phase==='roll' && isMyTurn();
+  btn.disabled = !myRoll;
+  btn.classList.toggle('my-turn-pulse', myRoll);
+  btn.textContent = myRoll ? '🎲 SUA VEZ! Rolar os dados' : '🎲 '+(c?('Vez de '+c.name):'Aguarde');
   if(state.rollId!==prevSnap.rollId){
     prevSnap.rollId = state.rollId;
     if(state.rollId>0){ animateDice(state.dice); sfx('dice'); }
@@ -3394,17 +4922,41 @@ function renderEventLayer(){
   var firstShow = shownEventKey==='';
   shownEventKey = key;
   if(firstShow){
+    /* cada evento com seu barulho 32 bits reconhecível */
+    var EVENT_SFX = {
+      'aviao':'bomb','jacare':'bite','ceu':'fall','chuva-pix':'coin','caramelo':'bark',
+      'vento':'whoosh','motoqueiro':'engine','buraco':'thud','festa':'fanfare',
+      'fiscal':'stamp','pombo':'splash','sinal':'bank','indicacao':'bank',
+      'fiscalizacao':'siren','influencer-loja':'shutter','fiscal-empresa':'stamp',
+      'socio-volta':'fanfare','paparazzi':'shutter','helicoptero-carona':'rotor',
+      'convite-gala':'fanfare','policia-documento':'siren','blitz-lei-seca':'siren',
+      'meteoro-pais':'meteor','pais-divida':'sad','pais-heranca':'inheritance',
+      'pais-loteria':'fanfare','mae-ajuda':'sad','mae-marmita':'good',
+      'fiscal-receita':'stamp','video-ajudando':'fanfare','video-vazou':'bad',
+      'homenagem-bairro':'fanfare','agiota-recado':'shark','policia-investigando':'siren',
+      'primo-voltou':'fanfare','caramelo-filhotes':'bark','tio-loteria':'coin',
+      'encanamento':'splash','golpe-pix':'bad','banco-preaprovado':'bank',
+      'gripe-derrubou':'sad','bonus-surpresa':'inheritance','carro-oficina':'thud',
+      'chuva-alagou':'splash','rifa-ganhou':'coin','socio-sumiu':'bad',
+      'contrato-grande':'bank','batida-salao':'siren','premio-empresario':'fanfare',
+      'processo-exsocio':'stamp','colecao-valorizou':'inheritance',
+      'jate-manutencao':'engine','convite-benefico':'fanfare',
+      'vazamento-lista':'bad','herdeiro-nasceu':'fanfare'
+    };
     if(e.mystic){ sfx('mystic'); spawnParticles('mystic', 24); }
     else if(e.blessed){ sfx('blessed'); spawnParticles('blessed', 22); }
-    else if(e.id==='jacare'){ sfx('splash'); spawnParticles('splash', 22); }
-    else if(e.id==='chuva-pix'){ sfx('coin'); spawnParticles('pix', 26); }
-    else if(e.id==='aviao'){ sfx('event'); spawnParticles('trail', 20); }
-    else sfx('event');
+    else {
+      sfx(e.sfx || EVENT_SFX[e.id] || 'event');
+      if(e.id==='jacare' || e.id==='encanamento' || e.id==='chuva-alagou') spawnParticles('splash', 22);
+      else if(e.id==='chuva-pix' || e.id==='pais-loteria' || e.id==='tio-loteria') spawnParticles('pix', 26);
+      else if(e.id==='aviao' || e.id==='meteoro-pais') spawnParticles('trail', 20);
+      else if(e.good) spawnParticles('coins', 18);
+    }
   }
   var actors = '';
   if(e.anim==='plane') actors = '<div class="event-actor anim-plane" style="left:-16%;top:14%">✈️</div>'
     + '<div class="event-actor anim-drop" style="left:46%">🎁</div>';
-  else if(e.anim==='drop') actors = '<div class="event-actor anim-drop" style="left:44%">🪂</div>';
+  else if(e.anim==='drop') actors = '<div class="event-actor anim-drop" style="left:44%">'+e.icon+'</div>';
   else if(e.anim==='rain') actors = [12,30,48,66,84].map(function(x,i){
     return '<div class="event-actor anim-rain" style="left:'+x+'%;animation-delay:'+(i*0.18)+'s;font-size:clamp(30px,6vw,54px)">'+(e.id==='chuva-pix'?'💸':'🕊️')+'</div>';
   }).join('');
@@ -3420,7 +4972,7 @@ function renderEventLayer(){
   }
   layer.innerHTML = actors
     + '<div class="event-banner'+(e.mystic?' mystic':e.blessed?' blessed':e.good?'':' bad')
-    +'"><div class="e-kicker">'+(e.mystic?'🔮 Evento sobrenatural':e.blessed?'✨ Evento abençoado':'⚡ Evento aleatório')+'</div>'
+    +'"><div class="e-kicker">'+(e.mystic?'🔮 Evento sobrenatural':e.blessed?'✨ Evento abençoado':e.post?'⚡ Evento pós-jogada — a vida aconteceu':'⚡ Evento aleatório')+'</div>'
     + '<div class="e-title">'+e.icon+' '+esc(e.title)+'</div>'
     + '<div class="e-txt">'+esc(e.txt)+'</div>'
     + (effect?'<div class="e-txt" style="margin-top:6px;font-size:1.05em"><b>'+esc(effect)+'</b></div>':'')
@@ -3528,12 +5080,15 @@ function creditHTML(me){
 }
 function renderShop(){
   var me = mePlayer(); if(!me) return;
-  var honest = ASSETS.filter(function(a){ return !a.dark; });
-  var dark = ASSETS.filter(function(a){ return a.dark; });
+  var honest = ASSETS.filter(function(a){ return !a.dark && assetAvailable(state,a); });
+  var dark = ASSETS.filter(function(a){ return a.dark && assetAvailable(state,a); });
+  var locked = ASSETS.filter(function(a){ return !assetAvailable(state,a); });
+  var pinfo = boardPhaseInfo(state);
   localModalOpen = true; shopOpen = true;
   openModal(
     '<div class="m-icon">🏢</div><h2>Loja de Investimentos</h2>'
     + '<p class="m-sub">'+esc(me.name)+' · 💰 caixa: <b>'+fmtShort(me.money)+'</b> · 💸 fortuna: <b>'+fmtShort(fortuneOf(state,me))+'</b>'
+    + '<br>'+pinfo.icon+' <b>Fase '+pinfo.id+'/3 · '+esc(pinfo.name)+'</b> — '+esc(phaseProgressText(state))
     + '<br>Preços acompanham a economia do jogo. Ativos rendem a cada Ano Novo e podem valorizar ou passar por crise. Vender rende 85% do valor.</p>'
     + creditHTML(me)
     + '<h3 style="text-align:center;margin:20px 0 0">🏢 Investimentos honestos</h3>'
@@ -3544,6 +5099,10 @@ function renderShop(){
     + 'a escolha (e a consequência) é sua.<br>🔮 <b>AVISO DO ALÉM:</b> se sua reputação cair pra 29 ou menos, seu mundo escurece e '
     + 'cartas místicas de pacto e maldição entram no seu jogo. O sobrenatural paga bem… e cobra melhor.</div>'
     + '<div class="shop-grid">' + dark.map(function(a){ return assetCardHTML(a,me); }).join('') + '</div>'
+    + (locked.length
+        ? '<div class="dark-warning" style="background:#123a52;border-color:#1aa3cf;color:#eaf7ff">🔒 <b>Desbloqueia nas próximas fases do tabuleiro:</b> '
+          + locked.map(function(a){ return a.icon+' '+esc(a.name)+' (fase '+a.phase+')'; }).join(' · ')
+          + '. Continue passando pelo Ano Novo com todo mundo!</div>' : '')
     + '<div class="m-actions"><button class="btn btn-gold" id="shop-close">Fechar a loja e rolar 🎲</button></div>'
   );
   Array.prototype.forEach.call(document.querySelectorAll('[data-buy]'), function(btn){
@@ -3588,7 +5147,7 @@ function renderScoreboard(){
   var medals = ['🥇','🥈','🥉','4º','5º','6º'];
   $('score-modal').innerHTML =
     '<div class="m-icon">🏆</div><h2 style="text-align:center;margin:6px 0 2px">Corrida pelo Bilhão</h2>'
-    + '<p class="m-sub">Quem juntar <b>R$ 1.000.000.000</b> de fortuna primeiro vence. TAB ou Esc fecha.</p>'
+    + '<p class="m-sub">Quem juntar <b>R$ 1.000.000.000</b> de fortuna primeiro vence. TAB ou Esc fecha.<br>🗺️ '+esc(phaseProgressText(state))+'</p>'
     + ranked.map(function(p,i){
         var cls = classById(p.classId);
         var fortune = fortuneOf(state,p);
@@ -3643,9 +5202,15 @@ function optInfoHTML(opt, player){
     var lo = Math.min.apply(null,vals), hi = Math.max.apply(null,vals);
     return lo===hi ? fmtFn(lo) : fmtFn(lo)+' a '+fmtFn(hi);
   }
+  var reps = opt.outs.map(function(o){ return o.rep||0; });
+  var prisons = opt.outs.map(function(o){ return o.prison||0; });
   var html = '<span class="opt-info">'
     + '💰 Agora: <b>'+range(imm, fmtShort)+'</b><br>'
     + '😊 Felicidade: <b>'+range(happy, function(v){ return (v>0?'+':'')+v; })+'</b><br>'
+    + (reps.some(function(r){ return r!==0; })
+        ? '🧭 Reputação: <b>'+range(reps, function(v){ return (v>0?'+':'')+v; })+'</b><br>' : '')
+    + (prisons.some(function(pr){ return pr>0; })
+        ? '🚔 Risco de prisão: <b>até '+Math.max.apply(null,prisons)+' turno(s)</b><br>' : '')
     + '📊 Retorno esperado: <b>'+fmtShort(ev)+'</b>';
   if(futOuts.length){
     var futVals = futOuts.map(function(o){ return (o.f[1]+o.f[3])*mult; });
@@ -3683,7 +5248,8 @@ function renderModal(){
     var cls = classById(c.classId);
     var isMystic = tile.type==='mystic', isBlessed = tile.type==='blessed';
     openModal(
-      '<div class="m-who">'+(isMystic?'🔮 Carta Mística · o sobrenatural chamou ':isBlessed?'✨ Carta de Bênção · o universo retribuiu ':cls.icon+' ')
+      '<div class="m-who">'+(isMystic?'🔮 Carta Mística · o sobrenatural chamou ':isBlessed?'✨ Carta de Bênção · o universo retribuiu '
+        : boardPhaseInfo(state).icon+' Fase '+boardPhaseInfo(state).id+' · '+esc(boardPhaseInfo(state).name)+' · '+cls.icon+' ')
       + esc(c.name)+(isMystic||isBlessed?'':' caiu aqui')+'</div>'
       + '<div class="m-icon">'+tile.icon+'</div><h2>'+esc(tile.name)+'</h2>'
       + '<p class="m-sub">'+esc(tile.q)+'</p>'
@@ -3694,6 +5260,8 @@ function renderModal(){
           if(isMystic && opt.outs.some(function(o){ return (o.rep||0)<0; })) r = ['pacto','🔮 Pacto · preço no futuro'];
           else if(isMystic) r = ['seguro','🕯️ Recusar o além'];
           else if(isBlessed) r = ['bencao','✨ Bênção'];
+          else if(opt.outs.some(function(o){ return (o.rep||0)<=-5; })) r = ['ilegal','🌑 Ilegal · reputação despenca'];
+          else if(opt.outs.some(function(o){ return (o.rep||0)>=4; })) r = ['seguro','😇 Caminho legal · reputação sobe'];
           return '<button type="button" class="opt" data-opt="'+i+'" '+(mine?'':'disabled')+'>'
             + '<span class="risk '+r[0]+'">'+r[1]+'</span>'
             + '<span class="opt-label">'+esc(opt.label)+'</span>'
@@ -3806,7 +5374,7 @@ function renderModal(){
 }
 function showTileInfo(i){
   if(state && ['choice','result','card','future','skipped','over'].indexOf(state.phase)>=0) return;
-  var t = TILES[i];
+  var t = tileAt(state, i);
   localModalOpen = true;
   var body = '';
   if(t.type==='dec'){
@@ -3815,10 +5383,13 @@ function showTileInfo(i){
           return '<div class="opt" style="cursor:default"><span class="risk '+r[0]+'">'+r[1]+'</span>'
             + '<span class="opt-label">'+esc(o.label)+'</span><span class="opt-desc">'+esc(o.desc)+'</span></div>';
         }).join('') + '</div>';
-  } else if(t.type==='sorte') body = '<p class="m-sub">Carta de Sorte: restituição, promoção, bônus… coisa boa vem aí.</p>';
-  else if(t.type==='reves') body = '<p class="m-sub">Carta de Revés: pneu furado, celular na privada, boleto surpresa… segura firme.</p>';
-  else body = '<p class="m-sub">'+esc(t.q||'')+' Passar por aqui rende salário de '+fmt(START_SALARY)+'.</p>';
-  openModal('<div class="m-icon">'+t.icon+'</div><h2>'+esc(t.name)+'</h2>'+body
+  } else if(t.type==='sorte') body = '<p class="m-sub">Carta de '+esc(t.name)+': coisa boa vem aí, no tamanho desta fase do tabuleiro.</p>';
+  else if(t.type==='reves') body = '<p class="m-sub">Carta de '+esc(t.name)+': problema no tamanho desta fase do tabuleiro… segura firme.</p>';
+  else body = '<p class="m-sub">'+esc(t.q||'')+' Passar por aqui rende salário (que cresce a cada ano e a cada fase do tabuleiro).</p>';
+  var darkTile = (t.tags||[]).indexOf('sombrio')>=0;
+  openModal('<div class="m-who">'+boardPhaseInfo(state).icon+' Fase '+boardPhaseInfo(state).id+'/3 · '+esc(boardPhaseInfo(state).name)
+    +(darkTile?' · 🌑 casa com opção ilegal':'')+'</div>'
+    + '<div class="m-icon">'+t.icon+'</div><h2>'+esc(t.name)+'</h2>'+body
     + '<div class="m-actions"><button class="btn btn-gold" id="m-close">Fechar</button></div>');
   $('m-close').addEventListener('click', closeModal);
 }
@@ -3835,7 +5406,11 @@ function showRules(){
     + '<li><b>🧭 Crédito pelo seu caminho:</b> reputação boa desbloqueia <b>financiamento do banco</b> (juros baixos, limite cresce com fortuna/reputação; atrasar suja o nome, penhora ativos e bloqueia o crédito). Quem entrou no sombrio conhece o <b>agiota</b>: dinheiro alto e rápido, juros altíssimos, prazo curto — não pagar significa perder ativos, patrimônio e ir preso.</li>'
     + '<li><b>Ano Novo:</b> salário, aluguéis e valorização — tudo escala a cada ano, de milhares pra bilhões. Quem está atrás ganha oportunidades de virada; quem disparou paga imposto e fiscalização.</li>'
     + '<li><b>Faliu?</b> Empréstimo de recuperação e volta pro jogo. Ninguém sai da corrida.</li>'
-    + '<li><b>Eventos aleatórios:</b> aviãozinho dropando presente, jacaré mordendo, chuva de Pix… todo mundo vê.</li></ul>'
+    + '<li><b>🗺️ O tabuleiro evolui em 3 fases:</b> <b>Fase 1 · Vida de Adulto</b> (Monza, faculdade, primo distante). Quando <b>todos</b> completarem <b>3 voltas</b> pelo Ano Novo, o mapa vira a <b>Fase 2 · Império em Construção</b>: comprar apartamentos, concessionárias, prédios e franquias grandes — e casas ilegais (puteiro de luxo, salão de festas da noite, contrabando de cigarro de outro país, esquema de drogas ilícitas) pagando alto, com reputação despencando e risco de prisão. Depois de mais <b>4 voltas de todos</b> (7 no total), a <b>Fase 3 · Vida de Rico</b>: mansões, iates, jatos, ilha particular, empresa aérea, time de futebol, fundação de caridade, lobby político, coleção de arte — valores de milhões, ainda na realidade, com o lado sombrio em escala maior (propina, offshore, fundação de fachada). Cada fase tem visual, casas, cartas e investimentos próprios, e a mudança é anunciada pra todo mundo ao mesmo tempo. Quem desconectou não trava a evolução.</li>'
+    + '<li><b>⚡ Eventos aleatórios e pós-jogada:</b> aviãozinho dropando presente, jacaré mordendo, chuva de Pix… e depois que você termina a jogada, a vida pode acontecer pra qualquer jogador: polícia pedindo documento (limpo só perde tempo; sombrio/com contrabando dá multa, apreensão e prisão), meteoro na cidade dos pais (viajar pra ajudar, gastar e perder o turno), pais deixando dívida enorme ou um bem de muito valor de herança, agiota cobrando, banco aprovando… com animação, som 32 bits próprio e efeito claro pra todo mundo.</li>'
+    + '<li><b>🎲 Sua vez, sem dúvida:</b> banner gigante <b>SUA VEZ!</b>, som chiptune chamativo, botão de rolar pulsando, cartão do jogador da vez brilhando e, se a aba estiver em segundo plano, o título da aba pisca até você voltar.</li>'
+    + '<li><b>💬 Chat e zoeira:</b> na aba <b>Conversa</b> do menu da partida dá pra conversar (online sincronizado, mesmo aparelho, e no teste solo os bots respondem) e <b>jogar coisas num jogador escolhido</b>: sapo 🐸, foguete 🚀, granada de zoeira 💣, tomate 🍅, torta na cara 🥧, chuva de Pix falso 💸, confete 🎉 e até um beque 🌿 (fumacinha verde, folhinhas, tela ondulando devagar e reggaezinho chiptune por poucos segundos). Quem recebe vê o efeito na tela inteira por uns 2 segundos, com som chiptune — sem mudar dinheiro nem regra, só zoeira. Limite de 4 segundos entre itens pra não virar spam, e fica registrado no chat quem jogou o quê em quem.</li>'
+    + '<li><b>🎵 Trilha sonora 32 bits:</b> música de fundo original sintetizada no navegador, em clima anos 80 (pop, romântica, hip hop e funk/disco alternando), volume baixo, botão <b>🎵 Música</b> separado do botão <b>🔊 Efeitos</b>. O clima muda com a fase do tabuleiro e escurece no Reino Sombrio.</li></ul>'
     + '<div class="m-actions"><button class="btn btn-gold" id="m-close">Entendi, bora jogar</button></div>');
   $('m-close').addEventListener('click', closeModal);
 }
@@ -3861,19 +5436,79 @@ function launchConfetti(){
 }
 
 /* ================= Render geral ================= */
+/* Alerta de vez: banner gigante + som chiptune + título piscando
+   se a aba estiver em segundo plano. Uma vez por turno, sem repetir. */
+var ORIGINAL_TITLE = 'Perrengue & Fortuna';
+function stopTitleFlash(){
+  if(titleFlashTimer){ clearInterval(titleFlashTimer); titleFlashTimer = null; }
+  document.title = ORIGINAL_TITLE;
+}
+function startTitleFlash(label){
+  if(titleFlashTimer) return;
+  var on = false;
+  titleFlashTimer = setInterval(function(){
+    on = !on;
+    document.title = on ? label : ORIGINAL_TITLE;
+  }, 700);
+}
+function checkTurnAlert(){
+  if(!state || state.phase==='lobby' || state.phase==='over'){ stopTitleFlash(); return; }
+  var c = state.players[state.currentIdx];
+  if(!c) return;
+  var mine = session.mode==='local' || c.id===session.myId;
+  var waitingMe = mine && ['roll','future','skipped'].indexOf(state.phase)>=0;
+  var actionNeeded = mine && ['roll','future','skipped','choice','result','card'].indexOf(state.phase)>=0;
+  if(!actionNeeded) stopTitleFlash();
+  if(!waitingMe){
+    if(document.hidden && actionNeeded) startTitleFlash('🎲 SUA VEZ! — Perrengue & Fortuna');
+    return;
+  }
+  var key = state.turnNumber+'|'+c.id+'|'+(state.boardPhase||1);
+  if(key!==lastTurnAlertKey){
+    lastTurnAlertKey = key;
+    var label = session.mode==='local' ? '🎲 VEZ DE '+c.name.toUpperCase()+'!' : '🎲 SUA VEZ!';
+    var el = $('turn-alert');
+    el.textContent = label;
+    el.classList.remove('show');
+    void el.offsetWidth;
+    el.classList.add('show');
+    sfx('yourturn');
+    spawnParticles('confetti', 18);
+  }
+  if(document.hidden) startTitleFlash('🎲 SUA VEZ! — Perrengue & Fortuna');
+  else stopTitleFlash();
+}
 function render(){
-  if(!state){ document.body.className=''; showScreen('menu'); return; }
-  if(state.phase==='lobby'){ document.body.className=''; renderLobby(); showScreen('lobby'); return; }
+  if(!state){ document.body.className=''; setMusicMood(null); stopTitleFlash(); showScreen('menu'); return; }
+  if(state.phase==='lobby'){ document.body.className=''; setMusicMood(null); stopTitleFlash(); lastTurnAlertKey=''; renderLobby(); showScreen('lobby'); return; }
   /* clima do meu mundo: escurece conforme minha reputação cai
      (no mesmo aparelho, segue o jogador da vez) */
   var meR = mePlayer();
   var myRealm = meR ? realmOf(meR) : 'normal';
   var myRep = meR ? (meR.rep==null?100:meR.rep) : 100;
-  document.body.className = myRealm==='sombrio' ? (myRep<=14?'realm-abyss':'realm-dark')
+  document.body.className = (myRealm==='sombrio' ? (myRep<=14?'realm-abyss':'realm-dark')
     : myRealm==='sussurro' ? 'realm-whisper'
-    : myRealm==='abencoado' ? 'realm-blessed' : '';
+    : myRealm==='abencoado' ? 'realm-blessed' : '')
+    + ' board-phase-'+(state.boardPhase||1);
   showScreen('game');
+  /* o tabuleiro mudou de fase? reconstrói as casinhas virando */
+  if(renderedBoardPhase !== (state.boardPhase||1)) buildBoard(true);
+  setMusicMood(musicMoodFor(state, myRealm));
   renderPawns(); renderPlayers(); renderCenter(); renderLog(); renderSidePanels(); renderEventLayer(); renderModal();
+  checkTurnAlert();
+  /* mudança de fase do tabuleiro: banner pra todo mundo, ao mesmo tempo */
+  if(state.boardPhaseNotice && state.boardPhaseNotice.seq>seenBoardPhaseSeq){
+    seenBoardPhaseSeq = state.boardPhaseNotice.seq;
+    var bp = state.boardPhaseNotice;
+    var pbanner = $('milestone-banner');
+    pbanner.className = 'milestone-banner show phase-banner'+(bp.phase===3?' phase-banner-3':'');
+    pbanner.innerHTML = '<div class="m-kicker">🗺️ O tabuleiro evoluiu</div>'
+      + '<div class="m-title">'+bp.icon+' FASE '+bp.phase+'/3 — '+esc(bp.name.toUpperCase())+'!</div>'
+      + '<div class="m-txt">'+esc(bp.txt)+'</div>';
+    sfx('phase'); spawnParticles('confetti', 42); launchConfetti();
+    clearTimeout(pbanner._h);
+    pbanner._h = setTimeout(function(){ pbanner.classList.remove('show'); }, 5600);
+  }
   /* marco de fortuna: banner pra todo mundo ver */
   if(state.milestone && state.milestone.seq>seenMilestoneSeq){
     seenMilestoneSeq = state.milestone.seq;
@@ -3983,11 +5618,11 @@ function renderLobby(){
   $('sel-lobby-timer').disabled = !host;
   $('sel-lobby-timer').value = String(state.decisionSecs||0);
   /* estimativa de duração: turnos por jogador conforme o ritmo × jogadores */
-  var perPlayer = state.growth>=12 ? 26 : state.growth>=9 ? 29 : 33;
-  var estMin = Math.round(perPlayer*total*18/60), estMax = Math.round(perPlayer*total*26/60);
+  var perPlayer = state.growth>=3.4 ? 40 : state.growth>=2.8 ? 44 : 50;
+  var estMin = Math.round(perPlayer*total*12/60), estMax = Math.round(perPlayer*total*18/60);
   $('lobby-estimate').textContent = '⏳ Duração estimada com '+total+' jogador(es) neste ritmo: ~'
     +estMin+'–'+estMax+' minutos de partida estratégica até alguém virar bilionário. '
-    +(total>=5 && state.growth<12 ? 'Com muita gente, o ritmo rápido ajuda a caber no tempo.' : '');
+    +(total>=5 && state.growth<3.4 ? 'Com muita gente, o ritmo rápido ajuda a caber no tempo.' : '');
   if(host){
     $('btn-start').disabled = !allReady() || (total<2 && session.mode!=='solo');
     $('btn-start').textContent = total<2 && session.mode!=='solo'
@@ -4004,12 +5639,130 @@ function renderLobby(){
         ? 'Manda o código <b>'+esc(state.code)+'</b> pros amigos. Cada um escolhe o personagem na sua tela — quem confirmar primeiro garante o seu. Você só começa quando <b>todos</b> estiverem prontos, e ninguém da sala fica de fora.'
         : 'Você entrou na sala <b>'+esc(state.code)+'</b>. Escolha seu personagem aqui na sua tela: quem confirmar primeiro garante o seu. Quando todo mundo estiver pronto, o anfitrião começa.';
 }
+/* ---------- Chat zoeira: jogar coisas no jogador escolhido ----------
+   Só efeito visual de até 2s na tela de quem recebe, com som
+   chiptune. Não muda dinheiro, turno nem regra nenhuma. */
+var THROW_ITEMS = [
+  {id:'sapo',    icon:'🐸', label:'Sapo',            verb:'jogou um sapo',            sfx:'frog'},
+  {id:'foguete', icon:'🚀', label:'Foguete',         verb:'lançou um foguete',        sfx:'rocket'},
+  {id:'granada', icon:'💣', label:'Granada de zoeira',verb:'jogou uma granada de zoeira',sfx:'bomb'},
+  {id:'tomate',  icon:'🍅', label:'Tomate',          verb:'jogou um tomate',          sfx:'splat'},
+  {id:'torta',   icon:'🥧', label:'Torta na cara',   verb:'acertou uma torta na cara',sfx:'pie'},
+  {id:'pix',     icon:'💸', label:'Pix falso',       verb:'fez chover Pix falso',     sfx:'coin'},
+  {id:'confete', icon:'🎉', label:'Confete',         verb:'explodiu confete',         sfx:'fanfare'},
+  {id:'beque',   icon:'🌿', label:'Beque',           verb:'jogou um beque',           sfx:'reggae'}
+];
+function throwItemById(id){ return THROW_ITEMS.filter(function(i){ return i.id===id; })[0] || null; }
+function renderThrowBar(){
+  var sel = $('throw-target'); if(!sel || !state) return;
+  var sig = state.players.map(function(p){ return p.id; }).join('|');
+  if(sig!==throwBarSig){
+    throwBarSig = sig;
+    var me = mePlayer();
+    sel.innerHTML = state.players.map(function(p){
+      return '<option value="'+esc(p.id)+'">'+esc(p.name)
+        +(p.isBot?' (bot)':'')+(me && p.id===me.id?' (você)':'')+'</option>';
+    }).join('');
+    var firstOther = state.players.filter(function(p){ return !me || p.id!==me.id; })[0];
+    throwTargetId = firstOther ? firstOther.id : (state.players[0]||{}).id || '';
+    sel.value = throwTargetId;
+  }
+  updateThrowCooldownUI();
+}
+function updateThrowCooldownUI(){
+  var left = Math.max(0, throwCooldownUntil - Date.now());
+  var btns = document.querySelectorAll('.throw-btn');
+  Array.prototype.forEach.call(btns, function(b){ b.disabled = left>0; });
+  var hint = $('throw-hint');
+  if(hint) hint.textContent = left>0
+    ? '⏳ Calma, campeão da zoeira: próximo item em '+Math.ceil(left/1000)+'s (anti-spam).'
+    : 'Escolhe o alvo e o item. Quem recebe vê a tela cheia por 2 segundos!';
+  if(left>0) setTimeout(updateThrowCooldownUI, 260);
+}
+function shouldShowThrow(fx){
+  if(!fx) return false;
+  if(session.mode==='local' || session.mode==='solo') return true; /* mesma tela / bots não têm tela */
+  return fx.targetId===session.myId;
+}
+function showThrowFx(fx){
+  if(!shouldShowThrow(fx)) return;
+  var item = throwItemById(fx.itemId); if(!item) return;
+  sfx(item.sfx);
+  var layer = $('throw-layer');
+  var actors = '';
+  function actor(cls, icon, style, size){
+    return '<div class="throw-actor '+cls+'" style="'+style+';font-size:'+size+'px">'+icon+'</div>';
+  }
+  var i;
+  if(item.id==='sapo'){
+    for(i=0;i<7;i++) actors += actor('throw-hop','🐸',
+      'left:'+(4+i*13)+'%;bottom:'+(6+(i%3)*9)+'%;animation-delay:'+(i*0.13)+'s', 54+(i%3)*22);
+  } else if(item.id==='foguete'){
+    for(i=0;i<6;i++) actors += actor('throw-rocket', i%2?'🎆':'🚀',
+      'left:'+(6+i*16)+'%;bottom:-8%;animation-delay:'+(i*0.16)+'s', 58+(i%2)*26);
+    spawnParticles('confetti', 24);
+  } else if(item.id==='granada'){
+    actors += actor('throw-boom','💥','',190) + actor('throw-boom','💣','margin-left:-120px;margin-top:90px',74);
+    spawnParticles('confetti', 18);
+  } else if(item.id==='tomate'){
+    for(i=0;i<8;i++) actors += actor('throw-splat','🍅',
+      'left:'+(5+(i*37)%86)+'%;top:'+(16+(i*29)%62)+'%;animation-delay:'+(i*0.09)+'s', 52+(i%3)*24);
+  } else if(item.id==='torta'){
+    actors += actor('throw-boom','🥧','',210);
+    for(i=0;i<4;i++) actors += actor('throw-splat','🍰',
+      'left:'+(10+i*24)+'%;top:'+(58+(i%2)*18)+'%;animation-delay:'+(0.25+i*0.1)+'s', 56);
+  } else if(item.id==='pix'){
+    for(i=0;i<14;i++) actors += actor('throw-rain', i%3?'💸':'🤑',
+      'left:'+(2+i*7)+'%;top:0;animation-delay:'+(i*0.07)+'s', 42+(i%3)*16);
+  } else if(item.id==='beque'){
+    for(i=0;i<9;i++) actors += '<div class="throw-actor throw-smoke" style="left:'+(2+i*11)
+      +'%;bottom:-6%;width:'+(130+(i%3)*70)+'px;height:'+(130+(i%3)*70)
+      +'px;animation-delay:'+(i*0.22)+'s"></div>';
+    for(i=0;i<10;i++) actors += actor('throw-leaf', i%3?'🌿':'🍃',
+      'left:'+(3+i*10)+'%;bottom:8%;animation-delay:'+(i*0.24)+'s', 40+(i%3)*18);
+    actors += actor('throw-boom','😌','',120);
+    var gameScreen = $('screen-game');
+    gameScreen.classList.remove('beque-wave');
+    void gameScreen.offsetWidth;
+    gameScreen.classList.add('beque-wave');
+    setTimeout(function(){ gameScreen.classList.remove('beque-wave'); }, 3450);
+  } else { /* confete */
+    for(i=0;i<12;i++) actors += actor('throw-rain', ['🎉','🎊','⭐','🎈'][i%4],
+      'left:'+(3+i*8)+'%;top:0;animation-delay:'+(i*0.06)+'s', 46+(i%3)*18);
+    spawnParticles('confetti', 40);
+  }
+  var dur = item.id==='beque' ? 3400 : 2000;
+  layer.innerHTML = '<div class="throw-label" style="animation-duration:'+(dur/1000)+'s">'
+    +item.icon+' '+esc(fx.fromName)+' '+esc(item.verb)
+    +' em '+esc(fx.targetName)+'!</div>' + actors;
+  layer.classList.add('show');
+  clearTimeout(throwLayerTimer);
+  throwLayerTimer = setTimeout(function(){
+    layer.classList.remove('show'); layer.innerHTML = '';
+  }, dur);
+}
+var BOT_CHAT_REPLIES = [
+  'kkkkk boa! Mas espera minha vez que eu revido 😤',
+  'Isso aí foi golpe baixo, hein! 🐸',
+  'Anotado no caderninho da vingança 📓',
+  'Você joga zoeira, eu junto fortuna. Prioridades 💸',
+  'HAHAHA ok, essa eu mereci 😂',
+  'Quando eu virar bilionário, lembro disso na festa 🎉',
+  'Meu advogado (imaginário) vai te processar ⚖️',
+  'Tô rindo, mas por dentro tô calculando juros 📈'
+];
+function botChatReply(bot){
+  var msg = { from:bot.name, color:bot.color,
+    text:BOT_CHAT_REPLIES[Math.floor(Math.random()*BOT_CHAT_REPLIES.length)] };
+  chatMsgs.push(msg); renderChat();
+}
 function renderChat(){
   var el = $('chat-log');
   el.innerHTML = chatMsgs.map(function(m){
     return '<div class="log-item"><b style="color:'+(m.color||'#ffc93c')+'">'+esc(m.from)+':</b> '+esc(m.text)+'</div>';
   }).join('') || '<div class="log-item">Nenhuma mensagem ainda. Manda a primeira zoeira!</div>';
   el.scrollTop = el.scrollHeight;
+  renderThrowBar();
 }
 
 /* ================= Anfitrião: valida e sincroniza ================= */
@@ -4036,7 +5789,7 @@ function sendIntent(intent){
   }
   var actor = session.myId;
   if(session.mode==='local' && state){
-    if(['roll','choice','end','ackFuture','ability','buy','sell','borrow'].indexOf(intent.type)>=0)
+    if(['roll','choice','end','ackFuture','ability','buy','sell','borrow','chat','throw'].indexOf(intent.type)>=0)
       actor = state.players[state.currentIdx].id;
     else if(intent.type==='pick'){
       var chooser = state.players.filter(function(pl){ return !pl.ready; })[0];
@@ -4073,11 +5826,32 @@ function hostHandleIntent(playerId, intent){
       checkBillionaire(state);
       broadcast();
       break;
-    case 'end':
+    case 'end': {
       if(['result','card','skipped'].indexOf(state.phase)<0 || !c || c.id!==playerId) return;
-      endTurn(state);
-      broadcast();
+      /* terminou a jogada? a vida pode acontecer: evento pós-jogada
+         pra qualquer jogador, sincronizado pelo anfitrião */
+      var postEv = (state.phase==='result' || state.phase==='card')
+        ? maybeTriggerPostEvent(state, Math.random) : null;
+      if(postEv){
+        broadcast(); /* todos veem a animação e ouvem o efeito */
+        later(function(){
+          if(!state || state.phase!=='event' || !state.event || !state.event.post) return;
+          applyPendingEvent(state, Math.random);
+          if(checkBillionaire(state)){ broadcast(); return; }
+          broadcast();
+          later(function(){
+            if(!state || state.phase!=='event' || !state.event || !state.event.post) return;
+            state.event = null;
+            endTurn(state);
+            broadcast();
+          }, 1500);
+        }, 1600);
+      } else {
+        endTurn(state);
+        broadcast();
+      }
       break;
+    }
     case 'ability':
       if(state.phase!=='roll' || !c || c.id!==playerId || c.abilityLeft<=0) return;
       useAbility(state, Math.random);
@@ -4092,6 +5866,41 @@ function hostHandleIntent(playerId, intent){
         var conn = session.conns[id];
         if(conn && conn.open){ try{ conn.send({type:'chat', msg:msg}); }catch(e){} }
       });
+      if(session.mode==='solo' && !p.isBot){
+        var bots = state.players.filter(function(x){ return x.isBot; });
+        if(bots.length && Math.random()<0.75)
+          setTimeout(function(){ botChatReply(bots[Math.floor(Math.random()*bots.length)]); }, 900+Math.random()*900);
+      }
+      break;
+    }
+    case 'throw': {
+      /* zoeira visual: valida alvo/item e anti-spam de 4s por jogador */
+      if(!p || state.phase==='lobby') return;
+      var item = throwItemById(intent.itemId);
+      var target = state.players.filter(function(x){ return x.id===intent.targetId; })[0];
+      if(!item || !target) return;
+      var now = Date.now();
+      if(throwCooldowns[p.id] && now - throwCooldowns[p.id] < 4000) return;
+      throwCooldowns[p.id] = now;
+      var fx = { itemId:item.id, fromId:p.id, fromName:p.name, targetId:target.id, targetName:target.name };
+      var tmsg = { from:p.name, color:p.color,
+        text:item.icon+' '+item.verb+' em '+target.name+'! (zoeira visual, sem dano no bolso)' };
+      chatMsgs.push(tmsg); renderChat();
+      Object.keys(session.conns).forEach(function(id){
+        var conn = session.conns[id];
+        if(conn && conn.open){
+          try{ conn.send({type:'chat', msg:tmsg}); conn.send({type:'throwFx', fx:fx}); }catch(e){}
+        }
+      });
+      showThrowFx(fx);
+      if(session.mode==='solo' && target.isBot){
+        setTimeout(function(){ botChatReply(target); }, 950);
+        if(Math.random()<0.35) setTimeout(function(){
+          hostHandleIntent(target.id, {type:'throw',
+            itemId:THROW_ITEMS[Math.floor(Math.random()*THROW_ITEMS.length)].id,
+            targetId:p.id});
+        }, 2600);
+      }
       break;
     }
     case 'pick': {
@@ -4165,7 +5974,7 @@ function hostHandleIntent(playerId, intent){
       break;
     case 'setLaps':
       if(!isHostPlayer || state.phase!=='lobby') return;
-      state.growth = [12,9,7].indexOf(intent.laps)>=0 ? intent.laps : 9;
+      state.growth = [3.4,2.8,2.3].indexOf(intent.laps)>=0 ? intent.laps : 2.8;
       broadcast();
       break;
     case 'setTimer':
@@ -4195,6 +6004,7 @@ function hostHandleIntent(playerId, intent){
       if(!isHostPlayer || state.phase!=='over') return;
       state.phase='lobby'; state.ranking=null; state.result=null; state.event=null; state.log=[];
       state.currentIdx=0; state.billionaire=null;
+      state.boardPhase=1; state.boardPhaseNotice=null; state.lastPostEventId='';
       state.players.forEach(function(pl){
         pl.finished=false; pl.pos=0; pl.futures=[];
         pl.classId=null; pl.ready=false; pl.milestoneIdx=0;
@@ -4336,7 +6146,7 @@ function createRoom(attempt){
   session.peer = peer; session.intentionalLeave = false;
   peer.on('open', function(){
     session.mode = 'online-host'; session.code = code; session.myId = 'host'; session.conns = {};
-    state = newState(code, parseInt($('sel-laps').value,10));
+    state = newState(code, parseFloat($('sel-laps').value));
     state.players.push(newPlayer('host', name, null, 0, {isHost:true}));
     chatMsgs = []; renderChat(); pickInitKey = '';
     prevSnap = { rollId:0, resultId:0, eventSeq:0, positions:{} };
@@ -4402,6 +6212,7 @@ function hostAcceptConn(conn){
     } else {
       p.connected = false;
       log(state, '📴 <b>'+p.name+'</b> desconectou. Se voltar com o mesmo nome, retoma o lugar.', 'bad');
+      checkBoardPhase(state); /* quem caiu não trava a evolução do tabuleiro */
     }
     broadcast();
   });
@@ -4440,6 +6251,9 @@ function joinRoom(codeOverride){
       else if(data.type==='chat'){
         chatMsgs.push(data.msg); renderChat();
       }
+      else if(data.type==='throwFx'){
+        showThrowFx(data.fx);
+      }
       else if(data.type==='reject'){
         toast('🚫 '+data.msg);
         session.intentionalLeave = true;
@@ -4470,7 +6284,7 @@ function quitToMenu(silent){
   if(session.peer){ try{session.peer.destroy();}catch(e){} }
   session = { mode:null, myId:null, code:'', peer:null, conn:null, conns:{}, reconnectTries:0, intentionalLeave:false };
   state = null; chatMsgs = []; lastModalKey=''; localModalOpen=false; confettiDoneFor='';
-  pickInitKey=''; pickDragging=false; seenNoticeSeq=0; seenMilestoneSeq=0; seenRealmSeq=0; document.body.className='';
+  pickInitKey=''; pickDragging=false; seenNoticeSeq=0; seenMilestoneSeq=0; seenRealmSeq=0; seenBoardPhaseSeq=0; lastTurnAlertKey=''; document.body.className=''; setMusicMood(null); stopTitleFlash();
   shopOpen=false; scoreOpen=false; $('score-overlay').classList.remove('open');
   $('overlay').classList.remove('open');
   $('reconnect-bar').classList.add('hidden');
@@ -4488,7 +6302,7 @@ function startLocal(){
     players.push(newPlayer('p'+i, name, null, i, {isHost:i===0}));
   }
   session.mode = 'local'; session.myId = 'p0'; session.code = '';
-  state = newState('', parseInt($('sel-laps').value,10));
+  state = newState('', parseFloat($('sel-laps').value));
   state.players = players;
   chatMsgs = []; renderChat(); pickInitKey = '';
   prevSnap = { rollId:0, resultId:0, eventSeq:0, positions:{} };
@@ -4500,7 +6314,7 @@ function startSolo(){
   var nAI = parseInt($('sel-solo-count').value,10);
   var aiNames = ['Beto Bot','Maria Bot','João Bot','Ana Bot','Pedro Bot'];
   session.mode = 'solo'; session.myId = 'p0'; session.code = '';
-  state = newState('', parseInt($('sel-laps').value,10));
+  state = newState('', parseFloat($('sel-laps').value));
   state.players.push(newPlayer('p0', name, null, 0, {isHost:true}));
   for(var i=0;i<nAI;i++)
     state.players.push(newPlayer('ai'+i, aiNames[i], null, i+1, {isAI:true}));
@@ -4563,7 +6377,7 @@ function init(){
   });
   $('btn-start').addEventListener('click', function(){ sendIntent({type:'start'}); });
   $('sel-lobby-laps').addEventListener('change', function(){
-    sendIntent({type:'setLaps', laps:parseInt(this.value,10)});
+    sendIntent({type:'setLaps', laps:parseFloat(this.value)});
   });
   $('btn-leave-lobby').addEventListener('click', function(){ quitToMenu(); });
   $('sel-lobby-timer').addEventListener('change', function(){
@@ -4602,8 +6416,18 @@ function init(){
   $('btn-rules').addEventListener('click', showRules);
   $('btn-sound').addEventListener('click', function(){
     soundOn = !soundOn;
-    this.textContent = soundOn ? '🔊 Som' : '🔇 Mudo';
+    this.textContent = soundOn ? '🔊 Efeitos' : '🔇 Efeitos';
     if(soundOn) sfx('click');
+  });
+  $('btn-music').addEventListener('click', function(){
+    musicOn = !musicOn;
+    this.textContent = musicOn ? '🎵 Música' : '🔇 Música';
+    if(musicOn){ ensureAudio(); startMusic(); toast('🎵 Trilha chiptune ligada: '+(musicMood?currentTrack().name:'começa na partida')); }
+    else { stopMusic(); toast('🔇 Música desligada (efeitos continuam no outro botão).'); }
+  });
+  document.addEventListener('visibilitychange', function(){
+    if(!document.hidden) stopTitleFlash();
+    else checkTurnAlert();
   });
   $('btn-reconnect').addEventListener('click', function(){
     session.reconnectTries = 0;
@@ -4617,17 +6441,28 @@ function init(){
   $('tab-chat').addEventListener('click', function(){
     this.classList.add('sel'); $('tab-log').classList.remove('sel');
     $('log').classList.add('hidden'); $('chat-box').classList.remove('hidden');
-    if(session.mode==='local' || session.mode==='solo'){
-      $('chat-log').innerHTML = '<div class="log-item">💬 A conversa é só nas partidas online com amigos. Aqui, grita pro lado que a pessoa tá do seu lado mesmo!</div>';
-    } else renderChat();
+    renderChat();
   });
   function sendChat(){
     var txt = $('inp-chat').value.trim();
     if(!txt) return;
-    if(session.mode==='local' || session.mode==='solo'){ toast('💬 Chat só no modo online.'); return; }
     $('inp-chat').value = '';
     sendIntent({type:'chat', text:txt});
   }
+  $('throw-items').innerHTML = THROW_ITEMS.map(function(item){
+    return '<button type="button" class="throw-btn" data-throw="'+item.id+'">'+item.icon+' '+item.label+'</button>';
+  }).join('');
+  $('throw-target').addEventListener('change', function(){ throwTargetId = this.value; });
+  Array.prototype.forEach.call(document.querySelectorAll('[data-throw]'), function(btn){
+    btn.addEventListener('click', function(){
+      if(Date.now()<throwCooldownUntil) return;
+      var targetId = $('throw-target').value || throwTargetId;
+      if(!targetId){ toast('🎯 Escolhe primeiro quem vai receber a zoeira.'); return; }
+      throwCooldownUntil = Date.now()+4000;
+      updateThrowCooldownUI();
+      sendIntent({type:'throw', itemId:btn.getAttribute('data-throw'), targetId:targetId});
+    });
+  });
   $('btn-chat').addEventListener('click', sendChat);
   $('inp-chat').addEventListener('keydown', function(e){ if(e.key==='Enter') sendChat(); });
 
