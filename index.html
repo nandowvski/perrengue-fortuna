@@ -1152,6 +1152,104 @@
   .side .throw-btn{min-height:30px;}
   .side .throw-box select{min-height:34px;}
   .side .chat-log{min-height:22px;}
+  /* ---------- DADOS: o número NUNCA some ----------
+     filter no cubo achatava o 3D (transform-style vira flat) e as
+     faces com os pontinhos desapareciam no meio do giro. Sem filter
+     no cubo nem no dado, com perspectiva no próprio dado, e um
+     mostrador com os números sempre visível entre os dois dados. */
+  .die{filter:none;perspective:680px;}
+  .cube{will-change:transform;}
+  .cube.rolling{filter:none;}
+  .dice-result{flex:none;background:#0a3a2a;color:#ffe9b0;border:2px solid rgba(255,201,60,.75);
+    font-family:'Fredoka',sans-serif;font-weight:700;font-size:clamp(15px,2.6cqw,22px);line-height:1;
+    border-radius:999px;padding:.55em .8em;box-shadow:0 8px 20px rgba(0,0,0,.38);
+    font-variant-numeric:tabular-nums;white-space:nowrap;}
+  .dice-result.rolling{animation:diceResultPulse .34s ease-in-out infinite alternate;}
+  @keyframes diceResultPulse{from{transform:scale(1);}to{transform:scale(1.09);filter:brightness(1.25);}}
+  /* ---------- PENDÊNCIAS & INVESTIMENTOS (painel da direita) ---------- */
+  .side-title{margin:0 2px;font-size:17px;flex:none;}
+  .pend-panel{flex:none;display:flex;flex-direction:column;min-height:0;padding:9px 12px 10px;border-radius:18px;}
+  .pend-head{display:flex;align-items:center;gap:8px;width:100%;background:none;border:none;color:#fff;
+    font-family:'Fredoka',sans-serif;font-weight:600;font-size:16.5px;text-align:left;padding:2px 0;min-height:38px;}
+  .pend-head .pend-name{flex:none;}
+  .pend-total{flex:1;min-width:0;text-align:right;font-family:'Nunito',sans-serif;font-weight:900;
+    font-size:12.5px;line-height:1.3;color:var(--gold);}
+  .pend-chevron{flex:none;font-size:15px;color:var(--gold);transition:transform .2s;}
+  .pend-panel.open .pend-chevron{transform:rotate(180deg);}
+  .pend-body{overflow-y:auto;min-height:0;padding-right:3px;scrollbar-width:thin;
+    scrollbar-color:rgba(255,201,60,.55) rgba(0,0,0,.25);overscroll-behavior:contain;}
+  .pend-body::-webkit-scrollbar{width:8px;}
+  .pend-body::-webkit-scrollbar-thumb{background:rgba(255,201,60,.55);border-radius:99px;}
+  .pend-sec{font-size:11.5px;font-weight:900;letter-spacing:.07em;text-transform:uppercase;
+    color:var(--gold);margin:8px 0 5px;}
+  .pend-sec:first-child{margin-top:2px;}
+  .pend-chips{display:flex;flex-wrap:wrap;gap:5px;}
+  .pend-chip{background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.18);border-radius:999px;
+    padding:3px 10px;font-size:12px;font-weight:900;line-height:1.45;}
+  .pend-item{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:12px;
+    padding:7px 10px;margin:6px 0;font-size:13px;font-weight:800;line-height:1.5;color:#eaf6ee;}
+  .pend-item .when{color:var(--gold);font-weight:900;}
+  .pend-amt{font-weight:900;white-space:nowrap;}
+  .pend-amt.pos{color:#4be8b8;} .pend-amt.neg{color:#ff8fab;}
+  .pend-opp{display:flex;flex-wrap:wrap;gap:2px 9px;align-items:baseline;background:rgba(255,255,255,.06);
+    border-radius:11px;padding:6px 10px;margin:5px 0;font-size:12.5px;font-weight:800;line-height:1.5;color:#eaf6ee;}
+  .pend-opp .who{font-family:'Fredoka',sans-serif;font-size:14.5px;}
+  .pend-empty{font-size:13px;font-weight:800;color:var(--muted);line-height:1.5;padding:2px 0 4px;}
+  .pend-note{font-size:11.5px;font-weight:800;color:rgba(207,232,216,.75);line-height:1.45;margin-top:7px;}
+  /* celular/tablet em pé: jogadores em cima, tabuleiro no meio,
+     pendências (resumo que abre no toque) e chat embaixo */
+  @media(max-width:1020px){
+    .side-title{display:none;}
+    .side-left,.side-right{display:flex;flex-direction:column;gap:6px;height:auto;overflow:visible;}
+    .pend-panel{padding:6px 10px 7px;}
+    .pend-body{display:none;max-height:190px;}
+    .pend-panel.open .pend-body{display:block;}
+  }
+  /* celular em pé: tudo mais enxuto pra sobrar altura pro tabuleiro */
+  @media(max-width:640px){
+    .chat-panel{height:clamp(152px,21dvh,192px);}
+    .pend-panel{padding:4px 10px 5px;}
+    .pend-head{min-height:34px;font-size:15px;}
+    .side-actions{padding:5px;}
+    .side-actions .btn{min-height:34px;}
+    .pcard.mine .classline .badge:not(.your-turn){display:none;}
+    .throw-box{padding:5px 7px;}
+    .throw-items{margin-top:5px;}
+  }
+  /* ---------- TABULEIRO NO CENTRO, JOGADORES À ESQUERDA, CHAT À DIREITA ---------- */
+  @media(min-width:1021px), (min-width:920px) and (max-height:700px){
+    .game-layout{display:grid;align-items:stretch;gap:12px;
+      grid-template-columns:clamp(215px,18.5vw,330px) minmax(0,1fr) clamp(275px,23vw,415px);}
+    .side-left,.side-right{height:100%;min-height:0;display:flex;flex-direction:column;gap:8px;overflow:hidden;}
+    .side-left .players{flex:0 1 auto;min-height:0;overflow-y:auto;align-content:start;
+      grid-template-columns:1fr;padding-right:3px;scrollbar-width:thin;
+      scrollbar-color:rgba(255,201,60,.55) rgba(0,0,0,.25);overscroll-behavior:contain;}
+    .side-left .players::-webkit-scrollbar{width:8px;}
+    .side-left .players::-webkit-scrollbar-thumb{background:rgba(255,201,60,.55);border-radius:99px;}
+    .side-left .pcard.mine .phead{flex-wrap:wrap;}
+    .side-left .pcard.mine .phead .nm{flex:none;max-width:100%;}
+    .side-left .pcard.opp .opp-line{flex-wrap:wrap;}
+    .side-left .pcard.opp .opp-name small{display:none;}
+    .side-left .pcard.mine .billion-label,.side-left .pcard.mine .meta{white-space:normal;}
+    .side-right .pend-panel{flex:none;max-height:54%;}
+    .side-right .pend-body{display:block;}
+    .side-right .pend-chevron{display:none;}
+    .side-right .chat-panel{flex:1;min-height:0;height:auto;}
+  }
+  /* janela baixa (celular deitado): as três colunas mais estreitas */
+  @media(min-width:700px) and (max-width:919px) and (max-height:560px){
+    .game-layout{display:grid;align-items:stretch;gap:9px;
+      grid-template-columns:182px minmax(0,1fr) 242px;}
+    .side-left,.side-right{height:100%;min-height:0;display:flex;flex-direction:column;gap:6px;overflow:hidden;}
+    .side-title{display:none;}
+    .side-left .players{flex:0 1 auto;min-height:0;overflow-y:auto;align-content:start;grid-template-columns:1fr;}
+    .side-left .pcard.opp .opp-name small{display:none;}
+    .side-right .pend-panel{flex:none;max-height:42%;}
+    .side-right .pend-body{display:block;}
+    .side-right .pend-chevron{display:none;}
+    .side-right .chat-panel{flex:1;min-height:0;height:auto;}
+    .board-shell{height:100%;}
+  }
   @media(prefers-reduced-motion:reduce){*{animation:none !important;transition:none !important;}}
 </style>
 </head>
@@ -1419,6 +1517,16 @@
       <button class="btn btn-gold btn-small" id="btn-reconnect">Reconectar</button>
     </div>
     <div class="game-layout">
+      <aside class="side side-left">
+        <h3 class="side-title">👥 Jogadores</h3>
+        <div class="players" id="players"></div>
+        <div class="side-actions">
+          <button class="btn btn-purple btn-small" id="btn-ability">✨ Habilidade</button>
+          <button class="btn btn-red btn-small hidden" id="btn-skip">⏭️ Pular desconectado</button>
+          <span class="side-action-info" id="side-action-info"></span>
+        </div>
+      </aside>
+
       <div class="board-shell">
        <div class="board-square" id="board-square">
         <div class="board" id="board"></div>
@@ -1490,8 +1598,9 @@
             <b id="move-timer-count">45s</b>
           </div>
           <div class="dice-row">
-            <div class="die" id="die1"></div>
-            <div class="die" id="die2"></div>
+            <div class="die" id="die1" role="img" aria-label="Dado 1"></div>
+            <div class="dice-result" id="dice-result" aria-live="polite" title="Resultado dos dados">🎲 3 + 5 = 8</div>
+            <div class="die" id="die2" role="img" aria-label="Dado 2"></div>
           </div>
           <button class="btn btn-gold roll-btn" id="btn-roll">🎲 Rolar os dados</button>
           <div class="center-hint" id="center-hint"></div>
@@ -1502,12 +1611,15 @@
        </div>
       </div>
 
-      <aside class="side">
-        <div class="players" id="players"></div>
-        <div class="side-actions">
-          <button class="btn btn-purple btn-small" id="btn-ability">✨ Habilidade</button>
-          <button class="btn btn-red btn-small hidden" id="btn-skip">⏭️ Pular desconectado</button>
-          <span class="side-action-info" id="side-action-info"></span>
+      <aside class="side side-right">
+        <div class="panel pend-panel" id="pend-panel">
+          <button type="button" class="pend-head" id="pend-toggle" aria-expanded="false"
+            title="Pendências e investimentos: o que ainda vai cair na sua conta (ou sair dela) e quanto você pode ganhar no futuro">
+            <span class="pend-name">⏳ Pendências</span>
+            <span class="pend-total" id="pend-total"></span>
+            <span class="pend-chevron" aria-hidden="true">▾</span>
+          </button>
+          <div class="pend-body" id="pend-body"></div>
         </div>
         <div class="panel chat-panel">
           <div class="tabs">
@@ -4810,21 +4922,50 @@ function buildDice(){
     el._spins = 0;
   });
 }
+function updateDiceResult(){
+  /* mostrador sempre visível: mesmo no meio do giro, os números estão na tela */
+  var a = parseInt($('die1').getAttribute('data-value'), 10);
+  var b = parseInt($('die2').getAttribute('data-value'), 10);
+  if(a>=1 && a<=6 && b>=1 && b<=6)
+    $('dice-result').textContent = '🎲 '+a+' + '+b+' = '+(a+b);
+}
 function setDie(el, val){
   var cube = el.querySelector('.cube');
   if(!cube){ buildDice(); cube = el.querySelector('.cube'); }
+  val = Math.max(1, Math.min(6, val||1));
+  el.setAttribute('data-value', val);
+  el.setAttribute('aria-label', (el.id==='die1'?'Dado 1':'Dado 2')+': '+val);
   el._spins = (el._spins||0) + 1;
   var r = DIE_ROT[val];
   cube.style.transform = 'rotateX('+(r[0]+360*el._spins)+'deg) rotateY('+(r[1]+360*el._spins)+'deg)';
+  updateDiceResult();
 }
 function animateDice(finalDice){
   var cubes = [$('die1').querySelector('.cube'), $('die2').querySelector('.cube')];
   cubes.forEach(function(c){ if(c) c.classList.add('rolling'); });
+  $('dice-result').classList.add('rolling');
   clearTimeout(diceAnimTimer);
   diceAnimTimer = setTimeout(function(){
     cubes.forEach(function(c){ if(c) c.classList.remove('rolling'); });
     setDie($('die1'), finalDice[0]);
     setDie($('die2'), finalDice[1]);
+    $('dice-result').classList.remove('rolling');
+    /* trava o resultado: quando o giro de pouso acaba, reaplica a face
+       final sem transição — o dado nunca fica de perfil/sem número */
+    clearTimeout(diceAnimTimer);
+    diceAnimTimer = setTimeout(function(){
+      [$('die1'), $('die2')].forEach(function(el, i){
+        var cube = el.querySelector('.cube');
+        if(!cube) return;
+        var r = DIE_ROT[finalDice[i]];
+        cube.style.transition = 'none';
+        cube.style.transform = 'rotateX('+r[0]+'deg) rotateY('+r[1]+'deg)';
+        el._spins = 0;
+        void cube.offsetWidth;
+        cube.style.transition = '';
+      });
+      updateDiceResult();
+    }, 660);
   }, 680);
 }
 
@@ -4981,6 +5122,100 @@ function renderSidePanels(){
   if(showSkip) $('btn-skip').textContent = '⏭️ Pular '+c.name+' (desconectado)';
   $('head-code').textContent = session.mode==='online-host'||session.mode==='online-guest'
     ? '· Sala '+state.code : session.mode==='solo' ? '· 🧪 teste solo' : '· 🛋️ mesmo aparelho';
+}
+/* ---------- Pendências & investimentos (painel da direita) ----------
+   Tudo que ainda vai acontecer com cada jogador: efeitos futuros das
+   cartas (investimentos, dívidas, promessas), patrimônio, garagem e
+   quanto dá pra ganhar (ou perder) quando cada pendência vencer.
+   Os valores são estimativas na economia atual: classe, reputação e
+   o equilíbrio do pelotão podem ajustar um pouco na hora de cair. */
+function futureEstimate(p, f){
+  var mult = scaleFor(state, p);
+  var m = Math.round((f.m||0)*mult), pat = Math.round((f.p||0)*mult);
+  return { m:m, pat:pat, total:m+pat, h:f.h||0,
+           turns:Math.max(1, (f.due||0) - (p.turnCount||0)) };
+}
+function pendAmountHTML(est){
+  var parts = [];
+  if(est.m) parts.push('<span class="pend-amt '+(est.m>0?'pos':'neg')+'">💰 '+(est.m>0?'+':'')+fmtShort(est.m)+'</span>');
+  if(est.pat) parts.push('<span class="pend-amt '+(est.pat>0?'pos':'neg')+'">🏠 '+(est.pat>0?'+':'')+fmtShort(est.pat)+' patrimônio</span>');
+  if(est.h) parts.push('<span class="pend-amt '+(est.h>0?'pos':'neg')+'">'+happyFace(50+est.h)+' '+(est.h>0?'+':'')+est.h+'</span>');
+  return parts.length ? parts.join(' · ') : '<span class="pend-amt">sem valor em dinheiro</span>';
+}
+function renderPendencies(){
+  var body = $('pend-body'), totalEl = $('pend-total');
+  if(!body || !state || !state.players.length) return;
+  var me = mePlayer();
+  var mine = me ? state.players.filter(function(p){ return p.id===me.id; })[0] : null;
+  var gain = 0, loss = 0;
+  if(mine) (mine.futures||[]).forEach(function(f){
+    var t = futureEstimate(mine, f).total;
+    if(t>0) gain += t; else loss += t;
+  });
+  totalEl.textContent = !mine || !(mine.futures||[]).length
+    ? 'nada pendente pra você'
+    : (gain ? 'pode ganhar ~+'+fmtShort(gain) : '')
+      + (gain && loss ? ' · ' : '')
+      + (loss ? 'pode sair ~'+fmtShort(loss) : '');
+  var html = '';
+  if(mine){
+    var chips = ['🏠 patrimônio <b>'+fmtShort(mine.pat)+'</b>',
+                 '📥 salário/volta ~<b>'+fmtShort(incomePerLap(mine))+'</b>',
+                 '✨ habilidade <b>'+mine.abilityLeft+'x</b>'];
+    if(mine.cars && mine.cars.length) chips.push(esc(carLabel(mine))+' na garagem');
+    if(mine.prison>0) chips.push('🚔 preso: perde '+mine.prison+' turno(s)');
+    if(mine.skipNext) chips.push('🐕 vai perder a próxima vez');
+    if(mine.shield) chips.push('🕰️ escudo temporal ativo');
+    if(mine.discountNext) chips.push('🌹 próximo gasto pela metade');
+    html += '<div class="pend-sec">⭐ Você · investimentos e pendências</div>'
+      + '<div class="pend-chips">'+chips.map(function(c){
+          return '<span class="pend-chip">'+c+'</span>'; }).join('')+'</div>';
+    var myFutures = (mine.futures||[]).slice().sort(function(a,b){ return a.due-b.due; });
+    if(myFutures.length){
+      html += myFutures.map(function(f){
+        var est = futureEstimate(mine, f);
+        return '<div class="pend-item"><span class="when">⏳ em '+est.turns
+          +(est.turns===1?' turno seu':' turnos seus')+'</span> · '
+          + esc(f.from || 'efeito futuro')+'<br>'+pendAmountHTML(est)+'</div>';
+      }).join('')
+      + '<div class="pend-note">Somando tudo: '
+      + (gain ? 'você pode ganhar <b>~+'+fmtShort(gain)+'</b>' : 'nenhum ganho futuro garantido')
+      + (loss ? ' e pode perder <b>~'+fmtShort(-loss)+'</b>' : '')
+      + '. Estimativa na economia de agora — classe e reputação ajustam na hora que cair.</div>';
+    } else {
+      html += '<div class="pend-empty">Nenhuma pendência: quando uma carta deixar um efeito futuro '
+        + '(investimento, dívida, promessa…), ele aparece aqui com o prazo e quanto pode render.</div>';
+    }
+  }
+  var others = state.players.filter(function(p){ return !mine || p.id!==mine.id; });
+  if(others.length){
+    html += '<div class="pend-sec">👥 Pendências dos outros jogadores</div>'
+      + others.map(function(p){
+          var cls = classById(p.classId);
+          var futs = (p.futures||[]).slice().sort(function(a,b){ return a.due-b.due; });
+          var net = 0, next = null;
+          futs.forEach(function(f){
+            var est = futureEstimate(p, f);
+            net += est.total;
+            if(next===null || est.turns<next) next = est.turns;
+          });
+          var bits = [];
+          if(p.pat) bits.push('🏠 '+fmtShort(p.pat)+' de patrimônio');
+          if(p.cars && p.cars.length) bits.push(esc(carLabel(p)));
+          if(futs.length) bits.push('⏳ '+futs.length+' pendência(s), próxima em '+next
+            +(next===1?' turno':' turnos')+' · potencial <span class="pend-amt '
+            +(net>=0?'pos':'neg')+'">'+(net>0?'+':'')+fmtShort(net)+'</span>');
+          if(p.prison>0) bits.push('🚔 preso ('+p.prison+')');
+          if(p.skipNext) bits.push('🐕 vai perder a vez');
+          if(!bits.length) bits.push('sem pendências nem investimentos');
+          return '<div class="pend-opp"><span class="who">'+cls.icon+' '+esc(p.name)+'</span>'
+            + '<span>'+bits.join(' · ')+'</span></div>';
+        }).join('');
+  }
+  if(body.getAttribute('data-html')!==html){
+    body.setAttribute('data-html', html);
+    body.innerHTML = html;
+  }
 }
 function renderEventLayer(){
   var layer = $('event-layer');
@@ -5492,7 +5727,7 @@ function render(){
   /* o tabuleiro mudou de fase? reconstrói as casinhas virando */
   if(renderedBoardPhase !== (state.boardPhase||1)) buildBoard(true);
   setMusicMood(musicMoodFor(state, myRealm));
-  renderPawns(); renderPlayers(); renderCenter(); renderLog(); renderSidePanels(); renderEventLayer(); renderModal();
+  renderPawns(); renderPlayers(); renderCenter(); renderLog(); renderSidePanels(); renderPendencies(); renderEventLayer(); renderModal();
   checkTurnAlert();
   /* mudança de fase do tabuleiro: banner pra todo mundo, ao mesmo tempo */
   if(state.boardPhaseNotice && state.boardPhaseNotice.seq>seenBoardPhaseSeq){
@@ -6398,6 +6633,11 @@ function init(){
   setInterval(updateMoveTimerUI, 200);
   updateMoveTimerUI();
 
+  $('pend-toggle').addEventListener('click', function(){
+    var panel = $('pend-panel');
+    panel.classList.toggle('open');
+    this.setAttribute('aria-expanded', panel.classList.contains('open') ? 'true' : 'false');
+  });
   $('btn-roll').addEventListener('click', function(){ sendIntent({type:'roll'}); });
   $('btn-ability').addEventListener('click', function(){ sendIntent({type:'ability'}); });
   $('btn-skip').addEventListener('click', function(){ sendIntent({type:'skip'}); });
