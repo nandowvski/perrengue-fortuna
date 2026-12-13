@@ -374,6 +374,9 @@
   .modal .m-sub{text-align:center;font-weight:800;color:#5d6d61;margin:0 0 16px;line-height:1.45;font-size:16px;}
   .modal .m-who{text-align:center;font-weight:900;color:#b06f00;margin-bottom:6px;font-size:14px;letter-spacing:.04em;text-transform:uppercase;}
   .options{display:grid;grid-template-columns:1fr 1fr;gap:13px;}
+  .modal.wide{max-width:880px;}
+  .options.options-3{grid-template-columns:repeat(3,1fr);}
+  @media(max-width:820px){.options.options-3{grid-template-columns:1fr;}}
   @media(max-width:560px){.options{grid-template-columns:1fr;}}
   .opt{text-align:left;background:#fff;border:3px solid #eadfc2;border-radius:18px;padding:16px;color:var(--ink);
     display:flex;flex-direction:column;gap:7px;transition:transform .12s,border-color .12s;min-height:44px;}
@@ -1422,10 +1425,12 @@
       <ul>
         <li><b>Lobby de personagens:</b> antes da partida, cada pessoa passa os 8 personagens pro lado, olha o gráfico de pontos fortes e fracos e confirma o seu. Personagem confirmado fica bloqueado pros outros, e a partida só começa quando todo mundo estiver pronto.</li>
         <li><b>Na sua vez</b>, role os 2 dados e ande casa por casa pelo tabuleiro. Tirar dados iguais = joga de novo!</li>
-        <li><b>Caiu numa casinha?</b> Ela traz uma decisão da vida com <b>2 opções</b>. Algumas são seguras, outras são aposta: pode dar muito bom ou muito ruim.</li>
+        <li><b>Caiu numa casinha?</b> Ela traz uma decisão da vida com <b>2 opções</b> (o cassino tem 3). Algumas são seguras, outras são aposta: pode dar muito bom ou muito ruim.</li>
         <li><b>Efeitos futuros:</b> muita decisão cobra (ou recompensa) daqui a alguns turnos. A faculdade forma depois da greve, o primo pode ficar rico, o Monza pode fundir o motor…</li>
         <li><b>Dinheiro, felicidade e patrimônio:</b> comprar casa vira patrimônio; ficar no vermelho paga juros no Ano Novo.</li>
         <li><b>🚗 Monza ou Gol quadrado:</b> quem já tiver um dos dois na garagem (comprado nas casinhas da Fase 1) e cair no <b>Contrabando de Cigarro</b> da Fase 2 ganha um <b>bônus em dinheiro na hora</b> — porta-malas grande e cara de carro comum ajudam na fronteira. Tem os dois? Bônus dobrado!</li>
+        <li><b>🎰 Cassino:</b> cair no <b>Cassino Clandestino</b> (Fase 2) ou no <b>Cassino em Las Vegas</b> (Fase 3) mostra sempre a carta do cassino, com <b>3 opções: comprar o cassino</b>, apostar alto ou ir embora. Nenhuma carta de bênção/mística toma o lugar do cassino — o <b>Anjo do Ponto de Ônibus</b> só pode aparecer <b>depois</b>, às vezes, na saída de quem comprou o cassino. 😇</li>
+        <li><b>⚡ Eventos aleatórios:</b> o aviso fica <b>uns 7 segundos na tela de todo mundo</b>, mostrando o que aconteceu e o efeito, pra ninguém perder a fofoca.</li>
         <li><b>Passou pelo início?</b> Ano novo: salário no bolso, patrimônio valorizando e dinheiro parado rendendo. A cada volta os valores do jogo crescem — de milhares pra milhões, até a casa dos 500 milhões.</li>
         <li><b>🗺️ O tabuleiro evolui:</b> pra não ficar repetitivo, o mapa muda conforme <b>todos</b> os jogadores passam pelo Ano Novo. <b>Fase 1 · Vida de Adulto</b> (Monza, faculdade, primo distante). Quando todos completarem <b>3 voltas</b>, vira a <b>Fase 2 · Império em Construção</b>: apartamentos, concessionárias, prédios, franquias grandes — e o lado ilegal (puteiro de luxo, salão de festas da noite, contrabando de cigarro, esquema de drogas) pagando alto e cobrando caro. Depois de mais <b>4 voltas de todos</b>, a <b>Fase 3 · Vida de Rico</b>: mansões, iates, jatos, ilha particular, empresa aérea, time de futebol, fundação, lobby — valores de milhões, ainda na realidade, com o lado sombrio em escala maior.</li>
         <li><b>💸 Só termina nos 500 milhões:</b> a partida continua até alguém juntar <b>R$ 500.000.000</b> de fortuna (dinheiro + patrimônio). Marcos de 100 mil, 1 milhão, 10 milhões, 100 milhões e 250 milhões são comemorados no caminho — e os 500 milhões encerram a partida!</li>
@@ -1768,11 +1773,12 @@ function attrRows(cls){
 }
 
 /* ---------- Tabuleiro: 40 casas ----------
-   Cada decisão tem 2 opções; cada opção tem desfechos com peso (w).
+   Cada decisão tem 2 opções (o cassino tem 3: comprar, apostar ou
+   ir embora); cada opção tem desfechos com peso (w).
    Desfecho: m=dinheiro h=felicidade p=patrimônio txt, e f=[turnos,m,h,p,txt]
    é o efeito futuro que volta daqui a alguns turnos do jogador.     */
 function O(label, desc, outs){ return {label:label, desc:desc, outs:outs}; }
-function D(name, icon, color, tags, q, a, b){ return {type:'dec', name:name, icon:icon, color:color, tags:tags, q:q, opts:[a,b]}; }
+function D(name, icon, color, tags, q, a, b, c){ var opts=[a,b]; if(c) opts.push(c); return {type:'dec', name:name, icon:icon, color:color, tags:tags, q:q, opts:opts}; }
 
 var TILES = [
   {type:'start', name:'Ano Novo', icon:'🎆', color:'#ffc93c', tags:[], q:'Começo de ano, salário no bolso e promessa de que agora vai.'},
@@ -2200,12 +2206,15 @@ var TILES_P2 = [
       {w:1,m:2500,h:10,p:0,txt:'Diretor com bônus anual e zero dívida no nome.',f:[4,3500,8,0,'O bônus veio gordo de novo. Vida boa sem ser dono.']} ] )),
 
   D('Cassino Clandestino','🎰','#6a0dad',['festa','sombrio','dinheiro'],
-    'Nos fundos de um restaurante, uma porta sem placa: roleta, pôquer e gente apostando alto.',
-    O('Só olhar e ir embora','Você viu, entendeu o risco e saiu de fininho.',[
-      {w:1,m:0,h:8,p:0,rep:4,txt:'Você foi embora e dormiu com o dinheiro (e a liberdade) intactos.',f:[3,1800,8,0,'No dia seguinte, o cassino foi fechado pela polícia. Você escapou por pouco!']} ] ),
+    'Nos fundos de um restaurante, uma porta sem placa: roleta, pôquer e gente apostando alto. E o dono quer vender o ponto — pra quem tiver coragem (e dinheiro):',
+    O('Comprar o cassino clandestino','Virar dono da roleta, do pôquer e do problema com a polícia. A casa sempre vence… se a polícia deixar.',[
+      {w:6,m:-8000,h:16,p:10500,rep:-12,txt:'O CASSINO CLANDESTINO É SEU! Roleta girando, pôquer lotado e a casa lucrando toda noite.',f:[5,12000,14,2000,'A casa sempre vence: seu cassino virou o ponto mais lucrativo (e mais escondido) da cidade.']},
+      {w:4,m:-8000,h:4,p:8000,rep:-12,txt:'Cassino comprado! Pena que o antigo dono devia pra gente perigosa — e a dívida veio junto.',f:[4,-11000,-18,-1500,'BATIDA POLICIAL no seu cassino: multa gigante, roleta apreendida e seu nome no jornal. Ser dono do submundo cobra caro.']} ] ),
     O('Apostar alto a noite toda','Fichas, uísque e a sensação de que hoje é seu dia.',[
       {w:4,m:9000,h:16,p:0,rep:-8,txt:'NOITE LENDÁRIA! Você saiu do cassino com uma mala de dinheiro.',f:[4,-8000,-16,0,'O dono do cassino quer revanche — e mandou um recado nada amigável.']},
-      {w:6,m:-7000,h:-14,p:0,rep:-8,prison:1,txt:'Você perdeu tudo e ainda estava lá quando a polícia entrou.',f:[3,-6000,-18,0,'Processo por jogo ilegal e a vergonha de sair no jornal local.']} ] )),
+      {w:6,m:-7000,h:-14,p:0,rep:-8,prison:1,txt:'Você perdeu tudo e ainda estava lá quando a polícia entrou.',f:[3,-6000,-18,0,'Processo por jogo ilegal e a vergonha de sair no jornal local.']} ] ),
+    O('Só olhar e ir embora','Você viu, entendeu o risco e saiu de fininho.',[
+      {w:1,m:0,h:8,p:0,rep:4,txt:'Você foi embora e dormiu com o dinheiro (e a liberdade) intactos.',f:[3,1800,8,0,'No dia seguinte, o cassino foi fechado pela polícia. Você escapou por pouco!']} ] )),
 
   D('Receita Federal de Olho','🦁','#ffc93c',['dinheiro','trabalho','sombrio'],
     'Com o império crescendo, o leão farejou sua empresa. O contador pergunta como você quer declarar:',
@@ -2489,7 +2498,10 @@ var TILES_P3 = [
       {w:1,m:2500,h:14,p:4000,txt:'Empresa sua, lucro seu, ritmo seu.',f:[5,7000,12,1200,'Crescendo sem plateia, a empresa dobrou de tamanho.']} ] )),
 
   D('Cassino em Las Vegas','🎰','#e63946',['festa','social','dinheiro'],
-    'Las Vegas, mesa VIP e fichas que valem um apartamento:',
+    'Las Vegas, mesa VIP e fichas que valem um apartamento. Um cassino da Strip está à venda — e o corretor já te reconheceu:',
+    O('Comprar o cassino em Las Vegas','Virar dono da casa: roleta, pôquer, show e suíte presidencial com seu nome na porta.',[
+      {w:6,m:-9000,h:20,p:12000,rep:2,txt:'O CASSINO DE LAS VEGAS É SEU! Seu nome em neon na Strip e a casa lucrando com a sorte (e o azar) dos outros.',f:[5,14000,16,2500,'Seu cassino virou o mais badalado da Strip: fila na porta, show lotado e a casa sempre vencendo.']},
+      {w:4,m:-9000,h:8,p:9500,rep:2,txt:'Cassino comprado! Mas a reforma do salão principal custa quase outro cassino.',f:[4,-6000,-10,-800,'Depois da reforma e de uma temporada fraca, o cassino voltou a lotar. Dono de cassino também tem perrengue.']} ] ),
     O('Apostar como bilionário','Roleta, pôquer e a adrenalina de quem pode perder.',[
       {w:4,m:12000,h:24,p:0,txt:'NOITE DE SORTE EM VEGAS! Você saiu do cassino aplaudido.',f:[3,3000,12,0,'O cassino te deu suíte vitalícia pra tentar recuperar o dinheiro.']},
       {w:6,m:-9000,h:-16,p:0,txt:'Vegas venceu. O cassino sempre vence, mas que noite foi essa…',f:[3,-3000,-10,0,'Você jurou que foi a última vez. O gerente do cassino sorriu, sabendo que não.']} ] ),
@@ -3001,6 +3013,51 @@ function cigaretteCarBonus(state, p){
   checkMilestones(state,p);
   return info;
 }
+/* ---------- Cassinos: comprar é decisão da casa, anjo só depois ----------
+   Cair no cassino SEMPRE mostra a carta do cassino (comprar,
+   apostar ou ir embora) — carta mística/bênção NUNCA toma o lugar
+   dela. O Anjo do Ponto de Ônibus só pode aparecer DEPOIS, na
+   saída, e só às vezes, quando o jogador compra o cassino. */
+var CASINOS = {
+  clandestino:{ icon:'🎰', name:'Cassino Clandestino', tile:'Cassino Clandestino' },
+  vegas:{ icon:'🎰', name:'Cassino em Las Vegas', tile:'Cassino em Las Vegas' }
+};
+var ANGEL_AFTER_CASINO_CHANCE = 0.35; /* às vezes, depois de comprar */
+function casinoIdForTile(tile){
+  if(!tile) return null;
+  for(var id in CASINOS) if(CASINOS[id].tile===tile.name) return id;
+  return null;
+}
+function isCasinoTile(tile){ return !!casinoIdForTile(tile); }
+function casinoLabel(p){
+  return (p.casinos||[]).map(function(id){ return CASINOS[id] ? CASINOS[id].icon+' '+CASINOS[id].name : id; }).join(' + ');
+}
+function grantCasino(state, p, casinoId){
+  if(!CASINOS[casinoId]) return false;
+  p.casinos = p.casinos || [];
+  if(p.casinos.indexOf(casinoId)>=0) return false;
+  p.casinos.push(casinoId);
+  log(state, '🎰 <b>'+p.name+'</b> agora é dono(a) do <b>'+CASINOS[casinoId].name+'</b>! A casa sempre vence — e agora a casa é dele(a).', 'good');
+  return true;
+}
+function angelCard(){
+  return BLESSED_CARDS.filter(function(c){ return c.name==='O Anjo do Ponto de Ônibus'; })[0] || null;
+}
+/* Depois do resultado da compra: às vezes o anjo aparece na saída,
+   como uma segunda decisão da mesma jogada (com cronômetro novo). */
+function maybeShowAngelAfterCasino(state){
+  if(!state || !state.pendingAngel) return false;
+  var p = cur(state), card = angelCard();
+  state.pendingAngel = null;
+  if(!p || !card) return false;
+  state.pendingMystic = card;
+  state.phase = 'choice';
+  state.choiceHint = '😇 Você comprou o cassino e, na saída, no ponto de ônibus… olha quem apareceu.';
+  p.lastMysticId = card.name;
+  if(p.stats) p.stats.blessings++;
+  log(state, '😇 <b>'+p.name+'</b> comprou o cassino e, na saída, encontrou <b>O Anjo do Ponto de Ônibus</b>!', 'good');
+  return true;
+}
 var REP_TIERS = [
   { min:90, label:'😇 Cidadão Exemplar' },
   { min:75, label:'🙂 Honesto Batalhador' },
@@ -3112,7 +3169,7 @@ function newPlayer(id, name, classId, idx, opts){
     connected:true, isHost:!!opts.isHost, isAI:!!opts.isAI,
     money:cls?cls.money:0, happy:cls?cls.happy:50, pat:0, pos:0, laps:0, turnCount:0,
     finished:false, futures:[], abilityLeft:cls?cls.abilityUses:0,
-    cars:[], rep:100, realm:'normal', lastMysticId:'', prison:0, milestoneIdx:0, everDark:false, stats:freshStats(),
+    cars:[], casinos:[], rep:100, realm:'normal', lastMysticId:'', prison:0, milestoneIdx:0, everDark:false, stats:freshStats(),
     shield:false, discountNext:false, extraSteps:0, decisions:0, skipNext:false };
 }
 function newState(code, growth){
@@ -3122,7 +3179,7 @@ function newState(code, growth){
     log:[], rollId:0, resultId:0, turnNumber:1, ranking:null, lastEvent:'', event:null, eventSeq:0, pendingSkip:false,
     notice:null, noticeSeq:0, pendingCarBonus:null, billionaire:null, milestone:null, milestoneSeq:0,
     moveDeadline:0, moveTimerSeq:0, moveTimerKey:'', moveTimerPhase:'', moveTimerPlayerId:'', timerNow:0,
-    timeoutNotice:null, timeoutSeq:0, pendingMystic:null, realmNotice:null, realmSeq:0,
+    timeoutNotice:null, timeoutSeq:0, pendingMystic:null, pendingAngel:null, realmNotice:null, realmSeq:0,
     boardPhase:1, boardPhaseSeq:0, boardPhaseNotice:null };
 }
 function cur(state){ return state.players[state.currentIdx]; }
@@ -3205,12 +3262,12 @@ function startGame(state){
     var cls = classById(p.classId);
     p.money=cls.money; p.happy=cls.happy; p.pat=0; p.pos=0; p.laps=0; p.turnCount=0;
     p.finished=false; p.futures=[]; p.abilityLeft=cls.abilityUses;
-    p.cars=[]; p.rep=100; p.realm='normal'; p.lastMysticId=''; p.prison=0; p.milestoneIdx=0; p.everDark=false; p.stats=freshStats();
+    p.cars=[]; p.casinos=[]; p.rep=100; p.realm='normal'; p.lastMysticId=''; p.prison=0; p.milestoneIdx=0; p.everDark=false; p.stats=freshStats();
     p.shield=false; p.discountNext=false; p.extraSteps=0; p.decisions=0; p.skipNext=false;
     p.color = PLAYER_COLORS[i%PLAYER_COLORS.length];
   });
   state.currentIdx = 0; state.turnNumber = 1; state.ranking = null; state.result = null; state.event = null; state.pendingSkip = false;
-  state.billionaire = null; state.milestone = null; state.pendingMystic = null; state.realmNotice = null;
+  state.billionaire = null; state.milestone = null; state.pendingMystic = null; state.pendingAngel = null; state.realmNotice = null;
   state.boardPhase = 1; state.boardPhaseSeq = (state.boardPhaseSeq||0)+1; state.boardPhaseNotice = null;
   state.pendingCarBonus = null;
   state.log = [];
@@ -3228,7 +3285,7 @@ function beginTurn(state, p){
     log(state, ((f.tags||[]).indexOf('mistico')>=0?'🔮⏳ ':(f.tags||[]).indexOf('bencao')>=0?'✨⏳ ':'⏳ ')+'<b>'+p.name+'</b>: '+f.txt, (d.dm+d.dh*30)>=0 ? 'good' : 'bad');
     return { txt:f.txt, dm:d.dm, dh:d.dh, dp:d.dp, notes:d.notes, from:f.from };
   });
-  state.result = null; state.pendingTile = -1; state.choiceHint = ''; state.pendingMystic = null; state.pendingCarBonus = null;
+  state.result = null; state.pendingTile = -1; state.choiceHint = ''; state.pendingMystic = null; state.pendingAngel = null; state.pendingCarBonus = null;
   if(p.prison>0){
     p.prison--; state.pendingSkip = true;
     state.result = { title:'🚔 Preso! Sem vez hoje', icon:'🚔', kind:'skip',
@@ -3347,6 +3404,7 @@ function resolveLanding(state, rng){
   var p = cur(state), tile = tileAt(state, p.pos);
   state.pendingTile = p.pos;
   state.pendingMystic = null;
+  state.pendingAngel = null;
   state.pendingCarBonus = null;
   /* caiu no Contrabando de Cigarro já tendo Monza/Gol: bônus na hora */
   if(tile.type==='dec' && tile.name==='Contrabando de Cigarro') cigaretteCarBonus(state, p);
@@ -3355,7 +3413,9 @@ function resolveLanding(state, rng){
     /* sobrenatural: carta mística/bênção toma o lugar da decisão normal */
     var realmChance = realm==='sombrio' ? 0.50 : realm==='sussurro' ? 0.18
       : realm==='abencoado' ? 0.35 : 0;
-    if(realmChance && rng() < realmChance){
+    /* cassino é exceção: a carta da casa aparece sempre (comprar,
+       apostar ou ir embora); o anjo só pode vir depois da compra */
+    if(realmChance && !isCasinoTile(tile) && rng() < realmChance){
       var mcard = pickRealmCard(state, p, rng);
       state.pendingMystic = mcard;
       state.phase = 'choice'; state.choiceHint = '';
@@ -3370,12 +3430,18 @@ function resolveLanding(state, rng){
       return;
     }
     state.phase = 'choice'; state.choiceHint = '';
+    var hints = [];
+    var casinoId = casinoIdForTile(tile);
+    if(casinoId && (p.casinos||[]).indexOf(casinoId)>=0)
+      hints.push('🎰 Esse cassino já é seu! Comprar de novo amplia sua parte e o patrimônio.');
     if(p.classId==='viajante' && rng()<0.45){
-      var ev0 = expectedValue(tile.opts[0]), ev1 = expectedValue(tile.opts[1]);
-      var best = ev0>=ev1 ? tile.opts[0] : tile.opts[1];
-      state.choiceHint = '🕰️ Premonição do Viajante: "'+best.label+'" tende a dar bom. Confia, já vi esse ano antes.';
+      var bestOpt = tile.opts.slice().sort(function(a,b){ return expectedValue(b)-expectedValue(a); })[0];
+      hints.push('🕰️ Premonição do Viajante: "'+bestOpt.label+'" tende a dar bom. Confia, já vi esse ano antes.');
     }
-    log(state, tile.icon+' <b>'+p.name+'</b> caiu em <b>'+tile.name+'</b> e precisa decidir…', 'info');
+    state.choiceHint = hints.join(' ');
+    log(state, tile.icon+' <b>'+p.name+'</b> caiu em <b>'+tile.name+'</b>'
+      +(casinoId && (p.casinos||[]).indexOf(casinoId)>=0 ? ' — o cassino dele(a)!' : '')
+      +' e precisa decidir…', 'info');
   } else if(tile.type==='sorte' || tile.type==='reves'){
     /* Sorte/Revés viram carta mística (sombrio) ou bênção (abençoado) */
     var fate = null;
@@ -3424,11 +3490,17 @@ function pickOutcome(opt, rng){
 function applyChoice(state, optIdx, rng){
   var p = cur(state), tile = currentTile(state);
   var opt = tile.opts[optIdx];
+  var boughtCasinoId = (optIdx===0) ? casinoIdForTile(tile) : null; /* comprar é sempre a 1ª opção do cassino */
   var out = pickOutcome(opt, rng);
   var d = applyDeltas(state, p, out, tile.tags);
   /* comprou o clássico? entra pra garagem (vale pro bônus do cigarro) */
   if(tile.name==='Monza ou Faculdade' && optIdx===0) grantCar(state, p, 'monza');
   else if(tile.name==='Gol Quadrado') grantCar(state, p, 'gol'); /* as 2 opções compram o Gol */
+  if(boughtCasinoId) grantCasino(state, p, boughtCasinoId);
+  /* às vezes, DEPOIS de comprar o cassino, o anjo aparece na saída:
+     fica pendente e só entra quando o jogador fechar o resultado */
+  state.pendingAngel = (boughtCasinoId && rng() < ANGEL_AFTER_CASINO_CHANCE)
+    ? { casinoId:boughtCasinoId } : null;
   var futureTxt = scheduleFuture(p, out.f, tile.tags,
     tile.type==='mystic' ? '🔮 '+tile.name : tile.type==='blessed' ? '✨ '+tile.name : tile.name);
   /* efeitos sobrenaturais do desfecho */
@@ -3469,7 +3541,9 @@ function applyChoice(state, optIdx, rng){
   state.phase = 'result'; state.resultId++;
   state.result = { title:tile.icon+' '+tile.name, icon:tile.icon, txt:out.txt,
     dm:d.dm + (carBonus?carBonus.amount:0), dh:d.dh, dp:d.dp,
-    notes:(carBonus?['🚬🚗 Bônus do carro clássico ('+carBonus.label+'): +'+fmtShort(carBonus.amount)+' por cair no Contrabando de Cigarro já tendo o carro na garagem.']:[]).concat(d.notes),
+    notes:(carBonus?['🚬🚗 Bônus do carro clássico ('+carBonus.label+'): +'+fmtShort(carBonus.amount)+' por cair no Contrabando de Cigarro já tendo o carro na garagem.']:[])
+      .concat(state.pendingAngel?['😇 Saindo do cassino, você ouviu uma voz familiar vindo do ponto de ônibus…']:[])
+      .concat(d.notes),
     futureTxt:futureTxt,
     kind:(tile.type==='mystic'||tile.type==='blessed')?tile.type:'dec', choiceLabel:opt.label };
   log(state, tile.icon+' <b>'+p.name+'</b> escolheu "'+opt.label+'". '+out.txt, (d.dm+d.dh*30)>=0?'good':'bad');
@@ -3530,10 +3604,10 @@ function repTitle(state, p){
   return '💀 Nome Queimado da Cidade';
 }
 function gameOver(state){
-  state.phase = 'over';
+  state.phase = 'over'; state.pendingAngel = null;
   state.ranking = state.players.map(function(p){
     return { id:p.id, name:p.name, classId:p.classId, color:p.color, money:p.money,
-      happy:p.happy, pat:p.pat, laps:p.laps, cars:(p.cars||[]).slice(),
+      happy:p.happy, pat:p.pat, laps:p.laps, cars:(p.cars||[]).slice(), casinos:(p.casinos||[]).slice(),
       fortune:fortuneOf(state,p), score:scoreOf(state,p),
       rep:(p.rep==null?100:p.rep), realm:realmOf(p), decisions:p.decisions, stats:p.stats||freshStats(),
       everDark:!!p.everDark, title:repTitle(state,p) };
@@ -3549,6 +3623,7 @@ function lifeSummary(r){
   bits.push(r.fortune>=GOAL_FORTUNE ? 'juntou meio bilhão e venceu' : r.fortune>=100000000 ? 'chegou perto dos 500 milhões' : r.fortune>=1000000 ? 'virou milionário' : r.fortune>=0 ? 'sobreviveu aos perrengues' : 'terminou devendo até a alma');
   bits.push(r.happy>=75 ? 'feliz da vida' : r.happy>=50 ? 'de bem com a vida' : r.happy>=30 ? 'meio cansado da vida' : 'precisando de férias eternas');
   if(r.cars && r.cars.length) bits.push('com '+carLabel(r)+' na garagem');
+  if(r.casinos && r.casinos.length) bits.push('dono(a) do '+casinoLabel(r));
   if(r.realm==='sombrio') bits.push('morando no Reino Sombrio, entre pactos e maldições');
   else if(r.realm==='abencoado') bits.push('abençoado pelo universo e querido pelo bairro');
   else if(r.rep<60) bits.push('com a reputação manchada pelo Lado Sombrio');
@@ -4057,14 +4132,16 @@ function simulateGame(numPlayers, growth, seed){
       if(checkBillionaire(state)) break;
       resolveLanding(state, rng);
     }
-    else if(state.phase==='choice'){ applyChoice(state, rng()<0.5?0:1, rng); }
+    else if(state.phase==='choice'){ applyChoice(state, Math.floor(rng()*currentTile(state).opts.length), rng); }
     else if(state.phase==='result' || state.phase==='card' || state.phase==='skipped'){
-      if(state.phase!=='skipped' && maybeTriggerPostEvent(state, rng)){
+      if(state.phase==='result' && maybeShowAngelAfterCasino(state)){ /* anjo na saída do cassino: decide de novo */ }
+      else if(state.phase!=='skipped' && maybeTriggerPostEvent(state, rng)){
         applyPendingEvent(state, rng);
         state.event = null;
         if(checkBillionaire(state)) break;
+        endTurn(state);
       }
-      endTurn(state);
+      else endTurn(state);
     }
     else throw new Error('fase inesperada: '+state.phase);
   }
@@ -4080,6 +4157,8 @@ if(typeof module!=='undefined' && module.exports){
     SORTE:SORTE, REVES:REVES, SORTE_P2:SORTE_P2, REVES_P2:REVES_P2, SORTE_P3:SORTE_P3, REVES_P3:REVES_P3,
     EVENTS:EVENTS, POST_EVENTS:POST_EVENTS, maybeTriggerPostEvent:maybeTriggerPostEvent,
     applyPendingEvent:applyPendingEvent, CARS:CARS, carLabel:carLabel, grantCar:grantCar, cigaretteCarBonus:cigaretteCarBonus,
+    CASINOS:CASINOS, casinoLabel:casinoLabel, casinoIdForTile:casinoIdForTile, isCasinoTile:isCasinoTile, grantCasino:grantCasino,
+    ANGEL_AFTER_CASINO_CHANCE:ANGEL_AFTER_CASINO_CHANCE, maybeShowAngelAfterCasino:maybeShowAngelAfterCasino,
     MYSTIC_CARDS:MYSTIC_CARDS, MYSTIC_FATE:MYSTIC_FATE, BLESSED_CARDS:BLESSED_CARDS, BLESSED_FATE:BLESSED_FATE, realmOf:realmOf, resolveLanding:resolveLanding, applyChoice:applyChoice, currentTile:currentTile,
     newState:newState, newPlayer:newPlayer, startGame:startGame, simulateGame:simulateGame,
     scoreOf:scoreOf, fortuneOf:fortuneOf, GOAL_FORTUNE:GOAL_FORTUNE, BILLION:GOAL_FORTUNE };
@@ -5031,6 +5110,7 @@ function renderPlayers(){
       + '<div class="meta">📅 Ano '+(p.laps+1)+' · ✨ habilidade: '+p.abilityLeft+'x'
       + ' · 🧭 reputação '+(p.rep==null?100:p.rep)
       + (p.cars && p.cars.length?' · '+carLabel(p):'')
+      + (p.casinos && p.casinos.length?' · dono(a) do '+casinoLabel(p):'')
       + (p.futures.length?' · ⏳ '+p.futures.length+' pendência(s)':'')
       + (p.shield?' · 🕰️ escudo ativo':'')+(p.discountNext?' · 🌹 charme ativo':'')
       + (p.skipNext?' · 🐕 vai perder a vez':'')+'</div></div>';
@@ -5163,6 +5243,7 @@ function renderPendencies(){
                  '📥 salário/volta ~<b>'+fmtShort(incomePerLap(mine))+'</b>',
                  '✨ habilidade <b>'+mine.abilityLeft+'x</b>'];
     if(mine.cars && mine.cars.length) chips.push(esc(carLabel(mine))+' na garagem');
+    if(mine.casinos && mine.casinos.length) chips.push('dono(a) do '+esc(casinoLabel(mine)));
     if(mine.prison>0) chips.push('🚔 preso: perde '+mine.prison+' turno(s)');
     if(mine.skipNext) chips.push('🐕 vai perder a próxima vez');
     if(mine.shield) chips.push('🕰️ escudo temporal ativo');
@@ -5202,6 +5283,7 @@ function renderPendencies(){
           var bits = [];
           if(p.pat) bits.push('🏠 '+fmtShort(p.pat)+' de patrimônio');
           if(p.cars && p.cars.length) bits.push(esc(carLabel(p)));
+          if(p.casinos && p.casinos.length) bits.push('dono(a) do '+esc(casinoLabel(p)));
           if(futs.length) bits.push('⏳ '+futs.length+' pendência(s), próxima em '+next
             +(next===1?' turno':' turnos')+' · potencial <span class="pend-amt '
             +(net>=0?'pos':'neg')+'">'+(net>0?'+':'')+fmtShort(net)+'</span>');
@@ -5349,7 +5431,10 @@ function renderScoreboard(){
       + '</div>'
       + '<div class="score-garage">'+(mine.cars && mine.cars.length
           ? '🚗 Sua garagem: '+esc(carLabel(mine))+' — cair no Contrabando de Cigarro rende bônus em dinheiro!'
-          : '🚗 Garagem vazia: compre um Monza 86 ou um Gol Quadrado na Fase 1 e caia no Contrabando de Cigarro na Fase 2 pra ganhar bônus.')+'</div>'
+          : '🚗 Garagem vazia: compre um Monza 86 ou um Gol Quadrado na Fase 1 e caia no Contrabando de Cigarro na Fase 2 pra ganhar bônus.')
+      + (mine.casinos && mine.casinos.length
+          ? '<br>🎰 Você é dono(a) do '+esc(casinoLabel(mine))+'. A casa sempre vence!'
+          : '')+'</div>'
       + '</div></div>';
   }
   html += others.map(function(p){
@@ -5440,7 +5525,7 @@ function renderModal(){
       + (state.choiceHint?'<p class="m-sub" style="color:#b06f00">'+esc(state.choiceHint)+'</p>':'')
       + '<div class="choice-timer" id="choice-timer"></div>'
       + '<p class="m-sub" style="font-size:14px">'+npcReaction(c)+'</p>'
-      + '<div class="options">' + tile.opts.map(function(opt,i){
+      + '<div class="options'+(tile.opts.length>2?' options-3':'')+'">' + tile.opts.map(function(opt,i){
           var r = riskOf(opt);
           if(isMystic && opt.outs.some(function(o){ return (o.rep||0)<0; })) r = ['pacto','🔮 Pacto · preço no futuro'];
           else if(isMystic) r = ['seguro','🕯️ Recusar o além'];
@@ -5457,7 +5542,7 @@ function renderModal(){
           ? '⚠️ O além paga bem e cobra melhor: olha o efeito futuro antes de assinar qualquer coisa. Recusar limpa sua reputação.'
           : '⏱️ Você tem 45 segundos pra escolher: custo, risco, retorno e efeito futuro estão em cada opção. Estourou, a vez passa sem escolher!')+'</p>'
               : '<p class="waiting-note">⏳ '+esc(c.name)+' está decidindo contra o relógio (45s)… torce aí!</p>'),
-      isMystic?'mystic':isBlessed?'blessed':''
+      (isMystic?'mystic':isBlessed?'blessed':'')+(tile.opts.length>2?' wide':'')
     );
     Array.prototype.forEach.call(document.querySelectorAll('.opt'), function(btn){
       btn.addEventListener('click', function(){
@@ -5468,7 +5553,8 @@ function renderModal(){
   }
   else if(phase==='result' || phase==='card' || phase==='skipped'){
     var r = state.result || {};
-    var endLabel = state.doubles && phase!=='skipped' ? '🎲 Dados iguais: jogar de novo!' : 'Encerrar vez ➡️';
+    var endLabel = state.pendingAngel ? 'Continuar ➡️'
+      : state.doubles && phase!=='skipped' ? '🎲 Dados iguais: jogar de novo!' : 'Encerrar vez ➡️';
     openModal(
       '<div class="m-who">'+esc(c.name)+(r.choiceLabel?(' escolheu: '+esc(r.choiceLabel)):'')+'</div>'
       + '<div class="m-icon">'+(r.icon||'🎲')+'</div><h2>'+esc(r.title||'Resultado')+'</h2>'
@@ -5560,7 +5646,7 @@ function showTileInfo(i){
   localModalOpen = true;
   var body = '';
   if(t.type==='dec'){
-    body = '<p class="m-sub">'+esc(t.q)+'</p><div class="options">'
+    body = '<p class="m-sub">'+esc(t.q)+'</p><div class="options'+(t.opts.length>2?' options-3':'')+'">'
       + t.opts.map(function(o){ var r=riskOf(o);
           return '<div class="opt" style="cursor:default"><span class="risk '+r[0]+'">'+r[1]+'</span>'
             + '<span class="opt-label">'+esc(o.label)+'</span><span class="opt-desc">'+esc(o.desc)+'</span></div>';
@@ -5570,13 +5656,16 @@ function showTileInfo(i){
   else body = '<p class="m-sub">'+esc(t.q||'')+' Passar por aqui rende salário (que cresce a cada ano e a cada fase do tabuleiro).</p>';
   if(t.name==='Contrabando de Cigarro')
     body += '<p class="m-sub" style="color:#04684c">🚗 Quem já tiver um <b>Monza 86</b> ou um <b>Gol Quadrado</b> na garagem ganha um <b>bônus em dinheiro</b> ao cair aqui — os dois, bônus dobrado!</p>';
+  if(isCasinoTile(t))
+    body += '<p class="m-sub" style="color:#04684c">🎰 Cair aqui mostra <b>sempre</b> a carta do cassino: <b>comprar o cassino</b>, apostar ou ir embora. Carta de bênção/mística não toma o lugar desta casa — o <b>Anjo do Ponto de Ônibus</b> só pode aparecer <b>depois</b>, às vezes, na saída de quem comprou o cassino.</p>';
   else if(t.name==='Monza ou Faculdade' || t.name==='Gol Quadrado')
     body += '<p class="m-sub" style="color:#04684c">🚗 Comprar o clássico coloca ele na sua garagem: se depois você cair no <b>Contrabando de Cigarro</b> (Fase 2), ganha um bônus em dinheiro.</p>';
   var darkTile = (t.tags||[]).indexOf('sombrio')>=0;
   openModal('<div class="m-who">'+boardPhaseInfo(state).icon+' Fase '+boardPhaseInfo(state).id+'/3 · '+esc(boardPhaseInfo(state).name)
     +(darkTile?' · 🌑 casa com opção ilegal':'')+'</div>'
     + '<div class="m-icon">'+t.icon+'</div><h2>'+esc(t.name)+'</h2>'+body
-    + '<div class="m-actions"><button class="btn btn-gold" id="m-close">Fechar</button></div>');
+    + '<div class="m-actions"><button class="btn btn-gold" id="m-close">Fechar</button></div>',
+    (t.opts && t.opts.length>2) ? 'wide' : '');
   $('m-close').addEventListener('click', closeModal);
 }
 function showRules(){
@@ -5585,14 +5674,15 @@ function showRules(){
     + '<li><b>🎭 Lobby:</b> antes da partida, cada pessoa passa os 8 personagens pro lado, compara o gráfico de habilidades e confirma o seu. Ninguém repete personagem, e a partida só começa com todos prontos.</li>'
     + '<li><b>💸 Objetivo:</b> a partida só termina quando alguém juntar <b>R$ 500 milhões</b> de fortuna (dinheiro + patrimônio). Partida estratégica de uns 20–45 minutos.</li>'
     + '<li><b>⏱️ 45 segundos por jogada:</b> na sua vez, use a habilidade e role os 2 dados — tudo dentro de 45s. Depois, mais 45s pra escolher a opção da carta. Apita quando faltarem 30s e toca alarme quando faltarem 5s. Estourou, a vez passa pro próximo e a jogada não vale (sem rolar, sem escolher). Dados iguais = joga de novo, com o relógio zerado. O cronômetro aparece pra todo mundo e é sincronizado pelo anfitrião.</li>'
-    + '<li><b>Cada casinha</b> é uma decisão com 2 opções e informações de custo, risco, retorno e efeito futuro — e 45 segundos pra decidir, então pensa rápido!</li><li><b>🕵️ Mistério dos adversários:</b> na coluna da direita e no <b>TAB</b>, de cada adversário você só vê quem é e quanto dinheiro ele tem. Nada de felicidade, reputação, pendências, renda ou fortuna exata dos outros. Suas informações completas são só suas.</li>'
+    + '<li><b>Cada casinha</b> é uma decisão com 2 opções e informações de custo, risco, retorno e efeito futuro — e 45 segundos pra decidir, então pensa rápido! O <b>cassino</b> tem <b>3 opções: comprar o cassino</b>, apostar alto ou ir embora.</li><li><b>🕵️ Mistério dos adversários:</b> na coluna da direita e no <b>TAB</b>, de cada adversário você só vê quem é e quanto dinheiro ele tem. Nada de felicidade, reputação, pendências, renda ou fortuna exata dos outros. Suas informações completas são só suas.</li>'
+    + '<li><b>🎰 Cassino e o anjo:</b> cair no <b>Cassino Clandestino</b> (Fase 2) ou no <b>Cassino em Las Vegas</b> (Fase 3) mostra <b>sempre</b> a carta do cassino — carta de bênção/mística <b>não</b> toma o lugar dela. Você decide: <b>comprar o cassino</b> (vira dono, patrimônio e lucro da casa; o clandestino derruba a reputação), apostar alto ou ir embora. <b>Às vezes, depois de comprar</b>, o <b>Anjo do Ponto de Ônibus</b> aparece na saída com um conselho de investimento — uma segunda decisão na mesma jogada, com cronômetro novo. 😇</li>'
     + '<li><b>🚗 Monza ou Gol quadrado:</b> comprar um dos clássicos nas casinhas da Fase 1 coloca o carro na sua garagem. Se depois você cair no <b>Contrabando de Cigarro</b> (Fase 2), ganha um <b>bônus em dinheiro na hora</b>, antes de escolher a opção da carta — porta-malas grande e cara de carro comum ajudam na fronteira. Tem os dois na garagem? Bônus dobrado!</li>'
     + '<li><b>🌑 Lado Sombrio:</b> retorno altíssimo, mas risco de batida policial com multa, prisão e reputação no chão. O caminho honesto também chega lá.</li>'
     + '<li><b>🔮 Reino Sombrio:</b> se a reputação cair pra <b>29 ou menos</b>, seu jogo passa pro sobrenatural: o tabuleiro escurece e <b>cartas místicas</b> (pacto na encruzilhada, maldição, espírito cobrador, olho que tudo vê, sorte amaldiçoada) tomam o lugar de decisões, Sorte/Revés e eventos. São poderosas, mas quase sempre têm <b>preço a pagar no futuro</b> — e recusar limpa a reputação. Entre 30–44 você só ouve <b>sussurros</b> (tentação ocasional). Quem é muito bonzinho (reputação alta ajudando os outros, sem nunca entrar no sombrio) recebe <b>cartas de bênção</b> ✨.</li>'
     + '<li><b>Ano Novo:</b> salário e valorização — tudo escala a cada ano, de milhares pra centenas de milhões. Quem está atrás ganha oportunidades de virada; quem disparou paga imposto e fiscalização.</li>'
     + '<li><b>Faliu?</b> Empréstimo de recuperação e volta pro jogo. Ninguém sai da corrida.</li>'
     + '<li><b>🗺️ O tabuleiro evolui em 3 fases:</b> <b>Fase 1 · Vida de Adulto</b> (Monza, faculdade, primo distante). Quando <b>todos</b> completarem <b>3 voltas</b> pelo Ano Novo, o mapa vira a <b>Fase 2 · Império em Construção</b>: comprar apartamentos, concessionárias, prédios e franquias grandes — e casas ilegais (puteiro de luxo, salão de festas da noite, contrabando de cigarro de outro país, esquema de drogas ilícitas) pagando alto, com reputação despencando e risco de prisão. Depois de mais <b>4 voltas de todos</b> (7 no total), a <b>Fase 3 · Vida de Rico</b>: mansões, iates, jatos, ilha particular, empresa aérea, time de futebol, fundação de caridade, lobby político, coleção de arte — valores de milhões, ainda na realidade, com o lado sombrio em escala maior (propina, offshore, fundação de fachada). Cada fase tem visual, casas e cartas próprias, e a mudança é anunciada pra todo mundo ao mesmo tempo. Quem desconectou não trava a evolução.</li>'
-    + '<li><b>⚡ Eventos aleatórios e pós-jogada:</b> aviãozinho dropando presente, jacaré mordendo, chuva de Pix… e depois que você termina a jogada, a vida pode acontecer pra qualquer jogador: polícia pedindo documento (limpo só perde tempo; sombrio/com contrabando dá multa, apreensão e prisão), meteoro na cidade dos pais (viajar pra ajudar, gastar e perder o turno), pais deixando dívida enorme ou um bem de muito valor de herança, agiota cobrando, banco aprovando… com animação e aviso no tabuleiro de <b>todo mundo</b>, som 32 bits próprio e registro no chat dizendo com quem aconteceu — mesmo com o HUD dos adversários sendo mínimo.</li>'
+    + '<li><b>⚡ Eventos aleatórios e pós-jogada:</b> aviãozinho dropando presente, jacaré mordendo, chuva de Pix… e depois que você termina a jogada, a vida pode acontecer pra qualquer jogador: polícia pedindo documento (limpo só perde tempo; sombrio/com contrabando dá multa, apreensão e prisão), meteoro na cidade dos pais (viajar pra ajudar, gastar e perder o turno), pais deixando dívida enorme ou um bem de muito valor de herança, agiota cobrando, banco aprovando… com animação e aviso no tabuleiro de <b>todo mundo</b> ficando <b>uns 7 segundos na tela</b> (anúncio + efeito) pra todo mundo ver o que aconteceu, som 32 bits próprio e registro no chat dizendo com quem aconteceu — mesmo com o HUD dos adversários sendo mínimo.</li>'
     + '<li><b>🎲 Sua vez, sem dúvida:</b> banner gigante <b>SUA VEZ!</b>, som chiptune chamativo, botão de rolar pulsando, cartão do jogador da vez brilhando e, se a aba estiver em segundo plano, o título da aba pisca até você voltar.</li>'
     + '<li><b>💬 Chat e zoeira:</b> na aba <b>Conversa</b> do menu da partida dá pra conversar (online sincronizado, mesmo aparelho, e no teste solo os bots respondem) e <b>jogar coisas num jogador escolhido</b>: sapo 🐸, foguete 🚀, granada de zoeira 💣, tomate 🍅, torta na cara 🥧, chuva de Pix falso 💸, confete 🎉 e até um beque 🌿 (fumacinha verde, folhinhas, tela ondulando devagar e reggaezinho chiptune por poucos segundos). Quem recebe vê o efeito na tela inteira por uns 2 segundos, com som chiptune — sem mudar dinheiro nem regra, só zoeira. Limite de 4 segundos entre itens pra não virar spam, e fica registrado no chat quem jogou o quê em quem.</li>'
     + '<li><b>🎵 Trilha sonora 32 bits:</b> música de fundo original sintetizada no navegador, em clima anos 80 (pop, romântica, hip hop e funk/disco alternando), botão <b>🎵 Música</b> separado do botão <b>🔊 Efeitos</b>: clique liga/desliga e, passando o mouse por cima (ou tocando, no celular), aparece uma barrinha pra ajustar o volume de cada um, salvo no seu aparelho. O clima muda com a fase do tabuleiro e escurece no Reino Sombrio.</li></ul>'
@@ -6009,6 +6099,10 @@ function renderChat(){
 
 /* ================= Anfitrião: valida e sincroniza ================= */
 function later(fn, ms){ var t=setTimeout(fn,ms); hostTimers.push(t); return t; }
+/* Aviso de evento aleatório/pós-jogada fica ~7 segundos na tela de
+   todo mundo (o anfitrião manda o ritmo e o estado sincroniza):
+   2,5s anunciando o que aconteceu + 4,5s mostrando o efeito. */
+var EVENT_ANNOUNCE_MS = 2500, EVENT_RESULT_MS = 4500;
 function clearHostTimers(){ hostTimers.forEach(clearTimeout); hostTimers=[]; }
 /* Cronômetro da jogada (45s), mandado pelo anfitrião e sincronizado
    pra todo mundo pelo estado: vale pra rolar e pra escolher a carta.
@@ -6049,7 +6143,7 @@ function expireMoveTimer(seq, key){
   state.moveDeadline = 0; state.moveTimerKey = '';
   state.moveTimerPhase = ''; state.moveTimerPlayerId = '';
   state.doubles = false; state.pendingSkip = false;
-  state.pendingMystic = null; state.choiceHint = '';
+  state.pendingMystic = null; state.pendingAngel = null; state.choiceHint = '';
   state.timeoutSeq = (state.timeoutSeq||0)+1;
   state.timeoutNotice = { seq:state.timeoutSeq, playerId:c.id, playerName:c.name,
     phase:wasChoice ? 'choice' : 'roll' };
@@ -6120,7 +6214,8 @@ function hostHandleIntent(playerId, intent){
       break;
     case 'choice':
       if(state.phase!=='choice' || !c || c.id!==playerId || moveExpired()) return;
-      if(intent.idx!==0 && intent.idx!==1) return;
+      if(typeof intent.idx!=='number' || intent.idx%1!==0 || intent.idx<0
+        || intent.idx>=currentTile(state).opts.length) return;
       applyChoice(state, intent.idx, Math.random);
       checkBillionaire(state);
       broadcast();
@@ -6133,6 +6228,9 @@ function hostHandleIntent(playerId, intent){
       break;
     case 'end': {
       if(['result','card','skipped'].indexOf(state.phase)<0 || !c || c.id!==playerId) return;
+      /* comprou o cassino e o anjo apareceu na saída? ele decide
+         antes do evento pós-jogada e de encerrar a vez */
+      if(state.phase==='result' && maybeShowAngelAfterCasino(state)){ broadcast(); break; }
       /* terminou a jogada? a vida pode acontecer: evento pós-jogada
          pra qualquer jogador, sincronizado pelo anfitrião */
       var postEv = (state.phase==='result' || state.phase==='card')
@@ -6150,8 +6248,8 @@ function hostHandleIntent(playerId, intent){
             state.event = null;
             endTurn(state);
             broadcast();
-          }, 1500);
-        }, 1600);
+          }, EVENT_RESULT_MS);
+        }, EVENT_ANNOUNCE_MS);
       } else {
         endTurn(state);
         broadcast();
@@ -6328,8 +6426,8 @@ function stepLoop(){
           resolveLanding(state, Math.random); /* casa de destino resolve normal, sem novo evento */
           checkBillionaire(state);
           broadcast();
-        }, 1350);
-      }, 1550);
+        }, EVENT_RESULT_MS);
+      }, EVENT_ANNOUNCE_MS);
     } else {
       resolveLanding(state, Math.random);
       checkBillionaire(state);
@@ -6359,8 +6457,11 @@ function maybeAI(){
     else if(state.phase==='choice'){
       /* bot fácil: só acerta a melhor opção de vez em quando */
       var tile = currentTile(state);
-      var best = expectedValue(tile.opts[0])>=expectedValue(tile.opts[1]) ? 0 : 1;
-      var idx = Math.random()<0.22 ? best : (Math.random()<0.65 ? 1-best : best);
+      var best = 0;
+      tile.opts.forEach(function(o,i){ if(expectedValue(o)>expectedValue(tile.opts[best])) best=i; });
+      var others = tile.opts.map(function(o,i){ return i; }).filter(function(i){ return i!==best; });
+      var idx = Math.random()<0.22 ? best
+        : (Math.random()<0.65 ? others[Math.floor(Math.random()*others.length)] : best);
       /* bot burrinho diante do sobrenatural: quase sempre cai no pacto
          (a opção que derruba a reputação) e depois se ferra na cobrança */
       if(tile.type==='mystic'){
