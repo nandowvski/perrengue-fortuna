@@ -1429,7 +1429,7 @@
         <li><b>Efeitos futuros:</b> muita decisão cobra (ou recompensa) daqui a alguns turnos. A faculdade forma depois da greve, o primo pode ficar rico, o Monza pode fundir o motor…</li>
         <li><b>Dinheiro, felicidade e patrimônio:</b> comprar casa vira patrimônio; ficar no vermelho paga juros no Ano Novo.</li>
         <li><b>🚗 Monza ou Gol quadrado:</b> quem já tiver um dos dois na garagem (comprado nas casinhas da Fase 1) e cair no <b>Contrabando de Cigarro</b> da Fase 2 ganha um <b>bônus em dinheiro na hora</b> — porta-malas grande e cara de carro comum ajudam na fronteira. Tem os dois? Bônus dobrado!</li>
-        <li><b>🎰 Cassino:</b> cair no <b>Cassino Clandestino</b> (Fase 2) ou no <b>Cassino em Las Vegas</b> (Fase 3) mostra sempre a carta do cassino, com <b>3 opções: comprar o cassino</b>, apostar alto ou ir embora. Nenhuma carta de bênção/mística toma o lugar do cassino — o <b>Anjo do Ponto de Ônibus</b> só pode aparecer <b>depois</b>, às vezes, na saída de quem comprou o cassino. 😇</li>
+        <li><b>🎰 Evento nenhum rouba sua casa:</b> caiu no cassino, numa propriedade, no <b>Carro de Luxo</b> ou em qualquer casinha e apareceu um evento aleatório (o <b>Anjo do Ponto de Ônibus</b>, uma bênção, uma carta mística)? Você aceita o evento e, no resultado, aparecem <b>dois botões: comprar/resolver a casa onde caiu e encerrar a vez</b> — comprar o cassino só libera se você tiver dinheiro pra ele. 😇</li>
         <li><b>⚡ Eventos aleatórios:</b> o aviso fica <b>uns 7 segundos na tela de todo mundo</b>, mostrando o que aconteceu e o efeito, pra ninguém perder a fofoca.</li>
         <li><b>Passou pelo início?</b> Ano novo: salário no bolso, patrimônio valorizando e dinheiro parado rendendo. A cada volta os valores do jogo crescem — de milhares pra milhões, até a casa dos 500 milhões.</li>
         <li><b>🗺️ O tabuleiro evolui:</b> pra não ficar repetitivo, o mapa muda conforme <b>todos</b> os jogadores passam pelo Ano Novo. <b>Fase 1 · Vida de Adulto</b> (Monza, faculdade, primo distante). Quando todos completarem <b>3 voltas</b>, vira a <b>Fase 2 · Império em Construção</b>: apartamentos, concessionárias, prédios, franquias grandes — e o lado ilegal (puteiro de luxo, salão de festas da noite, contrabando de cigarro, esquema de drogas) pagando <b>muito alto, com chance baixa de dar ruim</b> — mas quando dá, a multa e a prisão pesam. Depois de mais <b>4 voltas de todos</b>, a <b>Fase 3 · Vida de Rico</b>: mansões, iates, jatos, ilha particular, empresa aérea, time de futebol, fundação, lobby — valores de milhões, ainda na realidade, com o lado sombrio em escala maior.</li>
@@ -3016,11 +3016,12 @@ function cigaretteCarBonus(state, p){
   checkMilestones(state,p);
   return info;
 }
-/* ---------- Cassinos: comprar é decisão da casa, anjo só depois ----------
-   Cair no cassino SEMPRE mostra a carta do cassino (comprar,
-   apostar ou ir embora) — carta mística/bênção NUNCA toma o lugar
-   dela. O Anjo do Ponto de Ônibus só pode aparecer DEPOIS, na
-   saída, e só às vezes, quando o jogador compra o cassino. */
+/* ---------- Cassinos e propriedades: a compra nunca some ----------
+   Cair no cassino normalmente mostra a carta dele (comprar, apostar
+   ou ir embora) e, às vezes, o Anjo do Ponto de Ônibus aparece
+   depois, na saída de quem comprou. Se o anjo aparecer ANTES da
+   compra, a compra fica guardada (pendingProperty) e o resultado
+   dele traz dois botões: comprar o cassino e encerrar a vez. */
 var CASINOS = {
   clandestino:{ icon:'🎰', name:'Cassino Clandestino', tile:'Cassino Clandestino' },
   vegas:{ icon:'🎰', name:'Cassino em Las Vegas', tile:'Cassino em Las Vegas' }
@@ -3059,6 +3060,96 @@ function maybeShowAngelAfterCasino(state){
   p.lastMysticId = card.name;
   if(p.stats) p.stats.blessings++;
   log(state, '😇 <b>'+p.name+'</b> comprou o cassino e, na saída, encontrou <b>O Anjo do Ponto de Ônibus</b>!', 'good');
+  return true;
+}
+/* ---------- Propriedades: a carta não rouba a compra ----------
+   Cair numa casa de propriedade/investimento e aparecer uma carta
+   de bênção (anjo etc.) ou mística no lugar NÃO cancela a compra:
+   a propriedade fica guardada em state.pendingProperty e, no
+   resultado da carta, em vez de só "Encerrar vez" aparece o botão
+   "Quer comprar a propriedade?" — aceitar abre a carta da casa
+   como segunda decisão da mesma jogada (cronômetro novo); recusar
+   encerra a vez normalmente. Vale pras 3 fases, legal e ilegal. */
+var PROPERTY_TILES = [
+  /* Fase 1 */
+  'Monza ou Faculdade','Gato ou Casa','Celular Novo','Consórcio',
+  'Gol Quadrado','Crise dos 30','Sítio da Família','Abrir um Negócio',
+  'Herança da Tia Distante','Moto ou Bike Elétrica','Cripto ou Poupança',
+  /* Fase 2 */
+  'Comprar Apartamentos','Concessionária','Prédios pra Alugar',
+  'Franquia Gigante','Salão de Festas','Puteiro de Luxo',
+  'Contrabando de Cigarro','Esquema de Drogas Ilícitas',
+  'Férias de Empresário','Startup Milionária','Bolsa de Valores',
+  'Contratar Equipe','Influenciador Parceiro','Almoço com Investidores',
+  'Virar Sócio da Empresa','Cassino Clandestino','Carro de Luxo',
+  'Restaurante Famoso','Empresa da Família','MBA no Exterior',
+  'Aposta Esportiva Grande','Crise dos 40','Fazenda Produtiva','Rede de Lojas',
+  'Casa no Condomínio Fechado','Empresa de Logística','Cripto Milionária',
+  /* Fase 3 */
+  'Mansão','Iate','Jato Particular','Ilha Particular','Empresa Aérea',
+  'Time de Futebol','Fundação de Caridade','Lobby Político',
+  'Férias no Caribe','Coleção de Arte','Banco Digital','IPO na Bolsa',
+  'Segurança e Blindados','Cassino em Las Vegas','Supercarro de Coleção',
+  'Hotel de Luxo','Viagem Espacial','Mídia e TV','Instituto com Seu Nome',
+  'Patrocínio Global','Crise do Bilionário','Vinícola e Fazenda de Luxo',
+  'Shopping Center','Cobertura em Nova York','Frota de Helicópteros',
+  'Fundo de Investimento'
+];
+/* Rótulo do botão de comprar, com a cara da casa onde caiu. */
+function buyOfferButtonLabel(state, p, tile){
+  if(!tile) return '';
+  if(isCasinoTile(tile)){
+    var cost = propertyOfferCost(state, p, tile);
+    return canAffordPropertyOffer(state, p)
+      ? '🎰 Comprar o cassino ('+fmtShort(cost)+')'
+      : '🎰 Comprar o cassino ('+fmtShort(cost)+') — sem dinheiro 😢';
+  }
+  var specific = {
+    'Carro de Luxo':'🏎️ Comprar o carro de luxo',
+    'Monza ou Faculdade':'🚗 Comprar o Monza 86',
+    'Gol Quadrado':'🚙 Comprar o Gol Quadrado',
+    'Supercarro de Coleção':'🏎️ Comprar o supercarro',
+    'Moto ou Bike Elétrica':'🛵 Comprar a moto/bike',
+    'Celular Novo':'📲 Comprar o celular novo'
+  }[tile.name];
+  if(specific) return specific;
+  if(isPropertyTile(tile)) return '🏠 Quer comprar a propriedade? '+tile.icon+' '+tile.name;
+  return '🎲 Quer resolver também? '+tile.icon+' '+tile.name;
+}
+function isPropertyTile(tile){
+  return !!(tile && tile.type==='dec' && PROPERTY_TILES.indexOf(tile.name)>=0);
+}
+/* Preço de comprar o cassino na era atual (a 1ª opção da casa),
+   pra só liberar o botão de comprar se o jogador tiver dinheiro. */
+function propertyOfferCost(state, p, tile){
+  if(!tile || !isCasinoTile(tile)) return 0;
+  var buyOpt = tile.opts[0];
+  var base = Math.max.apply(null, buyOpt.outs.map(function(o){ return -(o.m||0); }));
+  return Math.round(base * scaleFor(state, p));
+}
+function canAffordPropertyOffer(state, p){
+  if(!state || !state.pendingProperty || !p) return false;
+  var tile = tileAt(state, state.pendingProperty.tileIndex);
+  if(!tile) return false;
+  if(!isCasinoTile(tile)) return true; /* outras propriedades têm opção mais barata na carta */
+  return p.money >= propertyOfferCost(state, p, tile);
+}
+/* Aceitou comprar: abre a carta da propriedade como nova decisão. */
+function maybeShowPropertyOffer(state){
+  if(!state || !state.pendingProperty || state.phase!=='result') return false;
+  var p = cur(state), offer = state.pendingProperty;
+  var tile = tileAt(state, offer.tileIndex);
+  state.pendingProperty = null;
+  if(!p || !tile || tile.name!==offer.name) return false;
+  state.pendingMystic = null;
+  state.pendingTile = offer.tileIndex;
+  state.cameFromPropertyOffer = true; /* anjo já veio antes: não repete na saída */
+  state.phase = 'choice';
+  state.choiceHint = isPropertyTile(tile)
+    ? '🛒 Quer comprar? Você caiu em '+tile.icon+' '+tile.name
+      +' e a compra continuou te esperando — escolhe como quer comprar (ou a opção de não comprar, se tiver).'
+    : '🎲 Você caiu em '+tile.icon+' '+tile.name+' e o evento veio antes — agora resolve a casa.';
+  log(state, '🛒 <b>'+p.name+'</b> não perdeu a casa: depois do evento, foi resolver <b>'+tile.name+'</b>!', 'info');
   return true;
 }
 var REP_TIERS = [
@@ -3183,7 +3274,7 @@ function newState(code, growth){
     log:[], rollId:0, resultId:0, turnNumber:1, ranking:null, lastEvent:'', event:null, eventSeq:0, pendingSkip:false,
     notice:null, noticeSeq:0, pendingCarBonus:null, billionaire:null, milestone:null, milestoneSeq:0,
     moveDeadline:0, moveTimerSeq:0, moveTimerKey:'', moveTimerPhase:'', moveTimerPlayerId:'', timerNow:0,
-    timeoutNotice:null, timeoutSeq:0, pendingMystic:null, pendingAngel:null, realmNotice:null, realmSeq:0,
+    timeoutNotice:null, timeoutSeq:0, pendingMystic:null, pendingAngel:null, pendingProperty:null, cameFromPropertyOffer:false, realmNotice:null, realmSeq:0,
     boardPhase:1, boardPhaseSeq:0, boardPhaseNotice:null, lastPurchase:null };
 }
 function cur(state){ return state.players[state.currentIdx]; }
@@ -3272,7 +3363,7 @@ function startGame(state){
     p.color = PLAYER_COLORS[i%PLAYER_COLORS.length];
   });
   state.currentIdx = 0; state.turnNumber = 1; state.ranking = null; state.result = null; state.event = null; state.pendingSkip = false;
-  state.billionaire = null; state.milestone = null; state.pendingMystic = null; state.pendingAngel = null; state.realmNotice = null;
+  state.billionaire = null; state.milestone = null; state.pendingMystic = null; state.pendingAngel = null; state.pendingProperty = null; state.cameFromPropertyOffer = false; state.realmNotice = null;
   state.boardPhase = 1; state.boardPhaseSeq = (state.boardPhaseSeq||0)+1; state.boardPhaseNotice = null;
   state.pendingCarBonus = null; state.lastPurchase = null;
   state.log = [];
@@ -3290,7 +3381,7 @@ function beginTurn(state, p){
     log(state, ((f.tags||[]).indexOf('mistico')>=0?'🔮⏳ ':(f.tags||[]).indexOf('bencao')>=0?'✨⏳ ':'⏳ ')+'<b>'+p.name+'</b>: '+f.txt, (d.dm+d.dh*30)>=0 ? 'good' : 'bad');
     return { txt:f.txt, dm:d.dm, dh:d.dh, dp:d.dp, notes:d.notes, from:f.from };
   });
-  state.result = null; state.pendingTile = -1; state.choiceHint = ''; state.pendingMystic = null; state.pendingAngel = null; state.pendingCarBonus = null;
+  state.result = null; state.pendingTile = -1; state.choiceHint = ''; state.pendingMystic = null; state.pendingAngel = null; state.pendingProperty = null; state.cameFromPropertyOffer = false; state.pendingCarBonus = null;
   if(p.prison>0){
     p.prison--; state.pendingSkip = true;
     state.result = { title:'🚔 Preso! Sem vez hoje', icon:'🚔', kind:'skip',
@@ -3421,6 +3512,8 @@ function resolveLanding(state, rng){
   state.pendingTile = p.pos;
   state.pendingMystic = null;
   state.pendingAngel = null;
+  state.pendingProperty = null;
+  state.cameFromPropertyOffer = false;
   state.pendingCarBonus = null;
   /* caiu no Contrabando de Cigarro já tendo Monza/Gol: bônus na hora */
   if(tile.type==='dec' && tile.name==='Contrabando de Cigarro') cigaretteCarBonus(state, p);
@@ -3429,17 +3522,33 @@ function resolveLanding(state, rng){
     /* sobrenatural: carta mística/bênção toma o lugar da decisão normal */
     var realmChance = realm==='sombrio' ? 0.50 : realm==='sussurro' ? 0.18
       : realm==='abencoado' ? 0.35 : 0;
-    /* cassino é exceção: a carta da casa aparece sempre (comprar,
-       apostar ou ir embora); o anjo só pode vir depois da compra */
-    if(realmChance && !isCasinoTile(tile) && rng() < realmChance){
+    /* cassino: carta mística/sombria nunca toma o lugar da compra.
+       Já a bênção (o Anjo do Ponto de Ônibus) pode aparecer antes —
+       mas aí a compra fica guardada e, no resultado do anjo, aparecem
+       os dois botões: comprar o cassino e encerrar a vez. */
+    var canReplaceTile = !isCasinoTile(tile) || realm==='abencoado';
+    if(realmChance && canReplaceTile && rng() < realmChance){
       var mcard = pickRealmCard(state, p, rng);
       state.pendingMystic = mcard;
       state.phase = 'choice'; state.choiceHint = '';
+      /* evento aleatório nenhum rouba a casa onde caiu: cassino,
+         propriedade, carro de luxo ou qualquer casinha fica guardada
+         e, no resultado desta carta, aparecem os botões de comprar/
+         resolver a casa e de encerrar a vez. */
+      state.pendingProperty = { tileIndex:p.pos, name:tile.name, icon:tile.icon };
+      state.choiceHint = isCasinoTile(tile)
+        ? '🎰 Você caiu no cassino e quer comprar ele, né? Aceita a proposta desta carta primeiro: no resultado aparecem os botões de comprar o cassino e de encerrar a vez — você não perde a compra!'
+        : isPropertyTile(tile)
+          ? '🛒 Você caiu em '+tile.icon+' '+tile.name
+            +': aceita esse evento primeiro que a compra continua te esperando — no resultado aparecem os botões de comprar e de encerrar a vez!'
+          : '🎲 Você caiu em '+tile.icon+' '+tile.name
+            +': esse evento veio antes, mas a casa continua te esperando — no resultado você decide se resolve ela ou encerra a vez.';
       if(p.stats){ if(mcard.type==='mystic') p.stats.mysticCards++; else p.stats.blessings++; }
       if(p.classId==='viajante' && rng()<0.45){
         var mev0 = expectedValue(mcard.opts[0]), mev1 = expectedValue(mcard.opts[1]);
         var mbest = mev0>=mev1 ? mcard.opts[0] : mcard.opts[1];
-        state.choiceHint = '🕰️ Premonição do Viajante: "'+mbest.label+'" tende a dar bom. Até no além eu já estive.';
+        state.choiceHint = (state.choiceHint?state.choiceHint+' ':'')
+          + '🕰️ Premonição do Viajante: "'+mbest.label+'" tende a dar bom. Até no além eu já estive.';
       }
       log(state, mcard.icon+' <b>'+p.name+'</b> caiu em <b>'+tile.name+'</b>… mas o '
         +(mcard.type==='mystic'?'sobrenatural':'universo')+' tinha outros planos: <b>'+mcard.name+'</b>!', mcard.type==='mystic'?'bad':'good');
@@ -3523,8 +3632,11 @@ function applyChoice(state, optIdx, rng){
   }
   /* às vezes, DEPOIS de comprar o cassino, o anjo aparece na saída:
      fica pendente e só entra quando o jogador fechar o resultado */
-  state.pendingAngel = (boughtCasinoId && rng() < ANGEL_AFTER_CASINO_CHANCE)
+  /* comprou o cassino depois do anjo (botão de comprar)? o anjo não
+     aparece de novo na saída — ele já veio antes da compra. */
+  state.pendingAngel = (boughtCasinoId && !state.cameFromPropertyOffer && rng() < ANGEL_AFTER_CASINO_CHANCE)
     ? { casinoId:boughtCasinoId } : null;
+  state.cameFromPropertyOffer = false;
   var futureTxt = scheduleFuture(p, out.f, tile.tags,
     tile.type==='mystic' ? '🔮 '+tile.name : tile.type==='blessed' ? '✨ '+tile.name : tile.name);
   /* efeitos sobrenaturais do desfecho */
@@ -3562,11 +3674,19 @@ function applyChoice(state, optIdx, rng){
     if(net < p.stats.biggestLoss){ p.stats.biggestLoss = net; p.stats.biggestLossTxt = tile.name+': '+opt.label; }
   }
   var carBonus = state.pendingCarBonus; state.pendingCarBonus = null;
+  /* decidiu a própria propriedade? a oferta foi consumida, sem loop.
+     Decidiu a carta (anjo/mística)? a oferta continua pro resultado. */
+  if(tile.type!=='mystic' && tile.type!=='blessed') state.pendingProperty = null;
   state.phase = 'result'; state.resultId++;
   state.result = { title:tile.icon+' '+tile.name, icon:tile.icon, txt:out.txt,
     dm:d.dm + (carBonus?carBonus.amount:0), dh:d.dh, dp:d.dp,
     notes:(carBonus?['🚬🚗 Bônus do carro clássico ('+carBonus.label+'): +'+fmtShort(carBonus.amount)+' por cair no Contrabando de Cigarro já tendo o carro na garagem.']:[])
       .concat(state.pendingAngel?['😇 Saindo do cassino, você ouviu uma voz familiar vindo do ponto de ônibus…']:[])
+      .concat(state.pendingProperty?[state.pendingProperty.name.indexOf('Cassino')===0
+        ? '🎰 E o cassino continua te esperando! Quer comprar ele? Aperta o botão de comprar aí embaixo — ou encerra a vez, você quem sabe.'
+        : PROPERTY_TILES.indexOf(state.pendingProperty.name)>=0
+          ? '🛒 E a compra continua te esperando: '+state.pendingProperty.icon+' '+state.pendingProperty.name+'. Quer comprar? É só apertar o botão aí embaixo — ou encerra a vez.'
+          : '🎲 E a casa onde você caiu continua te esperando: '+state.pendingProperty.icon+' '+state.pendingProperty.name+'. Quer resolver ela também, ou encerra a vez?']:[])
       .concat(d.notes),
     futureTxt:futureTxt,
     kind:(tile.type==='mystic'||tile.type==='blessed')?tile.type:'dec', choiceLabel:opt.label };
@@ -3748,7 +3868,7 @@ function repTitle(state, p){
   return '💀 Nome Queimado da Cidade';
 }
 function gameOver(state){
-  state.phase = 'over'; state.pendingAngel = null;
+  state.phase = 'over'; state.pendingAngel = null; state.pendingProperty = null;
   state.ranking = state.players.map(function(p){
     return { id:p.id, name:p.name, classId:p.classId, color:p.color, money:p.money,
       happy:p.happy, pat:p.pat, laps:p.laps, cars:(p.cars||[]).slice(), casinos:(p.casinos||[]).slice(),
@@ -4278,8 +4398,9 @@ function simulateGame(numPlayers, growth, seed){
     }
     else if(state.phase==='choice'){ applyChoice(state, Math.floor(rng()*currentTile(state).opts.length), rng); }
     else if(state.phase==='result' || state.phase==='card' || state.phase==='skipped'){
-      if(state.phase==='result' && maybeShowAngelAfterCasino(state)){ /* anjo na saída do cassino: decide de novo */ }
-      else if(state.phase!=='skipped' && maybeTriggerPostEvent(state, rng)){
+      if(state.phase==='result' && state.pendingProperty && rng()<0.85 && maybeShowPropertyOffer(state)){ /* quis comprar a propriedade: decide de novo */ }
+      else if(state.phase==='result' && maybeShowAngelAfterCasino(state)){ /* anjo na saída do cassino: decide de novo */ }
+      else if(state.phase!=='skipped' && (state.pendingProperty=null, maybeTriggerPostEvent(state, rng))){
         applyPendingEvent(state, rng);
         state.event = null;
         if(checkBillionaire(state)) break;
@@ -4303,6 +4424,8 @@ if(typeof module!=='undefined' && module.exports){
     applyPendingEvent:applyPendingEvent, CARS:CARS, carLabel:carLabel, grantCar:grantCar, cigaretteCarBonus:cigaretteCarBonus,
     CASINOS:CASINOS, casinoLabel:casinoLabel, casinoIdForTile:casinoIdForTile, isCasinoTile:isCasinoTile, grantCasino:grantCasino,
     ANGEL_AFTER_CASINO_CHANCE:ANGEL_AFTER_CASINO_CHANCE, maybeShowAngelAfterCasino:maybeShowAngelAfterCasino,
+    PROPERTY_TILES:PROPERTY_TILES, isPropertyTile:isPropertyTile, maybeShowPropertyOffer:maybeShowPropertyOffer,
+    propertyOfferCost:propertyOfferCost, canAffordPropertyOffer:canAffordPropertyOffer, buyOfferButtonLabel:buyOfferButtonLabel,
     MYSTIC_CARDS:MYSTIC_CARDS, MYSTIC_FATE:MYSTIC_FATE, BLESSED_CARDS:BLESSED_CARDS, BLESSED_FATE:BLESSED_FATE, realmOf:realmOf, resolveLanding:resolveLanding, applyChoice:applyChoice, currentTile:currentTile,
     newState:newState, newPlayer:newPlayer, startGame:startGame, simulateGame:simulateGame,
     useAbility:useAbility, endTurn:endTurn, processAnoNovo:processAnoNovo, scaleFor:scaleFor,
@@ -5650,7 +5773,8 @@ function renderModal(){
   if(localModalOpen) return;
   var phase = state.phase, c = state.players[state.currentIdx];
   var key = [phase, state.currentIdx, state.pendingTile, state.resultId,
-    state.futureNotes.length, isMyTurn()?'me':'other'].join('|');
+    state.futureNotes.length, isMyTurn()?'me':'other',
+    state.pendingProperty?state.pendingProperty.name:'', state.pendingAngel?'angel':''].join('|');
   if(['choice','result','card','future','skipped','over'].indexOf(phase)<0){
     if(lastModalKey){ closeModal(); }
     return;
@@ -5703,15 +5827,37 @@ function renderModal(){
     var r = state.result || {};
     var endLabel = state.pendingAngel ? 'Continuar ➡️'
       : state.doubles && phase!=='skipped' ? '🎲 Dados iguais: jogar de novo!' : 'Encerrar vez ➡️';
+    /* caiu numa propriedade/cassino e a carta (anjo etc.) veio antes?
+       Dois botões: comprar a propriedade/cassino E encerrar a vez.
+       Comprar o cassino só libera se tiver dinheiro pra ele. */
+    var offer = (phase==='result' && !state.pendingAngel) ? state.pendingProperty : null;
+    var offerTile = offer ? tileAt(state, offer.tileIndex) : null;
+    var offerIsCasino = !!(offerTile && isCasinoTile(offerTile));
+    var offerCost = offerTile ? propertyOfferCost(state, c, offerTile) : 0;
+    var offerAfford = offer ? canAffordPropertyOffer(state, c) : false;
+    var buyLabel = offerTile ? esc(buyOfferButtonLabel(state, c, offerTile)) : '';
     openModal(
       '<div class="m-who">'+esc(c.name)+(r.choiceLabel?(' escolheu: '+esc(r.choiceLabel)):'')+'</div>'
       + '<div class="m-icon">'+(r.icon||'🎲')+'</div><h2>'+esc(r.title||'Resultado')+'</h2>'
       + '<p class="m-sub">'+esc(r.txt||'')+'</p>'
       + deltaChips(r.dm,r.dh,r.dp,r.futureTxt,r.notes)
-      + '<div class="m-actions"><button class="btn btn-green" id="m-end" '+(mine?'':'disabled')+'>'+endLabel+'</button></div>'
-      + (mine?'':'<p class="waiting-note">⏳ Aguardando '+esc(c.name)+' encerrar a vez…</p>'),
+      + (offer ? '<p class="m-sub" style="color:#04684c">'
+          + (offerIsCasino
+              ? '🎰 Você caiu no <b>'+esc(offer.name)+'</b> e aceitou a proposta da carta — mas ainda pode <b>comprar o cassino</b> agora'
+                + (offerAfford ? ' por <b>'+fmtShort(offerCost)+'</b>. Quer comprar, ou encerra a vez?'
+                               : ', só que ele custa <b>'+fmtShort(offerCost)+'</b> e você tem <b>'+fmtShort(c.money)+'</b>: sem dinheiro pra comprar dessa vez.')
+              : isPropertyTile(offerTile)
+                ? '🛒 Você caiu em <b>'+offer.icon+' '+esc(offer.name)+'</b> e aceitou o evento — mas ainda pode <b>comprar</b> agora. Quer comprar, ou encerra a vez?'
+                : '🎲 Você caiu em <b>'+offer.icon+' '+esc(offer.name)+'</b> e o evento veio antes. Quer resolver a casa também, ou encerra a vez?')
+          + '</p>' : '')
+      + '<div class="m-actions">'
+      + (offer ? '<button class="btn btn-green" id="m-buy-property" '+((mine && offerAfford)?'':'disabled')+'>'+buyLabel+'</button>' : '')
+      + '<button class="btn '+(offer?'btn-gold':'btn-green')+'" id="m-end" '+(mine?'':'disabled')+'>'+endLabel+'</button></div>'
+      + (mine?'':'<p class="waiting-note">⏳ Aguardando '+esc(c.name)+(offer?' decidir se '+(offerIsCasino?'compra o cassino':isPropertyTile(offerTile)?'compra '+esc(offer.name):'resolve '+esc(offer.name))+' ou encerra a vez…':' encerrar a vez…')+'</p>'),
       r.kind==='mystic'?'mystic':r.kind==='blessed'?'blessed':''
     );
+    var bb = $('m-buy-property');
+    if(bb) bb.addEventListener('click', function(){ sfx('click'); sendIntent({type:'buyProperty'}); });
     var eb = $('m-end');
     if(eb) eb.addEventListener('click', function(){ sfx('click'); sendIntent({type:'end'}); });
   }
@@ -5805,7 +5951,9 @@ function showTileInfo(i){
   if(t.name==='Contrabando de Cigarro')
     body += '<p class="m-sub" style="color:#04684c">🚗 Quem já tiver um <b>Monza 86</b> ou um <b>Gol Quadrado</b> na garagem ganha um <b>bônus em dinheiro</b> ao cair aqui — os dois, bônus dobrado!</p>';
   if(isCasinoTile(t))
-    body += '<p class="m-sub" style="color:#04684c">🎰 Cair aqui mostra <b>sempre</b> a carta do cassino: <b>comprar o cassino</b>, apostar ou ir embora. Carta de bênção/mística não toma o lugar desta casa — o <b>Anjo do Ponto de Ônibus</b> só pode aparecer <b>depois</b>, às vezes, na saída de quem comprou o cassino.</p>';
+    body += '<p class="m-sub" style="color:#04684c">🎰 Cair aqui é chance de <b>comprar o cassino</b> (ou apostar, ou ir embora). Se o <b>Anjo do Ponto de Ônibus</b> aparecer antes, aceita a proposta dele: no resultado aparecem os botões de <b>comprar o cassino</b> (se tiver dinheiro) e de <b>encerrar a vez</b> — você não perde a compra.</p>';
+  else if(t.type==='dec')
+    body += '<p class="m-sub" style="color:#04684c">🎲 Evento aleatório nenhum rouba esta casa: se uma carta (anjo, bênção, mística) aparecer antes, no resultado dela aparecem os botões de <b>'+(isPropertyTile(t)?'comprar':'resolver esta casa')+'</b> e de <b>encerrar a vez</b>.</p>';
   else if(t.name==='Monza ou Faculdade' || t.name==='Gol Quadrado')
     body += '<p class="m-sub" style="color:#04684c">🚗 Comprar o clássico coloca ele na sua garagem: se depois você cair no <b>Contrabando de Cigarro</b> (Fase 2), ganha um bônus em dinheiro.</p>';
   var darkTile = (t.tags||[]).indexOf('sombrio')>=0;
@@ -5823,7 +5971,7 @@ function showRules(){
     + '<li><b>💸 Objetivo:</b> a partida só termina quando alguém juntar <b>R$ 500 milhões</b> de fortuna (dinheiro + patrimônio). Partida estratégica de uns 20–45 minutos.</li>'
     + '<li><b>⏱️ 45 segundos por jogada:</b> na sua vez, use a habilidade e role os 2 dados — tudo dentro de 45s. Depois, mais 45s pra escolher a opção da carta. Apita quando faltarem 30s e toca alarme quando faltarem 5s. Estourou, a vez passa pro próximo e a jogada não vale (sem rolar, sem escolher). Dados iguais = joga de novo, com o relógio zerado. O cronômetro aparece pra todo mundo e é sincronizado pelo anfitrião.</li>'
     + '<li><b>Cada casinha</b> é uma decisão com 2 opções e informações de custo, risco, retorno e efeito futuro — e 45 segundos pra decidir, então pensa rápido! O <b>cassino</b> tem <b>3 opções: comprar o cassino</b>, apostar alto ou ir embora.</li><li><b>🕵️ Mistério dos adversários:</b> na coluna da direita e no <b>TAB</b>, de cada adversário você só vê quem é e quanto dinheiro ele tem. Nada de felicidade, reputação, pendências, renda ou fortuna exata dos outros. Suas informações completas são só suas.</li>'
-    + '<li><b>🎰 Cassino e o anjo:</b> cair no <b>Cassino Clandestino</b> (Fase 2) ou no <b>Cassino em Las Vegas</b> (Fase 3) mostra <b>sempre</b> a carta do cassino — carta de bênção/mística <b>não</b> toma o lugar dela. Você decide: <b>comprar o cassino</b> (vira dono, patrimônio e lucro da casa; o clandestino derruba a reputação), apostar alto ou ir embora. <b>Às vezes, depois de comprar</b>, o <b>Anjo do Ponto de Ônibus</b> aparece na saída com um conselho de investimento — uma segunda decisão na mesma jogada, com cronômetro novo. 😇</li>'
+    + '<li><b>🎰 Evento aleatório nenhum rouba sua casa:</b> caiu no cassino, numa propriedade, no <b>Carro de Luxo</b> ou em qualquer casinha e apareceu um evento (o <b>Anjo do Ponto de Ônibus</b>, uma bênção, uma carta mística)? Você decide o evento primeiro e, no resultado, aparecem <b>dois botões: comprar/resolver a casa onde caiu e encerrar a vez</b> — o de comprar o cassino mostra o preço e só libera se você tiver dinheiro. Aceitar abre a carta da casa como segunda decisão da mesma jogada, com cronômetro novo. E se você comprar o cassino direto, às vezes o anjo ainda aparece na saída. 😇</li>'
     + '<li><b>🚗 Monza ou Gol quadrado:</b> comprar um dos clássicos nas casinhas da Fase 1 coloca o carro na sua garagem. Se depois você cair no <b>Contrabando de Cigarro</b> (Fase 2), ganha um <b>bônus em dinheiro na hora</b>, antes de escolher a opção da carta — porta-malas grande e cara de carro comum ajudam na fronteira. Tem os dois na garagem? Bônus dobrado!</li>'
     + '<li><b>🌑 Lado Sombrio:</b> o ilegal paga <b>muito mais</b> que o caminho legal e a <b>chance de dar ruim é baixa</b> (perto de 10% na maioria das casas). Mas quando dá ruim, perde muito: batida policial, multa gigante, prisão e reputação no chão. O caminho honesto também chega lá, só que mais devagar.</li>'
     + '<li><b>🔮 Reino Sombrio:</b> se a reputação cair pra <b>29 ou menos</b>, seu jogo passa pro sobrenatural: o tabuleiro escurece e <b>cartas místicas</b> (pacto na encruzilhada, maldição, espírito cobrador, olho que tudo vê, sorte amaldiçoada) tomam o lugar de decisões, Sorte/Revés e eventos. São poderosas, mas quase sempre têm <b>preço a pagar no futuro</b> — e recusar limpa a reputação. Entre 30–44 você só ouve <b>sussurros</b> (tentação ocasional). Quem é muito bonzinho (reputação alta ajudando os outros, sem nunca entrar no sombrio) recebe <b>cartas de bênção</b> ✨.</li>'
@@ -6292,7 +6440,7 @@ function expireMoveTimer(seq, key){
   state.moveDeadline = 0; state.moveTimerKey = '';
   state.moveTimerPhase = ''; state.moveTimerPlayerId = '';
   state.doubles = false; state.pendingSkip = false;
-  state.pendingMystic = null; state.pendingAngel = null; state.choiceHint = '';
+  state.pendingMystic = null; state.pendingAngel = null; state.pendingProperty = null; state.cameFromPropertyOffer = false; state.choiceHint = '';
   state.timeoutSeq = (state.timeoutSeq||0)+1;
   state.timeoutNotice = { seq:state.timeoutSeq, playerId:c.id, playerName:c.name,
     phase:wasChoice ? 'choice' : 'roll' };
@@ -6338,7 +6486,7 @@ function sendIntent(intent){
   }
   var actor = session.myId;
   if(session.mode==='local' && state){
-    if(['roll','choice','end','ackFuture','ability','buy','sell','borrow','chat','throw'].indexOf(intent.type)>=0)
+    if(['roll','choice','end','buyProperty','ackFuture','ability','buy','sell','borrow','chat','throw'].indexOf(intent.type)>=0)
       actor = state.players[state.currentIdx].id;
     else if(intent.type==='pick'){
       var chooser = state.players.filter(function(pl){ return !pl.ready; })[0];
@@ -6375,8 +6523,20 @@ function hostHandleIntent(playerId, intent){
       checkBillionaire(state);
       broadcast();
       break;
+    case 'buyProperty': {
+      /* aceitou a proposta da carta e quer comprar a propriedade/cassino:
+         abre a carta da casa como segunda decisão da mesma jogada */
+      if(state.phase!=='result' || !c || c.id!==playerId || !state.pendingProperty) return;
+      if(!canAffordPropertyOffer(state, c)){
+        log(state, '🎰 <b>'+c.name+'</b> quis comprar o cassino, mas está sem dinheiro pra ele agora.', 'bad');
+        broadcast(); break;
+      }
+      if(maybeShowPropertyOffer(state)) broadcast();
+      break;
+    }
     case 'end': {
       if(['result','card','skipped'].indexOf(state.phase)<0 || !c || c.id!==playerId) return;
+      state.pendingProperty = null; /* encerrou: recusou a propriedade/cassino */
       /* comprou o cassino e o anjo apareceu na saída? ele decide
          antes do evento pós-jogada e de encerrar a vez */
       if(state.phase==='result' && maybeShowAngelAfterCasino(state)){ broadcast(); break; }
@@ -6628,7 +6788,11 @@ function maybeAI(){
       }
       hostHandleIntent(c.id, {type:'choice', idx: idx});
     }
-    else if(['result','card','skipped'].indexOf(state.phase)>=0) hostHandleIntent(c.id, {type:'end'});
+    else if(['result','card','skipped'].indexOf(state.phase)>=0){
+      if(state.phase==='result' && state.pendingProperty && canAffordPropertyOffer(state, c) && Math.random()<0.72)
+        hostHandleIntent(c.id, {type:'buyProperty'}); /* bot também quer a propriedade… às vezes */
+      else hostHandleIntent(c.id, {type:'end'});
+    }
   }, 750 + Math.random()*450); /* bots em velocidade normal; burros nas decisões, não lentos */
 }
 </script>
