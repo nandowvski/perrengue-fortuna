@@ -881,6 +881,314 @@
   .particle{position:absolute;left:50%;top:46%;font-size:24px;line-height:1;pointer-events:none;
     filter:drop-shadow(0 4px 6px rgba(0,0,0,.35));will-change:transform,opacity;}
   .event-actor{text-shadow:0 12px 18px rgba(0,0,0,.45);}
+  /* ---------- VOLUME: barrinha ao passar o mouse / tocar ---------- */
+  .vol-wrap{position:relative;display:inline-flex;flex:none;}
+  .vol-pop{position:absolute;top:calc(100% + 10px);right:0;z-index:90;width:232px;
+    max-width:calc(100vw - 24px);padding:12px 14px 10px;border-radius:17px;
+    background:linear-gradient(180deg,#fffdf6,#fdf1d3);color:var(--ink);
+    border:2px solid #e3d3a8;box-shadow:0 20px 46px rgba(0,0,0,.52), inset 0 1px 0 #fff;
+    opacity:0;visibility:hidden;transform:translateY(-5px) scale(.97);transform-origin:top right;
+    pointer-events:none;transition:opacity .16s ease,transform .16s ease,visibility .16s;}
+  .vol-pop::before{content:"";position:absolute;left:0;right:0;top:-12px;height:12px;}
+  .vol-pop::after{content:"";position:absolute;top:-8px;right:30px;width:14px;height:14px;
+    background:#fffdf6;border-left:2px solid #e3d3a8;border-top:2px solid #e3d3a8;transform:rotate(45deg);}
+  .vol-wrap:hover .vol-pop,.vol-wrap:focus-within .vol-pop,.vol-wrap.open .vol-pop{
+    opacity:1;visibility:visible;transform:none;pointer-events:auto;}
+  .vol-head{display:flex;align-items:center;justify-content:space-between;gap:10px;
+    font-family:'Fredoka',sans-serif;font-weight:600;font-size:16px;line-height:1.15;}
+  .vol-head output{font-family:'Nunito',sans-serif;font-weight:900;font-size:15px;color:#b06f00;
+    min-width:46px;text-align:right;font-variant-numeric:tabular-nums;}
+  .vol-row{display:flex;align-items:center;gap:8px;margin-top:4px;}
+  .vol-row>span{font-size:15px;line-height:1;flex:none;}
+  .vol-hint{display:block;font-size:11.5px;font-weight:800;color:#7a6a45;line-height:1.35;margin-top:2px;}
+  input[type=range].vol-slider{-webkit-appearance:none;appearance:none;flex:1;min-width:0;width:100%;
+    min-height:34px;height:34px;padding:0;border:0;border-radius:999px;background:transparent;
+    cursor:pointer;--fill:70%;accent-color:#ff9f1c;touch-action:pan-x;}
+  input[type=range].vol-slider::-webkit-slider-runnable-track{height:9px;border-radius:999px;
+    background:linear-gradient(90deg,#ff9f1c var(--fill),#eadfc2 var(--fill));
+    box-shadow:inset 0 2px 4px rgba(122,74,31,.28);}
+  input[type=range].vol-slider::-webkit-slider-thumb{-webkit-appearance:none;width:25px;height:25px;
+    margin-top:-8px;border-radius:50%;background:#fff;border:3px solid #e07b00;
+    box-shadow:0 4px 10px rgba(0,0,0,.32), inset 0 1px 0 #fff;}
+  input[type=range].vol-slider::-moz-range-track{height:9px;border-radius:999px;background:#eadfc2;
+    box-shadow:inset 0 2px 4px rgba(122,74,31,.28);}
+  input[type=range].vol-slider::-moz-range-progress{height:9px;border-radius:999px;background:#ff9f1c;}
+  input[type=range].vol-slider::-moz-range-thumb{width:19px;height:19px;border-radius:50%;
+    background:#fff;border:3px solid #e07b00;box-shadow:0 4px 10px rgba(0,0,0,.32);}
+  input[type=range].vol-slider:focus-visible{outline:3px solid rgba(255,159,28,.65);outline-offset:2px;}
+  .vol-wrap.is-off .vol-slider{filter:grayscale(.55);opacity:.68;}
+  @media(max-width:640px){
+    /* no celular a barrinha vira uma folhinha embaixo, sempre inteira na tela */
+    .vol-pop{position:fixed;left:12px;right:12px;top:auto;width:auto;max-width:none;
+      bottom:calc(12px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
+      transform:translateY(8px) scale(.98);transform-origin:bottom center;padding:14px 16px 12px;}
+    .vol-pop::before,.vol-pop::after{display:none;}
+    .vol-wrap:hover .vol-pop{opacity:0;visibility:hidden;pointer-events:none;}
+    .vol-wrap.open .vol-pop,.vol-wrap:focus-within .vol-pop{
+      opacity:1;visibility:visible;transform:none;pointer-events:auto;}
+    input[type=range].vol-slider{min-height:42px;height:42px;}
+    input[type=range].vol-slider::-webkit-slider-thumb{width:30px;height:30px;margin-top:-10.5px;}
+  }
+  /* ---------- TABULEIRO INTEIRO NA TELA, SEM CORTAR NADA ----------
+     O tabuleiro é um quadrado que encolhe/cresce pela menor medida
+     disponível (largura da área ou altura da tela), sempre inteiro:
+     nenhuma casa e nenhuma borda ficam fora da tela. */
+  body.in-game{padding-bottom:0;}
+  body.in-game .wrap{padding:8px 12px max(10px, env(safe-area-inset-bottom,0px), var(--bottom-padding,0px));}
+  #screen-game:not(.hidden){height:calc(100vh - 18px);
+    height:calc(100dvh - 8px - max(10px, env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));}
+  .game-head{width:100%;min-width:0;}
+  .game-head .title{flex:1 1 auto;min-width:0;}
+  .head-btns{flex:0 1 auto;justify-content:flex-end;align-items:center;}
+  .phase-badge{white-space:normal;text-align:center;}
+  .game-layout{grid-template-columns:minmax(0,1fr) clamp(330px,26vw,460px);}
+  .board-shell{width:100%;height:100%;min-width:0;min-height:0;margin:0;
+    display:grid;place-items:center;container-type:size;transform:none !important;transition:none;}
+  .board-square{position:relative;flex:none;aspect-ratio:1/1;max-width:100%;max-height:100%;
+    width:min(100%, calc(100dvh - 124px));height:auto;container-type:inline-size;}
+  .board-square{width:min(calc(100cqw - 6px), calc(100cqh - 6px));
+    height:min(calc(100cqw - 6px), calc(100cqh - 6px));}
+  .board{width:100%;height:100%;}
+  /* textos e dados acompanham o tamanho real do tabuleiro */
+  .tile .ticon{font-size:clamp(12px,3.4cqw,30px);}
+  .tile .tname{font-size:clamp(6px,1.12cqw,10.5px);line-height:1.05;overflow-wrap:break-word;}
+  .tile.corner .ticon{font-size:clamp(17px,4.6cqw,38px);}
+  .tile.corner .tname{font-size:clamp(8px,1.55cqw,14px);}
+  .board-center{gap:1.5cqw;padding:3cqw;}
+  .board-center .logo{font-size:clamp(20px,7cqw,54px);}
+  .turn-banner{font-size:clamp(12px,3.1cqw,19px);padding:.9cqw 2.6cqw;}
+  .die{--die:clamp(42px,11cqw,84px);}
+  .dice-row{gap:3cqw;padding:.8cqw 0;}
+  .roll-btn{font-size:clamp(16px,3.6cqw,24px);padding:1.8cqw 5cqw;}
+  .center-hint{font-size:clamp(11px,2.3cqw,16px);}
+  .pawn{width:clamp(27px,6.2cqw,54px);}
+  @container (max-width:460px){
+    .tile .tname{display:none;}
+    .tile.corner .tname{display:block;font-size:7px;line-height:1.05;word-break:break-word;}
+    .tile .ticon{font-size:16px;} .tile.corner .ticon{font-size:20px;}
+    .board-center{gap:6px;padding:10px;}
+    .board-center .logo{font-size:21px;}
+    .board-center .logo small{display:none;}
+    .turn-banner{font-size:12.5px;padding:5px 11px;}
+    .die{--die:38px;} .dice-row{gap:14px;padding:2px 0;}
+    .roll-btn{font-size:16px;padding:10px 20px;}
+    .center-hint{font-size:11px;line-height:1.3;}
+    .pawn{width:30px;}
+  }
+  /* painel da direita: inteiro na largura, rolagem só por dentro dele */
+  .side{min-width:0;min-height:0;max-width:100%;}
+  .side>*{min-width:0;max-width:100%;}
+  .players{gap:10px;}
+  .pcard{padding:12px 14px;min-width:0;max-width:100%;}
+  .pcard .phead{font-size:18px;}
+  .pcard .classline{font-size:13px;line-height:1.45;}
+  .pcard .stats{font-size:14px;gap:4px 12px;margin-top:8px;}
+  .pcard .stats b{font-size:16px;}
+  .pcard .meta{font-size:12.5px;line-height:1.5;}
+  .log{height:clamp(150px,24dvh,250px);}
+  .chat-row input{min-width:0;}
+  @media(max-width:1020px){
+    body.in-game .wrap{padding:8px 10px max(24px, env(safe-area-inset-bottom,0px), var(--bottom-padding,0px));}
+    #screen-game:not(.hidden){display:block;height:auto;}
+    .game-layout{grid-template-columns:minmax(0,1fr);gap:12px;}
+    .board-shell{width:100%;height:auto;min-height:0;container-type:inline-size;}
+    /* cabe inteiro também na altura: em paisagem ele encolhe em vez de vazar */
+    .board-square{width:min(100%, calc(100dvh - 150px));height:auto;aspect-ratio:1/1;}
+    .side{height:auto;overflow:visible;padding-right:0;}
+    .players{grid-template-columns:1fr 1fr;}
+  }
+  @media(max-width:640px){
+    .players{grid-template-columns:1fr;}
+    .board-square{width:min(100%, calc(100dvh - 168px));}
+    .head-btns{justify-content:flex-start;}
+  }
+  /* ---------- CRONÔMETRO DA JOGADA: 45s pra rolar / escolher ---------- */
+  .move-timer{display:flex;align-items:center;gap:9px;width:min(94%,360px);
+    background:rgba(6,42,30,.92);color:#fff;font-weight:900;font-size:14px;
+    border:2px solid rgba(255,255,255,.35);border-radius:999px;padding:6px 13px;
+    box-shadow:0 8px 20px rgba(0,0,0,.38);pointer-events:none;}
+  .move-timer.hidden{display:none;}
+  .move-timer #move-timer-label{white-space:nowrap;}
+  .move-timer-track{flex:1;min-width:40px;height:10px;border-radius:999px;overflow:hidden;
+    background:rgba(255,255,255,.22);box-shadow:inset 0 2px 4px rgba(0,0,0,.35);}
+  .move-timer-track i{display:block;height:100%;width:100%;border-radius:999px;
+    background:linear-gradient(90deg,#06d6a0,#ffc93c);transition:width .2s linear;}
+  .move-timer b{font-size:19px;min-width:44px;text-align:right;font-variant-numeric:tabular-nums;}
+  .move-timer.warn{border-color:#ff9f1c;background:rgba(74,42,0,.94);}
+  .move-timer.warn .move-timer-track i{background:linear-gradient(90deg,#ff9f1c,#ffc93c);}
+  .move-timer.danger{border-color:#ef476f;background:rgba(92,8,32,.96);animation:timerDanger .5s ease-in-out infinite alternate;}
+  .move-timer.danger .move-timer-track i{background:linear-gradient(90deg,#d12c57,#ef476f);}
+  @keyframes timerDanger{from{transform:scale(1);}to{transform:scale(1.045);}}
+  .choice-timer{position:sticky;top:0;z-index:3;margin:10px auto 12px;width:fit-content;max-width:100%;
+    background:#0a3a2a;color:#fff;border:2px solid rgba(255,255,255,.4);border-radius:999px;
+    padding:7px 18px;font-size:17px;box-shadow:0 8px 20px rgba(0,0,0,.3);font-variant-numeric:tabular-nums;}
+  .choice-timer:empty{display:none;}
+  .choice-timer.warn{background:#7a4400;border-color:#ff9f1c;}
+  .choice-timer.danger{background:#8f0f36;border-color:#ef476f;animation:timerDanger .5s ease-in-out infinite alternate;}
+  @container (max-width:460px){
+    .move-timer{font-size:12px;padding:4px 9px;gap:7px;}
+    .move-timer b{font-size:16px;min-width:38px;}
+    .move-timer-track{height:8px;}
+  }
+  /* ---------- HUD COMPACTA: jogadores no topo, chat embaixo, sem rolagem ----------
+     Adversário = só quem é, quanto dinheiro tem e os investimentos.
+     Completo, só o seu cartão (e os detalhes no TAB). */
+  body.in-game{overflow:hidden;}
+  .game-layout{grid-template-columns:minmax(0,1fr) clamp(320px,25vw,430px);gap:12px;}
+  .side{display:flex;flex-direction:column;gap:8px;height:100%;min-height:0;overflow:hidden;padding-right:0;}
+  .players{flex:none;display:grid;grid-template-columns:1fr;gap:6px;}
+  .pcard{padding:6px 10px 6px 15px;border-radius:14px;}
+  .pcard .phead{margin-left:0;font-size:15px;gap:7px;}
+  .pcard .dot{width:29px;height:29px;font-size:15px;border-width:2px;flex:none;}
+  .pcard .classline{margin-left:0;font-size:12px;line-height:1.3;color:#8a6a2f;}
+  .pcard.opp .opp-line{display:flex;align-items:baseline;gap:8px;min-width:0;}
+  .pcard.opp .opp-name{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+    font-family:'Fredoka',sans-serif;font-size:16px;}
+  .pcard.opp .opp-money{font-weight:900;font-size:16px;white-space:nowrap;}
+  .pcard.opp .opp-money.neg{color:#d12c57;}
+  .pcard.opp .opp-assets{font-size:12px;font-weight:800;color:#6a4c9e;line-height:1.3;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .pcard.mine .stats{margin:4px 0 0;display:flex;flex-wrap:wrap;gap:2px 12px;font-size:12.5px;}
+  .pcard.mine .stats span{white-space:nowrap;}
+  .pcard.mine .stats b{font-size:14px;}
+  .pcard.mine .billion-bar{margin:4px 0 1px;height:9px;}
+  .pcard.mine .billion-label{margin-left:0;font-size:11.5px;line-height:1.35;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .pcard.mine .meta{margin-left:0;font-size:11.5px;line-height:1.4;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .side-actions{flex:none;display:flex;flex-wrap:wrap;gap:6px;align-items:center;
+    background:linear-gradient(165deg, rgba(10,74,52,.82), rgba(4,36,26,.68));
+    border:1px solid rgba(255,255,255,.30);border-radius:16px;padding:8px;
+    box-shadow:0 12px 28px rgba(0,0,0,.34), inset 0 1px 0 rgba(255,255,255,.20);}
+  .side-actions .btn{flex:1;min-height:37px;padding:6px 9px;font-size:13.5px;white-space:nowrap;
+    overflow:hidden;text-overflow:ellipsis;}
+  .side-actions #btn-shop{flex:.62;}
+  .side-actions #btn-ability{flex:1.38;}
+  .side-action-info{flex:1 1 100%;font-size:12px;font-weight:800;color:var(--muted);line-height:1.35;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .side-action-info:empty{display:none;}
+  .chat-panel{flex:1;min-height:0;display:flex;flex-direction:column;padding:10px 12px;border-radius:18px;}
+  .chat-panel .tabs{flex:none;margin-bottom:8px;}
+  .chat-panel .tab-btn{min-height:36px;padding:6px 8px;font-size:14px;}
+  #chat-box{flex:1;min-height:0;display:flex;flex-direction:column;}
+  #chat-box.hidden{display:none;}
+  .chat-panel .log{flex:1;min-height:26px;height:auto;}
+  .chat-row{flex:none;margin-top:8px;}
+  .chat-row input{min-height:42px;}
+  .throw-box{flex:none;margin-top:8px;padding:8px;}
+  .throw-head{display:flex;align-items:center;gap:8px;}
+  .throw-title{margin:0;font-size:13px;white-space:nowrap;}
+  #throw-target{flex:1;min-width:0;width:auto;min-height:36px;padding:5px 8px;margin:0;font-size:14px;}
+  .throw-items{gap:4px;margin-top:7px;flex-wrap:nowrap;}
+  .throw-btn{flex:1;min-width:0;min-height:34px;padding:5px 2px;font-size:.95rem;}
+  .throw-hint{font-size:11px;margin-top:5px;line-height:1.3;}
+  @media(max-height:760px) and (min-width:1021px){
+    .pcard.opp{padding-top:5px;padding-bottom:5px;}
+    .pcard.mine .meta{display:none;}
+    .throw-hint{display:none;}
+    .chat-panel .log{min-height:22px;}
+    .throw-btn{min-height:30px;}
+    #throw-target{min-height:32px;}
+  }
+  @media(max-width:1020px){
+    body.in-game .wrap{padding:6px 8px max(8px, env(safe-area-inset-bottom,0px), var(--bottom-padding,0px));}
+    #screen-game:not(.hidden){display:flex;flex-direction:column;
+      height:calc(100vh - 14px);
+      height:calc(100dvh - 6px - max(8px, env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));}
+    .game-head{position:static;flex:none;margin-bottom:6px;padding:6px 8px;}
+    .game-layout{flex:1;min-height:0;display:flex;flex-direction:column;gap:8px;}
+    .board-shell{flex:1 1 auto;min-height:0;height:auto;width:100%;container-type:size;}
+    .board-square{width:min(calc(100cqw - 4px), calc(100cqh - 4px));
+      height:min(calc(100cqw - 4px), calc(100cqh - 4px));}
+    .side{flex:none;height:auto;overflow:hidden;gap:6px;}
+    .players{grid-template-columns:1fr 1fr;gap:6px;}
+    .pcard{min-height:44px;padding:6px 8px 6px 13px;}
+    .pcard .dot{width:29px;height:29px;font-size:15px;}
+    .pcard.opp .opp-name{font-size:14.5px;}
+    .pcard.opp .opp-money{font-size:14.5px;}
+    .pcard.opp .opp-assets{font-size:11px;}
+    .pcard.mine .stats{grid-template-columns:1fr 1fr;font-size:11.5px;}
+    .pcard.mine .billion-label,.pcard.mine .meta{display:none;}
+    .side-actions{padding:6px;}
+    .chat-panel{flex:none;height:clamp(182px,29dvh,254px);padding:8px 10px;}
+  }
+  @media(max-width:640px){
+    .game-head .title{font-size:17px;}
+    .phase-badge{font-size:11px;padding:2px 8px;margin-left:4px;}
+    .head-btns .btn{padding:6px 8px;font-size:12.5px;min-height:36px;}
+    .side-action-info{display:none;}
+    .throw-hint{display:none;}
+    .chat-panel{height:clamp(176px,30dvh,240px);}
+  }
+  @media(max-height:560px) and (min-width:641px){
+    /* celular deitado / janela baixa: tabuleiro à esquerda, coluna à direita */
+    #screen-game:not(.hidden){display:flex;flex-direction:column;}
+    .game-head{margin-bottom:5px;padding:4px 8px;}
+    .game-head .title{font-size:18px;}
+    .head-btns .btn{min-height:34px;padding:5px 9px;font-size:13px;}
+    .game-layout{flex:1;min-height:0;display:grid;
+      grid-template-columns:minmax(0,1fr) clamp(300px,38vw,380px);gap:10px;}
+    .board-shell{height:100%;}
+    .side{height:100%;}
+    .players{grid-template-columns:1fr 1fr;}
+    .pcard.mine .billion-label,.pcard.mine .meta{display:none;}
+    .side-action-info{display:none;}
+    .chat-panel{flex:1;height:auto;min-height:0;}
+    .throw-box{display:none;}
+  }
+  /* celular/tablet em pé: cabeçalho numa linha de botões, jogadores
+     em 3 colunas curtinhas e chat enxuto — o tabuleiro ganha altura */
+  @media(max-width:1020px){
+    .game-head{gap:6px;backdrop-filter:none;-webkit-backdrop-filter:none;}
+    .head-btns{flex-wrap:nowrap;width:100%;gap:6px;justify-content:stretch;}
+    .head-btns .btn{flex:1;min-width:0;padding:6px 5px;font-size:12.5px;min-height:36px;
+      white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+    .vol-wrap{flex:1;min-width:0;}
+    .vol-wrap .btn{width:100%;}
+    .players{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;}
+    .pcard{padding:6px 7px 6px 11px;min-height:0;}
+    .pcard .dot{width:25px;height:25px;font-size:13px;}
+    .pcard.opp .opp-line{flex-wrap:wrap;gap:3px 6px;}
+    .pcard.opp .opp-name{font-size:13px;}
+    .pcard.opp .opp-name small{display:none;}
+    .pcard.opp .opp-money{flex:1 1 100%;font-size:13.5px;}
+    .pcard.opp{position:relative;}
+    .pcard.opp .opp-assets{position:absolute;right:7px;bottom:7px;max-width:52%;font-size:10.5px;}
+    .pcard.mine .phead{font-size:13.5px;}
+    .pcard.mine .phead>span:last-child{display:none;}
+    .pcard.mine .classline{font-size:11px;}
+    .pcard.mine .stats{font-size:11.5px;gap:1px 8px;}
+    .pcard.mine .stats b{font-size:13px;}
+    .pcard.mine .stats span:nth-child(4){display:none;}
+    .chat-panel{height:clamp(172px,25dvh,224px);}
+  }
+  @media(max-width:640px){
+    .game-title{font-size:16px;}
+    .phase-badge{font-size:11px;padding:3px 8px;}
+    .head-btns .btn{font-size:11px;padding:6px 2px;}
+    .pcard{padding:5px 7px 5px 11px;}
+    .pcard .dot{width:23px;height:23px;}
+    .pcard.opp .opp-money{font-size:12.5px;}
+    .pcard.opp .opp-assets.empty{display:none;}
+    .pcard.mine .classline .badge-you{display:none;}
+    .pcard.mine .stats span:nth-child(2),.pcard.mine .stats span:nth-child(3){display:none;}
+    .pcard.mine .billion-bar{display:none;}
+    .chat-panel{height:clamp(208px,26dvh,222px);}
+    .chat-log{min-height:20px;}
+    .throw-box{padding:6px 8px;}
+    .throw-btn{min-height:30px;}
+    .throw-box select{min-height:34px;}
+  }
+  @container (max-width:340px){
+    .board-center .logo{font-size:19px;}
+    .center-hint{display:none;}
+    .die{--die:34px;}
+    .roll-btn{font-size:15px;padding:9px 16px;}
+    .turn-banner{font-size:11.5px;}
+  }
+  .side .throw-btn{min-height:30px;}
+  .side .throw-box select{min-height:34px;}
+  .side .chat-log{min-height:22px;}
   @media(prefers-reduced-motion:reduce){*{animation:none !important;transition:none !important;}}
 </style>
 </head>
@@ -1099,13 +1407,8 @@
           </select>
         </div>
         <div class="field" id="lobby-timer-field">
-          <label for="sel-lobby-timer">Tempo pra decidir (anfitrião escolhe)</label>
-          <select id="sel-lobby-timer">
-            <option value="0" selected>🧘 Sem cronômetro — pensa com calma</option>
-            <option value="60">⏱️ 60 segundos por decisão</option>
-            <option value="90">⏱️ 90 segundos por decisão</option>
-            <option value="120">⏱️ 2 minutos por decisão</option>
-          </select>
+          <label>Tempo por jogada</label>
+          <p style="margin:0;font-weight:800;color:var(--muted);line-height:1.5">⏱️ <b style="color:var(--gold)">45 segundos</b> pra rolar os dados e 45 pra escolher a carta. Apita faltando 30s, alarme faltando 5s. Estourou, a vez passa!</p>
         </div>
         <p id="lobby-estimate" style="font-weight:900;color:var(--muted);line-height:1.55;margin:0 0 14px"></p>
         <button class="btn btn-green" id="btn-start" style="width:100%;font-size:19px;padding:15px">🎲 Começar a partida</button>
@@ -1122,9 +1425,27 @@
     <div class="game-head">
       <div class="title">Perrengue <span class="amp">&amp;</span> Fortuna <span id="head-code" style="font-size:.62em;color:var(--gold)"></span><span class="phase-badge" id="phase-badge">🏠 Fase 1/3 · Vida de Adulto</span></div>
       <div class="head-btns">
-        <button class="btn btn-gold btn-small" id="btn-score">🏆 Placar (TAB)</button>
-        <button class="btn btn-ghost btn-small" id="btn-music">🎵 Música</button>
-        <button class="btn btn-ghost btn-small" id="btn-sound">🔊 Efeitos</button>
+        <button class="btn btn-gold btn-small" id="btn-score" title="Placar: suas informações completas e o mistério dos adversários (tecla TAB)">🏆 TAB</button>
+        <span class="vol-wrap" id="vol-wrap-music">
+          <button class="btn btn-ghost btn-small" id="btn-music" aria-pressed="true"
+            title="Clique pra ligar/desligar a música. Passe o mouse (ou toque) pra ajustar o volume.">🎵 Música</button>
+          <span class="vol-pop" id="vol-music-pop" role="group" aria-label="Volume da música">
+            <span class="vol-head"><span>🎵 Volume da música</span><output id="vol-music-out" for="vol-music">70%</output></span>
+            <span class="vol-row"><span aria-hidden="true">🔈</span><input type="range" class="vol-slider" id="vol-music"
+              min="0" max="100" step="1" value="70" aria-label="Volume da música"><span aria-hidden="true">🔊</span></span>
+            <span class="vol-hint">Arraste pra ajustar na hora. Clique no botão 🎵 pra ligar/desligar.</span>
+          </span>
+        </span>
+        <span class="vol-wrap" id="vol-wrap-sound">
+          <button class="btn btn-ghost btn-small" id="btn-sound" aria-pressed="true"
+            title="Clique pra ligar/desligar os efeitos sonoros. Passe o mouse (ou toque) pra ajustar o volume.">🔊 Efeitos</button>
+          <span class="vol-pop" id="vol-sound-pop" role="group" aria-label="Volume dos efeitos sonoros">
+            <span class="vol-head"><span>🔊 Volume dos efeitos</span><output id="vol-sound-out" for="vol-sound">80%</output></span>
+            <span class="vol-row"><span aria-hidden="true">🔈</span><input type="range" class="vol-slider" id="vol-sound"
+              min="0" max="100" step="1" value="80" aria-label="Volume dos efeitos sonoros"><span aria-hidden="true">🔊</span></span>
+            <span class="vol-hint">Arraste pra ajustar na hora. Clique no botão 🔊 pra ligar/desligar.</span>
+          </span>
+        </span>
         <button class="btn btn-ghost btn-small" id="btn-rules">📖 Regras</button>
         <button class="btn btn-ghost btn-small" id="btn-quit">🚪 Sair</button>
       </div>
@@ -1135,6 +1456,7 @@
     </div>
     <div class="game-layout">
       <div class="board-shell">
+       <div class="board-square" id="board-square">
         <div class="board" id="board"></div>
         <div class="board-center">
           <svg class="center-art" viewBox="0 0 600 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
@@ -1198,6 +1520,11 @@
           </svg>
           <div class="logo">Perrengue <span class="amp">&amp;</span> Fortuna<small id="phase-subtitle">o jogo da vida de adulto</small></div>
           <div class="turn-banner" id="turn-banner">Preparando…</div>
+          <div class="move-timer hidden" id="move-timer" role="timer" aria-label="Tempo restante da jogada">
+            <span id="move-timer-label">⏱️ Jogada</span>
+            <span class="move-timer-track"><i id="move-timer-bar"></i></span>
+            <b id="move-timer-count">45s</b>
+          </div>
           <div class="dice-row">
             <div class="die" id="die1"></div>
             <div class="die" id="die2"></div>
@@ -1208,50 +1535,37 @@
         <div class="pawns-layer" id="pawns-layer"></div>
         <div class="event-layer" id="event-layer"></div>
         <div class="particles-layer" id="particles-layer" aria-hidden="true"></div>
+       </div>
       </div>
 
       <aside class="side">
         <div class="players" id="players"></div>
-        <div class="panel hidden" id="ability-panel" style="padding:14px 16px">
-          <h3 id="ability-title">✨ Habilidade especial</h3>
-          <div class="mod-list" id="mod-list" style="margin-bottom:11px"></div>
-          <button class="btn btn-purple ability-btn" id="btn-ability">Usar habilidade</button>
-          <p id="ability-hint" style="margin:9px 0 0;font-size:13px;font-weight:800;color:var(--muted);line-height:1.45"></p>
+        <div class="side-actions">
+          <button class="btn btn-gold btn-small" id="btn-shop">🏢 Loja</button>
+          <button class="btn btn-purple btn-small" id="btn-ability">✨ Habilidade</button>
+          <button class="btn btn-red btn-small hidden" id="btn-skip">⏭️ Pular desconectado</button>
+          <span class="side-action-info" id="side-action-info"></span>
         </div>
-        <div class="panel hidden" id="shop-panel" style="padding:14px 16px">
-          <h3 id="portfolio-title">🏢 Meu portfólio</h3>
-          <div class="portfolio-list" id="portfolio-list" style="margin-bottom:11px"></div>
-          <button class="btn btn-gold ability-btn" id="btn-shop">🛒 Abrir loja de investimentos</button>
-          <p id="shop-hint" style="margin:9px 0 0;font-size:13px;font-weight:800;color:var(--muted);line-height:1.45"></p>
-        </div>
-        <div class="panel hidden" id="futures-panel" style="padding:14px 16px">
-          <h3>⏳ Suas pendências do futuro</h3>
-          <div class="futures-list" id="futures-list"></div>
-        </div>
-        <div class="panel" style="padding:14px 16px">
+        <div class="panel chat-panel">
           <div class="tabs">
-            <button class="tab-btn sel" id="tab-log">📰 Aconteceu</button>
-            <button class="tab-btn" id="tab-chat">💬 Conversa</button>
+            <button class="tab-btn sel" id="tab-chat">💬 Conversa</button>
+            <button class="tab-btn" id="tab-log">📰 Aconteceu</button>
           </div>
-          <div class="log" id="log"></div>
-          <div id="chat-box" class="hidden">
-            <div class="log" id="chat-log" style="height:196px"></div>
+          <div class="log hidden" id="log"></div>
+          <div id="chat-box">
+            <div class="log" id="chat-log"></div>
             <div class="chat-row">
-              <input id="inp-chat" maxlength="140" placeholder="Manda uma zoeira pra galera…">
+              <input id="inp-chat" maxlength="140" placeholder="Manda uma zoeira…">
               <button class="btn btn-blue btn-small" id="btn-chat">Enviar</button>
             </div>
             <div class="throw-box">
-              <div class="throw-title">🎯 Jogar zoeira em alguém <span>(só visual, não muda o jogo)</span></div>
-              <select id="throw-target" aria-label="Escolher quem vai receber a zoeira"></select>
+              <div class="throw-head">
+                <span class="throw-title">🎯 Zoeira em</span>
+                <select id="throw-target" aria-label="Escolher quem vai receber a zoeira"></select>
+              </div>
               <div class="throw-items" id="throw-items"></div>
-              <div class="throw-hint" id="throw-hint">Escolhe o alvo e o item. Quem recebe vê a tela cheia por 2 segundos!</div>
+              <div class="throw-hint" id="throw-hint">Escolhe o alvo e toca num item: a tela dele(a) enche por 2 segundos!</div>
             </div>
-          </div>
-        </div>
-        <div class="panel hidden" id="host-panel" style="padding:14px 16px">
-          <h3>👑 Controles do anfitrião</h3>
-          <div style="display:grid;gap:9px">
-            <button class="btn btn-purple btn-small hidden" id="btn-skip">⏭️ Pular vez de quem desconectou</button>
           </div>
         </div>
       </aside>
@@ -2949,7 +3263,8 @@ function newState(code, growth){
     pendingTile:-1, choiceHint:'', result:null, futureNotes:[],
     log:[], rollId:0, resultId:0, turnNumber:1, ranking:null, lastEvent:'', event:null, eventSeq:0, pendingSkip:false,
     notice:null, noticeSeq:0, market:market, billionaire:null, milestone:null, milestoneSeq:0,
-    decisionSecs:0, choiceDeadline:0, choiceSeq:0, pendingMystic:null, realmNotice:null, realmSeq:0,
+    moveDeadline:0, moveTimerSeq:0, moveTimerKey:'', moveTimerPhase:'', moveTimerPlayerId:'', timerNow:0,
+    timeoutNotice:null, timeoutSeq:0, pendingMystic:null, realmNotice:null, realmSeq:0,
     boardPhase:1, boardPhaseSeq:0, boardPhaseNotice:null };
 }
 function cur(state){ return state.players[state.currentIdx]; }
@@ -3041,6 +3356,7 @@ function startGame(state){
   state.boardPhase = 1; state.boardPhaseSeq = (state.boardPhaseSeq||0)+1; state.boardPhaseNotice = null;
   state.market = {}; ASSETS.forEach(function(a){ state.market[a.id]=1; });
   state.log = [];
+  log(state, '⏱️ <b>45 segundos por jogada</b>: pra rolar os dados e pra escolher a opção da carta. Apita quando faltarem 30s, alarme quando faltarem 5s — estourou, a vez passa e a jogada não vale!', 'info');
   log(state, '🎲 A partida começou! '+state.players.length+' jogadores na corrida: <b>quem juntar R$ 1 BILHÃO de fortuna primeiro vence</b>. Invista na loja 🏢 antes de rolar, fuja dos perrengues e cuidado com o Lado Sombrio 🌑. 🗺️ O tabuleiro evolui: quando TODOS completarem 3 voltas pelo Ano Novo, vira a Fase 2 (Império em Construção); com 7 voltas de todos, a Fase 3 (Vida de Rico).', 'info');
   beginTurn(state, state.players[0]);
 }
@@ -4029,6 +4345,8 @@ var seenBoardPhaseSeq = 0, renderedBoardPhase = 1, lastTurnAlertKey = '', titleF
 var throwTargetId = '', throwCooldownUntil = 0, throwBarSig = '', throwLayerTimer = null, throwCooldowns = {};
 var prevSnap = { rollId:0, resultId:0, eventSeq:0, positions:{} };
 var hostTimers = [], diceAnimTimer = null;
+var MOVE_SECONDS = 45, hostClockOffset = 0, seenTimeoutSeq = 0;
+var timerUiSeq = 0, timerPrevMs = null, timerAnchorPerf = 0, timerAnchorMs = 0;
 
 function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g, function(c){
   return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
@@ -4125,9 +4443,44 @@ function portraitSVG(cls){
 }
 
 /* ---------- Sons sintetizados ---------- */
-var audioCtx = null;
+/* Volumes separados (música x efeitos), salvos neste aparelho.
+   Padrões que mantêm o som como era: música 70% = ganho 0.42 de fundo;
+   efeitos 80% = ganho 1.0 (o volume original de cada barulho). */
+function loadVolume(key, fallback){
+  try{
+    var v = parseFloat(localStorage.getItem(key));
+    if(isFinite(v)) return Math.max(0, Math.min(100, Math.round(v)));
+  }catch(e){}
+  return fallback;
+}
+function saveVolume(key, value){
+  try{ localStorage.setItem(key, String(value)); }catch(e){}
+}
+var musicVolume = loadVolume('perrengue-fortuna-volume-musica', 70);
+var sfxVolume = loadVolume('perrengue-fortuna-volume-efeitos', 80);
+var audioCtx = null, musicGain = null, sfxGain = null;
+function musicGainValue(){ return 0.6 * musicVolume/100; }
+function sfxGainValue(){ return 1.25 * sfxVolume/100; }
+function applyMusicVolume(){
+  if(audioCtx && musicGain)
+    musicGain.gain.setTargetAtTime(musicGainValue(), audioCtx.currentTime, 0.03);
+}
+function applySfxVolume(){
+  if(audioCtx && sfxGain)
+    sfxGain.gain.setTargetAtTime(sfxGainValue(), audioCtx.currentTime, 0.02);
+}
 function ensureAudio(){
   if(!audioCtx){ try{ audioCtx = new (window.AudioContext||window.webkitAudioContext)(); }catch(e){} }
+  if(audioCtx && !sfxGain){
+    sfxGain = audioCtx.createGain();
+    sfxGain.gain.value = sfxGainValue();
+    sfxGain.connect(audioCtx.destination);
+  }
+  if(audioCtx && !musicGain){
+    musicGain = audioCtx.createGain();
+    musicGain.gain.value = musicGainValue();
+    musicGain.connect(audioCtx.destination);
+  }
   if(audioCtx && audioCtx.state==='suspended') audioCtx.resume();
 }
 function tone(freq, dur, type, vol, delay){
@@ -4137,7 +4490,7 @@ function tone(freq, dur, type, vol, delay){
   o.type = type||'sine'; o.frequency.setValueAtTime(freq, t);
   g.gain.setValueAtTime(vol||0.12, t);
   g.gain.exponentialRampToValueAtTime(0.001, t+dur);
-  o.connect(g); g.connect(audioCtx.destination);
+  o.connect(g); g.connect(sfxGain || audioCtx.destination);
   o.start(t); o.stop(t+dur+0.02);
 }
 var noiseBuf = null;
@@ -4156,7 +4509,7 @@ function noiseBurst(dur, vol, delay, freqFrom, freqTo){
   var g = audioCtx.createGain();
   g.gain.setValueAtTime(vol||0.12, t);
   g.gain.exponentialRampToValueAtTime(0.001, t+dur);
-  src.connect(f); f.connect(g); g.connect(audioCtx.destination);
+  src.connect(f); f.connect(g); g.connect(sfxGain || audioCtx.destination);
   src.start(t); src.stop(t+dur+0.02);
 }
 function sweep(freqFrom, freqTo, dur, type, vol, delay){
@@ -4168,7 +4521,7 @@ function sweep(freqFrom, freqTo, dur, type, vol, delay){
   o.frequency.exponentialRampToValueAtTime(Math.max(30,freqTo), t+dur);
   g.gain.setValueAtTime(vol||0.09, t);
   g.gain.exponentialRampToValueAtTime(0.001, t+dur);
-  o.connect(g); g.connect(audioCtx.destination);
+  o.connect(g); g.connect(sfxGain || audioCtx.destination);
   o.start(t); o.stop(t+dur+0.02);
 }
 /* Efeitos 32 bits: cada evento tem seu barulho reconhecível */
@@ -4232,7 +4585,131 @@ function sfx(name){
     });
     noiseBurst(.3,.03,.2,5000,2000);
   }
+  else if(name==='timer30'){ /* faltam 30s: apito chiptune curto e claro */
+    tone(1319,.11,'square',.11); tone(1319,.11,'square',.11,.16); tone(1760,.2,'square',.1,.32);
+  }
+  else if(name==='timer5'){ /* faltam 5s: alarme chiptune urgente */
+    [0,.13,.26,.39].forEach(function(d,i){ tone(i%2?1568:2093,.11,'square',.13,d); });
+    tone(2637,.3,'square',.12,.54); noiseBurst(.16,.05,.54,7000,3000);
+  }
+  else if(name==='timeout'){ /* estourou: buzina de fim de jogada */
+    sweep(880,220,.45,'square',.13); tone(196,.4,'sawtooth',.1,.42); noiseBurst(.25,.08,.42,1800,200);
+  }
   else if(name==='phase'){ [392,523,659,784,1047,1319,1568].forEach(function(f,i){ tone(f,.2,'square',.1,i*.12); }); noiseBurst(.5,.05,.8,6000,2500); }
+}
+
+/* ---------- Barrinhas de volume (hover no PC, toque no celular) ---------- */
+var lastVolPointerType = '', lastVolPreviewAt = 0;
+function syncVolumeUI(){
+  var musicSlider = $('vol-music'), soundSlider = $('vol-sound');
+  if(musicSlider){
+    musicSlider.value = musicVolume;
+    musicSlider.style.setProperty('--fill', musicVolume+'%');
+    $('vol-music-out').textContent = musicVolume+'%';
+  }
+  if(soundSlider){
+    soundSlider.value = sfxVolume;
+    soundSlider.style.setProperty('--fill', sfxVolume+'%');
+    $('vol-sound-out').textContent = sfxVolume+'%';
+  }
+  var bm = $('btn-music'), bs = $('btn-sound');
+  if(bm){
+    bm.textContent = musicOn ? 'Música' : '✕ Música';
+    bm.setAttribute('aria-pressed', musicOn ? 'true' : 'false');
+    $('vol-wrap-music').classList.toggle('is-off', !musicOn);
+  }
+  if(bs){
+    bs.textContent = soundOn ? 'Efeitos' : '✕ Efeitos';
+    bs.setAttribute('aria-pressed', soundOn ? 'true' : 'false');
+    $('vol-wrap-sound').classList.toggle('is-off', !soundOn);
+  }
+}
+function closeVolumePops(exceptId){
+  ['vol-wrap-music','vol-wrap-sound'].forEach(function(id){
+    if(id!==exceptId) $(id).classList.remove('open');
+  });
+}
+function previewMusicVolume(){
+  /* se a trilha não está tocando agora, uma notinha pelo canal da
+     música mostra o volume novo na hora enquanto arrasta */
+  if(!audioCtx || !musicGain || musicTimer || musicVolume<=0) return;
+  var now = Date.now();
+  if(now-lastVolPreviewAt<150) return;
+  lastVolPreviewAt = now;
+  var t = audioCtx.currentTime;
+  var o = audioCtx.createOscillator(), g = audioCtx.createGain();
+  o.type = 'square'; o.frequency.setValueAtTime(660+musicVolume*6, t);
+  g.gain.setValueAtTime(0.0001, t);
+  g.gain.exponentialRampToValueAtTime(0.22, t+0.015);
+  g.gain.exponentialRampToValueAtTime(0.0001, t+0.16);
+  o.connect(g); g.connect(musicGain);
+  o.start(t); o.stop(t+0.2);
+}
+function setMusicVolume(value, fromSlider){
+  musicVolume = Math.max(0, Math.min(100, Math.round(value)));
+  saveVolume('perrengue-fortuna-volume-musica', musicVolume);
+  ensureAudio(); applyMusicVolume();
+  if(fromSlider && musicVolume>0 && !musicOn){
+    musicOn = true; /* arrastar pra cima religa, pra ouvir o ajuste */
+  }
+  if(musicOn) startMusic();
+  syncVolumeUI();
+  if(fromSlider) previewMusicVolume();
+}
+function setSfxVolume(value, fromSlider){
+  sfxVolume = Math.max(0, Math.min(100, Math.round(value)));
+  saveVolume('perrengue-fortuna-volume-efeitos', sfxVolume);
+  ensureAudio(); applySfxVolume();
+  if(fromSlider && sfxVolume>0 && !soundOn) soundOn = true;
+  syncVolumeUI();
+  if(fromSlider && sfxVolume>0){
+    var now = Date.now();
+    if(now-lastVolPreviewAt>=130){
+      lastVolPreviewAt = now;
+      tone(520+sfxVolume*7, .07, 'triangle', .11); /* apitinho no volume novo */
+    }
+  }
+}
+function toggleMusic(){
+  musicOn = !musicOn;
+  syncVolumeUI();
+  if(musicOn){
+    ensureAudio(); applyMusicVolume(); startMusic();
+    toast('🎵 Trilha chiptune ligada: '+(musicMood?currentTrack().name:'começa na partida'));
+  } else { stopMusic(); toast('🔇 Música desligada (efeitos continuam no outro botão).'); }
+}
+function toggleSound(){
+  soundOn = !soundOn;
+  syncVolumeUI();
+  if(soundOn){ ensureAudio(); applySfxVolume(); sfx('click'); }
+}
+function initVolumeControls(){
+  syncVolumeUI();
+  [['vol-wrap-music','btn-music','vol-music',toggleMusic,setMusicVolume],
+   ['vol-wrap-sound','btn-sound','vol-sound',toggleSound,setSfxVolume]].forEach(function(cfg){
+    var wrap = $(cfg[0]), btn = $(cfg[1]), slider = $(cfg[2]);
+    btn.addEventListener('pointerdown', function(e){ lastVolPointerType = e.pointerType||''; });
+    btn.addEventListener('click', function(e){
+      var touchTap = e.detail>0 && (lastVolPointerType==='touch' || lastVolPointerType==='pen');
+      if(touchTap && !wrap.classList.contains('open')){
+        /* 1º toque no celular só abre a barrinha, sem desligar sem querer;
+           tocar de novo no botão (com ela aberta) liga/desliga */
+        closeVolumePops(cfg[0]);
+        wrap.classList.add('open');
+        return;
+      }
+      cfg[3]();
+    });
+    slider.addEventListener('input', function(){ cfg[4](parseFloat(slider.value), true); });
+    slider.addEventListener('change', function(){ cfg[4](parseFloat(slider.value), false); });
+    slider.addEventListener('pointerdown', function(e){ e.stopPropagation(); });
+  });
+  document.addEventListener('click', function(e){
+    if(!e.target.closest || !e.target.closest('.vol-wrap')) closeVolumePops(null);
+  });
+  document.addEventListener('keydown', function(e){
+    if(e.key==='Escape') closeVolumePops(null);
+  });
 }
 
 /* ---------- Trilha sonora chiptune 32 bits (100% original) ----------
@@ -4241,7 +4718,7 @@ function sfx(name){
    romântica, hip hop e funk/disco anos 80), volume baixo de fundo,
    botão próprio separado dos efeitos. O clima muda com a fase do
    tabuleiro e escurece no Reino Sombrio. */
-var musicOn = true, musicMood = null, musicTimer = null, musicGain = null;
+var musicOn = true, musicMood = null, musicTimer = null;
 var musicStep = 0, musicNextTime = 0, musicTrackIdx = 0, musicLoops = 0;
 var CHORD_TONES = { maj:[0,4,7], min:[0,3,7], maj7:[0,4,7,11], min7:[0,3,7,10], dom7:[0,4,7,10] };
 var MUSIC_TRACKS = {
@@ -4380,9 +4857,10 @@ function startMusic(){
   ensureAudio(); if(!audioCtx) return;
   if(!musicGain){
     musicGain = audioCtx.createGain();
-    musicGain.gain.value = 0.42; /* fundo baixo, sem cobrir os efeitos */
+    musicGain.gain.value = musicGainValue();
     musicGain.connect(audioCtx.destination);
   }
+  applyMusicVolume();
   if(musicTimer) return;
   musicStep = 0; musicLoops = 0;
   musicNextTime = audioCtx.currentTime + 0.08;
@@ -4668,15 +5146,9 @@ function renderPawns(){
     var el = $('tile-'+i);
     if(el) el.classList.toggle('current-tile', state.players[state.currentIdx] && state.players[state.currentIdx].pos===i && state.phase!=='over');
   });
-  /* câmera 2.5D: leve zoom/parallax na direção do jogador da vez */
+  /* sem zoom/parallax no tabuleiro: ele fica inteiro na tela, sem cortar borda */
   var shell = document.querySelector('.board-shell');
-  var curP = state.players[state.currentIdx];
-  if(shell && curP && state.phase!=='over' && !window.matchMedia('(prefers-reduced-motion: reduce)').matches){
-    var cc = pawnCenter(curP.pos);
-    var tx = Math.max(-5, Math.min(5, (50-cc.x)*0.1));
-    var ty = Math.max(-5, Math.min(5, (50-cc.y)*0.1));
-    shell.style.transform = 'scale(1.005) translate('+tx+'px,'+ty+'px)';
-  } else if(shell) shell.style.transform = '';
+  if(shell) shell.style.transform = '';
 }
 
 /* ---------- Dados ---------- */
@@ -4743,44 +5215,52 @@ function incomePerLap(p){
   return salary + rent;
 }
 function renderPlayers(){
-  var leader = Math.max.apply(null, state.players.map(function(pl){ return fortuneOf(state,pl); }));
+  /* HUD enxuta e com mistério: do adversário só quem é, o dinheiro
+     e os investimentos. Completo, só o seu cartão. */
+  var me = mePlayer();
   $('players').innerHTML = state.players.map(function(p, idx){
     var cls = classById(p.classId);
+    var isTurn = idx===state.currentIdx && state.phase!=='over';
+    var assetIcons = (p.assets||[]).map(function(e){
+      var a = assetById(e.assetId);
+      return a ? a.icon+(e.qty>1?'×'+e.qty:'') : '';
+    }).filter(Boolean).join(' ');
+    var assetNames = (p.assets||[]).map(function(e){
+      var a = assetById(e.assetId);
+      return a ? a.icon+' '+a.name+(e.qty>1?' ×'+e.qty:'') : '';
+    }).filter(Boolean).join(' · ');
+    if(!me || p.id!==me.id){
+      return '<div class="pcard opp'+(isTurn?' turn':'')+'" style="--pc:'+p.color+'"'
+        + (assetNames?' title="Investimentos de '+esc(p.name)+': '+esc(assetNames)+'"':'')+'>'
+        + '<div class="opp-line"><span class="dot" style="background:'+p.color+'">'+cls.icon+'</span>'
+        + '<span class="opp-name">'+esc(p.name)+' <small style="color:#8a6a2f;font-size:11px">'+esc(cls.char)+'</small></span>'
+        + '<span class="opp-money'+(p.money<0?' neg':'')+'">💰 '+fmtShort(p.money)+'</span></div>'
+        + '<div class="opp-assets'+(assetIcons?'':' empty')+'">🏢 '+(assetIcons || 'nenhum')+'</div></div>';
+    }
     var fortune = fortuneOf(state,p);
-    var badges = '';
-    if(p.isHost) badges += ' <span class="badge">anfitrião</span>';
-    if(p.isAI) badges += ' <span class="badge ai">simulado</span>';
-    if(idx===state.currentIdx && state.phase!=='over')
-      badges += ' <span class="badge your-turn">🎲 '+(session.mode==='local' || p.id===session.myId ? 'SUA VEZ!' : 'vez dele(a)')+'</span>';
-    if(fortune===leader && fortune>0 && state.players.length>1) badges += ' <span class="badge ready">👑 líder</span>';
     var realm = realmOf(p);
+    var badges = '';
+    if(isTurn) badges += ' <span class="badge your-turn">🎲 SUA VEZ!</span>';
+    if(p.isHost && session.mode!=='local') badges += ' <span class="badge">anfitrião</span>';
     if(realm==='sombrio') badges += ' <span class="badge mystic">🔮 Reino Sombrio</span>';
     else if(realm==='sussurro') badges += ' <span class="badge grey">🌑 sussurros…</span>';
     else if(realm==='abencoado') badges += ' <span class="badge blessed">✨ Abençoado</span>';
     if(p.prison>0) badges += ' <span class="badge grey">🚔 preso ('+p.prison+')</span>';
-    else if(!p.connected) badges += ' <span class="badge grey">📴 desconectado</span>';
-    var assetIcons = (p.assets||[]).map(function(e){
-      var a = assetById(e.assetId);
-      return a ? a.icon+(e.qty>1?'×'+e.qty:'') : '';
-    }).join(' ');
-    return '<div class="pcard'+(idx===state.currentIdx&&state.phase!=='over'?' turn':'')+(p.connected?'':' off')
+    return '<div class="pcard mine'+(isTurn?' turn':'')
       +(realm==='sombrio'?' realm-dark':realm==='abencoado'?' realm-blessed':'')+'" style="--pc:'+p.color+'">'
       + '<div class="phead"><span class="dot" style="background:'+p.color+'">'+cls.icon+'</span>'
-      + '<span class="nm">'+esc(p.name)+'</span>'+(idx===state.currentIdx&&state.phase!=='over'?'<span>🎲</span>':'')+'</div>'
-      + '<div class="classline">'+esc(cls.char)+', '+esc(cls.name)+badges+'</div>'
+      + '<span class="nm">'+esc(p.name)+'</span><span style="font-size:12px;color:#8a6a2f">'+esc(cls.char)+', '+esc(cls.name)+'</span></div>'
+      + '<div class="classline"><span class="badge-you">⭐ você</span>'+badges+'</div>'
       + '<div class="stats">'
       + '<span>💰 <b class="'+(p.money<0?'neg':'')+'">'+fmtShort(p.money)+'</b></span>'
-      + '<span>'+happyFace(p.happy)+' <b>'+p.happy+'</b> felicidade</span>'
-      + '<span>🏢 ativos <b>'+fmtShort(assetsValue(state,p)+p.pat)+'</b></span>'
-      + '<span>💸 fortuna <b>'+fmtShort(fortune)+'</b></span></div>'
+      + '<span>💸 fortuna <b>'+fmtShort(fortune)+'</b></span>'
+      + '<span>'+happyFace(p.happy)+' <b>'+p.happy+'</b></span>'
+      + '<span>🏢 ativos <b>'+fmtShort(assetsValue(state,p)+p.pat)+'</b></span></div>'
       + '<div class="billion-bar"><i style="width:'+billionPct(fortune)+'%"></i></div>'
-      + '<div class="billion-label">🎯 '+fmtShort(Math.max(0,BILLION-fortune))+' pro bilhão · renda/volta ~'+fmtShort(incomePerLap(p))+'</div>'
-      + '<div class="path-meter" style="height:11px;margin:7px 0 2px 5px"><span class="marker" style="left:'+(p.rep==null?100:p.rep)+'%;width:17px;height:17px;border-width:3px"></span></div>'
-      + '<div class="happybar"><i style="width:'+p.happy+'%"></i></div>'
+      + '<div class="billion-label">🎯 faltam '+fmtShort(Math.max(0,BILLION-fortune))+' · renda/volta ~'+fmtShort(incomePerLap(p))+'</div>'
       + '<div class="meta">📅 Ano '+(p.laps+1)+' · ✨ habilidade: '+p.abilityLeft+'x'
-      + ' · 🧭 '+pathLabel(p.rep==null?100:p.rep)+' ('+(p.rep==null?100:p.rep)+')'
+      + ' · 🧭 reputação '+(p.rep==null?100:p.rep)
       + (debtOf(p)>0?' · 💳 deve '+fmtShort(debtOf(p)):'')
-      + (assetIcons?' · '+assetIcons:'')
       + (p.futures.length?' · ⏳ '+p.futures.length+' pendência(s)':'')
       + (p.shield?' · 🕰️ escudo ativo':'')+(p.discountNext?' · 🌹 charme ativo':'')
       + (p.skipNext?' · 🐕 vai perder a vez':'')+'</div></div>';
@@ -4796,7 +5276,7 @@ function renderCenter(){
       + 'Vez de <span class="who">'+esc(c.name)+'</span> · '+classById(c.classId).icon+' '+esc(classById(c.classId).name)
       + (cRealm==='sombrio'?' · 🌑 Reino Sombrio':cRealm==='abencoado'?' · ✨ Abençoado':'');
     if(state.phase==='roll') hint = isMyTurn()
-      ? 'Sua vez! Invista na loja 🏢, use a habilidade e depois role. TAB mostra o placar.'
+      ? 'Sua vez! Você tem 45s: invista na loja 🏢, use a habilidade e role. TAB mostra suas informações.'
       : 'Aguardando '+c.name+' jogar… aproveita pra olhar o placar (TAB) e seu portfólio.';
     else if(state.phase==='moving') hint = c.name+' rolou '+state.dice[0]+' + '+state.dice[1]+' e está andando casa por casa…';
     else if(state.phase==='event') hint = state.event && state.event.post ? '⚡ EVENTO PÓS-JOGADA! A vida aconteceu…' : '⚡ EVENTO ALEATÓRIO no tabuleiro!';
@@ -4848,69 +5328,31 @@ function renderLog(){
   if(el.getAttribute('data-html')!==html){ el.setAttribute('data-html', html); el.innerHTML = html || '<div class="log-item">A partida ainda não começou.</div>'; }
 }
 function renderSidePanels(){
+  /* ações compactas entre os jogadores e o chat; detalhes seus no TAB */
   var me = mePlayer();
-  /* portfólio + loja */
-  var sp = $('shop-panel');
-  if(me && state.phase!=='lobby' && state.phase!=='over'){
-    sp.classList.remove('hidden');
-    $('portfolio-title').textContent = '🏢 Portfólio de '+me.name+(session.mode==='local'?' (vez dele)':'');
-    var entries = me.assets||[];
-    $('portfolio-list').innerHTML =
-      '<div>💸 Fortuna: <b style="color:var(--gold)">'+fmtShort(fortuneOf(state,me))+'</b> · faltam '+fmtShort(Math.max(0,BILLION-fortuneOf(state,me)))+' pro bilhão</div>'
-      + '<div>📥 Renda por volta: ~<b style="color:var(--gold)">'+fmtShort(incomePerLap(me))+'</b> (salário + aluguéis)</div>'
-      + (entries.length ? entries.map(function(e){
-          var a = assetById(e.assetId); if(!a) return '';
-          return '<div>'+a.icon+' '+esc(a.name)+(e.qty>1?' ×'+e.qty:'')
-            +' — vale <b style="color:#fff">'+fmtShort(entryValue(state,e))+'</b>, rende ~'
-            +Math.round(a.yield*100*classAssetBonus(me,a))+'%/volta'
-            +(a.dark?' · 🌑 risco de batida '+Math.round(raidChance(me,a)*100)+'%/volta':'')+'</div>';
-        }).join('')
-        : '<div>Nenhum investimento ainda. Quem investe cedo vê o dinheiro trabalhar por ele!</div>');
-    var canShop = state.phase==='roll' && isMyTurn();
-    $('btn-shop').disabled = !canShop;
-    $('shop-hint').textContent = canShop
-      ? 'Sua vez: compre/venda antes de rolar os dados. Vender rende 85% do valor.'
-      : 'A loja abre na sua vez, antes de rolar os dados.';
-  } else sp.classList.add('hidden');
-  /* futuros */
-  var fp = $('futures-panel');
-  if(me && me.futures.length && state.phase!=='lobby'){
-    fp.classList.remove('hidden');
-    $('futures-list').innerHTML = me.futures.map(function(f){
-      var inTurns = Math.max(0, f.due - me.turnCount);
-      var isMysticF = (f.tags||[]).indexOf('mistico')>=0;
-      return '<div class="future-item'+(isMysticF?' mystic':'')+'">'+(isMysticF?'🔮⏳ ':'⏳ ')
-        +(inTurns===0?'Na sua próxima vez':('Daqui a '+inTurns+(inTurns===1?' turno seu':' turnos seus')))
-        +' — consequência de <b>'+esc(f.from||'uma decisão')+'</b>. O que será que vem aí?</div>';
-    }).join('');
-  } else fp.classList.add('hidden');
-  /* habilidade + modificadores */
-  var ap = $('ability-panel');
-  if(me && state.phase!=='lobby' && state.phase!=='over'){
+  var canAct = !!(me && state.phase==='roll' && isMyTurn());
+  var shopBtn = $('btn-shop'), abilityBtn = $('btn-ability'), info = $('side-action-info');
+  shopBtn.disabled = !canAct;
+  shopBtn.title = canAct ? 'Comprar/vender investimentos antes de rolar (vender rende 85%)'
+    : 'A loja abre na sua vez, antes de rolar os dados';
+  if(me){
     var cls = classById(me.classId);
-    ap.classList.remove('hidden');
-    $('ability-title').textContent = cls.icon+' '+cls.char+', '+cls.name+(session.mode==='local'?' (vez de '+me.name+')':'');
-    $('mod-list').innerHTML =
-      '<div>💪 <b>Forte:</b> '+esc(cls.forte)+'</div>'
-      + '<div>🩹 <b>Fraqueza:</b> '+esc(cls.fraqueza)+'</div>'
-      + (me.shield?'<div>🕰️ Escudo Temporal ativo: próxima perda anulada.</div>':'')
-      + (me.discountNext?'<div>🌹 Charme ativo: próxima decisão pela metade.</div>':'')
-      + (me.extraSteps?'<div>🏃 Bônus de +'+me.extraSteps+' casas no próximo rolamento.</div>':'');
-    var btn = $('btn-ability');
-    btn.textContent = '✨ '+cls.ability+' ('+me.abilityLeft+'x restantes)';
-    btn.disabled = !(state.phase==='roll' && isMyTurn() && me.abilityLeft>0);
-    $('ability-hint').textContent = cls.abilityDesc
-      + (state.phase==='roll' && isMyTurn() ? ' Use antes de rolar os dados, se quiser.' : ' Só pode usar na sua vez, antes de rolar.');
-  } else ap.classList.add('hidden');
-  /* anfitrião */
-  var hp = $('host-panel');
-  var showHost = amHost() && state.phase!=='lobby' && state.phase!=='over' && session.mode!=='local';
-  hp.classList.toggle('hidden', !showHost);
-  if(showHost){
-    var c = state.players[state.currentIdx];
-    $('btn-skip').classList.toggle('hidden', !(c && !c.connected && ['roll','choice','result','card','future','skipped'].indexOf(state.phase)>=0));
-    if(c) $('btn-skip').textContent = '⏭️ Pular vez de '+c.name+' (desconectado)';
+    abilityBtn.textContent = '✨ '+cls.ability+' ('+me.abilityLeft+'x)';
+    abilityBtn.disabled = !(canAct && me.abilityLeft>0);
+    abilityBtn.title = cls.abilityDesc + (canAct ? ' Use antes de rolar.' : ' Só na sua vez, antes de rolar.');
+    info.textContent = '💸 Fortuna '+fmtShort(fortuneOf(state,me))
+      +' · faltam '+fmtShort(Math.max(0,BILLION-fortuneOf(state,me)))
+      +(me.futures.length ? ' · ⏳ '+me.futures.length+' pendência(s)' : '')
+      +(debtOf(me)>0 ? ' · 💳 dívida '+fmtShort(debtOf(me)) : '');
+  } else {
+    abilityBtn.disabled = true;
+    info.textContent = '';
   }
+  var c = state.players[state.currentIdx];
+  var showSkip = amHost() && session.mode!=='local' && c && !c.connected
+    && ['roll','choice','result','card','future','skipped'].indexOf(state.phase)>=0;
+  $('btn-skip').classList.toggle('hidden', !showSkip);
+  if(showSkip) $('btn-skip').textContent = '⏭️ Pular '+c.name+' (desconectado)';
   $('head-code').textContent = session.mode==='online-host'||session.mode==='online-guest'
     ? '· Sala '+state.code : session.mode==='solo' ? '· 🧪 teste solo' : '· 🛋️ mesmo aparelho';
 }
@@ -4972,7 +5414,7 @@ function renderEventLayer(){
   }
   layer.innerHTML = actors
     + '<div class="event-banner'+(e.mystic?' mystic':e.blessed?' blessed':e.good?'':' bad')
-    +'"><div class="e-kicker">'+(e.mystic?'🔮 Evento sobrenatural':e.blessed?'✨ Evento abençoado':e.post?'⚡ Evento pós-jogada — a vida aconteceu':'⚡ Evento aleatório')+'</div>'
+    +'"><div class="e-kicker">'+(e.mystic?'🔮 Evento sobrenatural':e.blessed?'✨ Evento abençoado':e.post?'⚡ Evento pós-jogada — a vida aconteceu':'⚡ Evento aleatório')+' com '+esc(e.recipientName)+'</div>'
     + '<div class="e-title">'+e.icon+' '+esc(e.title)+'</div>'
     + '<div class="e-txt">'+esc(e.txt)+'</div>'
     + (effect?'<div class="e-txt" style="margin-top:6px;font-size:1.05em"><b>'+esc(effect)+'</b></div>':'')
@@ -5141,44 +5583,61 @@ function renderShop(){
 /* ---------- Placar (TAB) ---------- */
 function renderScoreboard(){
   if(!state || state.phase==='lobby') return;
-  var ranked = state.players.slice().sort(function(a,b){
-    return fortuneOf(state,b)-fortuneOf(state,a) || b.happy-a.happy;
-  });
-  var medals = ['🥇','🥈','🥉','4º','5º','6º'];
-  $('score-modal').innerHTML =
-    '<div class="m-icon">🏆</div><h2 style="text-align:center;margin:6px 0 2px">Corrida pelo Bilhão</h2>'
-    + '<p class="m-sub">Quem juntar <b>R$ 1.000.000.000</b> de fortuna primeiro vence. TAB ou Esc fecha.<br>🗺️ '+esc(phaseProgressText(state))+'</p>'
-    + ranked.map(function(p,i){
-        var cls = classById(p.classId);
-        var fortune = fortuneOf(state,p);
-        var assets = (p.assets||[]).map(function(e){
-          var a = assetById(e.assetId);
-          return a ? a.icon+' '+esc(a.name)+(e.qty>1?' ×'+e.qty:'')+' ('+fmtShort(entryValue(state,e))+')' : '';
-        }).join(' · ');
-        return '<div class="score-row'+(i===0?' leader':'')+'">'
-          + '<div class="score-pos">'+medals[i]+'</div><div>'
-          + '<div class="score-head"><span class="dot" style="background:'+p.color+'">'+cls.icon+'</span>'
-          + '<span class="nm">'+esc(p.name)+'</span><span style="color:#b06f00">'+esc(cls.char)+', '+esc(cls.name)+'</span>'
-          + (i===0?'<span class="badge ready">👑 mais perto do bilhão</span>':'')
-          + '<span class="fortune">'+fmtShort(fortune)+'</span></div>'
-          + '<div class="billion-bar" style="margin-left:0"><i style="width:'+billionPct(fortune)+'%"></i></div>'
-          + '<div class="score-stats">'
-          + '<span>🎯 faltam <b>'+fmtShort(Math.max(0,BILLION-fortune))+'</b></span>'
-          + '<span>💰 caixa <b>'+fmtShort(p.money)+'</b></span>'
-          + '<span>🏢 patrimônio+ativos <b>'+fmtShort(p.pat+assetsValue(state,p))+'</b></span>'
-          + '<span>📥 renda/volta <b>~'+fmtShort(incomePerLap(p))+'</b></span>'
-          + '<span>'+happyFace(p.happy)+' felicidade <b>'+p.happy+'</b></span>'
-          + '<span>🧭 '+pathLabel(p.rep==null?100:p.rep)+' <b>'+(p.rep==null?100:p.rep)+'/100</b></span>'
-          + (realmOf(p)==='sombrio'?'<span>🔮 <b>Reino Sombrio</b> · '+(p.stats?p.stats.pacts:0)+' pacto(s)</span>'
-             :realmOf(p)==='abencoado'?'<span>✨ <b>Abençoado</b></span>':'')
-          + (debtOf(p)>0?'<span>💳 dívida <b>'+fmtShort(debtOf(p))+'</b></span>':'')
-          + '<span>📅 ano <b>'+(p.laps+1)+'</b></span>'
-          + (p.prison>0?'<span>🚔 preso ('+p.prison+' turno(s))</span>':'')
-          + '</div>'
-          + '<div class="score-assets">'+(assets?'Ativos: '+assets:'Sem investimentos ainda — a loja 🏢 abre na vez dele(a).')+'</div>'
-          + '</div></div>';
-      }).join('')
+  /* TAB com mistério: completo só o seu. Do adversário, só quem é,
+     o dinheiro e os investimentos — sem fortuna, felicidade,
+     reputação, pendências nem renda. E sem ranking que entregue. */
+  var me = mePlayer();
+  var mine = me ? state.players.filter(function(p){ return p.id===me.id; })[0] : null;
+  var others = state.players.filter(function(p){ return !mine || p.id!==mine.id; });
+  var html = '<div class="m-icon">🕵️</div><h2 style="text-align:center;margin:6px 0 2px">Seu jogo &amp; os adversários</h2>'
+    + '<p class="m-sub">Quem juntar <b>R$ 1.000.000.000</b> de fortuna primeiro vence. TAB ou Esc fecha.<br>🗺️ '+esc(phaseProgressText(state))
+    + '<br>🤫 Dos adversários você só vê o dinheiro e os investimentos. O resto é mistério e estratégia.</p>';
+  if(mine){
+    var cls = classById(mine.classId);
+    var fortune = fortuneOf(state,mine);
+    var myAssets = (mine.assets||[]).map(function(e){
+      var a = assetById(e.assetId);
+      return a ? a.icon+' '+esc(a.name)+(e.qty>1?' ×'+e.qty:'')+' ('+fmtShort(entryValue(state,e))+')' : '';
+    }).filter(Boolean).join(' · ');
+    html += '<div class="score-row leader"><div class="score-pos">⭐</div><div>'
+      + '<div class="score-head"><span class="dot" style="background:'+mine.color+'">'+cls.icon+'</span>'
+      + '<span class="nm">'+esc(mine.name)+'</span><span style="color:#b06f00">'+esc(cls.char)+', '+esc(cls.name)+'</span>'
+      + '<span class="badge ready">você</span>'
+      + '<span class="fortune">'+fmtShort(fortune)+'</span></div>'
+      + '<div class="billion-bar" style="margin-left:0"><i style="width:'+billionPct(fortune)+'%"></i></div>'
+      + '<div class="score-stats">'
+      + '<span>🎯 faltam <b>'+fmtShort(Math.max(0,BILLION-fortune))+'</b></span>'
+      + '<span>💰 caixa <b>'+fmtShort(mine.money)+'</b></span>'
+      + '<span>🏢 patrimônio+ativos <b>'+fmtShort(mine.pat+assetsValue(state,mine))+'</b></span>'
+      + '<span>📥 renda/volta <b>~'+fmtShort(incomePerLap(mine))+'</b></span>'
+      + '<span>'+happyFace(mine.happy)+' felicidade <b>'+mine.happy+'</b></span>'
+      + '<span>🧭 '+pathLabel(mine.rep==null?100:mine.rep)+' <b>'+(mine.rep==null?100:mine.rep)+'/100</b></span>'
+      + (realmOf(mine)==='sombrio'?'<span>🔮 <b>Reino Sombrio</b> · '+(mine.stats?mine.stats.pacts:0)+' pacto(s)</span>'
+         :realmOf(mine)==='abencoado'?'<span>✨ <b>Abençoado</b></span>':'')
+      + (debtOf(mine)>0?'<span>💳 dívida <b>'+fmtShort(debtOf(mine))+'</b></span>':'')
+      + '<span>📅 ano <b>'+(mine.laps+1)+'</b></span>'
+      + '<span>✨ habilidade <b>'+mine.abilityLeft+'x</b></span>'
+      + (mine.futures.length?'<span>⏳ pendências <b>'+mine.futures.length+'</b></span>':'')
+      + (mine.prison>0?'<span>🚔 preso ('+mine.prison+' turno(s))</span>':'')
+      + '</div>'
+      + '<div class="score-assets">'+(myAssets?'Seus investimentos: '+myAssets:'Você ainda não tem investimentos — a loja 🏢 abre na sua vez, antes de rolar.')+'</div>'
+      + '</div></div>';
+  }
+  html += others.map(function(p){
+    var cls = classById(p.classId);
+    var assets = (p.assets||[]).map(function(e){
+      var a = assetById(e.assetId);
+      return a ? a.icon+' '+esc(a.name)+(e.qty>1?' ×'+e.qty:'') : '';
+    }).filter(Boolean).join(' · ');
+    return '<div class="score-row"><div class="score-pos">'+cls.icon+'</div><div>'
+      + '<div class="score-head"><span class="dot" style="background:'+p.color+'">'+cls.icon+'</span>'
+      + '<span class="nm">'+esc(p.name)+'</span><span style="color:#b06f00">'+esc(cls.char)+', '+esc(cls.name)+'</span>'
+      + '<span class="fortune" style="color:#43544a">💰 '+fmtShort(p.money)+'</span></div>'
+      + '<div class="score-assets">🏢 '+(assets || 'Sem investimentos')+'</div>'
+      + '</div></div>';
+  }).join('')
     + '<div class="m-actions"><button class="btn btn-gold" id="score-close">Voltar ao jogo</button></div>';
+  $('score-modal').innerHTML = html;
   $('score-close').addEventListener('click', toggleScoreboard);
 }
 function toggleScoreboard(){
@@ -5254,6 +5713,7 @@ function renderModal(){
       + '<div class="m-icon">'+tile.icon+'</div><h2>'+esc(tile.name)+'</h2>'
       + '<p class="m-sub">'+esc(tile.q)+'</p>'
       + (state.choiceHint?'<p class="m-sub" style="color:#b06f00">'+esc(state.choiceHint)+'</p>':'')
+      + '<div class="choice-timer" id="choice-timer"></div>'
       + '<p class="m-sub" style="font-size:14px">'+npcReaction(c)+'</p>'
       + '<div class="options">' + tile.opts.map(function(opt,i){
           var r = riskOf(opt);
@@ -5268,11 +5728,10 @@ function renderModal(){
             + '<span class="opt-desc">'+esc(opt.desc)+'</span>'
             + optInfoHTML(opt, c) + '</button>';
         }).join('') + '</div>'
-      + '<div class="choice-timer" id="choice-timer"></div>'
       + (mine ? '<p class="waiting-note">'+(isMystic
           ? '⚠️ O além paga bem e cobra melhor: olha o efeito futuro antes de assinar qualquer coisa. Recusar limpa sua reputação.'
-          : 'Pensa com calma: custo, risco, retorno e efeito futuro estão em cada opção. Pode ficar no vermelho — a vida é assim mesmo.')+'</p>'
-              : '<p class="waiting-note">⏳ '+esc(c.name)+' está decidindo com calma… torce aí!</p>'),
+          : '⏱️ Você tem 45 segundos pra escolher: custo, risco, retorno e efeito futuro estão em cada opção. Estourou, a vez passa sem escolher!')+'</p>'
+              : '<p class="waiting-note">⏳ '+esc(c.name)+' está decidindo contra o relógio (45s)… torce aí!</p>'),
       isMystic?'mystic':isBlessed?'blessed':''
     );
     Array.prototype.forEach.call(document.querySelectorAll('.opt'), function(btn){
@@ -5398,8 +5857,8 @@ function showRules(){
   openModal('<div class="m-icon">📖</div><h2>Como joga</h2><ul class="rules-list">'
     + '<li><b>🎭 Lobby:</b> antes da partida, cada pessoa passa os 8 personagens pro lado, compara o gráfico de habilidades e confirma o seu. Ninguém repete personagem, e a partida só começa com todos prontos.</li>'
     + '<li><b>💸 Objetivo:</b> a partida só termina quando alguém juntar <b>R$ 1 bilhão</b> de fortuna (dinheiro + patrimônio + ativos). Partida estratégica de uns 20–45 minutos.</li>'
-    + '<li><b>Na sua vez</b>, invista na loja 🏢, use a habilidade e role os 2 dados. Dados iguais = joga de novo. <b>TAB</b> abre o placar da corrida.</li>'
-    + '<li><b>Cada casinha</b> é uma decisão com 2 opções e informações de custo, risco, retorno e efeito futuro. Pensa com calma: sem cronômetro, a menos que o anfitrião configure um generoso.</li>'
+    + '<li><b>⏱️ 45 segundos por jogada:</b> na sua vez, invista na loja 🏢, use a habilidade e role os 2 dados — tudo dentro de 45s. Depois, mais 45s pra escolher a opção da carta. Apita quando faltarem 30s e toca alarme quando faltarem 5s. Estourou, a vez passa pro próximo e a jogada não vale (sem rolar, sem escolher). Dados iguais = joga de novo, com o relógio zerado. O cronômetro aparece pra todo mundo e é sincronizado pelo anfitrião.</li>'
+    + '<li><b>Cada casinha</b> é uma decisão com 2 opções e informações de custo, risco, retorno e efeito futuro — e 45 segundos pra decidir, então pensa rápido!</li><li><b>🕵️ Mistério dos adversários:</b> na coluna da direita e no <b>TAB</b>, de cada adversário você só vê quem é, quanto dinheiro ele tem e os investimentos dele. Nada de felicidade, reputação, pendências, renda ou fortuna exata dos outros. Suas informações completas são só suas.</li>'
     + '<li><b>🏢 Investimentos:</b> food truck, apartamento, ações, fazenda, data center, estação espacial… rendem a cada Ano Novo, valorizam ou entram em crise. Vender rende 85% do valor. Classes rendem +50% nos seus ativos favoritos.</li>'
     + '<li><b>🌑 Lado Sombrio:</b> retorno altíssimo, mas risco de batida policial com multa, prisão e reputação no chão. O caminho honesto também chega lá.</li>'
     + '<li><b>🔮 Reino Sombrio:</b> se a reputação cair pra <b>29 ou menos</b>, seu jogo passa pro sobrenatural: o tabuleiro escurece e <b>cartas místicas</b> (pacto na encruzilhada, maldição, espírito cobrador, olho que tudo vê, sorte amaldiçoada) tomam o lugar de decisões, Sorte/Revés e eventos. São poderosas, mas quase sempre têm <b>preço a pagar no futuro</b> — e recusar limpa a reputação. Entre 30–44 você só ouve <b>sussurros</b> (tentação ocasional). Quem é muito bonzinho (reputação alta ajudando e investindo honesto, sem nunca entrar no sombrio) recebe <b>cartas de bênção</b> ✨.</li>'
@@ -5407,10 +5866,10 @@ function showRules(){
     + '<li><b>Ano Novo:</b> salário, aluguéis e valorização — tudo escala a cada ano, de milhares pra bilhões. Quem está atrás ganha oportunidades de virada; quem disparou paga imposto e fiscalização.</li>'
     + '<li><b>Faliu?</b> Empréstimo de recuperação e volta pro jogo. Ninguém sai da corrida.</li>'
     + '<li><b>🗺️ O tabuleiro evolui em 3 fases:</b> <b>Fase 1 · Vida de Adulto</b> (Monza, faculdade, primo distante). Quando <b>todos</b> completarem <b>3 voltas</b> pelo Ano Novo, o mapa vira a <b>Fase 2 · Império em Construção</b>: comprar apartamentos, concessionárias, prédios e franquias grandes — e casas ilegais (puteiro de luxo, salão de festas da noite, contrabando de cigarro de outro país, esquema de drogas ilícitas) pagando alto, com reputação despencando e risco de prisão. Depois de mais <b>4 voltas de todos</b> (7 no total), a <b>Fase 3 · Vida de Rico</b>: mansões, iates, jatos, ilha particular, empresa aérea, time de futebol, fundação de caridade, lobby político, coleção de arte — valores de milhões, ainda na realidade, com o lado sombrio em escala maior (propina, offshore, fundação de fachada). Cada fase tem visual, casas, cartas e investimentos próprios, e a mudança é anunciada pra todo mundo ao mesmo tempo. Quem desconectou não trava a evolução.</li>'
-    + '<li><b>⚡ Eventos aleatórios e pós-jogada:</b> aviãozinho dropando presente, jacaré mordendo, chuva de Pix… e depois que você termina a jogada, a vida pode acontecer pra qualquer jogador: polícia pedindo documento (limpo só perde tempo; sombrio/com contrabando dá multa, apreensão e prisão), meteoro na cidade dos pais (viajar pra ajudar, gastar e perder o turno), pais deixando dívida enorme ou um bem de muito valor de herança, agiota cobrando, banco aprovando… com animação, som 32 bits próprio e efeito claro pra todo mundo.</li>'
+    + '<li><b>⚡ Eventos aleatórios e pós-jogada:</b> aviãozinho dropando presente, jacaré mordendo, chuva de Pix… e depois que você termina a jogada, a vida pode acontecer pra qualquer jogador: polícia pedindo documento (limpo só perde tempo; sombrio/com contrabando dá multa, apreensão e prisão), meteoro na cidade dos pais (viajar pra ajudar, gastar e perder o turno), pais deixando dívida enorme ou um bem de muito valor de herança, agiota cobrando, banco aprovando… com animação e aviso no tabuleiro de <b>todo mundo</b>, som 32 bits próprio e registro no chat dizendo com quem aconteceu — mesmo com o HUD dos adversários sendo mínimo.</li>'
     + '<li><b>🎲 Sua vez, sem dúvida:</b> banner gigante <b>SUA VEZ!</b>, som chiptune chamativo, botão de rolar pulsando, cartão do jogador da vez brilhando e, se a aba estiver em segundo plano, o título da aba pisca até você voltar.</li>'
     + '<li><b>💬 Chat e zoeira:</b> na aba <b>Conversa</b> do menu da partida dá pra conversar (online sincronizado, mesmo aparelho, e no teste solo os bots respondem) e <b>jogar coisas num jogador escolhido</b>: sapo 🐸, foguete 🚀, granada de zoeira 💣, tomate 🍅, torta na cara 🥧, chuva de Pix falso 💸, confete 🎉 e até um beque 🌿 (fumacinha verde, folhinhas, tela ondulando devagar e reggaezinho chiptune por poucos segundos). Quem recebe vê o efeito na tela inteira por uns 2 segundos, com som chiptune — sem mudar dinheiro nem regra, só zoeira. Limite de 4 segundos entre itens pra não virar spam, e fica registrado no chat quem jogou o quê em quem.</li>'
-    + '<li><b>🎵 Trilha sonora 32 bits:</b> música de fundo original sintetizada no navegador, em clima anos 80 (pop, romântica, hip hop e funk/disco alternando), volume baixo, botão <b>🎵 Música</b> separado do botão <b>🔊 Efeitos</b>. O clima muda com a fase do tabuleiro e escurece no Reino Sombrio.</li></ul>'
+    + '<li><b>🎵 Trilha sonora 32 bits:</b> música de fundo original sintetizada no navegador, em clima anos 80 (pop, romântica, hip hop e funk/disco alternando), botão <b>🎵 Música</b> separado do botão <b>🔊 Efeitos</b>: clique liga/desliga e, passando o mouse por cima (ou tocando, no celular), aparece uma barrinha pra ajustar o volume de cada um, salvo no seu aparelho. O clima muda com a fase do tabuleiro e escurece no Reino Sombrio.</li></ul>'
     + '<div class="m-actions"><button class="btn btn-gold" id="m-close">Entendi, bora jogar</button></div>');
   $('m-close').addEventListener('click', closeModal);
 }
@@ -5477,6 +5936,54 @@ function checkTurnAlert(){
   }
   if(document.hidden) startTitleFlash('🎲 SUA VEZ! — Perrengue & Fortuna');
   else stopTitleFlash();
+}
+function updateMoveTimerUI(){
+  var el = $('move-timer'), choiceEl = $('choice-timer');
+  var active = !!(state && state.moveDeadline
+    && (state.phase==='roll' || state.phase==='choice')
+    && state.players[state.currentIdx]);
+  if(!active){
+    if(el) el.classList.add('hidden');
+    if(choiceEl){ choiceEl.textContent=''; choiceEl.className='choice-timer'; }
+    timerPrevMs = null;
+    return;
+  }
+  var c = state.players[state.currentIdx];
+  if(timerUiSeq!==state.moveTimerSeq){
+    timerUiSeq = state.moveTimerSeq;
+    timerAnchorMs = state.moveDeadline - (Date.now() + hostClockOffset);
+    timerAnchorPerf = performance.now();
+    timerPrevMs = timerAnchorMs;
+  }
+  var remainingMs = timerAnchorMs - (performance.now() - timerAnchorPerf);
+  var left = Math.max(0, Math.min(MOVE_SECONDS, Math.ceil(remainingMs/1000)));
+  var mine = session.mode==='local' || c.id===session.myId;
+  var warn = left<=30 && left>5, danger = left<=5;
+  if(el){
+    el.classList.remove('hidden');
+    el.classList.toggle('warn', warn);
+    el.classList.toggle('danger', danger);
+    $('move-timer-label').textContent = state.phase==='roll'
+      ? (mine ? '⏱️ Role em' : '⏱️ '+c.name+' rola em')
+      : (mine ? '⏱️ Escolha em' : '⏱️ '+c.name+' escolhe em');
+    $('move-timer-count').textContent = left+'s';
+    $('move-timer-bar').style.width = Math.max(0, Math.min(100, remainingMs/(MOVE_SECONDS*1000)*100))+'%';
+  }
+  if(choiceEl && state.phase==='choice'){
+    choiceEl.className = 'choice-timer'+(danger?' danger':warn?' warn':'');
+    choiceEl.textContent = '⏱️ '+(mine?'Sua escolha':c.name+' escolhendo')+': '+left+'s restantes'
+      +(danger ? ' — só 5 segundos!' : warn ? ' — faltam 30!' : '');
+  }
+  /* apitos chiptune nos marcos: 30s restantes e 5s restantes */
+  if(timerPrevMs!==null && timerPrevMs>30000 && remainingMs<=30000){
+    sfx('timer30');
+    if(mine) toast('⏱️ Faltam 30 segundos da sua jogada!');
+  }
+  if(timerPrevMs!==null && timerPrevMs>5000 && remainingMs<=5000){
+    sfx('timer5');
+    if(mine) toast('🚨 Só faltam 5 segundos! Joga agora!');
+  }
+  timerPrevMs = remainingMs;
 }
 function render(){
   if(!state){ document.body.className=''; setMusicMood(null); stopTitleFlash(); showScreen('menu'); return; }
@@ -5556,6 +6063,19 @@ function render(){
     if(session.mode==='local' || rn.playerId===session.myId)
       toast('🧭 Sua reputação '+(rn.up?'subiu':'caiu')+': agora você é '+rn.label+' ('+rn.rep+'/100)');
   }
+  if(state.timeoutNotice && state.timeoutNotice.seq>seenTimeoutSeq){
+    seenTimeoutSeq = state.timeoutNotice.seq;
+    var tn = state.timeoutNotice;
+    var tbanner = $('milestone-banner');
+    tbanner.className = 'milestone-banner show';
+    tbanner.innerHTML = '<div class="m-title">⏰ TEMPO ESGOTADO!</div>'
+      + '<div class="m-txt">'+esc(tn.playerName)+' estourou os 45 segundos '
+      + (tn.phase==='choice' ? 'e não escolheu a carta' : 'e não rolou os dados')
+      + '. A jogada não valeu e a vez passou!</div>';
+    sfx('timeout');
+    clearTimeout(tbanner._h);
+    tbanner._h = setTimeout(function(){ tbanner.classList.remove('show'); }, 3600);
+  }
   if(shopOpen){
     if(state.phase==='roll' && isMyTurn()) renderShop();
     else closeModal();
@@ -5615,8 +6135,6 @@ function renderLobby(){
   $('lobby-wait').classList.toggle('hidden', host);
   $('sel-lobby-laps').disabled = !host;
   $('sel-lobby-laps').value = String(state.growth);
-  $('sel-lobby-timer').disabled = !host;
-  $('sel-lobby-timer').value = String(state.decisionSecs||0);
   /* estimativa de duração: turnos por jogador conforme o ritmo × jogadores */
   var perPlayer = state.growth>=3.4 ? 40 : state.growth>=2.8 ? 44 : 50;
   var estMin = Math.round(perPlayer*total*12/60), estMax = Math.round(perPlayer*total*18/60);
@@ -5768,8 +6286,72 @@ function renderChat(){
 /* ================= Anfitrião: valida e sincroniza ================= */
 function later(fn, ms){ var t=setTimeout(fn,ms); hostTimers.push(t); return t; }
 function clearHostTimers(){ hostTimers.forEach(clearTimeout); hostTimers=[]; }
+/* Cronômetro da jogada (45s), mandado pelo anfitrião e sincronizado
+   pra todo mundo pelo estado: vale pra rolar e pra escolher a carta.
+   Estourou = a vez passa e a jogada não vale (sem rolar/escolher). */
+function moveTimerKeyFor(){
+  if(!state || (state.phase!=='roll' && state.phase!=='choice')) return '';
+  var c = state.players[state.currentIdx];
+  if(!c) return '';
+  return state.phase+'|'+state.turnNumber+'|'+c.id+'|'+state.rollId+'|'+state.pendingTile;
+}
+function syncMoveTimerHost(){
+  if(!state || session.mode==='online-guest') return;
+  var key = moveTimerKeyFor();
+  if(!key){
+    state.moveDeadline = 0; state.moveTimerKey = '';
+    state.moveTimerPhase = ''; state.moveTimerPlayerId = '';
+    return;
+  }
+  if(state.moveTimerKey===key && state.moveDeadline) return; /* já correndo, não reinicia */
+  var c = state.players[state.currentIdx];
+  state.moveTimerSeq = (state.moveTimerSeq||0)+1;
+  var seq = state.moveTimerSeq;
+  state.moveTimerKey = key;
+  state.moveTimerPhase = state.phase;
+  state.moveTimerPlayerId = c.id;
+  state.moveDeadline = Date.now() + MOVE_SECONDS*1000;
+  later(function(){ expireMoveTimer(seq, key); }, MOVE_SECONDS*1000);
+}
+function moveExpired(){
+  return !!(state && state.moveDeadline && Date.now() > state.moveDeadline + 250);
+}
+function expireMoveTimer(seq, key){
+  if(!state || state.moveTimerSeq!==seq || state.moveTimerKey!==key) return;
+  if(state.phase!=='roll' && state.phase!=='choice') return;
+  var c = state.players[state.currentIdx];
+  if(!c || c.id!==state.moveTimerPlayerId) return;
+  var wasChoice = state.phase==='choice';
+  state.moveDeadline = 0; state.moveTimerKey = '';
+  state.moveTimerPhase = ''; state.moveTimerPlayerId = '';
+  state.doubles = false; state.pendingSkip = false;
+  state.pendingMystic = null; state.choiceHint = '';
+  state.timeoutSeq = (state.timeoutSeq||0)+1;
+  state.timeoutNotice = { seq:state.timeoutSeq, playerId:c.id, playerName:c.name,
+    phase:wasChoice ? 'choice' : 'roll' };
+  log(state, '⏰ <b>'+c.name+'</b> estourou os 45 segundos '
+    +(wasChoice ? 'pra escolher a carta — não escolheu nada' : 'pra rolar os dados — não rolou')
+    +' e a vez passou pro próximo. A jogada não valeu!', 'bad');
+  endTurn(state);
+  broadcast();
+}
+/* Evento aleatório é público: animação no tabuleiro de todo mundo
+   (estado sincronizado) + registro no chat pra todo mundo ver. */
+function announceEventInChat(ev){
+  if(!ev) return;
+  var msg = { from:'⚡ Evento', color:'#ffc93c',
+    text: ev.icon+' Evento '+(ev.post?'pós-jogada':'aleatório')+' com '+ev.recipientName+': '+ev.title
+      +(ev.recipientId!==ev.playerId ? ' (na vez de '+ev.playerName+')' : '') };
+  chatMsgs.push(msg); renderChat();
+  Object.keys(session.conns).forEach(function(id){
+    var conn = session.conns[id];
+    if(conn && conn.open){ try{ conn.send({type:'chat', msg:msg}); }catch(e){} }
+  });
+}
 function broadcast(){
   if(!state) return;
+  syncMoveTimerHost();
+  state.timerNow = Date.now();
   state.v++;
   render();
   if(session.mode==='online-host'){
@@ -5807,15 +6389,14 @@ function hostHandleIntent(playerId, intent){
   var isHostPlayer = p && p.isHost;
   switch(intent.type){
     case 'roll':
-      if(state.phase!=='roll' || !c || c.id!==playerId) return;
+      if(state.phase!=='roll' || !c || c.id!==playerId || moveExpired()) return;
       rollDice(state, Math.random);
       broadcast();
       later(stepLoop, 820);
       break;
     case 'choice':
-      if(state.phase!=='choice' || !c || c.id!==playerId) return;
+      if(state.phase!=='choice' || !c || c.id!==playerId || moveExpired()) return;
       if(intent.idx!==0 && intent.idx!==1) return;
-      state.choiceDeadline = 0;
       applyChoice(state, intent.idx, Math.random);
       checkBillionaire(state);
       broadcast();
@@ -5833,6 +6414,7 @@ function hostHandleIntent(playerId, intent){
       var postEv = (state.phase==='result' || state.phase==='card')
         ? maybeTriggerPostEvent(state, Math.random) : null;
       if(postEv){
+        announceEventInChat(postEv);
         broadcast(); /* todos veem a animação e ouvem o efeito */
         later(function(){
           if(!state || state.phase!=='event' || !state.event || !state.event.post) return;
@@ -5853,7 +6435,7 @@ function hostHandleIntent(playerId, intent){
       break;
     }
     case 'ability':
-      if(state.phase!=='roll' || !c || c.id!==playerId || c.abilityLeft<=0) return;
+      if(state.phase!=='roll' || !c || c.id!==playerId || c.abilityLeft<=0 || moveExpired()) return;
       useAbility(state, Math.random);
       checkBillionaire(state);
       broadcast();
@@ -5977,24 +6559,19 @@ function hostHandleIntent(playerId, intent){
       state.growth = [3.4,2.8,2.3].indexOf(intent.laps)>=0 ? intent.laps : 2.8;
       broadcast();
       break;
-    case 'setTimer':
-      if(!isHostPlayer || state.phase!=='lobby') return;
-      state.decisionSecs = [0,60,90,120].indexOf(intent.secs)>=0 ? intent.secs : 0;
-      broadcast();
-      break;
     case 'buy':
-      if(state.phase!=='roll' || !c || c.id!==playerId) return;
+      if(state.phase!=='roll' || !c || c.id!==playerId || moveExpired()) return;
       if(buyAsset(state, c, intent.assetId)){
         checkBillionaire(state);
         broadcast();
       }
       break;
     case 'borrow':
-      if(state.phase!=='roll' || !c || c.id!==playerId) return;
+      if(state.phase!=='roll' || !c || c.id!==playerId || moveExpired()) return;
       if(borrowMoney(state, c, intent.kind, intent.frac)) broadcast();
       break;
     case 'sell':
-      if(state.phase!=='roll' || !c || c.id!==playerId) return;
+      if(state.phase!=='roll' || !c || c.id!==playerId || moveExpired()) return;
       if(sellAsset(state, c, intent.assetId)){
         checkBillionaire(state);
         broadcast();
@@ -6022,21 +6599,6 @@ function hostHandleIntent(playerId, intent){
       break;
   }
 }
-function armDecisionTimer(){
-  if(!state || state.phase!=='choice' || !state.decisionSecs) return;
-  state.choiceSeq = (state.choiceSeq||0)+1;
-  var seq = state.choiceSeq;
-  state.choiceDeadline = Date.now() + state.decisionSecs*1000;
-  later(function(){
-    if(!state || state.phase!=='choice' || state.choiceSeq!==seq) return;
-    var c = state.players[state.currentIdx];
-    state.choiceDeadline = 0;
-    log(state, '⏱️ O tempo de <b>'+c.name+'</b> acabou e o destino escolheu por ele(a).', 'bad');
-    applyChoice(state, Math.random()<0.5?0:1, Math.random);
-    checkBillionaire(state);
-    broadcast();
-  }, state.decisionSecs*1000);
-}
 function stepLoop(){
   if(!state || state.phase!=='moving') return;
   stepOnce(state);
@@ -6047,6 +6609,7 @@ function stepLoop(){
     if(!state || state.phase!=='moving') return;
     var ev = maybeTriggerEvent(state, Math.random);
     if(ev){
+      announceEventInChat(ev);
       broadcast(); /* todos veem a animação do evento */
       later(function(){
         if(!state || state.phase!=='event') return;
@@ -6057,14 +6620,12 @@ function stepLoop(){
           if(!state || state.phase!=='event') return;
           state.event = null;
           resolveLanding(state, Math.random); /* casa de destino resolve normal, sem novo evento */
-          armDecisionTimer();
           checkBillionaire(state);
           broadcast();
         }, 1350);
       }, 1550);
     } else {
       resolveLanding(state, Math.random);
-      armDecisionTimer();
       checkBillionaire(state);
       broadcast();
     }
@@ -6246,6 +6807,7 @@ function joinRoom(codeOverride){
       }
       else if(data.type==='state'){
         state = data.state;
+        hostClockOffset = state.timerNow ? state.timerNow - Date.now() : 0;
         render();
       }
       else if(data.type==='chat'){
@@ -6284,7 +6846,7 @@ function quitToMenu(silent){
   if(session.peer){ try{session.peer.destroy();}catch(e){} }
   session = { mode:null, myId:null, code:'', peer:null, conn:null, conns:{}, reconnectTries:0, intentionalLeave:false };
   state = null; chatMsgs = []; lastModalKey=''; localModalOpen=false; confettiDoneFor='';
-  pickInitKey=''; pickDragging=false; seenNoticeSeq=0; seenMilestoneSeq=0; seenRealmSeq=0; seenBoardPhaseSeq=0; lastTurnAlertKey=''; document.body.className=''; setMusicMood(null); stopTitleFlash();
+  pickInitKey=''; pickDragging=false; seenNoticeSeq=0; seenMilestoneSeq=0; seenRealmSeq=0; seenBoardPhaseSeq=0; seenTimeoutSeq=0; hostClockOffset=0; timerUiSeq=0; timerPrevMs=null; lastTurnAlertKey=''; document.body.className=''; setMusicMood(null); stopTitleFlash();
   shopOpen=false; scoreOpen=false; $('score-overlay').classList.remove('open');
   $('overlay').classList.remove('open');
   $('reconnect-bar').classList.add('hidden');
@@ -6326,32 +6888,15 @@ function startSolo(){
 
 /* ================= Ligações da interface ================= */
 function initParallax(){
-  var shell = document.querySelector('.board-shell');
-  if(!shell || !window.matchMedia) return;
-  if(matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  if(matchMedia('(hover: none)').matches) return;
-  var raf = 0;
-  document.addEventListener('pointermove', function(ev){
-    if(ev.pointerType && ev.pointerType!=='mouse') return;
-    if($('screen-game').classList.contains('hidden')) return;
-    if(raf) return;
-    raf = requestAnimationFrame(function(){
-      raf = 0;
-      var r = shell.getBoundingClientRect();
-      if(!r.width) return;
-      var x = (ev.clientX - (r.left+r.width/2)) / r.width;
-      var y = (ev.clientY - (r.top+r.height/2)) / r.height;
-      x = Math.max(-1, Math.min(1, x)); y = Math.max(-1, Math.min(1, y));
-      shell.style.transform = 'rotateY('+(x*1.3).toFixed(2)+'deg) rotateX('+(-y*1.3).toFixed(2)+'deg)';
-    });
-  }, {passive:true});
+  /* desligado de propósito: girar/zoom no tabuleiro cortava as bordas.
+     Agora ele fica parado, quadrado e inteiro dentro da tela. */
 }
 function init(){
   renderClassPreview();
   renderLocalNames();
   buildBoard();
   buildDice();
-  initParallax();
+  initVolumeControls();
   setDie($('die1'), 3); setDie($('die2'), 5);
   document.addEventListener('click', ensureAudio, {once:true});
   document.addEventListener('keydown', function(e){
@@ -6380,9 +6925,6 @@ function init(){
     sendIntent({type:'setLaps', laps:parseFloat(this.value)});
   });
   $('btn-leave-lobby').addEventListener('click', function(){ quitToMenu(); });
-  $('sel-lobby-timer').addEventListener('change', function(){
-    sendIntent({type:'setTimer', secs:parseInt(this.value,10)});
-  });
   $('btn-shop').addEventListener('click', function(){ sfx('click'); renderShop(); });
   $('btn-score').addEventListener('click', toggleScoreboard);
   $('score-overlay').addEventListener('click', function(e){
@@ -6393,12 +6935,8 @@ function init(){
     if(e.key==='Tab'){ e.preventDefault(); toggleScoreboard(); }
     else if(e.key==='Escape' && scoreOpen) toggleScoreboard();
   });
-  setInterval(function(){
-    var el = $('choice-timer');
-    if(!el || !state || state.phase!=='choice' || !state.choiceDeadline) return;
-    var left = Math.max(0, Math.ceil((state.choiceDeadline-Date.now())/1000));
-    el.textContent = '⏱️ Tempo pra decidir: '+left+'s (depois o destino escolhe)';
-  }, 400);
+  setInterval(updateMoveTimerUI, 200);
+  updateMoveTimerUI();
 
   $('btn-roll').addEventListener('click', function(){ sendIntent({type:'roll'}); });
   $('btn-ability').addEventListener('click', function(){ sendIntent({type:'ability'}); });
@@ -6414,17 +6952,7 @@ function init(){
     quitToMenu();
   });
   $('btn-rules').addEventListener('click', showRules);
-  $('btn-sound').addEventListener('click', function(){
-    soundOn = !soundOn;
-    this.textContent = soundOn ? '🔊 Efeitos' : '🔇 Efeitos';
-    if(soundOn) sfx('click');
-  });
-  $('btn-music').addEventListener('click', function(){
-    musicOn = !musicOn;
-    this.textContent = musicOn ? '🎵 Música' : '🔇 Música';
-    if(musicOn){ ensureAudio(); startMusic(); toast('🎵 Trilha chiptune ligada: '+(musicMood?currentTrack().name:'começa na partida')); }
-    else { stopMusic(); toast('🔇 Música desligada (efeitos continuam no outro botão).'); }
-  });
+  /* botões 🎵/🔊 e suas barrinhas de volume: initVolumeControls() */
   document.addEventListener('visibilitychange', function(){
     if(!document.hidden) stopTitleFlash();
     else checkTurnAlert();
@@ -6450,7 +6978,8 @@ function init(){
     sendIntent({type:'chat', text:txt});
   }
   $('throw-items').innerHTML = THROW_ITEMS.map(function(item){
-    return '<button type="button" class="throw-btn" data-throw="'+item.id+'">'+item.icon+' '+item.label+'</button>';
+    return '<button type="button" class="throw-btn" data-throw="'+item.id+'" title="'+item.label
+      +'" aria-label="Jogar '+item.label+' no jogador escolhido">'+item.icon+'</button>';
   }).join('');
   $('throw-target').addEventListener('change', function(){ throwTargetId = this.value; });
   Array.prototype.forEach.call(document.querySelectorAll('[data-throw]'), function(btn){
