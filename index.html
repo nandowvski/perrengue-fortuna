@@ -18,7 +18,19 @@
     --purple:#7b5ea7; --cream:#fff8e9; --muted:#cfe8d8; --card:#fffdf6;
     --shadow:0 10px 30px rgba(0,0,0,.35);
   }
-  html,body{margin:0;padding:0;}
+  html,body{margin:0;padding:0;overflow-x:hidden;}
+  /* ---------- CENÁRIO 2D VÍVIDO ---------- */
+  .scene{position:fixed;inset:0;z-index:-1;pointer-events:none;}
+  .scene svg{width:100%;height:100%;display:block;}
+  .cloud{animation:cloudDrift 55s linear infinite alternate;}
+  .cloud.c2{animation-duration:80s;animation-delay:-30s;}
+  .cloud.c3{animation-duration:65s;animation-delay:-15s;}
+  @keyframes cloudDrift{from{transform:translateX(-40px);}to{transform:translateX(70px);}}
+  .sun-glow{animation:sunPulse 5s ease-in-out infinite alternate;}
+  @keyframes sunPulse{from{opacity:.55;}to{opacity:.9;}}
+  .river-shine{animation:riverShine 3.4s ease-in-out infinite alternate;}
+  @keyframes riverShine{from{opacity:.35;}to{opacity:.85;}}
+  .wrap{position:relative;z-index:1;}
   body{
     font-family:'Nunito',system-ui,sans-serif; color:var(--cream); min-height:100vh;
     background:
@@ -45,8 +57,9 @@
     text-shadow:0 4px 0 rgba(0,0,0,.28), 0 10px 34px rgba(0,0,0,.45);}
   .hero h1 .amp{color:var(--gold);}
   .hero p{max-width:720px;margin:10px auto 0;font-size:clamp(15px,2.4vw,19px);font-weight:700;color:var(--muted);line-height:1.45;}
-  .panel{background:linear-gradient(180deg, rgba(255,255,255,.10), rgba(255,255,255,.05));
-    border:2px solid rgba(255,255,255,.16);border-radius:22px;padding:18px;box-shadow:var(--shadow);backdrop-filter:blur(4px);}
+  .panel{background:linear-gradient(180deg, rgba(4,44,32,.72), rgba(4,36,26,.62));
+    border:2px solid rgba(255,255,255,.22);border-radius:22px;padding:18px;box-shadow:var(--shadow);backdrop-filter:blur(5px);}
+  .hero p{text-shadow:0 2px 10px rgba(0,0,0,.55);}
   .menu-grid{display:grid;grid-template-columns:340px 1fr;gap:16px;margin-top:18px;align-items:start;}
   @media(max-width:860px){.menu-grid{grid-template-columns:1fr;}}
   .panel h2{margin:0 0 12px;font-size:22px;}
@@ -82,25 +95,146 @@
   .howto summary{cursor:pointer;font-weight:900;font-size:16px;padding:8px 2px;min-height:38px;}
   .howto li{margin:6px 0;font-weight:700;color:var(--muted);line-height:1.45;}
   .local-names{display:grid;gap:8px;}
-  .local-row{display:grid;grid-template-columns:1fr 1.2fr;gap:8px;}
-  /* ---------- CLASSES ---------- */
-  .class-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin-top:14px;}
-  @media(max-width:1100px){.class-grid{grid-template-columns:repeat(2,1fr);}}
-  @media(max-width:560px){.class-grid{grid-template-columns:1fr;}}
-  .class-card{text-align:left;background:var(--card);color:var(--ink);border:3px solid transparent;border-radius:20px;
-    padding:15px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:7px;transition:transform .13s,border-color .13s;width:100%;}
-  .class-card:hover{transform:translateY(-3px) rotate(-.4deg);}
-  .class-card.sel{border-color:var(--gold);outline:3px solid rgba(255,201,60,.45);transform:scale(1.02);}
-  .class-card .portrait{width:92px;height:92px;border-radius:50%;overflow:hidden;margin:0 auto;border:4px solid #fff;
-    box-shadow:0 7px 18px rgba(0,0,0,.3);flex:none;}
-  .class-card .portrait svg{width:100%;height:100%;display:block;}
-  .class-card h3{margin:2px 0 0;text-align:center;font-size:19px;line-height:1.15;}
-  .class-card .cname{text-align:center;font-weight:900;color:#b06f00;font-size:13px;letter-spacing:.04em;text-transform:uppercase;}
-  .class-card .story{font-size:13.5px;font-weight:700;color:#55665a;line-height:1.45;text-align:center;}
-  .class-card .cstats{display:flex;justify-content:center;gap:7px;flex-wrap:wrap;}
-  .class-card .cstats span{background:#f3e8c8;border-radius:999px;padding:3px 11px;font-size:12.5px;font-weight:900;}
-  .class-card ul{margin:2px 0 0;padding-left:19px;font-size:13px;font-weight:800;color:#43544a;line-height:1.5;}
-  .class-card ul .good{color:#04684c;} .class-card ul .bad{color:#a1123f;} .class-card ul .abil{color:#6a4c9e;}
+  .local-row{display:grid;grid-template-columns:1fr;gap:8px;}
+  /* ---------- PRÉVIA DAS CLASSES (menu) ---------- */
+  .class-preview{display:grid;grid-template-columns:repeat(8,1fr);gap:10px;margin-top:14px;}
+  @media(max-width:860px){.class-preview{grid-template-columns:repeat(4,1fr);}}
+  .preview-item{text-align:center;font-weight:900;font-size:12px;line-height:1.25;color:var(--muted);}
+  .preview-item .portrait{display:block;width:74px;height:74px;max-width:100%;aspect-ratio:1/1;border-radius:50%;overflow:hidden;
+    margin:0 auto 5px;border:3px solid rgba(255,255,255,.55);box-shadow:0 6px 14px rgba(0,0,0,.3);}
+  .preview-item .portrait svg{width:100%;height:100%;display:block;}
+  .preview-item b{display:block;color:#fff;font-size:13px;}
+  /* ---------- LOBBY DE ESCOLHA DE PERSONAGEM ---------- */
+  .pick-layout{display:grid;grid-template-columns:minmax(0,1fr) 350px;gap:16px;align-items:start;margin-top:14px;}
+  @media(max-width:980px){.pick-layout{grid-template-columns:minmax(0,1fr);}}
+  #pick-area{min-width:0;}
+  .pick-card{max-width:100%;background:linear-gradient(180deg,#fffdf6,#fdf1d3);color:var(--ink);border-radius:26px;
+    box-shadow:0 24px 60px rgba(0,0,0,.45);border-bottom:8px solid rgba(0,0,0,.16);padding:20px 18px 18px;
+    touch-action:pan-y;user-select:none;-webkit-user-select:none;}
+  .pick-card.slide-l{animation:pickL .3s ease;} .pick-card.slide-r{animation:pickR .3s ease;}
+  @keyframes pickL{from{transform:translateX(34px);opacity:.35;}to{transform:none;opacity:1;}}
+  @keyframes pickR{from{transform:translateX(-34px);opacity:.35;}to{transform:none;opacity:1;}}
+  .pick-turn{text-align:center;font-weight:900;font-size:clamp(15px,2.6vw,19px);color:#0a6e4e;margin-bottom:12px;line-height:1.35;}
+  .pick-turn .who{color:#b06f00;}
+  .pick-main{display:grid;grid-template-columns:56px minmax(0,1fr) 56px;gap:8px;align-items:center;}
+  @media(max-width:560px){.pick-main{grid-template-columns:44px minmax(0,1fr) 44px;gap:4px;}}
+  .pick-arrow{width:56px;height:56px;border-radius:50%;border:3px solid #eadfc2;background:#fff;color:#5a3b00;
+    font-size:30px;font-weight:900;line-height:1;box-shadow:0 5px 0 rgba(0,0,0,.18);display:grid;place-items:center;padding:0 0 4px;}
+  @media(max-width:560px){.pick-arrow{width:44px;height:44px;font-size:24px;}}
+  .pick-arrow:hover{border-color:var(--gold2);transform:scale(1.07);}
+  .pick-arrow:active{transform:translateY(3px);box-shadow:0 2px 0 rgba(0,0,0,.18);}
+  .pick-hero{text-align:center;min-width:0;}
+  .pick-portrait{position:relative;width:min(196px,52vw);aspect-ratio:1/1;border-radius:50%;overflow:hidden;
+    margin:0 auto;border:6px solid #fff;box-shadow:0 14px 32px rgba(0,0,0,.32);}
+  .pick-portrait svg{width:100%;height:100%;display:block;}
+  .pick-card.taken .pick-portrait svg{filter:grayscale(.85) brightness(.72);}
+  .pick-lock{position:absolute;left:50%;bottom:9%;transform:translateX(-50%);background:rgba(23,35,29,.92);color:#fff;
+    font-weight:900;font-size:13px;border-radius:999px;padding:6px 14px;white-space:nowrap;max-width:94%;
+    overflow:hidden;text-overflow:ellipsis;}
+  .pick-cname{margin-top:12px;font-weight:900;color:#b06f00;font-size:13px;letter-spacing:.07em;text-transform:uppercase;}
+  .pick-hero h2{margin:2px 0 4px;font-size:clamp(28px,5.4vw,42px);line-height:1.05;}
+  .pick-story{max-width:560px;margin:0 auto;font-weight:700;color:#55665a;line-height:1.5;font-size:15px;}
+  .pick-chips{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:12px;}
+  .pick-chips span{background:#f3e8c8;border-radius:999px;padding:5px 13px;font-size:13.5px;font-weight:900;}
+  .pick-count{text-align:center;font-weight:900;color:#8a6a2f;margin-top:12px;font-size:14px;letter-spacing:.05em;}
+  .attr-graph{max-width:620px;margin:16px auto 0;background:#fff;border:3px solid #eadfc2;border-radius:19px;padding:15px 17px 11px;}
+  .attr-graph h3{margin:0 0 3px;font-size:18px;text-align:center;}
+  .attr-legend{text-align:center;font-size:12.5px;font-weight:800;color:#7a8a7e;margin-bottom:11px;line-height:1.4;}
+  .attr-legend .lg-good{color:#04684c;} .attr-legend .lg-mid{color:#b06f00;} .attr-legend .lg-bad{color:#a1123f;}
+  .attr-row{display:grid;grid-template-columns:148px minmax(0,1fr) 44px;gap:10px;align-items:center;margin:7px 0;}
+  @media(max-width:560px){.attr-row{grid-template-columns:118px minmax(0,1fr) 40px;gap:7px;}}
+  .attr-label{font-weight:900;font-size:13.5px;line-height:1.2;}
+  .attr-track{height:15px;background:#eee3c4;border-radius:999px;overflow:hidden;box-shadow:inset 0 2px 4px rgba(0,0,0,.14);}
+  .attr-fill{height:100%;border-radius:999px;transition:width .45s ease;}
+  .attr-fill.good{background:linear-gradient(90deg,#078a63,#06d6a0);}
+  .attr-fill.mid{background:linear-gradient(90deg,#e07b00,#ffc93c);}
+  .attr-fill.bad{background:linear-gradient(90deg,#a1123f,#ef476f);}
+  .attr-val{font-weight:900;font-size:14px;text-align:right;}
+  .attr-val.good{color:#04684c;} .attr-val.mid{color:#b06f00;} .attr-val.bad{color:#a1123f;}
+  .pick-traits{display:grid;grid-template-columns:1fr 1fr;gap:11px;max-width:760px;margin:14px auto 0;}
+  @media(max-width:640px){.pick-traits{grid-template-columns:1fr;}}
+  .trait{border-radius:16px;padding:12px 15px;font-size:14px;font-weight:800;line-height:1.5;}
+  .trait.good{background:#d9f7ea;color:#04513a;border:2px solid #8fe3c3;}
+  .trait.bad{background:#ffe0e9;color:#7c0e30;border:2px solid #ffb3c8;}
+  .trait.abil{background:#ece2fb;color:#4a3273;border:2px solid #c9b3ec;grid-column:1/-1;}
+  .trait b{display:block;font-family:'Fredoka',sans-serif;font-size:16px;margin-bottom:2px;}
+  .pick-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:17px;}
+  .pick-choose{font-size:clamp(17px,3vw,21px);padding:15px 30px;border-radius:999px;min-width:min(420px,100%);}
+  .pick-thumbs{display:grid;grid-template-columns:repeat(8,1fr);gap:9px;max-width:760px;margin:17px auto 0;}
+  @media(max-width:640px){.pick-thumbs{grid-template-columns:repeat(4,1fr);}}
+  .pick-thumb{position:relative;background:rgba(255,255,255,.65);border:3px solid #eadfc2;border-radius:16px;
+    padding:7px 3px 5px;font-size:11px;font-weight:900;color:#43544a;line-height:1.2;min-height:44px;}
+  .pick-thumb .portrait{width:52px;height:52px;border-radius:50%;overflow:hidden;margin:0 auto 4px;border:3px solid #fff;}
+  .pick-thumb .portrait svg{width:100%;height:100%;display:block;}
+  .pick-thumb.sel{border-color:var(--gold2);background:#fff3cf;transform:scale(1.05);}
+  .pick-thumb.taken .portrait svg{filter:grayscale(.9) brightness(.7);}
+  .pick-thumb .thumb-badge{position:absolute;top:-8px;right:-5px;background:#17231d;color:#fff;border-radius:999px;
+    font-size:11px;padding:2px 8px;max-width:92px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+  .pick-thumb.mine .thumb-badge{background:#078a63;}
+  /* ---------- BILHÃO / LOJA / PLACAR ---------- */
+  .billion-bar{height:13px;background:#eadfc2;border-radius:99px;margin:7px 0 2px 5px;overflow:hidden;position:relative;}
+  .billion-bar i{display:block;height:100%;background:linear-gradient(90deg,#118ab2,#06d6a0,#ffc93c);border-radius:99px;transition:width .6s;}
+  .billion-label{margin-left:5px;font-size:12px;font-weight:900;color:#0a6e4e;}
+  .shop-grid{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-top:12px;}
+  @media(max-width:560px){.shop-grid{grid-template-columns:1fr;}}
+  .asset-card{background:#fff;border:3px solid #eadfc2;border-radius:17px;padding:13px 15px;display:flex;flex-direction:column;gap:5px;}
+  .asset-card.dark{background:linear-gradient(180deg,#2b2135,#1d1626);color:#f3eafd;border-color:#7b5ea7;}
+  .asset-card h4{margin:0;font-family:'Fredoka',sans-serif;font-size:18px;line-height:1.15;}
+  .asset-card .a-desc{font-size:13px;font-weight:700;color:#5d6d61;line-height:1.4;flex:1;}
+  .asset-card.dark .a-desc{color:#cdbcf0;}
+  .asset-card .a-meta{font-size:13px;font-weight:900;line-height:1.55;}
+  .asset-card .a-actions{display:flex;gap:8px;margin-top:5px;}
+  .asset-card .a-actions .btn{flex:1;}
+  .risk-tag{display:inline-block;font-size:11px;font-weight:900;letter-spacing:.05em;text-transform:uppercase;
+    padding:2px 9px;border-radius:999px;color:#fff;vertical-align:2px;}
+  .risk-baixo{background:#078a63;} .risk-medio{background:#e07b00;} .risk-alto{background:#d12c57;}
+  .risk-altissimo,.risk-extremo{background:#6a0dad;}
+  .dark-warning{background:#3a1030;border:3px dashed #ef476f;color:#ffd9e4;border-radius:17px;
+    padding:13px 16px;font-weight:800;line-height:1.55;margin-top:20px;font-size:14.5px;}
+  .portfolio-list{display:grid;gap:7px;font-size:13.5px;font-weight:800;color:var(--muted);line-height:1.45;}
+  .path-meter{position:relative;height:18px;border-radius:999px;margin:10px 0 4px;
+    background:linear-gradient(90deg,#6a0dad,#ef476f 35%,#ffc93c 62%,#06d6a0);}
+  .path-meter .marker{position:absolute;top:50%;width:26px;height:26px;border-radius:50%;
+    background:#fff;border:4px solid #17231d;transform:translate(-50%,-50%);box-shadow:0 4px 10px rgba(0,0,0,.4);}
+  .path-labels{display:flex;justify-content:space-between;font-size:12px;font-weight:900;color:#5d6d61;}
+  .credit-grid{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-top:12px;}
+  @media(max-width:560px){.credit-grid{grid-template-columns:1fr;}}
+  .credit-card{background:#eef6ff;border:3px solid #9fd0f5;border-radius:17px;padding:13px 15px;font-size:13.5px;font-weight:800;line-height:1.55;color:#173a52;}
+  .credit-card.shark{background:linear-gradient(180deg,#2b2135,#1d1626);border-color:#ef476f;color:#ffd9e4;}
+  .credit-card h4{margin:0 0 5px;font-family:'Fredoka',sans-serif;font-size:18px;}
+  .credit-card .a-actions{display:flex;gap:7px;margin-top:9px;flex-wrap:wrap;}
+  .credit-card .a-actions .btn{flex:1;min-width:92px;}
+  .score-overlay{position:fixed;inset:0;background:rgba(4,26,18,.78);backdrop-filter:blur(3px);z-index:55;
+    display:none;align-items:center;justify-content:center;padding:14px;
+    padding-bottom:max(14px, env(safe-area-inset-bottom,0px), var(--bottom-padding,0px));}
+  .score-overlay.open{display:flex;}
+  .score-modal{background:linear-gradient(180deg,#fffdf6,#fdf1d3);color:var(--ink);border-radius:24px;
+    max-width:860px;width:100%;max-height:92vh;overflow-y:auto;padding:22px;box-shadow:0 30px 80px rgba(0,0,0,.6);
+    animation:pop .25s cubic-bezier(.2,1.6,.4,1);}
+  .score-row{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;background:#fff;border:3px solid #eadfc2;
+    border-radius:18px;padding:13px 15px;margin-top:11px;}
+  .score-row.leader{border-color:var(--gold);background:linear-gradient(90deg,#fff3cf,#fff);}
+  .score-pos{font-family:'Fredoka',sans-serif;font-size:28px;text-align:center;align-self:center;}
+  .score-head{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:baseline;font-weight:900;}
+  .score-head .nm{font-family:'Fredoka',sans-serif;font-size:21px;}
+  .score-head .fortune{margin-left:auto;font-family:'Fredoka',sans-serif;font-size:22px;color:#0a6e4e;}
+  .score-stats{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:13.5px;font-weight:800;color:#43544a;margin-top:5px;line-height:1.5;}
+  .score-assets{font-size:13px;font-weight:800;color:#6a4c9e;margin-top:4px;line-height:1.5;}
+  .opt-info{font-size:12.5px;font-weight:900;color:#43544a;background:#f7efda;border-radius:11px;
+    padding:8px 11px;line-height:1.65;}
+  .choice-timer{text-align:center;font-weight:900;color:#a1123f;font-size:16px;margin-top:10px;min-height:1.2em;}
+  .milestone-banner{position:fixed;left:50%;top:16%;transform:translateX(-50%) rotate(-2deg);z-index:65;
+    width:min(92vw,560px);background:linear-gradient(180deg,#fff3cf,#ffe29a);color:#5a3b00;
+    border:4px solid #e07b00;border-radius:22px;padding:16px 22px;text-align:center;
+    box-shadow:0 22px 54px rgba(0,0,0,.55);display:none;}
+  .milestone-banner.show{display:block;animation:eventPop .35s cubic-bezier(.2,1.7,.4,1);}
+  .milestone-banner .m-title{font-family:'Fredoka',sans-serif;font-size:clamp(24px,5vw,38px);line-height:1.05;}
+  .milestone-banner .m-txt{font-weight:900;margin-top:4px;line-height:1.4;}
+  .ready-progress{height:15px;background:rgba(0,0,0,.35);border-radius:999px;overflow:hidden;margin:8px 0 4px;}
+  .ready-progress i{display:block;height:100%;background:linear-gradient(90deg,#ff9f1c,#06d6a0);border-radius:999px;transition:width .45s;}
+  .badge.ready{background:#06d6a0;color:#04382a;}
+  .badge.choosing{background:rgba(255,255,255,.2);color:#fff;}
+  .lobby-player .unpick{flex:none;}
   .ability-btn{width:100%;font-size:16px;padding:13px;}
   .mod-list{display:grid;gap:6px;font-size:13.5px;font-weight:800;color:var(--muted);line-height:1.4;}
   .pawn .body{overflow:hidden;padding:0;}
@@ -112,7 +246,7 @@
   .room-code{font-family:'Fredoka',sans-serif;font-size:clamp(40px,9vw,64px);letter-spacing:.14em;text-align:center;
     background:rgba(0,0,0,.3);border:3px dashed var(--gold);border-radius:18px;padding:10px 6px 4px;color:var(--gold);margin:12px 0;}
   .lobby-players{display:grid;gap:9px;margin:14px 0;}
-  .lobby-player{display:flex;align-items:center;gap:12px;background:rgba(255,255,255,.09);
+  .lobby-player{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:rgba(255,255,255,.09);
     border:2px solid rgba(255,255,255,.14);border-radius:15px;padding:10px 14px;font-weight:900;font-size:17px;}
   .dot{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-size:19px;border:3px solid #fff;flex:none;}
   .badge{font-size:11px;font-weight:900;letter-spacing:.05em;text-transform:uppercase;padding:3px 9px;border-radius:999px;background:var(--gold);color:#5a3b00;}
@@ -157,9 +291,12 @@
     display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;
     padding:14px;text-align:center;color:var(--ink);pointer-events:none;
     background:
-      radial-gradient(circle at 50% 38%, rgba(255,201,60,.35), transparent 55%),
-      repeating-linear-gradient(-45deg, rgba(122,74,31,.05) 0 12px, transparent 12px 24px),
-      linear-gradient(160deg,#fdf6dd,#f6e2ac);}
+      radial-gradient(circle at 82% 14%, #ffd93c 0 6%, rgba(255,217,60,.45) 7% 12%, transparent 13%),
+      radial-gradient(ellipse 46% 13% at 18% 12%, rgba(255,255,255,.95), transparent 70%),
+      radial-gradient(ellipse 38% 11% at 62% 8%, rgba(255,255,255,.8), transparent 70%),
+      radial-gradient(ellipse 90% 34% at 8% 108%, #12a35f 0 55%, transparent 56%),
+      radial-gradient(ellipse 95% 38% at 96% 110%, #0e7a4d 0 55%, transparent 56%),
+      linear-gradient(180deg,#bde7f5 0%,#fdf6dd 46%,#f6e2ac 100%);}
   .board-center .logo{font-family:'Fredoka',sans-serif;font-weight:700;font-size:clamp(22px,4.6vw,46px);
     line-height:.95;color:#0a3a2a;transform:rotate(-2deg);}
   .board-center .logo .amp{color:#e07b00;}
@@ -167,21 +304,49 @@
   .turn-banner{background:#0a3a2a;color:#fff;font-weight:900;border-radius:999px;padding:7px 18px;
     font-size:clamp(13px,2.2vw,18px);box-shadow:0 5px 14px rgba(0,0,0,.3);max-width:96%;}
   .turn-banner .who{color:var(--gold);}
-  .dice-row{display:flex;gap:14px;align-items:center;pointer-events:none;}
-  .die{width:clamp(46px,8vw,72px);height:clamp(46px,8vw,72px);background:#fff;border-radius:16%;
-    box-shadow:0 8px 18px rgba(0,0,0,.35), inset 0 -5px 0 rgba(0,0,0,.12);display:grid;
-    grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);padding:13%;}
-  .die .pip{border-radius:50%;background:transparent;place-self:center;width:82%;height:82%;}
-  .die .pip.on{background:#17231d;}
-  .die.rolling{animation:shake .12s infinite alternate;}
-  @keyframes shake{from{transform:rotate(-7deg) translateY(-2px);}to{transform:rotate(7deg) translateY(2px);}}
+  .dice-row{display:flex;gap:22px;align-items:center;pointer-events:none;perspective:700px;padding:8px 0;}
+  .die{--die:clamp(48px,8vw,74px);width:var(--die);height:var(--die);position:relative;}
+  .die::after{content:"";position:absolute;left:8%;right:8%;bottom:-16%;height:18%;
+    background:radial-gradient(ellipse at center, rgba(0,0,0,.45), transparent 70%);border-radius:50%;}
+  .cube{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .6s cubic-bezier(.2,1.4,.35,1);}
+  .cube.rolling{animation:cubeRoll .62s linear infinite;}
+  @keyframes cubeRoll{
+    0%{transform:rotateX(0) rotateY(0) translateY(0);}
+    30%{transform:rotateX(160deg) rotateY(120deg) translateY(-16px);}
+    60%{transform:rotateX(300deg) rotateY(260deg) translateY(-6px);}
+    100%{transform:rotateX(360deg) rotateY(360deg) translateY(0);}
+  }
+  .cube-face{position:absolute;inset:0;background:linear-gradient(145deg,#ffffff,#f1e6c8);
+    border:2px solid #d8c690;border-radius:16%;display:grid;
+    grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);padding:13%;
+    box-shadow:inset 0 0 14px rgba(122,74,31,.18);backface-visibility:hidden;}
+  .cube-face.f1{transform:rotateY(0) translateZ(calc(var(--die)/2));}
+  .cube-face.f6{transform:rotateY(180deg) translateZ(calc(var(--die)/2));}
+  .cube-face.f3{transform:rotateY(90deg) translateZ(calc(var(--die)/2));}
+  .cube-face.f4{transform:rotateY(-90deg) translateZ(calc(var(--die)/2));}
+  .cube-face.f2{transform:rotateX(90deg) translateZ(calc(var(--die)/2));}
+  .cube-face.f5{transform:rotateX(-90deg) translateZ(calc(var(--die)/2));}
+  .cube-face .pip{border-radius:50%;background:transparent;place-self:center;width:84%;height:84%;}
+  .cube-face .pip.on{background:radial-gradient(circle at 35% 30%,#3d5a4a,#17231d 70%);box-shadow:inset 0 2px 3px rgba(0,0,0,.6);}
   .roll-btn{pointer-events:auto;font-size:clamp(17px,3vw,23px);padding:13px 34px;border-radius:999px;}
-  .center-hint{font-weight:800;color:#5d4a22;font-size:clamp(12px,2vw,15px);max-width:92%;line-height:1.35;min-height:1.2em;}
+  .center-hint{font-weight:800;color:#3d2c10;background:rgba(255,248,233,.82);border-radius:12px;padding:3px 10px;font-size:clamp(12px,2vw,15px);max-width:92%;line-height:1.35;min-height:1.2em;}
   .pawns-layer{position:absolute;inset:0;pointer-events:none;z-index:5;}
   .pawn{position:absolute;width:5.4%;aspect-ratio:1/1;transform:translate(-50%,-50%);
     transition:left .34s ease, top .34s ease;z-index:6;}
   .pawn .body{width:100%;height:100%;border-radius:50%;border:3px solid #fff;display:grid;place-items:center;
-    font-size:clamp(13px,2.8vw,27px);box-shadow:0 5px 12px rgba(0,0,0,.45);line-height:1;}
+    font-size:clamp(13px,2.8vw,27px);box-shadow:0 5px 12px rgba(0,0,0,.45);line-height:1;position:relative;z-index:2;}
+  .pawn-shadow{position:absolute;left:12%;right:12%;bottom:-9%;height:20%;z-index:1;
+    background:radial-gradient(ellipse at center, rgba(0,0,0,.5), transparent 70%);border-radius:50%;}
+  .pawn.jumping .body{animation:pawnJump .36s ease;}
+  .pawn.jumping .pawn-shadow{animation:shadowShrink .36s ease;}
+  @keyframes pawnJump{
+    0%{transform:translateY(0) scale(1.08,.88);}
+    45%{transform:translateY(-42%) scale(.94,1.08);}
+    78%{transform:translateY(0) scale(1.1,.86);}
+    100%{transform:translateY(0) scale(1,1);}
+  }
+  @keyframes shadowShrink{0%,100%{transform:scale(1);opacity:1;}45%{transform:scale(.55);opacity:.55;}}
+  .board-shell{transition:transform .7s ease;will-change:transform;}
   .pawn .pname{position:absolute;left:50%;top:96%;transform:translateX(-50%);background:rgba(10,40,28,.88);color:#fff;
     font-size:clamp(8px,1.4vw,11px);font-weight:900;padding:1px 7px;border-radius:999px;white-space:nowrap;max-width:90px;
     overflow:hidden;text-overflow:ellipsis;}
@@ -189,7 +354,7 @@
   .pawn.label-above .pname{top:auto;bottom:96%;}
   .pawn.label-left .pname{transform:translateX(-80%);}
   .pawn.label-right .pname{transform:translateX(-20%);}
-  @keyframes bob{from{transform:translateY(0) scale(1);}to{transform:translateY(-14%) scale(1.1);}}
+  @keyframes bob{from{transform:translateY(0) scale(1.04,.94);}to{transform:translateY(-16%) scale(.96,1.08);}}
   .pawn.finished{opacity:.55;filter:grayscale(.6);}
 
   /* ---------- SIDEBAR ---------- */
@@ -287,23 +452,128 @@
   .event-banner .e-txt{font-weight:800;font-size:clamp(13px,2.6vw,16px);line-height:1.4;}
   @keyframes eventPop{from{transform:translateX(-50%) scale(.6) rotate(3deg);opacity:0;}to{transform:translateX(-50%) rotate(-2deg);opacity:1;}}
   .anim-plane{animation:flyAcross 2.4s ease-in-out forwards;}
-  @keyframes flyAcross{0%{left:-16%;top:16%;transform:rotate(6deg);}55%{top:26%;}100%{left:104%;top:10%;transform:rotate(-4deg);}}
+  @keyframes flyAcross{
+    0%{left:-18%;top:20%;transform:rotate(8deg) scale(.55);}
+    45%{top:27%;transform:rotate(2deg) scale(1.25);}
+    70%{top:20%;transform:rotate(-3deg) scale(1.05);}
+    100%{left:106%;top:9%;transform:rotate(-6deg) scale(.6);}
+  }
   .anim-drop{animation:dropDown 1.5s ease-in forwards;}
-  @keyframes dropDown{0%{top:-18%;transform:rotate(-14deg);}70%{transform:rotate(8deg);}100%{top:58%;transform:rotate(0);}}
+  @keyframes dropDown{
+    0%{top:-18%;transform:rotate(-16deg) scale(.7);}
+    55%{transform:rotate(9deg) scale(1.05);}
+    82%{top:56%;transform:rotate(0) scale(1.12,.82);}
+    100%{top:54%;transform:rotate(0) scale(1,1);}
+  }
   .anim-slide{animation:slideIn 2.2s ease-in-out forwards;}
-  @keyframes slideIn{0%{left:-18%;bottom:8%;transform:scaleX(-1);}45%{left:38%;}60%{left:44%;transform:scaleX(-1) rotate(-6deg);}100%{left:104%;bottom:14%;transform:scaleX(-1);}}
+  @keyframes slideIn{
+    0%{left:-20%;bottom:2%;transform:scaleX(-1) scale(.6) rotate(4deg);}
+    42%{left:36%;bottom:9%;transform:scaleX(-1) scale(1.3) rotate(-3deg);}
+    58%{left:44%;bottom:12%;transform:scaleX(-1) scale(1.35) rotate(-9deg);}
+    100%{left:106%;bottom:16%;transform:scaleX(-1) scale(.8);}
+  }
   .anim-rain{animation:rainDown 2.2s ease-in forwards;}
-  @keyframes rainDown{0%{top:-16%;}100%{top:104%;}}
+  @keyframes rainDown{
+    0%{top:-16%;transform:rotateY(0) rotate(-8deg) scale(.8);}
+    50%{transform:rotateY(540deg) rotate(7deg) scale(1.1);}
+    100%{top:106%;transform:rotateY(1080deg) rotate(-6deg) scale(.9);}
+  }
   .anim-run{animation:runAcross 2.2s ease-in-out forwards;}
-  @keyframes runAcross{0%{left:-16%;bottom:16%;}50%{bottom:30%;transform:rotate(-5deg);}100%{left:104%;bottom:18%;}}
+  @keyframes runAcross{
+    0%{left:-18%;bottom:12%;transform:scale(.65);}
+    50%{bottom:30%;transform:rotate(-6deg) scale(1.2);}
+    100%{left:106%;bottom:16%;transform:scale(.75);}
+  }
   .anim-spin{animation:spinAcross 2.2s ease-in-out forwards;}
-  @keyframes spinAcross{0%{left:-14%;top:30%;transform:rotate(0);}100%{left:104%;top:14%;transform:rotate(720deg);}}
+  @keyframes spinAcross{0%{left:-16%;top:34%;transform:rotate(0) scale(.6);}55%{top:18%;transform:rotate(420deg) scale(1.3);}100%{left:106%;top:12%;transform:rotate(760deg) scale(.7);}}
   .anim-pop{animation:actorPop 2.2s ease-in-out forwards;}
-  @keyframes actorPop{0%{transform:scale(0) rotate(-20deg);}30%{transform:scale(1.25) rotate(6deg);}55%{transform:scale(1);}100%{transform:scale(1.05) translateY(-8px);}}
+  @keyframes actorPop{
+    0%{transform:scale(0) rotate(-24deg);}
+    32%{transform:scale(1.45) rotate(7deg);}
+    55%{transform:scale(.92,1.1);}
+    78%{transform:scale(1.12,.9) translateY(4px);}
+    100%{transform:scale(1.08) translateY(-10px);}
+  }
   @media(prefers-reduced-motion:reduce){*{animation:none !important;transition:none !important;}}
 </style>
 </head>
 <body>
+<div class="scene" aria-hidden="true">
+<svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0d4d7a"/><stop offset=".45" stop-color="#0e6e6b"/>
+      <stop offset=".72" stop-color="#e07b39"/><stop offset="1" stop-color="#f2a541"/>
+    </linearGradient>
+    <linearGradient id="river" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f2a541"/><stop offset=".25" stop-color="#118ab2"/><stop offset="1" stop-color="#07304d"/>
+    </linearGradient>
+    <radialGradient id="sunglow"><stop offset="0" stop-color="#ffe9b0" stop-opacity=".95"/><stop offset="1" stop-color="#ffe9b0" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="1440" height="900" fill="url(#sky)"/>
+  <circle class="sun-glow" cx="1150" cy="300" r="230" fill="url(#sunglow)"/>
+  <circle cx="1150" cy="300" r="74" fill="#ffd93c"/>
+  <circle cx="1150" cy="300" r="60" fill="#ffe873"/>
+  <g class="cloud" fill="#ffffff" opacity=".62">
+    <ellipse cx="150" cy="215" rx="96" ry="29"/><ellipse cx="222" cy="196" rx="66" ry="25"/><ellipse cx="88" cy="200" rx="54" ry="21"/>
+  </g>
+  <g class="cloud c2" fill="#ffe9d6" opacity=".55">
+    <ellipse cx="1330" cy="240" rx="86" ry="25"/><ellipse cx="1392" cy="222" rx="58" ry="21"/>
+  </g>
+  <g class="cloud c3" fill="#ffffff" opacity=".5">
+    <ellipse cx="90" cy="90" rx="72" ry="22"/><ellipse cx="146" cy="76" rx="48" ry="18"/>
+  </g>
+  <g stroke="#07304d" stroke-width="4" fill="none" stroke-linecap="round" opacity=".8">
+    <path d="M420 190 q14 -12 28 0 q14 -12 28 0"/><path d="M540 150 q11 -10 22 0 q11 -10 22 0"/>
+    <path d="M940 210 q12 -11 24 0 q12 -11 24 0"/>
+  </g>
+  <!-- morros -->
+  <path d="M0 620 Q220 430 430 560 Q620 680 820 540 Q1040 390 1240 540 Q1360 630 1440 580 L1440 900 L0 900Z" fill="#0b4d3a"/>
+  <path d="M0 680 Q260 540 520 640 Q780 740 1040 620 Q1260 520 1440 640 L1440 900 L0 900Z" fill="#083d2e"/>
+  <!-- prédios da cidade -->
+  <g fill="#062a3d">
+    <rect x="60" y="470" width="72" height="230"/><rect x="145" y="420" width="58" height="280"/>
+    <rect x="215" y="500" width="84" height="200"/><rect x="1110" y="450" width="66" height="250"/>
+    <rect x="1190" y="405" width="56" height="295"/><rect x="1258" y="490" width="88" height="210"/>
+    <rect x="1356" y="440" width="60" height="260"/>
+  </g>
+  <g fill="#ffd93c">
+    <rect x="78" y="495" width="13" height="16"/><rect x="104" y="530" width="13" height="16"/><rect x="78" y="575" width="13" height="16"/>
+    <rect x="160" y="450" width="12" height="15"/><rect x="160" y="500" width="12" height="15"/><rect x="160" y="560" width="12" height="15"/>
+    <rect x="238" y="530" width="14" height="16"/><rect x="268" y="575" width="14" height="16"/>
+    <rect x="1128" y="485" width="12" height="15"/><rect x="1128" y="545" width="12" height="15"/>
+    <rect x="1206" y="440" width="12" height="15"/><rect x="1206" y="505" width="12" height="15"/><rect x="1206" y="575" width="12" height="15"/>
+    <rect x="1282" y="525" width="14" height="16"/><rect x="1312" y="570" width="14" height="16"/>
+    <rect x="1374" y="475" width="12" height="15"/><rect x="1374" y="540" width="12" height="15"/>
+  </g>
+  <!-- árvores e palmeiras -->
+  <g>
+    <rect x="352" y="640" width="12" height="62" fill="#5d3a17"/>
+    <circle cx="358" cy="612" r="46" fill="#0e7a4d"/><circle cx="326" cy="634" r="32" fill="#12a35f"/><circle cx="392" cy="634" r="32" fill="#0a6e4e"/>
+    <rect x="1018" y="648" width="12" height="58" fill="#5d3a17"/>
+    <circle cx="1024" cy="620" r="42" fill="#0e7a4d"/><circle cx="994" cy="642" r="29" fill="#12a35f"/><circle cx="1056" cy="642" r="29" fill="#0a6e4e"/>
+    <path d="M470 712 Q478 640 462 596" stroke="#5d3a17" stroke-width="11" fill="none" stroke-linecap="round"/>
+    <g stroke="#12a35f" stroke-width="9" fill="none" stroke-linecap="round">
+      <path d="M462 596 Q420 566 384 578"/><path d="M462 596 Q452 552 420 536"/>
+      <path d="M462 596 Q486 552 522 544"/><path d="M462 596 Q506 574 540 590"/>
+    </g>
+    <path d="M936 716 Q928 646 944 602" stroke="#5d3a17" stroke-width="11" fill="none" stroke-linecap="round"/>
+    <g stroke="#12a35f" stroke-width="9" fill="none" stroke-linecap="round">
+      <path d="M944 602 Q902 572 866 584"/><path d="M944 602 Q934 558 902 542"/>
+      <path d="M944 602 Q968 558 1004 550"/><path d="M944 602 Q988 580 1022 596"/>
+    </g>
+  </g>
+  <!-- rio -->
+  <path d="M0 742 Q360 706 720 742 Q1080 778 1440 742 L1440 900 L0 900Z" fill="url(#river)"/>
+  <g class="river-shine" stroke="#ffe9b0" stroke-width="5" stroke-linecap="round">
+    <path d="M1040 782 h150"/><path d="M1090 812 h110"/><path d="M1120 842 h80"/>
+    <path d="M180 800 h90" stroke="#bde7f5"/><path d="M560 826 h120" stroke="#bde7f5"/><path d="M760 792 h80" stroke="#bde7f5"/>
+  </g>
+  <g fill="#062a3d" opacity=".55">
+    <rect x="0" y="742" width="1440" height="158" fill="#041c14" opacity=".28"/>
+  </g>
+</svg>
+</div>
 <div class="wrap">
 
   <!-- ================= MENU ================= -->
@@ -317,13 +587,15 @@
     </div>
 
     <div class="panel" style="margin-top:18px">
-      <h2>🎭 Escolha sua classe</h2>
+      <h2>🎭 Antes da partida: lobby de personagens</h2>
       <p style="margin:0;font-weight:700;color:var(--muted);line-height:1.5">
-        Nada de peão genérico: cada classe tem história, dinheiro e felicidade iniciais próprios,
-        um ponto forte, uma fraqueza e uma habilidade especial. Os bônus e fraquezas valem de verdade
-        dependendo da casinha em que você cair — e <b style="color:var(--gold)">ninguém pode repetir a mesma classe na sala</b>.
+        Nada de peão genérico: são <b style="color:var(--gold)">8 personagens</b>, cada um com história, dinheiro e
+        felicidade iniciais, ponto forte, fraqueza e habilidade especial. Antes de começar, cada pessoa entra no
+        <b style="color:var(--gold)">lobby de escolha</b>, passa os personagens pro lado, compara o gráfico de
+        habilidades positivas e negativas e confirma o seu. <b style="color:var(--gold)">Ninguém repete personagem na sala</b> —
+        quem confirmar primeiro garante o seu.
       </p>
-      <div class="class-grid" id="class-grid"></div>
+      <div class="class-preview" id="class-preview"></div>
     </div>
 
     <div class="menu-grid">
@@ -334,56 +606,57 @@
           <input id="inp-name" maxlength="16" placeholder="Ex.: Fernando" autocomplete="off">
         </div>
         <div class="field">
-          <label for="sel-laps">Duração da partida</label>
+          <label for="sel-laps">Ritmo até o bilhão 💸</label>
           <select id="sel-laps">
-            <option value="3">⚡ Partida rápida — 3 voltas (anos)</option>
-            <option value="5" selected>🎲 Partida normal — 5 voltas (anos)</option>
-            <option value="8">🏆 Vida inteira — 8 voltas (anos)</option>
+            <option value="12">⚡ Corrida rápida — economia acelera forte</option>
+            <option value="9" selected>🎲 Normal — rumo ao bilhão</option>
+            <option value="7">🏆 Maratona — crescimento mais lento</option>
           </select>
         </div>
         <p style="margin:0;font-weight:700;color:var(--muted);font-size:14px;line-height:1.5">
+          A escolha do personagem acontece no lobby, depois de criar/entrar na sala.
           Cada classe começa com dinheiro e felicidade diferentes.
-          Passar pelo Ano Novo rende salário de <b style="color:var(--gold)">R$ 2.500</b> (algumas classes ganham mais, outras têm gastos fixos).
-          No fim, vence quem tiver mais patrimônio + felicidade.
+          Passar pelo Ano Novo rende salário (começa em <b style="color:var(--gold)">R$ 2.500</b> e cresce a cada ano, junto com negócios e investimentos).
+          <b style="color:var(--gold)">A partida só termina quando alguém virar bilionário: R$ 1 bilhão de fortuna!</b>
         </p>
       </div>
 
       <div class="modes">
         <div class="mode">
-          <span class="tag" style="background:#078a63">🌐 Online com amigos</span>
+          <span class="tag" style="background:#078a63">🌐 Online com amigos (sem bots)</span>
           <h3>Criar sala</h3>
-          <p>Você vira o anfitrião e ganha um código de sala pra mandar pros amigos. De 2 a 6 jogadores, sem bots, cada um no seu aparelho.</p>
+          <p>Você vira o anfitrião, ganha um código de sala pra mandar pros amigos e todo mundo escolhe o personagem no lobby. De 2 a 6 jogadores, sem bots, cada um no seu aparelho.</p>
           <button class="btn btn-green" id="btn-create">Criar sala e pegar o código</button>
         </div>
         <div class="mode">
-          <span class="tag" style="background:#0d6e91">🔑 Online com amigos</span>
+          <span class="tag" style="background:#0d6e91">🔑 Online com amigos (sem bots)</span>
           <h3>Entrar numa sala</h3>
-          <p>Um amigo já criou a sala? Digite o código de 6 letras que ele te mandou e entre na partida.</p>
+          <p>Um amigo já criou a sala? Digite o código de 6 letras que ele te mandou, entre no lobby e escolha seu personagem.</p>
           <input id="inp-code" maxlength="6" placeholder="CÓDIGO DA SALA" autocomplete="off"
                  style="text-transform:uppercase;text-align:center;letter-spacing:.3em;font-size:20px;">
           <button class="btn btn-blue" id="btn-join">Entrar na sala</button>
         </div>
         <div class="mode">
-          <span class="tag" style="background:#e07b00">🛋️ Mesmo aparelho</span>
+          <span class="tag" style="background:#e07b00">🛋️ Mesmo aparelho (sem bots)</span>
           <h3>Passa o celular</h3>
-          <p>De 2 a 6 pessoas jogando no mesmo aparelho, um de cada vez. Perfeito pra testar o jogo ou jogar no sofá.</p>
+          <p>De 2 a 6 pessoas no mesmo aparelho: primeiro cada um escolhe o personagem no lobby, um de cada vez, depois a partida começa.</p>
           <select id="sel-local-count">
             <option value="2">2 jogadores</option><option value="3">3 jogadores</option>
             <option value="4" selected>4 jogadores</option><option value="5">5 jogadores</option>
             <option value="6">6 jogadores</option>
           </select>
           <div class="local-names" id="local-names"></div>
-          <button class="btn btn-gold" id="btn-local">Começar no mesmo aparelho</button>
+          <button class="btn btn-gold" id="btn-local">Ir pro lobby de personagens</button>
         </div>
         <div class="mode">
-          <span class="tag" style="background:#6a4c9e">🧪 Só pra testar</span>
-          <h3>Treinar sozinho</h3>
-          <p>Modo de teste separado: você joga contra oponentes <b>simulados</b> pelo computador. Nas partidas com amigos não tem bot nenhum.</p>
+          <span class="tag" style="background:#6a4c9e">🧪 Beta / teste solo</span>
+          <h3>Testar sozinho (com bots)</h3>
+          <p>Pra testar o beta agora: você escolhe seu personagem no lobby, os <b>bots</b> escolhem os deles e jogam com você — rolam dado, decidem cartas e investem. Total de 1 a 6 participantes. Os bots são <b>fáceis</b>, pra primeira experiência ser boa e dar confiança pro online. <b>Online com amigos é só humano, sem bot nenhum.</b></p>
           <select id="sel-solo-count">
-            <option value="1">1 oponente simulado</option><option value="2">2 oponentes simulados</option>
-            <option value="3" selected>3 oponentes simulados</option><option value="5">5 oponentes simulados</option>
+            <option value="0">Só eu (1 participante, sem bots)</option><option value="1">1 bot (2 participantes)</option><option value="2">2 bots (3 participantes)</option>
+            <option value="3" selected>3 bots (4 participantes)</option><option value="4">4 bots (5 participantes)</option><option value="5">5 bots (6 participantes)</option>
           </select>
-          <button class="btn btn-purple" id="btn-solo">Testar sozinho</button>
+          <button class="btn btn-purple" id="btn-solo">Escolher personagem e testar</button>
         </div>
       </div>
     </div>
@@ -391,12 +664,14 @@
     <details class="panel howto">
       <summary>📖 Como joga?</summary>
       <ul>
+        <li><b>Lobby de personagens:</b> antes da partida, cada pessoa passa os 8 personagens pro lado, olha o gráfico de pontos fortes e fracos e confirma o seu. Personagem confirmado fica bloqueado pros outros, e a partida só começa quando todo mundo estiver pronto.</li>
         <li><b>Na sua vez</b>, role os 2 dados e ande casa por casa pelo tabuleiro. Tirar dados iguais = joga de novo!</li>
         <li><b>Caiu numa casinha?</b> Ela traz uma decisão da vida com <b>2 opções</b>. Algumas são seguras, outras são aposta: pode dar muito bom ou muito ruim.</li>
         <li><b>Efeitos futuros:</b> muita decisão cobra (ou recompensa) daqui a alguns turnos. A faculdade forma depois da greve, o primo pode ficar rico, o Monza pode fundir o motor…</li>
         <li><b>Dinheiro, felicidade e patrimônio:</b> comprar casa vira patrimônio; ficar no vermelho paga juros no Ano Novo.</li>
-        <li><b>Passou pelo início?</b> Ano novo, salário de R$ 2.500 no bolso. Completou todas as voltas, você se aposenta.</li>
-        <li><b>Vence</b> quem terminar com a maior pontuação: dinheiro + patrimônio + felicidade × 150. Ser rico e infeliz não adianta, e ser feliz sem um real também não.</li>
+        <li><b>Passou pelo início?</b> Ano novo: salário no bolso, patrimônio valorizando e investimentos rendendo. A cada volta os valores do jogo crescem — de milhares pra milhões, de milhões pra bilhões.</li>
+        <li><b>💸 Só termina no bilhão:</b> a partida continua até alguém juntar <b>R$ 1.000.000.000</b> de fortuna (dinheiro + patrimônio). Marcos de 100 mil, 1 milhão, 10 milhões, 100 milhões e 500 milhões são comemorados no caminho.</li>
+        <li><b>Faliu?</b> Calma: o banco libera empréstimo de recuperação e você continua no jogo. Ninguém sai da corrida pelo bilhão.</li>
         <li><b>Sorte e Revés:</b> cartas clássicas de zoeira — restituição do Imposto de Renda ou a geladeira que quebrou no pior dia.</li>
       </ul>
     </details>
@@ -406,32 +681,50 @@
     </p>
   </section>
 
-  <!-- ================= LOBBY ================= -->
+  <!-- ================= LOBBY DE PERSONAGENS ================= -->
   <section id="screen-lobby" class="hidden">
     <div class="hero" style="padding-top:8px">
-      <h1 style="font-size:clamp(32px,6vw,54px)">Sala de espera</h1>
-      <p id="lobby-sub">Manda o código pros amigos entrarem. Quando todo mundo estiver aqui, o anfitrião começa a partida com <b>todos</b> que estiverem na sala.</p>
+      <h1 style="font-size:clamp(32px,6vw,54px)">🎭 Lobby de personagens</h1>
+      <p id="lobby-sub">Passe os personagens pro lado, compare o gráfico de habilidades e confirme o seu. A partida só começa quando todo mundo estiver pronto.</p>
     </div>
-    <div class="panel lobby">
-      <div style="text-align:center;font-weight:900;letter-spacing:.08em;color:var(--gold)">CÓDIGO DA SALA</div>
-      <div class="room-code" id="lobby-code">------</div>
-      <div style="text-align:center">
-        <button class="btn btn-gold btn-small" id="btn-copy-code">📋 Copiar código</button>
-      </div>
-      <div class="lobby-players" id="lobby-players"></div>
-      <div class="field" id="lobby-laps-field">
-        <label for="sel-lobby-laps">Duração da partida (anfitrião escolhe)</label>
-        <select id="sel-lobby-laps">
-          <option value="3">⚡ Rápida — 3 voltas</option>
-          <option value="5" selected>🎲 Normal — 5 voltas</option>
-          <option value="8">🏆 Vida inteira — 8 voltas</option>
-        </select>
-      </div>
-      <button class="btn btn-green" id="btn-start" style="width:100%;font-size:19px;padding:15px">🎲 Começar a partida</button>
-      <p id="lobby-wait" class="hidden" style="text-align:center;font-weight:900;color:var(--muted);margin:14px 0 0">
-        ⏳ Aguardando o anfitrião começar… fica de olho no tabuleiro!
-      </p>
-      <button class="btn btn-ghost btn-small" id="btn-leave-lobby" style="width:100%;margin-top:14px">Sair da sala</button>
+    <div class="pick-layout">
+      <div id="pick-area"></div>
+      <aside class="panel" style="padding:18px">
+        <div id="lobby-code-box">
+          <div style="text-align:center;font-weight:900;letter-spacing:.08em;color:var(--gold)">CÓDIGO DA SALA</div>
+          <div class="room-code" id="lobby-code">------</div>
+          <div style="text-align:center;margin-bottom:6px">
+            <button class="btn btn-gold btn-small" id="btn-copy-code">📋 Copiar código</button>
+          </div>
+        </div>
+        <h2 style="margin:8px 0 2px;font-size:21px">👥 Quem já está pronto</h2>
+        <div id="ready-count" style="font-weight:900;color:var(--gold)"></div>
+        <div class="ready-progress"><i id="ready-bar" style="width:0%"></i></div>
+        <div class="lobby-players" id="lobby-players"></div>
+        <div class="field" id="lobby-laps-field">
+          <label for="sel-lobby-laps">Ritmo até o bilhão (anfitrião escolhe)</label>
+          <select id="sel-lobby-laps">
+            <option value="12">⚡ Corrida rápida — economia acelera forte</option>
+            <option value="9" selected>🎲 Normal — rumo ao bilhão</option>
+            <option value="7">🏆 Maratona — crescimento mais lento</option>
+          </select>
+        </div>
+        <div class="field" id="lobby-timer-field">
+          <label for="sel-lobby-timer">Tempo pra decidir (anfitrião escolhe)</label>
+          <select id="sel-lobby-timer">
+            <option value="0" selected>🧘 Sem cronômetro — pensa com calma</option>
+            <option value="60">⏱️ 60 segundos por decisão</option>
+            <option value="90">⏱️ 90 segundos por decisão</option>
+            <option value="120">⏱️ 2 minutos por decisão</option>
+          </select>
+        </div>
+        <p id="lobby-estimate" style="font-weight:900;color:var(--muted);line-height:1.55;margin:0 0 14px"></p>
+        <button class="btn btn-green" id="btn-start" style="width:100%;font-size:19px;padding:15px">🎲 Começar a partida</button>
+        <p id="lobby-wait" class="hidden" style="text-align:center;font-weight:900;color:var(--muted);margin:14px 0 0;line-height:1.5">
+          ⏳ Quando todo mundo estiver pronto, o anfitrião começa a partida.
+        </p>
+        <button class="btn btn-ghost btn-small" id="btn-leave-lobby" style="width:100%;margin-top:14px">Sair da sala</button>
+      </aside>
     </div>
   </section>
 
@@ -440,6 +733,7 @@
     <div class="game-head">
       <div class="title">Perrengue <span class="amp">&amp;</span> Fortuna <span id="head-code" style="font-size:.62em;color:var(--gold)"></span></div>
       <div class="head-btns">
+        <button class="btn btn-gold btn-small" id="btn-score">🏆 Placar (TAB)</button>
         <button class="btn btn-ghost btn-small" id="btn-sound">🔊 Som</button>
         <button class="btn btn-ghost btn-small" id="btn-rules">📖 Regras</button>
         <button class="btn btn-ghost btn-small" id="btn-quit">🚪 Sair</button>
@@ -474,6 +768,12 @@
           <button class="btn btn-purple ability-btn" id="btn-ability">Usar habilidade</button>
           <p id="ability-hint" style="margin:9px 0 0;font-size:13px;font-weight:800;color:var(--muted);line-height:1.45"></p>
         </div>
+        <div class="panel hidden" id="shop-panel" style="padding:14px 16px">
+          <h3 id="portfolio-title">🏢 Meu portfólio</h3>
+          <div class="portfolio-list" id="portfolio-list" style="margin-bottom:11px"></div>
+          <button class="btn btn-gold ability-btn" id="btn-shop">🛒 Abrir loja de investimentos</button>
+          <p id="shop-hint" style="margin:9px 0 0;font-size:13px;font-weight:800;color:var(--muted);line-height:1.45"></p>
+        </div>
         <div class="panel hidden" id="futures-panel" style="padding:14px 16px">
           <h3>⏳ Suas pendências do futuro</h3>
           <div class="futures-list" id="futures-list"></div>
@@ -496,7 +796,6 @@
           <h3>👑 Controles do anfitrião</h3>
           <div style="display:grid;gap:9px">
             <button class="btn btn-purple btn-small hidden" id="btn-skip">⏭️ Pular vez de quem desconectou</button>
-            <button class="btn btn-red btn-small" id="btn-end-early">🏁 Encerrar e ir pro pódio</button>
           </div>
         </div>
       </aside>
@@ -505,6 +804,8 @@
 </div>
 
 <div class="overlay" id="overlay"><div class="modal" id="modal"></div></div>
+<div class="score-overlay" id="score-overlay"><div class="score-modal" id="score-modal"></div></div>
+<div class="milestone-banner" id="milestone-banner"></div>
 <canvas id="confetti"></canvas>
 <div class="toast" id="toast"></div>
 
@@ -591,6 +892,32 @@ var CLASSES = [
     portrait:{skin:'#7c4f2c', hair:'#0f0f0f', style:'curly', shirt:'#118ab2', bg:'#caf0f8', acc:'music'} }
 ];
 function classById(id){ for(var i=0;i<CLASSES.length;i++) if(CLASSES[i].id===id) return CLASSES[i]; return CLASSES[0]; }
+
+/* Atributos do gráfico do lobby (0–100). Dinheiro e felicidade vêm dos
+   valores reais de início; os demais resumem forte/fraqueza de cada classe. */
+var CLASS_ATTRS = {
+  viajante:{ sorte:85, negociacao:35, tecnologia:20, social:45, resistencia:70 },
+  nerd:    { sorte:45, negociacao:40, tecnologia:98, social:25, resistencia:55 },
+  gala:    { sorte:60, negociacao:95, tecnologia:35, social:92, resistencia:35 },
+  mae:     { sorte:50, negociacao:70, tecnologia:40, social:75, resistencia:95 },
+  cowboy:  { sorte:65, negociacao:55, tecnologia:25, social:60, resistencia:85 },
+  chef:    { sorte:55, negociacao:65, tecnologia:30, social:85, resistencia:70 },
+  atleta:  { sorte:50, negociacao:45, tecnologia:35, social:65, resistencia:90 },
+  musico:  { sorte:75, negociacao:60, tecnologia:30, social:95, resistencia:40 }
+};
+function attrRows(cls){
+  var a = CLASS_ATTRS[cls.id] || {};
+  var dinheiro = Math.max(5, Math.min(100, Math.round((cls.money-2500)/4500*100)));
+  return [
+    { icon:'💰', label:'Dinheiro inicial', value:dinheiro },
+    { icon:'😊', label:'Felicidade', value:cls.happy },
+    { icon:'🍀', label:'Sorte', value:a.sorte||50 },
+    { icon:'🤝', label:'Negociação', value:a.negociacao||50 },
+    { icon:'💻', label:'Tecnologia', value:a.tecnologia||50 },
+    { icon:'🎉', label:'Social', value:a.social||50 },
+    { icon:'🛡️', label:'Resistência a perrengue', value:a.resistencia||50 }
+  ];
+}
 
 /* ---------- Tabuleiro: 40 casas ----------
    Cada decisão tem 2 opções; cada opção tem desfechos com peso (w).
@@ -906,29 +1233,342 @@ var REVES = [
   {txt:'Você esqueceu de cancelar o teste grátis do aplicativo. Cobrou o ano todo.', m:-550, h:-10, tags:['tech','moderno']}
 ];
 
-/* ---------- Núcleo: estado e regras ---------- */
+/* ---------- Núcleo: estado e regras ----------
+   A partida SÓ termina quando alguém virar bilionário:
+   fortuna (dinheiro + patrimônio + ativos) >= R$ 1 bilhão.
+   A economia escala a cada volta/ano (state.growth^era), então os
+   valores saem de milhares pra milhões e bilhões numa partida só. */
 var PLAYER_COLORS = ['#ef476f','#118ab2','#06d6a0','#ff9f1c','#7b5ea7','#e63946'];
 var START_SALARY = 2500;
+var BILLION = 1000000000;
+var MILESTONES = [
+  { v:100000, label:'R$ 100 mil' },
+  { v:1000000, label:'o primeiro milhão' },
+  { v:10000000, label:'R$ 10 milhões' },
+  { v:100000000, label:'R$ 100 milhões' },
+  { v:500000000, label:'meio bilhão' },
+  { v:BILLION, label:'R$ 1 BILHÃO' }
+];
 
 function fmt(n){ var s = Math.abs(Math.round(n)).toString().replace(/\B(?=(\d{3})+(?!\d))/g,'.'); return (n<0?'-R$ ':'R$ ')+s; }
+function fmtShort(n){
+  var a = Math.abs(n), sign = n<0?'-':'';
+  function trim(x){ return x.toFixed(2).replace(/\.?0+$/,'').replace('.',','); }
+  if(a>=1e9) return sign+'R$ '+trim(n/1e9)+' bi';
+  if(a>=1e6) return sign+'R$ '+trim(n/1e6)+' mi';
+  if(a>=100000) return sign+'R$ '+Math.round(n/1000)+' mil';
+  return fmt(n);
+}
 function clampHappy(h){ return Math.max(0, Math.min(100, h)); }
-function scoreOf(p){ return p.money + p.pat + p.happy*150; }
 function mulberry32(seed){ return function(){ seed|=0; seed=seed+0x6D2B79F5|0; var t=Math.imul(seed^seed>>>15,1|seed); t=t+Math.imul(t^t>>>7,61|t)^t; return ((t^t>>>14)>>>0)/4294967296; }; }
 
+/* ---------- Loja de investimentos ----------
+   base = preço na era inicial; os preços acompanham a economia.
+   yield = renda por volta sobre o valor atual do ativo.
+   dark = categoria Lado Sombrio: retorno altíssimo, risco de batida. */
+var ASSETS = [
+  { id:'foodtruck', icon:'🚚', name:'Food Truck', base:3500, yield:.14, risk:'baixo', eventChance:.08,
+    bonus:['chef'], desc:'Torresmo, pastel e fila na porta. Renda modesta e fiel.' },
+  { id:'apartamento', icon:'🏢', name:'Apartamento pra Alugar', base:12000, yield:.11, risk:'baixo', eventChance:.07,
+    bonus:['mae'], desc:'Inquilino pagando todo mês, condomínio comportado.' },
+  { id:'acoes', icon:'📈', name:'Lote de Ações na Bolsa', base:10000, yield:.07, risk:'médio', eventChance:.16,
+    bonus:['nerd'], desc:'Sobe e desce com as notícias. Dividendos pingando.' },
+  { id:'cripto', icon:'🪙', name:'Criptomoeda Zoeira', base:15000, yield:.10, risk:'altíssimo', eventChance:.30,
+    bonus:['nerd','viajante'], desc:'A moeda do cachorrinho de chapéu. Pode explodir ou sumir.' },
+  { id:'franquia', icon:'🍔', name:'Franquia de Lanche', base:25000, yield:.15, risk:'médio', eventChance:.12,
+    bonus:['chef','mae','gala'], desc:'Marca conhecida, fila no almoço, lucro no caixa.' },
+  { id:'fazenda', icon:'🚜', name:'Fazenda', base:40000, yield:.16, risk:'médio', eventChance:.13,
+    bonus:['cowboy'], desc:'Gado, plantação e cheiro de dinheiro no interior.' },
+  { id:'startup', icon:'🦄', name:'Startup', base:50000, yield:.20, risk:'alto', eventChance:.24,
+    bonus:['nerd'], desc:'Um aplicativo que promete revolucionar… alguma coisa.' },
+  { id:'time', icon:'⚽', name:'Time de Futebol de Várzea', base:70000, yield:.17, risk:'médio', eventChance:.15,
+    bonus:['atleta','musico'], desc:'Bilheteria, patrocínio do açougue e torcida fiel.' },
+  { id:'luxo', icon:'💎', name:'Marca de Luxo', base:200000, yield:.19, risk:'médio', eventChance:.14,
+    bonus:['gala','musico'], desc:'Bolsa que custa um carro e fila de espera pra comprar.' },
+  { id:'carros', icon:'🚙', name:'Empresa de Carros Elétricos', base:300000, yield:.21, risk:'alto', eventChance:.20,
+    bonus:['nerd'], desc:'Carro que acelera igual foguete e carrega na tomada.' },
+  { id:'predio', icon:'🏙️', name:'Prédio Comercial', base:400000, yield:.17, risk:'baixo', eventChance:.09,
+    bonus:['mae','gala'], desc:'Andares de escritório rendendo aluguel gordo.' },
+  { id:'datacenter', icon:'🖥️', name:'Data Center', base:700000, yield:.25, risk:'alto', eventChance:.18,
+    bonus:['nerd'], desc:'Rende muito processando a internet inteira — e gasta uma energia absurda.' },
+  { id:'estacao', icon:'🛰️', name:'Estação Espacial', base:4000000, yield:.32, risk:'extremo', eventChance:.26,
+    bonus:['viajante','nerd'], desc:'Caríssima, retorno gigante, risco de virar sucata orbital.' },
+  /* ----- Lado Sombrio (ficção de tabuleiro, com consequência) ----- */
+  { id:'piramide', icon:'🔺', name:'Esquema de Pirâmide', base:40000, yield:.80, risk:'extremo', eventChance:.10, dark:true, raid:.30,
+    bonus:['nerd','gala'], desc:'"Rende 80% ao ano, confia." Todo mundo sabe como termina.' },
+  { id:'apostas', icon:'🎰', name:'Casa de Apostas Clandestina', base:60000, yield:.55, risk:'extremo', eventChance:.10, dark:true, raid:.20,
+    bonus:['gala','musico'], desc:'Funciona atrás de uma porta sem placa. Lucro rápido, sono leve.' },
+  { id:'contrabando', icon:'📦', name:'Contrabando de Muamba', base:100000, yield:.65, risk:'extremo', eventChance:.10, dark:true, raid:.24,
+    bonus:['cowboy'], desc:'Caixas sem nota cruzando a fronteira de madrugada.' },
+  { id:'casanoturna', icon:'🌃', name:'Casa Noturna de Luxo', base:150000, yield:.50, risk:'extremo', eventChance:.10, dark:true, raid:.18,
+    bonus:['gala','musico'], desc:'Neon, fila na porta e uma contabilidade… criativa.' },
+  { id:'entregas', icon:'🚤', name:'Entregas Misteriosas', base:250000, yield:.70, risk:'extremo', eventChance:.10, dark:true, raid:.26,
+    bonus:['cowboy','gala'], desc:'Ninguém pergunta o que tem na caixa. Ninguém.' }
+];
+function assetById(id){ for(var i=0;i<ASSETS.length;i++) if(ASSETS[i].id===id) return ASSETS[i]; return null; }
+function eraOf(state, p){
+  var richest = 0;
+  state.players.forEach(function(pl){ richest = Math.max(richest, pl.money + pl.pat); });
+  var tier = 0;
+  [60000,600000,6000000,60000000,600000000].forEach(function(t){ if(richest>=t) tier++; });
+  return Math.max(p ? p.laps : 0, tier);
+}
+function scaleFor(state, p){ return Math.pow(state.growth||9, Math.min(10, eraOf(state,p))); }
+function marketScale(state){
+  var era = 0;
+  state.players.forEach(function(pl){ era = Math.max(era, eraOf(state,pl)); });
+  return Math.pow(state.growth||9, Math.min(10, era));
+}
+function assetPrice(state, asset, buyer){
+  var idx = (state.market && state.market[asset.id]) || 1;
+  var price = asset.base * marketScale(state) * idx;
+  if(buyer){
+    var rep = buyer.rep==null?100:buyer.rep;
+    if(!asset.dark && rep>=80) price *= 0.90;       /* desconto pra quem é bonzinho */
+    if(!asset.dark && rep<40) price *= 1.15;        /* desconfiança cobra mais caro */
+    if(asset.dark && rep<40) price *= 0.85;         /* contatos do submundo */
+  }
+  return Math.round(price);
+}
+function entryValue(state, entry){
+  var asset = assetById(entry.assetId); if(!asset) return 0;
+  return Math.round(assetPrice(state, asset) * entry.qty * (entry.mult||1));
+}
+function assetsValue(state, p){
+  return (p.assets||[]).reduce(function(s,e){ return s + entryValue(state,e); }, 0);
+}
+function debtOf(p){ return (p.loans||[]).reduce(function(s,l){ return s+l.balance; },0); }
+function fortuneOf(state, p){ return p.money + p.pat + assetsValue(state,p) - debtOf(p); }
+function scoreOf(state, p){ return fortuneOf(state,p) + p.happy*150; }
+function classAssetBonus(p, asset){
+  return asset.bonus && asset.bonus.indexOf(p.classId)>=0 ? 1.5 : 1;
+}
+function raidChance(p, asset){
+  var c = asset.raid || 0;
+  if(asset.bonus && asset.bonus.indexOf(p.classId)>=0) c *= 0.7;
+  if(p.classId==='mae' || p.classId==='atleta') c *= 1.35;
+  var rep = p.rep==null?100:p.rep;
+  if(rep<30) c *= 1.45; else if(rep<50) c *= 1.2;   /* polícia fiscaliza quem é corrupto */
+  return Math.min(.65, c);
+}
+var REP_TIERS = [
+  { min:90, label:'😇 Cidadão Exemplar' },
+  { min:75, label:'🙂 Honesto Batalhador' },
+  { min:60, label:'🧢 Gente Boa do Bairro' },
+  { min:45, label:'😐 Zona Cinzenta' },
+  { min:30, label:'😏 Malandro de Bairro' },
+  { min:15, label:'🌑 Corrupto de Carteirinha' },
+  { min:0,  label:'💀 Nome Queimado' }
+];
+function repTier(rep){
+  for(var i=0;i<REP_TIERS.length;i++) if(rep>=REP_TIERS[i].min) return REP_TIERS[i];
+  return REP_TIERS[REP_TIERS.length-1];
+}
+function checkRepTier(state, p){
+  if(state.phase==='lobby') return;
+  var tier = repTier(p.rep==null?100:p.rep);
+  if(p.repTierLabel && p.repTierLabel!==tier.label){
+    var up = (p.rep||0) > (p.lastRep||0);
+    state.repSeq = (state.repSeq||0)+1;
+    state.repNotice = { seq:state.repSeq, playerId:p.id, playerName:p.name,
+      label:tier.label, up:up, rep:p.rep };
+    log(state, '🧭 A reputação de <b>'+p.name+'</b> '+(up?'subiu':'caiu')+': agora é <b>'+tier.label+'</b> ('+p.rep+'/100). '+(up?'O bairro confia, o banco sorri.':'Os vizinhos cochicham e a polícia observa…'), up?'good':'bad');
+  }
+  p.repTierLabel = tier.label;
+  p.lastRep = p.rep;
+}
+function checkMilestones(state, p){
+  if(state.phase==='lobby') return;
+  var f = fortuneOf(state,p);
+  if(p.stats){
+    p.stats.peakFortune = Math.max(p.stats.peakFortune, f);
+    p.stats.lowFortune = Math.min(p.stats.lowFortune, f);
+    var leaderF = Math.max.apply(null, state.players.map(function(pl){ return fortuneOf(state,pl); }));
+    p.stats.maxGapBehind = Math.max(p.stats.maxGapBehind, leaderF - f);
+  }
+  p.milestoneIdx = p.milestoneIdx||0;
+  while(p.milestoneIdx < MILESTONES.length && f >= MILESTONES[p.milestoneIdx].v){
+    var ms = MILESTONES[p.milestoneIdx++];
+    state.milestoneSeq = (state.milestoneSeq||0)+1;
+    state.milestone = { seq:state.milestoneSeq, playerId:p.id, playerName:p.name,
+      amount:ms.v, label:ms.label };
+    log(state, '🏅 <b>'+p.name+'</b> atingiu <b>'+ms.label+'</b> de fortuna! Faltam '+fmtShort(Math.max(0,BILLION-f))+' pro bilhão.', 'good');
+  }
+  checkRepTier(state,p);
+}
+function checkBillionaire(state){
+  if(!state || state.phase==='lobby' || state.phase==='over') return false;
+  var w = state.players.filter(function(p){ return fortuneOf(state,p) >= BILLION; })[0];
+  if(!w) return false;
+  checkMilestones(state, w);
+  state.billionaire = { id:w.id, name:w.name, classId:w.classId, fortune:fortuneOf(state,w) };
+  gameOver(state);
+  return true;
+}
+function buyAsset(state, p, assetId){
+  var asset = assetById(assetId); if(!asset) return false;
+  var price = assetPrice(state, asset, p);
+  if(p.money < price) return false;
+  p.money -= price;
+  var entry = (p.assets||[]).filter(function(e){ return e.assetId===assetId; })[0];
+  if(entry) entry.qty++;
+  else { p.assets = p.assets||[]; p.assets.push({ assetId:assetId, qty:1, mult:1 }); }
+  if(asset.dark){
+    p.everDark = true;
+    if(p.stats) p.stats.darkBuys++;
+    p.rep = Math.max(0, (p.rep==null?100:p.rep) - 6);
+    p.happy = clampHappy(p.happy - 3);
+    log(state, '🌑 <b>'+p.name+'</b> entrou pro Lado Sombrio: comprou '+asset.icon+' <b>'+asset.name+'</b> por '+fmtShort(price)+'. Retorno altíssimo… e a polícia de olho. (reputação '+p.rep+')', 'bad');
+  } else {
+    p.rep = Math.min(100, (p.rep==null?100:p.rep) + 2);
+    if(p.stats) p.stats.honestBuys++;
+    log(state, '🏢 <b>'+p.name+'</b> investiu em '+asset.icon+' <b>'+asset.name+'</b> por '+fmtShort(price)+' (rende ~'+Math.round(asset.yield*100*classAssetBonus(p,asset))+'% por volta).', 'good');
+  }
+  checkMilestones(state,p);
+  return true;
+}
+/* ---------- Crédito: banco (caminho legal) x agiota (caminho sombrio) ---------- */
+function creditLimit(state, p, kind){
+  var rep = p.rep==null?100:p.rep;
+  var base = Math.max(0, fortuneOf(state,p)) + 15000*scaleFor(state,p);
+  if(kind==='bank'){
+    if(rep<70 || p.creditBlocked) return 0; /* banco recusa quem está sujo */
+    return Math.round(base * 0.8 * rep/100);
+  }
+  if(!p.everDark) return 0; /* agiota só aparece pra quem entrou no sombrio */
+  return Math.round(base * 1.6);
+}
+function borrowMoney(state, p, kind, frac){
+  if([0.25,0.5,1].indexOf(frac)<0) return false;
+  if((p.loans||[]).length>=3) return false;
+  var limit = creditLimit(state,p,kind);
+  var amount = Math.round(limit*frac);
+  if(amount<=0) return false;
+  p.loans = p.loans||[];
+  if(kind==='bank'){
+    p.loans.push({ kind:'bank', balance:amount, rate:.04, lapsLeft:6, misses:0 });
+    log(state, '🏦 <b>'+p.name+'</b> pegou financiamento no banco: <b>'+fmtShort(amount)+'</b> a 4% de juros por volta, em 6 parcelas. Reputação boa abre portas — atrasar suja o nome e penhora ativos.', 'info');
+  } else {
+    p.loans.push({ kind:'agiota', balance:amount, rate:.35, lapsLeft:3, misses:0 });
+    p.rep = Math.max(0,(p.rep==null?100:p.rep)-8);
+    log(state, '🦈 <b>'+p.name+'</b> pegou dinheiro com o AGIOTA: <b>'+fmtShort(amount)+'</b> a 35% de juros por volta, prazo de 3 voltas. Se não pagar, ele cobra do jeito dele…', 'bad');
+  }
+  p.money += amount;
+  if(p.stats) p.stats.loansTaken++;
+  return true;
+}
+function seizeAssets(state, p, upToValue, who){
+  var seized = [];
+  var sorted = (p.assets||[]).slice().sort(function(a,b){ return entryValue(state,b)-entryValue(state,a); });
+  var total = 0;
+  sorted.forEach(function(e){
+    if(upToValue && total>=upToValue) return;
+    total += entryValue(state,e);
+    var a = assetById(e.assetId);
+    seized.push((a?a.icon+' '+a.name:e.assetId)+(e.qty>1?' ×'+e.qty:''));
+    p.assets = p.assets.filter(function(x){ return x!==e; });
+  });
+  return seized;
+}
+function processLoans(state, p){
+  if(!p.loans || !p.loans.length) return;
+  var remaining = [];
+  p.loans.forEach(function(loan){
+    loan.balance = Math.round(loan.balance*(1+loan.rate));
+    var installment = Math.min(loan.balance, Math.ceil(loan.balance/Math.max(1,loan.lapsLeft)));
+    var isBank = loan.kind==='bank';
+    if(p.money >= installment){
+      p.money -= installment;
+      loan.balance -= installment;
+      loan.lapsLeft--;
+      if(loan.balance<=0){
+        log(state, (isBank?'🏦':'🦈')+' <b>'+p.name+'</b> quitou a dívida com '+(isBank?'o banco':'o agiota')+'! '+(isBank?'Nome limpo e crédito preservado.':'Se livrou dele… dessa vez.'), 'good');
+        if(isBank) p.rep = Math.min(100,(p.rep==null?100:p.rep)+5);
+        if(p.stats) p.stats.loansPaid++;
+        return;
+      }
+      log(state, (isBank?'🏦':'🦈')+' Parcela de '+fmtShort(installment)+' paga por <b>'+p.name+'</b>. Restam '+fmtShort(loan.balance)+' em '+loan.lapsLeft+' volta(s)'+(isBank?'.':' — o agiota está de olho. 👀'), 'info');
+      remaining.push(loan);
+      return;
+    }
+    /* não pagou */
+    loan.misses = (loan.misses||0)+1;
+    loan.lapsLeft--;
+    if(!isBank){
+      var seizedAll = seizeAssets(state,p,0,'agiota');
+      var patTaken = p.pat; p.pat = 0;
+      p.prison = (p.prison||0)+2;
+      p.happy = clampHappy(p.happy-30);
+      p.rep = 0; p.shamed = true;
+      if(p.stats) p.stats.sharkDefaults++;
+      log(state, '🦈💥 <b>O AGIOTA COBROU!</b> <b>'+p.name+'</b> não pagou e perdeu tudo: '
+        + (seizedAll.length?seizedAll.join(', '):'nenhum ativo')+' e '+fmtShort(patTaken)+' de patrimônio tomados, 2 turnos de prisão e humilhação pública. A dívida foi "perdoada" do pior jeito.', 'bad');
+      return; /* dívida encerrada na marra */
+    }
+    /* banco: burocracia fria e legalizada */
+    var fine = Math.round(loan.balance*0.15);
+    loan.balance += fine;
+    p.rep = Math.max(0,(p.rep==null?100:p.rep)-20);
+    p.creditBlocked = true;
+    if(p.stats) p.stats.bankDefaults++;
+    var seized = seizeAssets(state,p,installment,'bank');
+    log(state, '🏦📄 <b>'+p.name+'</b> atrasou o financiamento: nome sujo (reputação '+p.rep+'), multa de '+fmtShort(fine)
+      + (seized.length?', penhora de '+seized.join(', '):'')
+      + ' e crédito bloqueado. Saldo devedor: '+fmtShort(loan.balance)+'.', 'bad');
+    if(loan.lapsLeft<=0 && loan.balance>0){
+      var seizedRest = seizeAssets(state,p,0,'bank');
+      var patRest = p.pat; p.pat = 0; p.shamed = true;
+      p.happy = clampHappy(p.happy-20);
+      log(state, '🏦⚖️ <b>COBRANÇA FINAL DO BANCO!</b> O prazo de <b>'+p.name+'</b> acabou: '
+        + (seizedRest.length?seizedRest.join(', '):'sem ativos')+' e '+fmtShort(patRest)
+        + ' de patrimônio executados judicialmente. Nome sujo pro resto da partida.', 'bad');
+      return;
+    }
+    remaining.push(loan);
+  });
+  p.loans = remaining;
+}
+function sellAsset(state, p, assetId){
+  var entry = (p.assets||[]).filter(function(e){ return e.assetId===assetId && e.qty>0; })[0];
+  if(!entry) return false;
+  var asset = assetById(assetId);
+  var oneValue = Math.round(entryValue(state,entry) / entry.qty);
+  var proceeds = Math.round(oneValue * 0.85);
+  entry.qty--;
+  if(entry.qty<=0) p.assets = p.assets.filter(function(e){ return e!==entry; });
+  p.money += proceeds;
+  log(state, '💸 <b>'+p.name+'</b> vendeu '+asset.icon+' <b>'+asset.name+'</b> por '+fmtShort(proceeds)+' (85% do valor, pra fazer caixa).', 'info');
+  checkMilestones(state,p);
+  return true;
+}
+
+function freshStats(){
+  return { earned:0, lost:0, honestBuys:0, darkBuys:0, raids:0, helps:0,
+    honestDecisions:0, darkDecisions:0, loansTaken:0, loansPaid:0,
+    bankDefaults:0, sharkDefaults:0, biggestGain:0, biggestGainTxt:'',
+    biggestLoss:0, biggestLossTxt:'', peakFortune:0, lowFortune:0, maxGapBehind:0 };
+}
 function newPlayer(id, name, classId, idx, opts){
   opts = opts || {};
-  var cls = classById(classId);
-  return { id:id, name:name, classId:cls.id, color:PLAYER_COLORS[idx%PLAYER_COLORS.length],
+  /* classId null = ainda escolhendo no lobby de personagens */
+  var cls = classId ? classById(classId) : null;
+  return { id:id, name:String(name||'Jogador').replace(/[<>&"']/g,'').slice(0,16) || 'Jogador', classId:cls?cls.id:null, ready:!!(cls && opts.ready),
+    color:PLAYER_COLORS[idx%PLAYER_COLORS.length],
     connected:true, isHost:!!opts.isHost, isAI:!!opts.isAI,
-    money:cls.money, happy:cls.happy, pat:0, pos:0, laps:0, turnCount:0,
-    finished:false, futures:[], abilityLeft:cls.abilityUses,
+    money:cls?cls.money:0, happy:cls?cls.happy:50, pat:0, pos:0, laps:0, turnCount:0,
+    finished:false, futures:[], abilityLeft:cls?cls.abilityUses:0,
+    assets:[], rep:100, prison:0, milestoneIdx:0, loans:[], everDark:false, shamed:false, creditBlocked:false, stats:freshStats(),
     shield:false, discountNext:false, extraSteps:0, decisions:0, skipNext:false };
 }
-function newState(code, lapsTarget){
-  return { v:0, code:code||'', phase:'lobby', lapsTarget:lapsTarget||5,
+function newState(code, growth){
+  var market = {};
+  ASSETS.forEach(function(a){ market[a.id] = 1; });
+  return { v:0, code:code||'', phase:'lobby', growth:[12,9,7].indexOf(growth)>=0?growth:9,
     players:[], currentIdx:0, dice:[1,1], doubles:false, pendingSteps:0,
     pendingTile:-1, choiceHint:'', result:null, futureNotes:[],
-    log:[], rollId:0, resultId:0, turnNumber:1, ranking:null, lastEvent:'', event:null, eventSeq:0, pendingSkip:false };
+    log:[], rollId:0, resultId:0, turnNumber:1, ranking:null, lastEvent:'', event:null, eventSeq:0, pendingSkip:false,
+    notice:null, noticeSeq:0, market:market, billionaire:null, milestone:null, milestoneSeq:0,
+    decisionSecs:0, choiceDeadline:0, choiceSeq:0 };
 }
 function cur(state){ return state.players[state.currentIdx]; }
 function log(state, txt, kind){
@@ -941,7 +1581,9 @@ function log(state, txt, kind){
    Retorna os deltas reais aplicados e notas explicando o porquê. */
 function applyDeltas(state, p, raw, tags){
   var cls = classById(p.classId);
-  var m = raw.m||0, h = raw.h||0, pat = raw.p||0, notes = [];
+  /* economia escalando: os valores da casinha acompanham a era do jogador */
+  var mult = scaleFor(state,p);
+  var m = Math.round((raw.m||0)*mult), h = raw.h||0, pat = Math.round((raw.p||0)*mult), notes = [];
   tags = tags||[];
   cls.mods.forEach(function(mod){
     var hit = mod.tags.some(function(t){ return tags.indexOf(t)>=0; });
@@ -952,16 +1594,49 @@ function applyDeltas(state, p, raw, tags){
     if(mod.happy) h += mod.happy;
     if(m!==before || mod.happy) notes.push(mod.txt);
   });
+  /* equilíbrio parelho: virada pra quem está atrás, freio pra quem disparou.
+     Quem escolhe melhor continua na frente — só não foge do pelotão. */
+  var myFortune = fortuneOf(state,p);
+  var leaderFortune = Math.max.apply(null, state.players.map(function(pl){ return fortuneOf(state,pl); }));
+  var secondFortune = state.players.map(function(pl){ return fortuneOf(state,pl); })
+    .sort(function(a,b){ return b-a; })[1] || 0;
+  if(m>0 && leaderFortune>0 && myFortune < leaderFortune*0.4){
+    m = Math.round(m*1.35);
+    notes.push('🐢 Oportunidade de virada: quem está atrás ganha +35% pra encostar no pelotão!');
+  } else if(m>0 && secondFortune>0 && myFortune > secondFortune*2.5){
+    m = Math.round(m*0.8);
+    notes.push('🦁 Imposto e fiscalização sobre o líder: ganho reduzido em 20%.');
+  }
+  if(m<0 && secondFortune>0 && myFortune > secondFortune*2.5){
+    m = Math.round(m*1.15);
+    notes.push('👀 Inveja e manutenção de rico: a conta do líder veio 15% mais salgada.');
+  }
+  var repNow = p.rep==null?100:p.rep;
+  if(m>0 && repNow>=80){ m = Math.round(m*1.10); notes.push('😇 Reputação boa: oportunidade honesta rendeu +10%.'); }
+  if(m<0 && repNow<40){ m = Math.round(m*1.12); notes.push('🚔 Reputação suja: fiscalização e desconfiança encareceram a conta em 12%.'); }
+  /* bots do beta crescem mais devagar que um humano atento */
+  if(p.isAI && m>0) m = Math.round(m*0.82);
   if(m<0 && p.discountNext){
     m = Math.round(m/2); p.discountNext = false;
     notes.push('🌹 Charme Irresistível: você pagou só metade!');
   }
   if(m<0 && p.shield){
-    notes.push('🕰️ Escudo Temporal: a perda de '+fmt(-m)+' foi anulada!');
+    notes.push('🕰️ Escudo Temporal: a perda de '+fmtShort(-m)+' foi anulada!');
     m = 0; p.shield = false;
   }
   var happyBefore = p.happy;
   p.money += m; p.happy = clampHappy(p.happy + h); p.pat = Math.max(0, p.pat + pat);
+  /* faliu? empréstimo de recuperação: ninguém sai da corrida pelo bilhão */
+  if(p.money < -6000*mult){
+    var loan = Math.round(1000*mult - p.money);
+    p.money += loan; p.happy = clampHappy(p.happy-8);
+    notes.push('🏦 Você faliu, mas o banco liberou um empréstimo de recuperação de '+fmtShort(loan)+'. Levanta, sacode a poeira e volta pra corrida pelo bilhão!');
+    log(state, '🏦 <b>'+p.name+'</b> faliu e pegou empréstimo de recuperação de '+fmtShort(loan)+'. Ninguém sai do jogo!', 'bad');
+  }
+  if(p.stats){
+    if(m+pat>0) p.stats.earned += m+pat; else p.stats.lost += -(m+pat);
+  }
+  checkMilestones(state,p);
   return { dm:m, dh:p.happy-happyBefore, dp:pat, notes:notes };
 }
 function scheduleFuture(p, f, tags, fromName){
@@ -975,12 +1650,15 @@ function startGame(state){
     var cls = classById(p.classId);
     p.money=cls.money; p.happy=cls.happy; p.pat=0; p.pos=0; p.laps=0; p.turnCount=0;
     p.finished=false; p.futures=[]; p.abilityLeft=cls.abilityUses;
+    p.assets=[]; p.rep=100; p.prison=0; p.milestoneIdx=0; p.loans=[]; p.everDark=false; p.shamed=false; p.creditBlocked=false; p.stats=freshStats();
     p.shield=false; p.discountNext=false; p.extraSteps=0; p.decisions=0; p.skipNext=false;
     p.color = PLAYER_COLORS[i%PLAYER_COLORS.length];
   });
   state.currentIdx = 0; state.turnNumber = 1; state.ranking = null; state.result = null; state.event = null; state.pendingSkip = false;
+  state.billionaire = null; state.milestone = null;
+  state.market = {}; ASSETS.forEach(function(a){ state.market[a.id]=1; });
   state.log = [];
-  log(state, '🎲 A partida começou! '+state.players.length+' jogadores, '+state.lapsTarget+' voltas (anos) até a aposentadoria. Que vença a melhor vida!', 'info');
+  log(state, '🎲 A partida começou! '+state.players.length+' jogadores na corrida: <b>quem juntar R$ 1 BILHÃO de fortuna primeiro vence</b>. Invista na loja 🏢 antes de rolar, fuja dos perrengues e cuidado com o Lado Sombrio 🌑.', 'info');
   beginTurn(state, state.players[0]);
 }
 function beginTurn(state, p){
@@ -994,7 +1672,16 @@ function beginTurn(state, p){
     return { txt:f.txt, dm:d.dm, dh:d.dh, dp:d.dp, notes:d.notes, from:f.from };
   });
   state.result = null; state.pendingTile = -1; state.choiceHint = '';
-  if(p.skipNext){
+  if(p.prison>0){
+    p.prison--; state.pendingSkip = true;
+    state.result = { title:'🚔 Preso! Sem vez hoje', icon:'🚔', kind:'skip',
+      txt:p.name+' está cumprindo pena pela batida policial no Lado Sombrio e perde este turno.'
+        + (p.prison>0 ? ' Ainda faltam '+p.prison+' turno(s) de prisão.' : ' No próximo turno está livre!'),
+      dm:0, dh:0, dp:0, notes:[], futureTxt:'' };
+    state.resultId++;
+    log(state, '🚔 <b>'+p.name+'</b> está preso e perde a vez.', 'bad');
+  }
+  else if(p.skipNext){
     p.skipNext = false; state.pendingSkip = true;
     state.result = { title:'🐕 O caramelo roubou a vez!', icon:'🐕', kind:'skip',
       txt:'O cachorro caramelo pegou o chinelo de '+p.name+' e saiu correndo. Sem chinelo, sem vez: '+p.name+' perde este turno.',
@@ -1017,20 +1704,120 @@ function rollDice(state, rng){
   log(state, '🎲 <b>'+p.name+'</b> rolou '+d1+' + '+d2+' = '+(d1+d2)+(extra?' (+'+extra+' da habilidade)':'')+(state.doubles?' — dados iguais, joga de novo depois!':''), 'info');
   return state.dice;
 }
-/* Um passo do peão; cruzar o Ano Novo paga salário. */
-function stepOnce(state){
+/* Ano Novo: salário escalado, investimentos rendendo, aluguéis,
+   notícias da bolsa, eventos dos ativos e batidas no Lado Sombrio. */
+var MARKET_NEWS_UP = [
+  '📰 JORNAL: {a} vira febre nacional e dispara {x}%!',
+  '📰 JORNAL: Influenciador posta foto com {a} e o preço explode {x}%!',
+  '📰 JORNAL: {a} bate recorde histórico, +{x}% no ano!'
+];
+var MARKET_NEWS_DOWN = [
+  '📰 JORNAL: Crise no setor derruba {a} em {x}%!',
+  '📰 JORNAL: Escândalo envolvendo {a} assusta investidores: -{x}%.',
+  '📰 JORNAL: {a} decepciona o mercado e cai {x}%.'
+];
+function processAnoNovo(state, p, rng){
+  rng = rng || Math.random;
+  var cls = classById(p.classId);
+  var mult = scaleFor(state,p);
+  var salary = Math.round((START_SALARY + cls.salaryDelta) * mult);
+  var juros = p.money<0 ? Math.min(Math.round(-p.money*0.10), Math.round(salary*0.5)) : 0;
+  p.money += salary - juros;
+  p.happy = clampHappy(p.happy+5);
+  /* patrimônio valoriza e dinheiro parado rende (juros compostos) */
+  var patGain = Math.round(p.pat*0.30);
+  var moneyGain = p.money>0 ? Math.round(p.money*0.10) : 0;
+  p.pat += patGain; p.money += moneyGain;
+  /* renda dos ativos */
+  var rent = 0;
+  (p.assets||[]).forEach(function(e){
+    var asset = assetById(e.assetId); if(!asset) return;
+    rent += Math.round(entryValue(state,e) * asset.yield * classAssetBonus(p,asset));
+  });
+  p.money += rent;
+  /* freio do líder + ajuda pra quem está atrás */
+  var myF = fortuneOf(state,p);
+  var leaderF = Math.max.apply(null, state.players.map(function(pl){ return fortuneOf(state,pl); }));
+  var tax = 0, incentive = 0;
+  if(myF > 10000000){
+    tax = Math.min(Math.round(myF*0.03), Math.max(0,p.money));
+    p.money -= tax;
+  }
+  if(leaderF>0 && myF < leaderF*0.3){
+    incentive = Math.round(salary*0.6);
+    p.money += incentive;
+  }
+  log(state, '🎆 <b>'+p.name+'</b> passou pelo Ano Novo (ano '+(p.laps+1)+'): salário de '+fmtShort(salary)
+    + (rent?', +'+fmtShort(rent)+' de renda dos investimentos':'')
+    + (patGain+moneyGain?', +'+fmtShort(patGain+moneyGain)+' de valorização':'')
+    + (incentive?', +'+fmtShort(incentive)+' de incentivo pra quem está atrás 🐢':'')
+    + (tax?', menos '+fmtShort(tax)+' de imposto sobre grandes fortunas 🦁':'')
+    + (juros?', menos '+fmtShort(juros)+' de juros':'')
+    + '. Fortuna: <b>'+fmtShort(fortuneOf(state,p))+'</b> rumo ao bilhão.', 'good');
+  /* eventos dos ativos + batidas policiais */
+  var survivors = [];
+  (p.assets||[]).forEach(function(e){
+    var asset = assetById(e.assetId); if(!asset) return;
+    if(asset.dark && rng() < raidChance(p,asset)){
+      var fine = Math.round(entryValue(state,e)*0.8);
+      p.money -= fine;
+      p.prison = (p.prison||0) + (rng()<0.4 ? 2 : 1);
+      p.happy = clampHappy(p.happy-20);
+      p.rep = Math.max(0,(p.rep==null?100:p.rep)-25);
+      if(p.stats) p.stats.raids++;
+      log(state, '🚨 <b>BATIDA POLICIAL!</b> A polícia fechou '+asset.icon+' <b>'+asset.name+'</b> de <b>'+p.name+'</b>: ativo perdido, multa de '+fmtShort(fine)+', reputação no chão ('+p.rep+') e '+p.prison+' turno(s) de prisão. Saiu no jornal!', 'bad');
+      return; /* ativo apreendido */
+    }
+    if(rng() < asset.eventChance){
+      if(rng() < 0.52){
+        e.mult = Math.min(6,(e.mult||1)*(1.35+rng()*0.65));
+        log(state, '🚀 '+asset.icon+' <b>'+asset.name+'</b> de <b>'+p.name+'</b> valorizou forte'+(asset.id==='cripto'?' (a moeda do cachorrinho voou!)':asset.id==='estacao'?' (turismo espacial bombando!)':'')+'! Agora vale '+fmtShort(entryValue(state,e))+'.', 'good');
+      } else {
+        e.mult = Math.max(0.12,(e.mult||1)*(0.45+rng()*0.35));
+        var maint = Math.round(entryValue(state,e)*0.10);
+        p.money -= maint;
+        log(state, '📉 '+asset.icon+' <b>'+asset.name+'</b> de <b>'+p.name+'</b> passou por crise/manutenção: valor caiu pra '+fmtShort(entryValue(state,e))+' e ainda custou '+fmtShort(maint)+'.', 'bad');
+      }
+    }
+    survivors.push(e);
+  });
+  p.assets = survivors;
+  /* notícia da bolsa: um ativo oscila pra todo mundo */
+  var pick = ASSETS[Math.floor(rng()*ASSETS.length)];
+  var swing = (pick.id==='cripto'||pick.id==='acoes') ? 0.45 : 0.28;
+  var change = (rng()*2-1)*swing;
+  state.market[pick.id] = Math.max(0.15, Math.min(6, (state.market[pick.id]||1)*(1+change)));
+  var pct = Math.abs(Math.round(change*100));
+  if(pct>=8){
+    var tpl = change>0 ? MARKET_NEWS_UP[Math.floor(rng()*MARKET_NEWS_UP.length)]
+                       : MARKET_NEWS_DOWN[Math.floor(rng()*MARKET_NEWS_DOWN.length)];
+    log(state, tpl.replace('{a}', pick.icon+' <b>'+pick.name+'</b>').replace('{x}', pct), change>0?'good':'bad');
+  }
+  /* reputação: ano limpo sobe, ano com negócio sombrio desce */
+  var hasDark = (p.assets||[]).some(function(e){ var a=assetById(e.assetId); return a && a.dark; });
+  p.rep = Math.max(0, Math.min(100, (p.rep==null?100:p.rep) + (hasDark ? -3 : 3)));
+  processLoans(state,p);
+  var repA = p.rep==null?100:p.rep;
+  if(repA>=80 && rng()<0.4){
+    var bonus = Math.round(600*scaleFor(state,p));
+    p.money += bonus;
+    log(state, '😇 Oportunidade honesta: indicaram <b>'+p.name+'</b> pra um trabalho limpo e bem pago: +'+fmtShort(bonus)+'.', 'good');
+  } else if(repA<35 && rng()<0.4){
+    var fine2 = Math.round(500*scaleFor(state,p));
+    p.money -= fine2;
+    log(state, '🚔 Fiscalização: a polícia e a receita estão de olho em <b>'+p.name+'</b> (reputação '+repA+'). Multa de '+fmtShort(fine2)+'.', 'bad');
+  }
+  checkMilestones(state,p);
+}
+/* Um passo do peão; cruzar o Ano Novo processa a economia do ano. */
+function stepOnce(state, rng){
   var p = cur(state);
   if(state.pendingSteps<=0) return false;
   state.pendingSteps--;
   p.pos = (p.pos+1)%40;
   if(p.pos===0){
     p.laps++;
-    var cls = classById(p.classId);
-    var salary = START_SALARY + cls.salaryDelta;
-    var juros = p.money<0 ? Math.round(-p.money*0.10) : 0;
-    p.money += salary - juros;
-    p.happy = clampHappy(p.happy+5);
-    log(state, '🎆 <b>'+p.name+'</b> passou pelo Ano Novo: salário de '+fmt(salary)+(cls.salaryDelta?' (classe '+(cls.salaryDelta>0?'+':'')+fmt(cls.salaryDelta)+')':'')+(juros?', menos '+fmt(juros)+' de juros da dívida':'')+'. Volta '+p.laps+' de '+state.lapsTarget+'.', 'good');
+    processAnoNovo(state, p, rng);
   }
   return state.pendingSteps>0;
 }
@@ -1090,6 +1877,18 @@ function applyChoice(state, optIdx, rng){
     futureTxt = (futureTxt?futureTxt+' ':'')+'🌹 Você sente um calafrio… alguém pode ter percebido a malandragem.';
   }
   p.decisions++;
+  if(p.stats){
+    var net = d.dm + d.dp;
+    var hasDarkNow = (p.assets||[]).some(function(e){ var a=assetById(e.assetId); return a && a.dark; });
+    if(hasDarkNow) p.stats.darkDecisions++; else p.stats.honestDecisions++;
+    if(tile.tags.indexOf('familia')>=0 || tile.tags.indexOf('social')>=0){
+      p.stats.helps++;
+      p.rep = Math.min(100,(p.rep==null?100:p.rep)+2);
+    }
+    if(hasDarkNow) p.rep = Math.max(0,(p.rep==null?100:p.rep)-1);
+    if(net > p.stats.biggestGain){ p.stats.biggestGain = net; p.stats.biggestGainTxt = tile.name+': '+opt.label; }
+    if(net < p.stats.biggestLoss){ p.stats.biggestLoss = net; p.stats.biggestLossTxt = tile.name+': '+opt.label; }
+  }
   state.phase = 'result'; state.resultId++;
   state.result = { title:tile.icon+' '+tile.name, icon:tile.icon, txt:out.txt,
     dm:d.dm, dh:d.dh, dp:d.dp, notes:d.notes, futureTxt:futureTxt, kind:'dec', choiceLabel:opt.label };
@@ -1101,63 +1900,73 @@ function useAbility(state, rng){
   p.abilityLeft--;
   var txt = '', dm=0, dh=0;
   if(p.classId==='viajante'){ p.shield = true; txt = 'ativou o Escudo Temporal: a próxima perda de dinheiro será anulada.'; }
-  else if(p.classId==='nerd'){ dm=700; dh=-4; txt='virou a noite hackeando (um freela, calma) e ganhou '+fmt(700)+'.'; }
+  else if(p.classId==='nerd'){ dm=700; dh=-4; txt='virou a noite hackeando (um freela, calma)'; }
   else if(p.classId==='gala'){ p.discountNext = true; txt='ligou o Charme Irresistível: a próxima decisão custa metade.'; }
-  else if(p.classId==='mae'){ dm=500; dh=16; txt='acionou a Rede de Apoio: família e vizinhas juntaram '+fmt(500)+' e muito carinho.'; }
+  else if(p.classId==='mae'){ dm=500; dh=16; txt='acionou a Rede de Apoio: família e vizinhas se juntaram'; }
   else if(p.classId==='cowboy'){ p.extraSteps = 3; txt='preparou o Laço Certeiro: o próximo rolamento anda 3 casas a mais.'; }
-  else if(p.classId==='chef'){ dm=350; dh=14; txt='fez o Banquete da Casa e vendeu marmita pra firma toda: +'+fmt(350)+'.'; }
+  else if(p.classId==='chef'){ dm=350; dh=14; txt='fez o Banquete da Casa e vendeu marmita pra firma toda'; }
   else if(p.classId==='atleta'){ p.extraSteps = 2; dh=8; txt='entrou no Fôlego Extra: +8 de felicidade e 2 casas a mais no próximo rolamento.'; }
-  else if(p.classId==='musico'){ dm = 300+Math.floor(rng()*13)*100; dh=8; txt='fez um showzinho extra no bar da esquina e ganhou '+fmt(dm)+' de couvert.'; }
+  else if(p.classId==='musico'){ dm = 300+Math.floor(rng()*13)*100; dh=8; txt='fez um showzinho extra no bar da esquina'; }
+  dm = Math.round(dm * scaleFor(state,p));
   var happyBefore = p.happy;
   p.money += dm; p.happy = clampHappy(p.happy+dh);
-  log(state, cls.icon+' <b>'+p.name+'</b> '+txt, 'good');
+  log(state, cls.icon+' <b>'+p.name+'</b> '+txt+(dm?' e ganhou <b>'+fmtShort(dm)+'</b>.':''), 'good');
+  checkMilestones(state,p);
   return { txt:txt, dm:dm, dh:p.happy-happyBefore };
-}
-function finishIfDone(state, p){
-  if(!p.finished && p.laps>=state.lapsTarget){
-    p.finished = true;
-    var bonus = p.happy*10;
-    p.money += bonus;
-    log(state, '🏖️ <b>'+p.name+'</b> completou as '+state.lapsTarget+' voltas e se aposentou! Bônus de aposentadoria: '+fmt(bonus)+' (felicidade × 10).', 'good');
-    return true;
-  }
-  return false;
 }
 function endTurn(state){
   var p = cur(state);
-  var justFinished = finishIfDone(state, p);
-  if(state.doubles && !justFinished && !p.finished){
+  if(checkBillionaire(state)) return;
+  if(state.doubles){
     state.doubles = false; state.turnNumber++;
     log(state, '🎲 <b>'+p.name+'</b> tirou dados iguais e joga de novo!', 'info');
     beginTurn(state, p);
     return;
   }
   state.doubles = false;
-  var n = state.players.length, next = -1;
-  for(var i=1;i<=n;i++){
-    var idx = (state.currentIdx+i)%n;
-    if(!state.players[idx].finished){ next = idx; break; }
-  }
-  if(next<0){ gameOver(state); return; }
-  state.currentIdx = next; state.turnNumber++;
-  beginTurn(state, state.players[next]);
+  state.currentIdx = (state.currentIdx+1) % state.players.length;
+  state.turnNumber++;
+  beginTurn(state, state.players[state.currentIdx]);
+}
+function repTitle(state, p){
+  var rep = p.rep==null?100:p.rep;
+  var st = p.stats||{};
+  var isBil = state.billionaire && state.billionaire.id===p.id;
+  if(isBil && rep>=70) return '💸😇 Bilionário do Bem';
+  if(isBil && rep<40) return '💸🌑 Bilionário do Mal';
+  if(isBil) return '💸 Bilionário';
+  if(p.shamed && (st.sharkDefaults||0)>0) return '🦈💥 Humilhado pelo Agiota';
+  if(p.shamed) return '🏦📄 Executado pelo Banco';
+  if(rep>=90 && (st.helps||0)>=4) return '😇 Cidadão Exemplar';
+  if(rep>=75) return '🙂 Honesto Batalhador';
+  if(rep>=55 && (st.darkBuys||0)>0) return '😏 Esperto de Bairro';
+  if(rep>=55) return '🧢 Lenda do Perrengue';
+  if(rep>=35) return '🎩 Malandro Profissional';
+  if(rep>=15) return '🌑 Corrupto de Carteirinha';
+  return '💀 Nome Queimado da Cidade';
 }
 function gameOver(state){
   state.phase = 'over';
   state.ranking = state.players.map(function(p){
     return { id:p.id, name:p.name, classId:p.classId, color:p.color, money:p.money,
-      happy:p.happy, pat:p.pat, score:scoreOf(p), decisions:p.decisions };
-  }).sort(function(a,b){ return b.score-a.score; });
+      happy:p.happy, pat:p.pat, assetsValue:assetsValue(state,p),
+      fortune:fortuneOf(state,p), score:scoreOf(state,p),
+      rep:(p.rep==null?100:p.rep), decisions:p.decisions, stats:p.stats||freshStats(),
+      shamed:!!p.shamed, everDark:!!p.everDark, title:repTitle(state,p),
+      assetCount:(p.assets||[]).reduce(function(s,e){return s+e.qty;},0) };
+  }).sort(function(a,b){ return b.fortune-a.fortune || b.happy-a.happy; });
   var w = state.ranking[0];
-  log(state, '🏆 Fim de jogo! <b>'+w.name+'</b> ('+classById(w.classId).name+') teve a melhor vida, com '+fmt(w.score)+' pontos!', 'good');
+  if(state.billionaire)
+    log(state, '💸🏆 <b>'+w.name+'</b> ('+classById(w.classId).name+') virou <b>BILIONÁRIO</b> com '+fmtShort(w.fortune)+' de fortuna! Fim da corrida!', 'good');
+  else
+    log(state, '🏁 Fim de jogo! <b>'+w.name+'</b> ('+classById(w.classId).name+') terminou na frente com '+fmtShort(w.fortune)+' de fortuna.', 'good');
 }
 function lifeSummary(r){
   var bits = [];
-  bits.push(r.money>=8000 ? 'terminou rico' : r.money>=2000 ? 'terminou com uma reserva boa' : r.money>=0 ? 'terminou no azul, por pouco' : 'terminou devendo até a alma');
+  bits.push(r.fortune>=BILLION ? 'virou BILIONÁRIO' : r.fortune>=100000000 ? 'quase chegou no bilhão' : r.fortune>=1000000 ? 'virou milionário' : r.fortune>=0 ? 'sobreviveu aos perrengues' : 'terminou devendo até a alma');
   bits.push(r.happy>=75 ? 'feliz da vida' : r.happy>=50 ? 'de bem com a vida' : r.happy>=30 ? 'meio cansado da vida' : 'precisando de férias eternas');
-  if(r.pat>=6000) bits.push('com patrimônio de respeito');
-  else if(r.pat>0) bits.push('com um patrimôniozinho');
-  else bits.push('sem patrimônio nenhum');
+  if(r.assetCount>0) bits.push('com '+r.assetCount+' investimento(s) no portfólio');
+  if(r.rep<60) bits.push('com a reputação manchada pelo Lado Sombrio');
   return bits.join(', ')+'.';
 }
 
@@ -1204,13 +2013,29 @@ var EVENTS = [
    move:-1, dh:-8},
   {id:'sinal', icon:'🚦', anim:'pop', good:true, title:'Sinal abriu!',
    txt:'Todos os sinais abriram de uma vez: o jogador avança 1 casa e ainda joga de novo!',
-   move:1, dh:6, rollAgain:true}
+   move:1, dh:6, rollAgain:true},
+  {id:'indicacao', icon:'😇', anim:'pop', good:true, repMin:70, title:'Indicação honesta!',
+   txt:'A reputação boa abriu portas: um conhecido indicou um negócio limpo e lucrativo.',
+   dm:900, dh:10},
+  {id:'fiscalizacao', icon:'🚔', anim:'slide', good:false, repMax:50, title:'Fiscalização na área!',
+   txt:'A polícia resolveu fiscalizar quem anda com a reputação suja. Multa e constrangimento.',
+   dm:-800, dh:-10}
 ];
 function boardDistance(a,b){ var d=Math.abs(a-b); return Math.min(d, 40-d); }
 function maybeTriggerEvent(state, rng){
   if(rng() >= EVENT_CHANCE) return null;
   var p = cur(state);
-  var ev = EVENTS[Math.floor(rng()*EVENTS.length)];
+  /* evento de virada: quem está muito atrás tem mais chance de evento bom */
+  var leaderF = Math.max.apply(null, state.players.map(function(pl){ return fortuneOf(state,pl); }));
+  var trailing = leaderF>0 && fortuneOf(state,p) < leaderF*0.35;
+  var myRep = p.rep==null?100:p.rep;
+  var gated = EVENTS.filter(function(e){
+    if(e.repMin!=null && myRep<e.repMin) return false;
+    if(e.repMax!=null && myRep>e.repMax) return false;
+    return true;
+  });
+  var pool = (trailing && rng()<0.75) ? gated.filter(function(e){ return e.good; }) : gated;
+  var ev = pool[Math.floor(rng()*pool.length)];
   var recipient = p;
   if(ev.drop){
     /* a caixa cai perto de quem estiver mais perto da casa do jogador da vez */
@@ -1238,12 +2063,17 @@ function applyPendingEvent(state){
   e.applied = true;
   if(ev.drop){
     var rec = state.players.filter(function(pl){return pl.id===e.recipientId;})[0] || p;
-    rec.money += ev.drop; rec.happy = clampHappy(rec.happy+10);
-    e.effectTxt = '🎁 '+rec.name+' pegou a caixa: +'+fmt(ev.drop)+'!';
-    log(state, '🎁 <b>'+rec.name+'</b> estava perto e pegou a caixa do avião: +'+fmt(ev.drop)+'!', 'good');
+    var dropVal = Math.round(ev.drop * scaleFor(state,rec));
+    rec.money += dropVal; rec.happy = clampHappy(rec.happy+10);
+    e.effectTxt = '🎁 '+rec.name+' pegou a caixa: +'+fmtShort(dropVal)+'!';
+    log(state, '🎁 <b>'+rec.name+'</b> estava perto e pegou a caixa do avião: +'+fmtShort(dropVal)+'!', 'good');
+    checkMilestones(state,rec);
   }
-  if(ev.allMoney) state.players.forEach(function(pl){ if(!pl.finished) pl.money += ev.allMoney; });
-  if(ev.allHappy) state.players.forEach(function(pl){ if(!pl.finished) pl.happy = clampHappy(pl.happy+ev.allHappy); });
+  if(ev.allMoney) state.players.forEach(function(pl){
+    pl.money += Math.round(ev.allMoney * scaleFor(state,pl));
+    checkMilestones(state,pl);
+  });
+  if(ev.allHappy) state.players.forEach(function(pl){ pl.happy = clampHappy(pl.happy+ev.allHappy); });
   if(ev.dm || ev.dh){
     var d = applyDeltas(state, p, {m:ev.dm||0, h:ev.dh||0, p:0}, []);
     e.dm = d.dm; e.dh = d.dh; e.notes = d.notes;
@@ -1256,9 +2086,7 @@ function applyPendingEvent(state){
       p.pos = (p.pos+dir+40)%40;
       if(dir>0 && p.pos===0){
         p.laps++;
-        var salary = START_SALARY + classById(p.classId).salaryDelta;
-        p.money += salary; p.happy = clampHappy(p.happy+5);
-        log(state, '🎆 <b>'+p.name+'</b> cruzou o Ano Novo no embalo do evento: salário de '+fmt(salary)+'!', 'good');
+        processAnoNovo(state, p, Math.random);
       }
     }
     e.toPos = p.pos;
@@ -1270,38 +2098,71 @@ function ackFuture(state){
   else state.phase='roll';
 }
 
-/* Simulação completa sem interface — usada nos testes de 2, 4 e 6 jogadores. */
-function simulateGame(numPlayers, laps, seed){
+/* IA de compra (solo/simululação): investe em ativos honestos quando dá.
+   O caminho honesto precisa ser viável até o bilhão. */
+function aiInvest(state, p, rng, easy){
+  if(easy){
+    /* bot fácil do beta: investe pouco, devagar e às vezes erra feio */
+    if(rng() < 0.35) return; /* nem sempre investe */
+    if(p.everDark && rng() < 0.25) borrowMoney(state,p,'agiota',0.5);
+    if(rng() < 0.18){
+      var darks = ASSETS.filter(function(a){ return a.dark && assetPrice(state,a) <= p.money*0.6; });
+      if(darks.length){ buyAsset(state,p,darks[Math.floor(rng()*darks.length)].id); return; }
+    }
+    var cheap = ASSETS.filter(function(a){
+      return !a.dark && assetPrice(state,a) <= p.money*0.35;
+    }).sort(function(a,b){ return a.yield-b.yield; }); /* prefere o mais fraquinho */
+    if(cheap.length) buyAsset(state,p,cheap[Math.floor(rng()*Math.min(3,cheap.length))].id);
+    return;
+  }
+  var guard = 0;
+  while(guard++<4){
+    var affordable = ASSETS.filter(function(a){
+      return !a.dark && assetPrice(state,a) <= p.money*0.75;
+    }).sort(function(a,b){ return (b.yield*classAssetBonus(p,b))-(a.yield*classAssetBonus(p,a)); });
+    if(!affordable.length) break;
+    var pick = affordable[Math.floor(rng()*Math.min(3,affordable.length))];
+    if(!buyAsset(state,p,pick.id)) break;
+  }
+}
+/* Simulação completa sem interface — mede turnos até o bilhão. */
+function simulateGame(numPlayers, growth, seed){
   var rng = mulberry32(seed);
-  var state = newState('TESTE', laps);
+  var state = newState('TESTE', growth);
   var classIds = CLASSES.map(function(c){return c.id;});
   for(var i=0;i<numPlayers;i++)
-    state.players.push(newPlayer('p'+i, 'Jogador '+(i+1), classIds[i%classIds.length], i, {isAI:true}));
+    state.players.push(newPlayer('p'+i, 'Jogador '+(i+1), classIds[i%classIds.length], i, {isAI:true, ready:true}));
   startGame(state);
   var guard = 0;
   while(state.phase!=='over' && guard++<20000){
     var p = cur(state);
     if(p.happy<0||p.happy>100) throw new Error('felicidade fora do limite');
     if(p.pos<0||p.pos>39) throw new Error('posição fora do tabuleiro');
+    if(checkBillionaire(state)) break;
     if(state.phase==='future'){ ackFuture(state); }
     else if(state.phase==='roll'){
+      aiInvest(state,p,rng);
+      if(checkBillionaire(state)) break;
       if(p.abilityLeft>0 && rng()<0.25) useAbility(state, rng);
       rollDice(state, rng);
-      while(state.pendingSteps>0) stepOnce(state);
+      while(state.pendingSteps>0) stepOnce(state, rng);
+      if(checkBillionaire(state)) break;
       if(maybeTriggerEvent(state, rng)) applyPendingEvent(state);
+      if(checkBillionaire(state)) break;
       resolveLanding(state, rng);
     }
     else if(state.phase==='choice'){ applyChoice(state, rng()<0.5?0:1, rng); }
     else if(state.phase==='result' || state.phase==='card' || state.phase==='skipped'){ endTurn(state); }
     else throw new Error('fase inesperada: '+state.phase);
   }
-  if(state.phase!=='over') throw new Error('jogo não terminou');
-  if(!state.players.every(function(pl){return pl.finished;})) throw new Error('nem todos se aposentaram');
-  return { turns:state.turnNumber, ranking:state.ranking };
+  if(state.phase!=='over') throw new Error('jogo não terminou (ninguém virou bilionário)');
+  if(!state.billionaire) throw new Error('terminou sem bilionário');
+  return { turns:state.turnNumber, ranking:state.ranking, billionaire:state.billionaire };
 }
 if(typeof module!=='undefined' && module.exports){
-  module.exports = { CLASSES:CLASSES, TILES:TILES, SORTE:SORTE, REVES:REVES, EVENTS:EVENTS,
-    newState:newState, newPlayer:newPlayer, startGame:startGame, simulateGame:simulateGame, scoreOf:scoreOf };
+  module.exports = { CLASSES:CLASSES, TILES:TILES, SORTE:SORTE, REVES:REVES, EVENTS:EVENTS, ASSETS:ASSETS,
+    newState:newState, newPlayer:newPlayer, startGame:startGame, simulateGame:simulateGame,
+    scoreOf:scoreOf, fortuneOf:fortuneOf, BILLION:BILLION };
 }
 </script>
 
@@ -1311,9 +2172,11 @@ if(typeof module!=='undefined' && module.exports){
 var $ = function(id){ return document.getElementById(id); };
 var state = null;
 var session = { mode:null, myId:null, code:'', peer:null, conn:null, conns:{}, reconnectTries:0, intentionalLeave:false };
-var selectedClass = 'viajante';
+var pickIndex = 0, pickDir = 0, pickRenderedIndex = -1, pickInitKey = '';
+var pickDragging = false, pickDragX = 0, pickSuppressClick = false, seenNoticeSeq = 0;
 var soundOn = true, chatMsgs = [], lastModalKey = '', localModalOpen = false;
 var shownEventKey = '', confettiDoneFor = '', aiScheduledKey = '';
+var shopOpen = false, scoreOpen = false, seenMilestoneSeq = 0, seenRepSeq = 0, armedDark = '';
 var prevSnap = { rollId:0, resultId:0, eventSeq:0, positions:{} };
 var hostTimers = [], diceAnimTimer = null;
 
@@ -1387,40 +2250,181 @@ function sfx(name){
   else if(name==='win'){ [523,659,784,1047,784,1047,1319].forEach(function(f,i){ tone(f,.22,'triangle',.12,i*.14); }); }
 }
 
-/* ---------- Menu: classes e nomes locais ---------- */
-function renderClassGrid(){
-  $('class-grid').innerHTML = CLASSES.map(function(cls){
-    return '<button type="button" class="class-card'+(cls.id===selectedClass?' sel':'')+'" data-class="'+cls.id+'" aria-pressed="'+(cls.id===selectedClass)+'">'
-      + '<span class="portrait">'+portraitSVG(cls)+'</span>'
-      + '<span class="cname">'+esc(cls.char)+' apresenta</span>'
-      + '<h3>'+cls.icon+' '+esc(cls.name)+'</h3>'
-      + '<span class="story">'+esc(cls.story)+'</span>'
-      + '<span class="cstats"><span>💰 '+fmt(cls.money)+'</span><span>😊 '+cls.happy+' felicidade</span></span>'
-      + '<ul><li class="good">💪 '+esc(cls.forte)+'</li>'
-      + '<li class="bad">🩹 '+esc(cls.fraqueza)+'</li>'
-      + '<li class="abil">✨ <b>'+esc(cls.ability)+'</b> ('+cls.abilityUses+'x): '+esc(cls.abilityDesc)+'</li></ul>'
-      + '</button>';
+/* ---------- Menu: prévia das classes e nomes locais ---------- */
+function renderClassPreview(){
+  $('class-preview').innerHTML = CLASSES.map(function(cls){
+    return '<div class="preview-item"><span class="portrait">'+portraitSVG(cls)+'</span>'
+      + '<b>'+esc(cls.char)+'</b>'+cls.icon+' '+esc(cls.name)+'</div>';
   }).join('');
-  Array.prototype.forEach.call(document.querySelectorAll('.class-card'), function(btn){
-    btn.addEventListener('click', function(){
-      selectedClass = btn.getAttribute('data-class'); sfx('click'); renderClassGrid();
-    });
-  });
 }
 function renderLocalNames(){
   var n = parseInt($('sel-local-count').value,10);
   var defaults = ['Fernando','Amigo 2','Amiga 3','Amigo 4','Amiga 5','Amigo 6'];
-  var used = [selectedClass];
   var html = '';
   for(var i=0;i<n;i++){
-    var clsId = i===0 ? selectedClass : CLASSES.filter(function(c){ return used.indexOf(c.id)<0; })[0].id;
-    if(i>0) used.push(clsId);
-    html += '<div class="local-row"><input maxlength="16" id="local-name-'+i+'" value="'+defaults[i]+'" aria-label="Nome do jogador '+(i+1)+'">'
-      + '<select id="local-class-'+i+'" aria-label="Classe do jogador '+(i+1)+'">'
-      + CLASSES.map(function(c){ return '<option value="'+c.id+'"'+(c.id===clsId?' selected':'')+'>'+c.icon+' '+esc(c.name)+'</option>'; }).join('')
-      + '</select></div>';
+    html += '<div class="local-row"><input maxlength="16" id="local-name-'+i+'" value="'+defaults[i]+'" aria-label="Nome do jogador '+(i+1)+'"></div>';
   }
   $('local-names').innerHTML = html;
+}
+
+/* ---------- Lobby: carrossel de escolha de personagem ---------- */
+function lobbyChooser(){
+  if(!state) return null;
+  if(session.mode==='local')
+    return state.players.filter(function(p){ return !p.ready; })[0] || null;
+  return state.players.filter(function(p){ return p.id===session.myId; })[0] || null;
+}
+function takenBy(classId){
+  if(!state) return null;
+  return state.players.filter(function(p){ return p.ready && p.classId===classId; })[0] || null;
+}
+function readyPlayers(){ return state ? state.players.filter(function(p){ return p.ready; }) : []; }
+function allReady(){
+  return !!state && state.players.length>=1 && state.players.every(function(p){ return p.ready && p.classId; });
+}
+function movePick(dir){
+  pickDir = dir;
+  pickIndex = (pickIndex + dir + CLASSES.length) % CLASSES.length;
+  sfx('click');
+  renderLobby();
+}
+function goPick(i){
+  if(i===pickIndex) return;
+  pickDir = i>pickIndex ? 1 : -1;
+  pickIndex = i;
+  sfx('click');
+  renderLobby();
+}
+function attrGraphHTML(cls){
+  return '<div class="attr-graph"><h3>📊 Gráfico de habilidades</h3>'
+    + '<div class="attr-legend"><span class="lg-good">■ verde = ponto forte (+)</span> · '
+    + '<span class="lg-mid">■ amarelo = mediano (±)</span> · '
+    + '<span class="lg-bad">■ vermelho = ponto fraco (−)</span></div>'
+    + attrRows(cls).map(function(r){
+        var kind = r.value>=60 ? 'good' : r.value<40 ? 'bad' : 'mid';
+        var sign = r.value>=60 ? '+' : r.value<40 ? '−' : '±';
+        return '<div class="attr-row"><span class="attr-label">'+r.icon+' '+esc(r.label)+'</span>'
+          + '<span class="attr-track"><span class="attr-fill '+kind+'" style="display:block;width:'+r.value+'%"></span></span>'
+          + '<span class="attr-val '+kind+'">'+sign+' '+r.value+'</span></div>';
+      }).join('')
+    + '</div>';
+}
+function renderPickArea(){
+  var cls = CLASSES[pickIndex];
+  var chooser = lobbyChooser();
+  var owner = takenBy(cls.id);
+  var mine = !!(owner && chooser && owner.id===chooser.id);
+  var locked = !!(owner && !mine);
+  var ready = readyPlayers().length, total = state.players.length;
+  var turnTxt;
+  if(session.mode==='local')
+    turnTxt = chooser
+      ? '🛋️ Passa o aparelho: vez de <span class="who">'+esc(chooser.name)+'</span> escolher o personagem'
+      : '✅ Todo mundo escolheu! É só começar a partida.';
+  else if(chooser && chooser.ready)
+    turnTxt = '✅ Você está pronto com <span class="who">'+esc(classById(chooser.classId).char)+', '+esc(classById(chooser.classId).name)+'</span> — aguardando a galera ('+ready+'/'+total+' prontos)';
+  else
+    turnTxt = '👉 '+(chooser?esc(chooser.name)+', ':'' )+'passe os personagens pro lado e escolha o seu';
+  var chooseBtn;
+  if(session.mode==='local' && !chooser)
+    chooseBtn = '<button type="button" class="btn btn-green pick-choose" disabled>✅ Todos escolheram ('+ready+'/'+total+' prontos)</button>';
+  else if(mine)
+    chooseBtn = '<button type="button" class="btn btn-green pick-choose" disabled>✅ Você escolheu '+esc(cls.char)+' — pronto!</button>';
+  else if(locked)
+    chooseBtn = '<button type="button" class="btn btn-red pick-choose" disabled>🔒 Já escolhido por '+esc(owner.name)+'</button>';
+  else
+    chooseBtn = '<button type="button" class="btn btn-gold pick-choose" id="pick-choose">✅ Escolher este personagem'
+      + (session.mode==='local' && chooser ? ' para '+esc(chooser.name) : '')+'</button>';
+  var extraBtns = '';
+  if(chooser && chooser.ready && session.mode!=='local')
+    extraBtns += '<button type="button" class="btn btn-ghost" id="pick-unpick" style="color:#5d4a22;border-color:#d8c690">↩️ Trocar de personagem</button>';
+  if(allReady() && amHost())
+    extraBtns += '<button type="button" class="btn btn-green pick-choose" id="pick-start">🎲 Começar a partida ('+ready+'/'+total+' prontos)</button>';
+  else if(allReady())
+    extraBtns += '<span style="font-weight:900;color:#0a6e4e;align-self:center">🎉 Todo mundo pronto! Aguardando o anfitrião começar…</span>';
+  var slide = (pickIndex!==pickRenderedIndex && pickDir!==0) ? (pickDir>0?' slide-l':' slide-r') : '';
+  pickRenderedIndex = pickIndex;
+  $('pick-area').innerHTML =
+    '<div class="pick-card'+(locked?' taken':'')+slide+'" id="pick-card">'
+    + '<div class="pick-turn">'+turnTxt+'</div>'
+    + '<div class="pick-main">'
+    +   '<button type="button" class="pick-arrow" id="pick-prev" aria-label="Personagem anterior">‹</button>'
+    +   '<div class="pick-hero">'
+    +     '<div class="pick-portrait">'+portraitSVG(cls)
+    +       (locked?'<span class="pick-lock">🔒 Escolhido por '+esc(owner.name)+'</span>':'')
+    +       (mine?'<span class="pick-lock" style="background:#078a63">✓ Seu personagem</span>':'')
+    +     '</div>'
+    +     '<div class="pick-cname">'+esc(cls.char)+' apresenta</div>'
+    +     '<h2>'+cls.icon+' '+esc(cls.name)+'</h2>'
+    +     '<p class="pick-story">'+esc(cls.story)+'</p>'
+    +     '<div class="pick-chips"><span>💰 Começa com '+fmt(cls.money)+'</span>'
+    +     '<span>😊 '+cls.happy+' de felicidade</span>'
+    +     '<span>🎆 Salário no Ano Novo: '+fmt(START_SALARY+cls.salaryDelta)+'</span></div>'
+    +   '</div>'
+    +   '<button type="button" class="pick-arrow" id="pick-next" aria-label="Próximo personagem">›</button>'
+    + '</div>'
+    + '<div class="pick-count">Personagem '+(pickIndex+1)+' de '+CLASSES.length+' · arraste pro lado ou use as setas</div>'
+    + attrGraphHTML(cls)
+    + '<div class="pick-traits">'
+    +   '<div class="trait good"><b>💪 Ponto forte</b>'+esc(cls.forte)+'</div>'
+    +   '<div class="trait bad"><b>🩹 Fraqueza</b>'+esc(cls.fraqueza)+'</div>'
+    +   '<div class="trait abil"><b>✨ Habilidade especial: '+esc(cls.ability)+' ('+cls.abilityUses+'x por partida)</b>'+esc(cls.abilityDesc)+'</div>'
+    + '</div>'
+    + '<div class="pick-actions">'+chooseBtn+extraBtns+'</div>'
+    + '<div class="pick-thumbs">' + CLASSES.map(function(c,i){
+        var o = takenBy(c.id);
+        var isMine = !!(o && chooser && o.id===chooser.id);
+        return '<button type="button" class="pick-thumb'+(i===pickIndex?' sel':'')+(o&&!isMine?' taken':'')+(isMine?' mine':'')+'" data-pick="'+i+'" aria-label="Ver '+esc(c.name)+'">'
+          + (o?'<span class="thumb-badge">'+(isMine?'✓ você':'🔒 '+esc(o.name))+'</span>':'')
+          + '<span class="portrait" style="display:block">'+portraitSVG(c)+'</span>'
+          + esc(c.char)+'<br>'+c.icon+' '+esc(c.name)+'</button>';
+      }).join('') + '</div>'
+    + '</div>';
+  $('pick-prev').addEventListener('click', function(){ movePick(-1); });
+  $('pick-next').addEventListener('click', function(){ movePick(1); });
+  Array.prototype.forEach.call(document.querySelectorAll('.pick-thumb'), function(btn){
+    btn.addEventListener('click', function(){ goPick(parseInt(btn.getAttribute('data-pick'),10)); });
+  });
+  var choose = $('pick-choose');
+  if(choose) choose.addEventListener('click', function(){
+    if(pickSuppressClick) return;
+    sfx('good');
+    sendIntent({type:'pick', classId:cls.id});
+    if(session.mode==='local'){
+      /* avança o carrossel pro próximo personagem livre pro próximo jogador */
+      for(var i=1;i<=CLASSES.length;i++){
+        var idx = (pickIndex+i)%CLASSES.length;
+        if(!takenBy(CLASSES[idx].id)){ pickDir=1; pickIndex=idx; break; }
+      }
+      renderLobby();
+    }
+  });
+  var unpick = $('pick-unpick');
+  if(unpick) unpick.addEventListener('click', function(){
+    sfx('click');
+    sendIntent({type:'unpick'});
+  });
+  var start = $('pick-start');
+  if(start) start.addEventListener('click', function(){ sfx('click'); sendIntent({type:'start'}); });
+  /* arrastar pro lado (mouse e toque) */
+  var card = $('pick-card');
+  card.addEventListener('pointerdown', function(e){
+    if(e.target.closest && e.target.closest('button')) return;
+    pickDragging = true; pickDragX = e.clientX;
+  });
+  card.addEventListener('pointerup', function(e){
+    if(!pickDragging) return;
+    var dx = e.clientX - pickDragX;
+    pickDragging = false;
+    if(Math.abs(dx)>45){
+      pickSuppressClick = true;
+      setTimeout(function(){ pickSuppressClick=false; }, 250);
+      movePick(dx<0 ? 1 : -1);
+    } else renderLobby();
+  });
+  card.addEventListener('pointercancel', function(){
+    if(pickDragging){ pickDragging=false; renderLobby(); }
+  });
 }
 
 /* ---------- Tabuleiro ---------- */
@@ -1458,7 +2462,8 @@ function renderPawns(){
     if(!el){
       el = document.createElement('div');
       el.id = 'pawn-'+p.id; el.className = 'pawn';
-      el.innerHTML = '<div class="body"></div><div class="pname"></div>';
+      el.innerHTML = '<div class="pawn-shadow"></div><div class="body"></div><div class="pname"></div>';
+      el.setAttribute('data-pos', p.pos);
       layer.appendChild(el);
     }
     var group = byPos[p.pos], gi = group.indexOf(p);
@@ -1466,7 +2471,14 @@ function renderPawns(){
     var c = pawnCenter(p.pos);
     el.style.left = (c.x+off[0])+'%'; el.style.top = (c.y+off[1])+'%';
     var tc = tileCoord(p.pos);
+    var jumping = el.getAttribute('data-pos')!==String(p.pos);
+    if(jumping){
+      el.setAttribute('data-pos', p.pos);
+      clearTimeout(el._jumpT);
+      el._jumpT = setTimeout(function(){ el.classList.remove('jumping'); }, 400);
+    }
     el.className = 'pawn' + (idx===state.currentIdx && state.phase!=='over' ? ' active':'') + (p.finished?' finished':'')
+      + (jumping?' jumping':'')
       + (tc.row>=10?' label-above':'') + (tc.col>=10?' label-left':'') + (tc.col<=2?' label-right':'');
     var body = el.querySelector('.body');
     body.style.background = p.color; body.style.borderColor = p.color;
@@ -1476,7 +2488,9 @@ function renderPawns(){
       body.setAttribute('data-cls', clsKey);
       body.innerHTML = portraitSVG(classById(p.classId));
     }
-    el.querySelector('.pname').textContent = p.name;
+    var pnameEl = el.querySelector('.pname');
+    pnameEl.textContent = p.name;
+    pnameEl.style.display = (group.length>2 && idx!==state.currentIdx) ? 'none' : '';
     el.title = p.name+' — '+classById(p.classId).name;
   });
   Array.prototype.forEach.call(layer.children, function(el){
@@ -1486,29 +2500,48 @@ function renderPawns(){
     var el = $('tile-'+i);
     if(el) el.classList.toggle('current-tile', state.players[state.currentIdx] && state.players[state.currentIdx].pos===i && state.phase!=='over');
   });
+  /* câmera 2.5D: leve zoom/parallax na direção do jogador da vez */
+  var shell = document.querySelector('.board-shell');
+  var curP = state.players[state.currentIdx];
+  if(shell && curP && state.phase!=='over' && !window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+    var cc = pawnCenter(curP.pos);
+    var tx = Math.max(-7, Math.min(7, (50-cc.x)*0.14));
+    var ty = Math.max(-7, Math.min(7, (50-cc.y)*0.14));
+    shell.style.transform = 'scale(1.014) translate('+tx+'px,'+ty+'px)';
+  } else if(shell) shell.style.transform = '';
 }
 
 /* ---------- Dados ---------- */
 var PIP_MAP = {1:[4],2:[0,8],3:[0,4,8],4:[0,2,6,8],5:[0,2,4,6,8],6:[0,2,3,5,6,8]};
+var DIE_ROT = {1:[0,0],2:[-90,0],3:[0,-90],4:[0,90],5:[90,0],6:[0,180]};
+function buildDice(){
+  [$('die1'),$('die2')].forEach(function(el){
+    var html = '<div class="cube">';
+    for(var v=1;v<=6;v++){
+      html += '<div class="cube-face f'+v+'">';
+      for(var i=0;i<9;i++) html += '<span class="pip'+(PIP_MAP[v].indexOf(i)>=0?' on':'')+'"></span>';
+      html += '</div>';
+    }
+    el.innerHTML = html + '</div>';
+    el._spins = 0;
+  });
+}
 function setDie(el, val){
-  var html = '';
-  for(var i=0;i<9;i++) html += '<span class="pip'+(PIP_MAP[val].indexOf(i)>=0?' on':'')+'"></span>';
-  el.innerHTML = html;
+  var cube = el.querySelector('.cube');
+  if(!cube){ buildDice(); cube = el.querySelector('.cube'); }
+  el._spins = (el._spins||0) + 1;
+  var r = DIE_ROT[val];
+  cube.style.transform = 'rotateX('+(r[0]+360*el._spins)+'deg) rotateY('+(r[1]+360*el._spins)+'deg)';
 }
 function animateDice(finalDice){
-  var d1=$('die1'), d2=$('die2');
-  d1.classList.add('rolling'); d2.classList.add('rolling');
-  clearInterval(diceAnimTimer);
-  var ticks = 0;
-  diceAnimTimer = setInterval(function(){
-    setDie(d1, 1+Math.floor(Math.random()*6));
-    setDie(d2, 1+Math.floor(Math.random()*6));
-    if(++ticks>=8){
-      clearInterval(diceAnimTimer);
-      d1.classList.remove('rolling'); d2.classList.remove('rolling');
-      setDie(d1, finalDice[0]); setDie(d2, finalDice[1]);
-    }
-  }, 85);
+  var cubes = [$('die1').querySelector('.cube'), $('die2').querySelector('.cube')];
+  cubes.forEach(function(c){ if(c) c.classList.add('rolling'); });
+  clearTimeout(diceAnimTimer);
+  diceAnimTimer = setTimeout(function(){
+    cubes.forEach(function(c){ if(c) c.classList.remove('rolling'); });
+    setDie($('die1'), finalDice[0]);
+    setDie($('die2'), finalDice[1]);
+  }, 680);
 }
 
 /* ---------- Quem sou eu / é minha vez ---------- */
@@ -1526,26 +2559,53 @@ function isMyTurn(){
 function amHost(){ return session.mode!=='online-guest'; }
 function happyFace(h){ return h>=75?'😄':h>=55?'😊':h>=35?'😐':h>=18?'😟':'😭'; }
 
+/* barra até o bilhão em escala logarítmica (senão fica invisível até 100 mi) */
+function billionPct(fortune){
+  if(fortune<=0) return 0;
+  var pct = (Math.log10(fortune) - 3) / 6 * 100; /* R$ 1 mil = 0%, R$ 1 bi = 100% */
+  return Math.max(1, Math.min(100, pct));
+}
+function incomePerLap(p){
+  var cls = classById(p.classId);
+  var salary = Math.round((START_SALARY+cls.salaryDelta)*scaleFor(state,p));
+  var rent = (p.assets||[]).reduce(function(s,e){
+    var a = assetById(e.assetId);
+    return s + (a ? Math.round(entryValue(state,e)*a.yield*classAssetBonus(p,a)) : 0);
+  },0);
+  return salary + rent;
+}
 function renderPlayers(){
+  var leader = Math.max.apply(null, state.players.map(function(pl){ return fortuneOf(state,pl); }));
   $('players').innerHTML = state.players.map(function(p, idx){
     var cls = classById(p.classId);
+    var fortune = fortuneOf(state,p);
     var badges = '';
     if(p.isHost) badges += ' <span class="badge">anfitrião</span>';
     if(p.isAI) badges += ' <span class="badge ai">simulado</span>';
-    if(p.finished) badges += ' <span class="badge grey">🏖️ aposentado</span>';
+    if(fortune===leader && fortune>0 && state.players.length>1) badges += ' <span class="badge ready">👑 líder</span>';
+    if(p.prison>0) badges += ' <span class="badge grey">🚔 preso ('+p.prison+')</span>';
     else if(!p.connected) badges += ' <span class="badge grey">📴 desconectado</span>';
+    var assetIcons = (p.assets||[]).map(function(e){
+      var a = assetById(e.assetId);
+      return a ? a.icon+(e.qty>1?'×'+e.qty:'') : '';
+    }).join(' ');
     return '<div class="pcard'+(idx===state.currentIdx&&state.phase!=='over'?' turn':'')+(p.connected?'':' off')+'" style="--pc:'+p.color+'">'
       + '<div class="phead"><span class="dot" style="background:'+p.color+'">'+cls.icon+'</span>'
       + '<span class="nm">'+esc(p.name)+'</span>'+(idx===state.currentIdx&&state.phase!=='over'?'<span>🎲</span>':'')+'</div>'
       + '<div class="classline">'+esc(cls.char)+', '+esc(cls.name)+badges+'</div>'
       + '<div class="stats">'
-      + '<span>💰 <b class="'+(p.money<0?'neg':'')+'">'+fmt(p.money)+'</b></span>'
+      + '<span>💰 <b class="'+(p.money<0?'neg':'')+'">'+fmtShort(p.money)+'</b></span>'
       + '<span>'+happyFace(p.happy)+' <b>'+p.happy+'</b> felicidade</span>'
-      + '<span>🏠 patrimônio <b>'+fmt(p.pat)+'</b></span>'
-      + '<span>⭐ pontos <b>'+fmt(scoreOf(p))+'</b></span></div>'
+      + '<span>🏢 ativos <b>'+fmtShort(assetsValue(state,p)+p.pat)+'</b></span>'
+      + '<span>💸 fortuna <b>'+fmtShort(fortune)+'</b></span></div>'
+      + '<div class="billion-bar"><i style="width:'+billionPct(fortune)+'%"></i></div>'
+      + '<div class="billion-label">🎯 '+fmtShort(Math.max(0,BILLION-fortune))+' pro bilhão · renda/volta ~'+fmtShort(incomePerLap(p))+'</div>'
+      + '<div class="path-meter" style="height:11px;margin:7px 0 2px 5px"><span class="marker" style="left:'+(p.rep==null?100:p.rep)+'%;width:17px;height:17px;border-width:3px"></span></div>'
       + '<div class="happybar"><i style="width:'+p.happy+'%"></i></div>'
-      + '<div class="meta">📅 Volta '+Math.min(p.laps+ (p.finished?0:1), state.lapsTarget)+' de '+state.lapsTarget
-      + ' · ✨ habilidade: '+p.abilityLeft+'x'
+      + '<div class="meta">📅 Ano '+(p.laps+1)+' · ✨ habilidade: '+p.abilityLeft+'x'
+      + ' · 🧭 '+pathLabel(p.rep==null?100:p.rep)+' ('+(p.rep==null?100:p.rep)+')'
+      + (debtOf(p)>0?' · 💳 deve '+fmtShort(debtOf(p)):'')
+      + (assetIcons?' · '+assetIcons:'')
       + (p.futures.length?' · ⏳ '+p.futures.length+' pendência(s)':'')
       + (p.shield?' · 🕰️ escudo ativo':'')+(p.discountNext?' · 🌹 charme ativo':'')
       + (p.skipNext?' · 🐕 vai perder a vez':'')+'</div></div>';
@@ -1557,7 +2617,9 @@ function renderCenter(){
   if(state.phase==='over') banner = '🏆 Fim de jogo! Veja o pódio';
   else if(c){
     banner = 'Vez de <span class="who">'+esc(c.name)+'</span> · '+classById(c.classId).icon+' '+esc(classById(c.classId).name);
-    if(state.phase==='roll') hint = isMyTurn() ? 'Sua vez! Pode usar a habilidade e depois rolar os dados.' : 'Aguardando '+c.name+' rolar os dados…';
+    if(state.phase==='roll') hint = isMyTurn()
+      ? 'Sua vez! Invista na loja 🏢, use a habilidade e depois role. TAB mostra o placar.'
+      : 'Aguardando '+c.name+' jogar… aproveita pra olhar o placar (TAB) e seu portfólio.';
     else if(state.phase==='moving') hint = c.name+' rolou '+state.dice[0]+' + '+state.dice[1]+' e está andando casa por casa…';
     else if(state.phase==='event') hint = '⚡ EVENTO ALEATÓRIO no tabuleiro!';
     else if(state.phase==='choice') hint = isMyTurn() ? 'Decida com sabedoria (ou com o coração).' : c.name+' está decidindo o futuro…';
@@ -1590,12 +2652,37 @@ function renderCenter(){
 function renderLog(){
   var el = $('log');
   var html = state.log.slice().reverse().map(function(l){
-    return '<div class="log-item '+l.kind+'">'+l.txt+'</div>';
+    /* escapa tudo (nome de jogador remoto não vira HTML) e restaura só o <b> do jogo */
+    var safe = esc(l.txt).replace(/&lt;b&gt;/g,'<b>').replace(/&lt;\/b&gt;/g,'</b>');
+    return '<div class="log-item '+l.kind+'">'+safe+'</div>';
   }).join('');
   if(el.getAttribute('data-html')!==html){ el.setAttribute('data-html', html); el.innerHTML = html || '<div class="log-item">A partida ainda não começou.</div>'; }
 }
 function renderSidePanels(){
   var me = mePlayer();
+  /* portfólio + loja */
+  var sp = $('shop-panel');
+  if(me && state.phase!=='lobby' && state.phase!=='over'){
+    sp.classList.remove('hidden');
+    $('portfolio-title').textContent = '🏢 Portfólio de '+me.name+(session.mode==='local'?' (vez dele)':'');
+    var entries = me.assets||[];
+    $('portfolio-list').innerHTML =
+      '<div>💸 Fortuna: <b style="color:var(--gold)">'+fmtShort(fortuneOf(state,me))+'</b> · faltam '+fmtShort(Math.max(0,BILLION-fortuneOf(state,me)))+' pro bilhão</div>'
+      + '<div>📥 Renda por volta: ~<b style="color:var(--gold)">'+fmtShort(incomePerLap(me))+'</b> (salário + aluguéis)</div>'
+      + (entries.length ? entries.map(function(e){
+          var a = assetById(e.assetId); if(!a) return '';
+          return '<div>'+a.icon+' '+esc(a.name)+(e.qty>1?' ×'+e.qty:'')
+            +' — vale <b style="color:#fff">'+fmtShort(entryValue(state,e))+'</b>, rende ~'
+            +Math.round(a.yield*100*classAssetBonus(me,a))+'%/volta'
+            +(a.dark?' · 🌑 risco de batida '+Math.round(raidChance(me,a)*100)+'%/volta':'')+'</div>';
+        }).join('')
+        : '<div>Nenhum investimento ainda. Quem investe cedo vê o dinheiro trabalhar por ele!</div>');
+    var canShop = state.phase==='roll' && isMyTurn();
+    $('btn-shop').disabled = !canShop;
+    $('shop-hint').textContent = canShop
+      ? 'Sua vez: compre/venda antes de rolar os dados. Vender rende 85% do valor.'
+      : 'A loja abre na sua vez, antes de rolar os dados.';
+  } else sp.classList.add('hidden');
   /* futuros */
   var fp = $('futures-panel');
   if(me && me.futures.length && state.phase!=='lobby'){
@@ -1682,9 +2769,9 @@ function riskOf(opt){
 }
 function deltaChips(dm,dh,dp,futureTxt,notes){
   var h = '<div class="deltas">';
-  if(dm) h += '<span class="delta '+(dm>0?'pos':'neg')+'">💰 '+(dm>0?'+':'')+fmt(dm)+'</span>';
+  if(dm) h += '<span class="delta '+(dm>0?'pos':'neg')+'">💰 '+(dm>0?'+':'')+fmtShort(dm)+'</span>';
   if(dh) h += '<span class="delta '+(dh>0?'pos':'neg')+'">'+happyFace(50+dh)+' '+(dh>0?'+':'')+dh+' felicidade</span>';
-  if(dp) h += '<span class="delta '+(dp>0?'pos':'neg')+'">🏠 '+(dp>0?'+':'')+fmt(dp)+' patrimônio</span>';
+  if(dp) h += '<span class="delta '+(dp>0?'pos':'neg')+'">🏠 '+(dp>0?'+':'')+fmtShort(dp)+' patrimônio</span>';
   if(!dm&&!dh&&!dp) h += '<span class="delta">Sem mudança imediata</span>';
   h += '</div>';
   if(notes && notes.length) h += notes.map(function(n){ return '<p class="m-sub" style="margin:4px 0">'+esc(n)+'</p>'; }).join('');
@@ -1692,8 +2779,217 @@ function deltaChips(dm,dh,dp,futureTxt,notes){
   return h;
 }
 function openModal(html){ $('modal').innerHTML = html; $('overlay').classList.add('open'); }
-function closeModal(){ $('overlay').classList.remove('open'); localModalOpen=false; lastModalKey=''; }
+function closeModal(){ $('overlay').classList.remove('open'); localModalOpen=false; lastModalKey=''; shopOpen=false; armedDark=''; }
 
+/* ---------- Loja de investimentos ---------- */
+function assetCardHTML(asset, me){
+  var price = assetPrice(state, asset, me);
+  var entry = (me.assets||[]).filter(function(e){ return e.assetId===asset.id; })[0];
+  var bonus = classAssetBonus(me, asset);
+  var canBuy = state.phase==='roll' && isMyTurn() && me.money>=price;
+  var riskClass = 'risk-'+asset.risk.replace('í','i').replace('é','e');
+  var darkInfo = asset.dark
+    ? '<div>🚨 Chance de batida policial: <b>'+Math.round(raidChance(me,asset)*100)+'% por volta</b> — perde o ativo, paga multa de ~80% do valor, vai preso e a reputação despenca.</div>'
+    : '';
+  var buyLabel = armedDark===asset.id ? '⚠️ Tem certeza? Clica de novo pra arriscar'
+    : 'Comprar por '+fmtShort(price);
+  return '<div class="asset-card'+(asset.dark?' dark':'')+'">'
+    + '<h4>'+asset.icon+' '+esc(asset.name)+' <span class="risk-tag '+riskClass+'">risco '+esc(asset.risk)+'</span></h4>'
+    + '<div class="a-desc">'+esc(asset.desc)+'</div>'
+    + '<div class="a-meta">'
+    + '<div>💰 Preço agora: <b>'+fmtShort(price)+'</b></div>'
+    + '<div>📥 Renda: ~<b>'+Math.round(asset.yield*100*bonus)+'% por volta</b>'
+    + (bonus>1?' <span style="color:#0a6e4e">(sua classe rende +50% aqui!)</span>':'')+'</div>'
+    + darkInfo
+    + (entry?'<div>✅ Você tem <b>'+entry.qty+'</b> — vale '+fmtShort(entryValue(state,entry))+' no total</div>':'')
+    + '</div>'
+    + '<div class="a-actions">'
+    + '<button type="button" class="btn '+(asset.dark?'btn-red':'btn-green')+' btn-small" data-buy="'+asset.id+'" '+(canBuy?'':'disabled')+'>'+buyLabel+'</button>'
+    + (entry?'<button type="button" class="btn btn-gold btn-small" data-sell="'+asset.id+'" '
+        +((state.phase==='roll'&&isMyTurn())?'':'disabled')+'>Vender 1 ('+fmtShort(Math.round(entryValue(state,entry)/entry.qty*0.85))+')</button>':'')
+    + '</div></div>';
+}
+function pathLabel(rep){
+  return rep>=80 ? '😇 Caminho Legal' : rep>=60 ? '🙂 Reputação boa' : rep>=40 ? '😐 Zona cinzenta'
+    : rep>=20 ? '🌑 Reputação sombria' : '💀 Nome queimado';
+}
+function creditHTML(me){
+  var rep = me.rep==null?100:me.rep;
+  var bankLimit = creditLimit(state,me,'bank');
+  var sharkLimit = creditLimit(state,me,'agiota');
+  var canAct = state.phase==='roll' && isMyTurn();
+  function borrowBtns(kind, limit, cls){
+    return [0.25,0.5,1].map(function(f){
+      var key = 'borrow-'+kind+'-'+f;
+      var label = armedDark===key ? '⚠️ Confirma? Clica de novo'
+        : 'Pegar '+fmtShort(Math.round(limit*f));
+      return '<button type="button" class="btn '+cls+' btn-small" data-borrow="'+kind+'" data-frac="'+f+'" '
+        +((canAct&&limit>0)?'':'disabled')+'>'+label+'</button>';
+    }).join('');
+  }
+  var loans = (me.loans||[]).map(function(l){
+    var inst = Math.min(Math.round(l.balance*(1+l.rate)), Math.ceil(l.balance*(1+l.rate)/Math.max(1,l.lapsLeft)));
+    return '<div>'+(l.kind==='bank'?'🏦 Banco':'🦈 Agiota')+': deve <b>'+fmtShort(l.balance)+'</b>'
+      +' · próxima parcela ~'+fmtShort(inst)+' no Ano Novo · '+l.lapsLeft+' volta(s) de prazo'
+      +(l.kind==='agiota'?' · ⚠️ se não pagar, ele toma tudo e você vai preso':' · ⚠️ atrasar suja o nome e penhora ativos')+'</div>';
+  }).join('');
+  return '<div style="max-width:760px;margin:14px auto 0;text-align:left">'
+    + '<div style="font-weight:900;text-align:center">🧭 Seu caminho: '+pathLabel(rep)+' (reputação '+rep+'/100)</div>'
+    + '<div class="path-meter"><span class="marker" style="left:'+rep+'%"></span></div>'
+    + '<div class="path-labels"><span>🌑 Sombrio</span><span>Legal 😇</span></div>'
+    + (loans?'<div class="opt-info" style="margin-top:10px">💳 <b>Suas dívidas:</b><br>'+loans+'</div>':'')
+    + '<div class="credit-grid">'
+    + '<div class="credit-card"><h4>🏦 Financiamento pelo Banco</h4>'
+    + (bankLimit>0
+        ? 'Limite aprovado: <b>'+fmtShort(bankLimit)+'</b> (cresce com fortuna e reputação).<br>'
+          +'Juros baixos: <b>4% por volta</b>, prazo de <b>6 voltas</b>, parcela automática no Ano Novo.<br>'
+          +'⚠️ Não pagar: nome sujo, multa de 15%, penhora de ativos, crédito bloqueado e cobrança final tirando seu patrimônio.'
+        : '🚫 <b>Crédito recusado.</b> '+(me.creditBlocked?'Seu nome está sujo e o crédito está bloqueado.':'Reputação abaixo de 70: o banco não empresta pra quem está sujo. Anos limpos e investimentos honestos recuperam a reputação.'))
+    + '<div class="a-actions">'+borrowBtns('bank',bankLimit,'btn-blue')+'</div></div>'
+    + '<div class="credit-card shark"><h4>🦈 Agiota</h4>'
+    + (me.everDark
+        ? 'Ele sabe seu nome. Limite: <b>'+fmtShort(sharkLimit)+'</b>, dinheiro na hora.<br>'
+          +'Juros altíssimos: <b>35% por volta</b>, prazo curto de <b>3 voltas</b>.<br>'
+          +'⚠️ Não pagar: ele <b>toma seus ativos e patrimônio, você vai preso</b> e sai humilhado no pódio. Pagou? Se livra dele.'
+        : '🌑 Ele só aparece pra quem já entrou no Lado Sombrio. Por enquanto, ele nem sabe que você existe — e isso é bom.')
+    + '<div class="a-actions">'+borrowBtns('agiota',sharkLimit,'btn-red')+'</div></div>'
+    + '</div></div>';
+}
+function renderShop(){
+  var me = mePlayer(); if(!me) return;
+  var honest = ASSETS.filter(function(a){ return !a.dark; });
+  var dark = ASSETS.filter(function(a){ return a.dark; });
+  localModalOpen = true; shopOpen = true;
+  openModal(
+    '<div class="m-icon">🏢</div><h2>Loja de Investimentos</h2>'
+    + '<p class="m-sub">'+esc(me.name)+' · 💰 caixa: <b>'+fmtShort(me.money)+'</b> · 💸 fortuna: <b>'+fmtShort(fortuneOf(state,me))+'</b>'
+    + '<br>Preços acompanham a economia do jogo. Ativos rendem a cada Ano Novo e podem valorizar ou passar por crise. Vender rende 85% do valor.</p>'
+    + creditHTML(me)
+    + '<h3 style="text-align:center;margin:20px 0 0">🏢 Investimentos honestos</h3>'
+    + '<div class="shop-grid">' + honest.map(function(a){ return assetCardHTML(a,me); }).join('') + '</div>'
+    + '<div class="dark-warning">🌑 <b>LADO SOMBRIO</b> — retorno altíssimo e rápido, mas é crime dentro do jogo: '
+    + 'a cada volta existe chance de <b>batida policial</b> com perda do ativo, multa pesada, prisão por alguns turnos, '
+    + 'queda de felicidade e de reputação, com direito a manchete no jornal. O caminho honesto também chega ao bilhão — '
+    + 'a escolha (e a consequência) é sua.</div>'
+    + '<div class="shop-grid">' + dark.map(function(a){ return assetCardHTML(a,me); }).join('') + '</div>'
+    + '<div class="m-actions"><button class="btn btn-gold" id="shop-close">Fechar a loja e rolar 🎲</button></div>'
+  );
+  Array.prototype.forEach.call(document.querySelectorAll('[data-buy]'), function(btn){
+    btn.addEventListener('click', function(){
+      var id = btn.getAttribute('data-buy');
+      var asset = assetById(id);
+      if(asset.dark && armedDark!==id){
+        armedDark = id; sfx('bad'); renderShop(); return;
+      }
+      armedDark = ''; sfx('coin');
+      sendIntent({type:'buy', assetId:id});
+      if(session.mode!=='online-guest') renderShop();
+    });
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('[data-sell]'), function(btn){
+    btn.addEventListener('click', function(){
+      sfx('coin');
+      sendIntent({type:'sell', assetId:btn.getAttribute('data-sell')});
+      if(session.mode!=='online-guest') renderShop();
+    });
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('[data-borrow]'), function(btn){
+    btn.addEventListener('click', function(){
+      var kind = btn.getAttribute('data-borrow');
+      var frac = parseFloat(btn.getAttribute('data-frac'));
+      var key = 'borrow-'+kind+'-'+frac;
+      if(armedDark!==key){ armedDark = key; sfx(kind==='agiota'?'bad':'click'); renderShop(); return; }
+      armedDark = ''; sfx('coin');
+      sendIntent({type:'borrow', kind:kind, frac:frac});
+      if(session.mode!=='online-guest') renderShop();
+    });
+  });
+  $('shop-close').addEventListener('click', closeModal);
+}
+
+/* ---------- Placar (TAB) ---------- */
+function renderScoreboard(){
+  if(!state || state.phase==='lobby') return;
+  var ranked = state.players.slice().sort(function(a,b){
+    return fortuneOf(state,b)-fortuneOf(state,a) || b.happy-a.happy;
+  });
+  var medals = ['🥇','🥈','🥉','4º','5º','6º'];
+  $('score-modal').innerHTML =
+    '<div class="m-icon">🏆</div><h2 style="text-align:center;margin:6px 0 2px">Corrida pelo Bilhão</h2>'
+    + '<p class="m-sub">Quem juntar <b>R$ 1.000.000.000</b> de fortuna primeiro vence. TAB ou Esc fecha.</p>'
+    + ranked.map(function(p,i){
+        var cls = classById(p.classId);
+        var fortune = fortuneOf(state,p);
+        var assets = (p.assets||[]).map(function(e){
+          var a = assetById(e.assetId);
+          return a ? a.icon+' '+esc(a.name)+(e.qty>1?' ×'+e.qty:'')+' ('+fmtShort(entryValue(state,e))+')' : '';
+        }).join(' · ');
+        return '<div class="score-row'+(i===0?' leader':'')+'">'
+          + '<div class="score-pos">'+medals[i]+'</div><div>'
+          + '<div class="score-head"><span class="dot" style="background:'+p.color+'">'+cls.icon+'</span>'
+          + '<span class="nm">'+esc(p.name)+'</span><span style="color:#b06f00">'+esc(cls.char)+', '+esc(cls.name)+'</span>'
+          + (i===0?'<span class="badge ready">👑 mais perto do bilhão</span>':'')
+          + '<span class="fortune">'+fmtShort(fortune)+'</span></div>'
+          + '<div class="billion-bar" style="margin-left:0"><i style="width:'+billionPct(fortune)+'%"></i></div>'
+          + '<div class="score-stats">'
+          + '<span>🎯 faltam <b>'+fmtShort(Math.max(0,BILLION-fortune))+'</b></span>'
+          + '<span>💰 caixa <b>'+fmtShort(p.money)+'</b></span>'
+          + '<span>🏢 patrimônio+ativos <b>'+fmtShort(p.pat+assetsValue(state,p))+'</b></span>'
+          + '<span>📥 renda/volta <b>~'+fmtShort(incomePerLap(p))+'</b></span>'
+          + '<span>'+happyFace(p.happy)+' felicidade <b>'+p.happy+'</b></span>'
+          + '<span>🧭 '+pathLabel(p.rep==null?100:p.rep)+' <b>'+(p.rep==null?100:p.rep)+'/100</b></span>'
+          + (debtOf(p)>0?'<span>💳 dívida <b>'+fmtShort(debtOf(p))+'</b></span>':'')
+          + '<span>📅 ano <b>'+(p.laps+1)+'</b></span>'
+          + (p.prison>0?'<span>🚔 preso ('+p.prison+' turno(s))</span>':'')
+          + '</div>'
+          + '<div class="score-assets">'+(assets?'Ativos: '+assets:'Sem investimentos ainda — a loja 🏢 abre na vez dele(a).')+'</div>'
+          + '</div></div>';
+      }).join('')
+    + '<div class="m-actions"><button class="btn btn-gold" id="score-close">Voltar ao jogo</button></div>';
+  $('score-close').addEventListener('click', toggleScoreboard);
+}
+function toggleScoreboard(){
+  if(!state || state.phase==='lobby') return;
+  scoreOpen = !scoreOpen;
+  $('score-overlay').classList.toggle('open', scoreOpen);
+  if(scoreOpen){ sfx('click'); renderScoreboard(); }
+}
+
+/* custo, risco, retorno e efeito futuro de cada opção — pra pensar com calma */
+function optInfoHTML(opt, player){
+  var mult = scaleFor(state, player);
+  var totalW = 0;
+  opt.outs.forEach(function(o){ totalW += o.w; });
+  var imm = opt.outs.map(function(o){ return ((o.m||0)+(o.p||0))*mult; });
+  var happy = opt.outs.map(function(o){ return o.h||0; });
+  var futOuts = opt.outs.filter(function(o){ return o.f; });
+  var futChance = Math.round(futOuts.reduce(function(s,o){ return s+o.w; },0)/totalW*100);
+  var ev = Math.round(expectedValue(opt)*mult);
+  function range(vals, fmtFn){
+    var lo = Math.min.apply(null,vals), hi = Math.max.apply(null,vals);
+    return lo===hi ? fmtFn(lo) : fmtFn(lo)+' a '+fmtFn(hi);
+  }
+  var html = '<span class="opt-info">'
+    + '💰 Agora: <b>'+range(imm, fmtShort)+'</b><br>'
+    + '😊 Felicidade: <b>'+range(happy, function(v){ return (v>0?'+':'')+v; })+'</b><br>'
+    + '📊 Retorno esperado: <b>'+fmtShort(ev)+'</b>';
+  if(futOuts.length){
+    var futVals = futOuts.map(function(o){ return (o.f[1]+o.f[3])*mult; });
+    var futTurns = futOuts.map(function(o){ return o.f[0]; });
+    html += '<br>⏳ Efeito futuro: <b>'+futChance+'% de chance</b>, daqui a '
+      + range(futTurns, function(v){ return v; }) + ' turno(s), '
+      + '<b>'+range(futVals, fmtShort)+'</b>';
+  } else html += '<br>⏳ Sem efeito futuro: resolve na hora.';
+  return html + '</span>';
+}
+function npcReaction(p){
+  var rep = p.rep==null?100:p.rep;
+  if(rep>=80) return '😇 Os vizinhos confiam em '+esc(p.name)+': "esse aí é gente boa, pode negociar de olho fechado."';
+  if(rep>=60) return '🙂 O bairro respeita '+esc(p.name)+' e a palavra dele(a) vale alguma coisa.';
+  if(rep>=45) return '😐 O pessoal olha '+esc(p.name)+' de canto de olho: nem santo, nem bandido.';
+  if(rep>=30) return '😏 Os comerciantes cochicham quando '+esc(p.name)+' chega: "confere o troco duas vezes…"';
+  return '🚔 Quando '+esc(p.name)+' aparece, o bairro fica quieto e a viatura diminui a velocidade.';
+}
 function renderModal(){
   if(localModalOpen) return;
   var phase = state.phase, c = state.players[state.currentIdx];
@@ -1715,15 +3011,18 @@ function renderModal(){
       + '<div class="m-icon">'+tile.icon+'</div><h2>'+esc(tile.name)+'</h2>'
       + '<p class="m-sub">'+esc(tile.q)+'</p>'
       + (state.choiceHint?'<p class="m-sub" style="color:#b06f00">'+esc(state.choiceHint)+'</p>':'')
+      + '<p class="m-sub" style="font-size:14px">'+npcReaction(c)+'</p>'
       + '<div class="options">' + tile.opts.map(function(opt,i){
           var r = riskOf(opt);
           return '<button type="button" class="opt" data-opt="'+i+'" '+(mine?'':'disabled')+'>'
             + '<span class="risk '+r[0]+'">'+r[1]+'</span>'
             + '<span class="opt-label">'+esc(opt.label)+'</span>'
-            + '<span class="opt-desc">'+esc(opt.desc)+'</span></button>';
+            + '<span class="opt-desc">'+esc(opt.desc)+'</span>'
+            + optInfoHTML(opt, c) + '</button>';
         }).join('') + '</div>'
-      + (mine ? '<p class="waiting-note">Escolha uma opção pra continuar. Pode ficar no vermelho — a vida é assim mesmo.</p>'
-              : '<p class="waiting-note">⏳ '+esc(c.name)+' está decidindo… torce aí!</p>')
+      + '<div class="choice-timer" id="choice-timer"></div>'
+      + (mine ? '<p class="waiting-note">Pensa com calma: custo, risco, retorno e efeito futuro estão em cada opção. Pode ficar no vermelho — a vida é assim mesmo.</p>'
+              : '<p class="waiting-note">⏳ '+esc(c.name)+' está decidindo com calma… torce aí!</p>')
     );
     Array.prototype.forEach.call(document.querySelectorAll('.opt'), function(btn){
       btn.addEventListener('click', function(){
@@ -1762,19 +3061,52 @@ function renderModal(){
   }
   else if(phase==='over'){
     var medals = ['🥇','🥈','🥉','4º','5º','6º'];
+    var bil = state.billionaire;
+    var R = state.ranking;
+    function topBy(fn){ return R.slice().sort(function(a,b){ return fn(b)-fn(a); })[0]; }
+    function lowBy(fn){ return R.slice().sort(function(a,b){ return fn(a)-fn(b); })[0]; }
+    var awards = [
+      ['💰 Quem mais lucrou', topBy(function(r){ return r.stats.earned; }), function(r){ return fmtShort(r.stats.earned)+' ganhos no caminho'; }],
+      ['📉 Quem menos lucrou', lowBy(function(r){ return r.stats.earned; }), function(r){ return fmtShort(r.stats.earned)+' ganhos (e '+fmtShort(r.stats.lost)+' perdidos)'; }],
+      ['🏢 Maior patrimônio', topBy(function(r){ return r.pat+r.assetsValue; }), function(r){ return fmtShort(r.pat+r.assetsValue)+' em bens e ativos'; }],
+      ['😇 Mais bonzinho', topBy(function(r){ return r.rep + r.stats.helps*4; }), function(r){ return 'reputação '+r.rep+'/100, '+r.stats.helps+' ajudas'; }],
+      ['🙂 Mais honesto', topBy(function(r){ return r.stats.honestDecisions + r.stats.honestBuys*2; }), function(r){ return r.stats.honestDecisions+' decisões honestas'; }],
+      ['🌑 Mais corrupto', topBy(function(r){ return r.stats.darkBuys*3 + r.stats.raids*4 + (100-r.rep); }), function(r){ return r.stats.darkBuys+' negócios sombrios, '+r.stats.raids+' batidas, reputação '+r.rep; }],
+      ['🤝 Quem mais ajudou', topBy(function(r){ return r.stats.helps; }), function(r){ return r.stats.helps+' vezes ajudando família e amigos'; }],
+      ['🦈 Quem mais se ferrou com banco/agiota', topBy(function(r){ return r.stats.bankDefaults + r.stats.sharkDefaults*2; }), function(r){ return r.stats.bankDefaults+' calote(s) no banco, '+r.stats.sharkDefaults+' no agiota'; }],
+      ['🐢 Maior virada', topBy(function(r){ return r.stats.maxGapBehind; }), function(r){ return 'esteve '+fmtShort(r.stats.maxGapBehind)+' atrás do líder e voltou pra briga'; }],
+      ['💥 Pior decisão', lowBy(function(r){ return r.stats.biggestLoss; }), function(r){ return (r.stats.biggestLossTxt||'nenhuma')+' ('+fmtShort(r.stats.biggestLoss)+')'; }]
+    ];
     openModal(
-      '<div class="m-icon">🏆</div><h2>Pódio da Vida</h2>'
-      + '<p class="m-sub">Todo mundo se aposentou. Pontuação = dinheiro + patrimônio + felicidade × 150.</p>'
-      + '<div class="podium">' + state.ranking.map(function(r,i){
+      '<div class="m-icon">💸</div><h2>'+esc(bil.name)+' VIROU BILIONÁRIO!</h2>'
+      + '<p class="m-sub">🎉 '+esc(bil.name)+' juntou <b>'+fmtShort(bil.fortune)+'</b> de fortuna e venceu a corrida pelo bilhão!'
+      + '<br>Abaixo, o resumo de reputação e estatísticas que o jogo mediu a partida inteira.</p>'
+      + '<div class="podium">' + R.map(function(r,i){
           var cls = classById(r.classId);
+          var st = r.stats;
           return '<div class="podium-row'+(i===0?' first':'')+'"><span class="medal">'+medals[i]+'</span>'
             + '<span class="dot" style="background:'+r.color+'">'+cls.icon+'</span>'
             + '<div class="who"><div class="nm">'+esc(r.name)+' <small style="color:#b06f00">· '+esc(cls.char)+', '+esc(cls.name)+'</small></div>'
-            + '<div class="life">'+esc(r.name)+' '+esc(lifeSummary(r))+'<br>💰 '+fmt(r.money)+' · 🏠 '+fmt(r.pat)+' · '+happyFace(r.happy)+' '+r.happy+' felicidade · '+r.decisions+' decisões</div></div>'
-            + '<div class="score">'+fmt(r.score)+'<small>pontos</small></div></div>';
+            + '<div class="life"><b style="color:#6a4c9e">'+esc(r.title)+'</b> · 🧭 reputação '+r.rep+'/100<br>'
+            + esc(r.name)+' '+esc(lifeSummary(r))+'<br>'
+            + '💰 caixa '+fmtShort(r.money)+' · 🏢 patrimônio+ativos '+fmtShort(r.pat+r.assetsValue)
+            + ' · '+happyFace(r.happy)+' '+r.happy+' felicidade<br>'
+            + '📈 lucrou '+fmtShort(st.earned)+' · 📉 perdeu '+fmtShort(st.lost)
+            + ' · 🤝 ajudas '+st.helps+' · 🌑 negócios sombrios '+st.darkBuys
+            + ' · 🚨 batidas '+st.raids+' · 💳 dívidas pagas '+st.loansPaid
+            + ' · calotes banco/agiota '+st.bankDefaults+'/'+st.sharkDefaults+'<br>'
+            + '🏆 melhor momento: '+fmtShort(st.biggestGain)+(st.biggestGainTxt?' ('+esc(st.biggestGainTxt)+')':'')
+            + '<br>💥 pior decisão: '+fmtShort(st.biggestLoss)+(st.biggestLossTxt?' ('+esc(st.biggestLossTxt)+')':'')
+            + '</div></div>'
+            + '<div class="score">'+fmtShort(r.fortune)+'<small>de fortuna</small></div></div>';
+        }).join('') + '</div>'
+      + '<h3 style="text-align:center;margin:18px 0 4px">🏅 Prêmios da partida</h3>'
+      + '<div class="podium">' + awards.map(function(a){
+          return '<div class="podium-row"><div class="who"><div class="nm" style="font-size:16px">'+a[0]+': '+esc(a[1].name)+'</div>'
+            + '<div class="life">'+esc(a[2](a[1]))+'</div></div></div>';
         }).join('') + '</div>'
       + '<div class="m-actions">'
-      + (amHost() ? '<button class="btn btn-green" id="m-again">🔁 Jogar de novo com a mesma galera</button>' : '<p class="waiting-note">⏳ O anfitrião pode começar outra partida com a mesma galera.</p>')
+      + (amHost() ? '<button class="btn btn-green" id="m-again">🔁 Jogar de novo com a mesma sala</button>' : '<p class="waiting-note">⏳ O anfitrião pode começar outra partida com a mesma galera.</p>')
       + '<button class="btn btn-ghost" id="m-menu" style="color:#5d4a22;border-color:#d8c690">Voltar ao menu</button></div>'
     );
     var again = $('m-again');
@@ -1807,13 +3139,16 @@ function showTileInfo(i){
 function showRules(){
   localModalOpen = true;
   openModal('<div class="m-icon">📖</div><h2>Como joga</h2><ul class="rules-list">'
-    + '<li><b>Na sua vez</b>, role os 2 dados e ande casa por casa. Dados iguais = joga de novo.</li>'
-    + '<li><b>Cada casinha</b> é uma decisão da vida com 2 opções: segura, arriscada ou maluca. Muita decisão volta daqui a alguns turnos (a faculdade forma, o primo enriquece, o Monza quebra…).</li>'
-    + '<li><b>Classes:</b> cada personagem tem forte, fraqueza e habilidade especial que valem de verdade conforme a casa. Ninguém repete classe na sala.</li>'
-    + '<li><b>Eventos aleatórios:</b> aviãozinho dropando presente, jacaré mordendo, chuva de Pix… acontecem de surpresa e todo mundo vê.</li>'
-    + '<li><b>Dinheiro, felicidade e patrimônio:</b> ficar no vermelho paga 10% de juros no Ano Novo.</li>'
-    + '<li><b>Ano Novo:</b> passar pelo início paga salário. Completar todas as voltas = aposentadoria.</li>'
-    + '<li><b>Vence</b> quem tiver mais pontos: dinheiro + patrimônio + felicidade × 150.</li></ul>'
+    + '<li><b>🎭 Lobby:</b> antes da partida, cada pessoa passa os 8 personagens pro lado, compara o gráfico de habilidades e confirma o seu. Ninguém repete personagem, e a partida só começa com todos prontos.</li>'
+    + '<li><b>💸 Objetivo:</b> a partida só termina quando alguém juntar <b>R$ 1 bilhão</b> de fortuna (dinheiro + patrimônio + ativos). Partida estratégica de uns 20–45 minutos.</li>'
+    + '<li><b>Na sua vez</b>, invista na loja 🏢, use a habilidade e role os 2 dados. Dados iguais = joga de novo. <b>TAB</b> abre o placar da corrida.</li>'
+    + '<li><b>Cada casinha</b> é uma decisão com 2 opções e informações de custo, risco, retorno e efeito futuro. Pensa com calma: sem cronômetro, a menos que o anfitrião configure um generoso.</li>'
+    + '<li><b>🏢 Investimentos:</b> food truck, apartamento, ações, fazenda, data center, estação espacial… rendem a cada Ano Novo, valorizam ou entram em crise. Vender rende 85% do valor. Classes rendem +50% nos seus ativos favoritos.</li>'
+    + '<li><b>🌑 Lado Sombrio:</b> retorno altíssimo, mas risco de batida policial com multa, prisão e reputação no chão. O caminho honesto também chega lá.</li>'
+    + '<li><b>🧭 Crédito pelo seu caminho:</b> reputação boa desbloqueia <b>financiamento do banco</b> (juros baixos, limite cresce com fortuna/reputação; atrasar suja o nome, penhora ativos e bloqueia o crédito). Quem entrou no sombrio conhece o <b>agiota</b>: dinheiro alto e rápido, juros altíssimos, prazo curto — não pagar significa perder ativos, patrimônio e ir preso.</li>'
+    + '<li><b>Ano Novo:</b> salário, aluguéis e valorização — tudo escala a cada ano, de milhares pra bilhões. Quem está atrás ganha oportunidades de virada; quem disparou paga imposto e fiscalização.</li>'
+    + '<li><b>Faliu?</b> Empréstimo de recuperação e volta pro jogo. Ninguém sai da corrida.</li>'
+    + '<li><b>Eventos aleatórios:</b> aviãozinho dropando presente, jacaré mordendo, chuva de Pix… todo mundo vê.</li></ul>'
     + '<div class="m-actions"><button class="btn btn-gold" id="m-close">Entendi, bora jogar</button></div>');
   $('m-close').addEventListener('click', closeModal);
 }
@@ -1844,32 +3179,106 @@ function render(){
   if(state.phase==='lobby'){ renderLobby(); showScreen('lobby'); return; }
   showScreen('game');
   renderPawns(); renderPlayers(); renderCenter(); renderLog(); renderSidePanels(); renderEventLayer(); renderModal();
+  /* marco de fortuna: banner pra todo mundo ver */
+  if(state.milestone && state.milestone.seq>seenMilestoneSeq){
+    seenMilestoneSeq = state.milestone.seq;
+    var ms = state.milestone;
+    var banner = $('milestone-banner');
+    banner.innerHTML = '<div class="m-title">🏅 '+esc(ms.playerName)+' atingiu '+esc(ms.label)+'!</div>'
+      + '<div class="m-txt">Fortuna de '+fmtShort(ms.amount)+' — a corrida pelo bilhão esquentou! 💸</div>';
+    banner.classList.add('show');
+    sfx('good');
+    clearTimeout(banner._h);
+    banner._h = setTimeout(function(){ banner.classList.remove('show'); }, 3400);
+  }
+  if(state.repNotice && state.repNotice.seq>seenRepSeq){
+    seenRepSeq = state.repNotice.seq;
+    var rn = state.repNotice;
+    if(session.mode==='local' || rn.playerId===session.myId)
+      toast('🧭 Sua reputação '+(rn.up?'subiu':'caiu')+': agora você é '+rn.label+' ('+rn.rep+'/100)');
+  }
+  if(shopOpen){
+    if(state.phase==='roll' && isMyTurn()) renderShop();
+    else closeModal();
+  }
+  if(scoreOpen) renderScoreboard();
 }
 function renderLobby(){
+  if(pickDragging) return; /* não troca o card no meio do arrastar */
+  /* aviso direcionado (ex.: personagem pego por outro na mesma hora) */
+  if(state.notice && state.notice.seq>seenNoticeSeq){
+    seenNoticeSeq = state.notice.seq;
+    if(state.notice.playerId===session.myId) toast(state.notice.msg);
+  }
+  var online = session.mode==='online-host' || session.mode==='online-guest';
+  /* posição inicial do carrossel ao entrar neste lobby */
+  var key = session.mode+'|'+(state.code||'')+'|'+session.myId;
+  if(pickInitKey!==key){
+    pickInitKey = key; pickDir = 0; pickRenderedIndex = -1;
+    var me = lobbyChooser();
+    pickIndex = 0;
+    if(me && me.ready && me.classId)
+      CLASSES.forEach(function(c,i){ if(c.id===me.classId) pickIndex=i; });
+    else for(var i=0;i<CLASSES.length;i++) if(!takenBy(CLASSES[i].id)){ pickIndex=i; break; }
+  }
+  renderPickArea();
+  $('lobby-code-box').classList.toggle('hidden', !online);
   $('lobby-code').textContent = state.code || '------';
+  var ready = readyPlayers().length, total = state.players.length;
+  $('ready-count').textContent = ready+' de '+total+' prontos'
+    + (total>=2 && ready===total ? ' — todo mundo escolheu! 🎉' : '');
+  $('ready-bar').style.width = (total?Math.round(ready/total*100):0)+'%';
   $('lobby-players').innerHTML = state.players.map(function(p){
-    var cls = classById(p.classId);
-    return '<div class="lobby-player"><span class="dot" style="background:'+p.color+'">'+cls.icon+'</span>'
-      + '<span style="flex:1">'+esc(p.name)+' <small style="color:var(--gold)">· '+esc(cls.char)+', '+esc(cls.name)+'</small></span>'
-      + (p.isHost?'<span class="badge">👑 anfitrião</span>':'')
-      + (p.id===session.myId?'<span class="badge grey">você</span>':'')
-      + (p.connected?'':'<span class="badge grey">📴</span>') + '</div>';
-  }).join('') + (state.players.length<6
-      ? '<div class="lobby-player" style="opacity:.55"><span class="dot" style="background:rgba(255,255,255,.2)">⏳</span><span>Aguardando amigos entrarem com o código… ('+state.players.length+'/6)</span></div>' : '');
+    var cls = p.classId ? classById(p.classId) : null;
+    var canUnpick = p.ready && (session.mode==='local' || p.id===session.myId);
+    return '<div class="lobby-player"><span class="dot" style="background:'+p.color+'">'+(cls?cls.icon:'🎭')+'</span>'
+      + '<span style="flex:1;min-width:0">'+esc(p.name)
+      + (cls && p.ready ? ' <small style="color:var(--gold)">· '+esc(cls.char)+', '+esc(cls.name)+'</small>'
+                        : ' <small style="color:var(--muted)">· escolhendo personagem…</small>')
+      + '</span>'
+      + (p.isHost && online?'<span class="badge">👑 anfitrião</span>':'')
+      + (p.isAI?'<span class="badge ai">🤖 bot</span>':'')
+      + (p.id===session.myId && session.mode!=='local'?'<span class="badge grey">você</span>':'')
+      + (p.ready?'<span class="badge ready">✓ pronto</span>':'<span class="badge choosing">⏳ escolhendo</span>')
+      + (p.connected?'':'<span class="badge grey">📴</span>')
+      + (canUnpick?'<button type="button" class="btn btn-ghost btn-small unpick" data-unpick="'+p.id+'" title="Trocar o personagem de '+esc(p.name)+'">↩️ trocar</button>':'')
+      + '</div>';
+  }).join('') + (online && total<6
+      ? '<div class="lobby-player" style="opacity:.55"><span class="dot" style="background:rgba(255,255,255,.2)">⏳</span><span>Aguardando amigos entrarem com o código… ('+total+'/6)</span></div>' : '');
+  Array.prototype.forEach.call(document.querySelectorAll('[data-unpick]'), function(btn){
+    btn.addEventListener('click', function(){
+      sfx('click');
+      sendIntent({type:'unpick', targetId:btn.getAttribute('data-unpick')});
+    });
+  });
   var host = amHost();
   $('btn-start').classList.toggle('hidden', !host);
   $('lobby-wait').classList.toggle('hidden', host);
   $('sel-lobby-laps').disabled = !host;
-  $('sel-lobby-laps').value = String(state.lapsTarget);
+  $('sel-lobby-laps').value = String(state.growth);
+  $('sel-lobby-timer').disabled = !host;
+  $('sel-lobby-timer').value = String(state.decisionSecs||0);
+  /* estimativa de duração: turnos por jogador conforme o ritmo × jogadores */
+  var perPlayer = state.growth>=12 ? 26 : state.growth>=9 ? 29 : 33;
+  var estMin = Math.round(perPlayer*total*18/60), estMax = Math.round(perPlayer*total*26/60);
+  $('lobby-estimate').textContent = '⏳ Duração estimada com '+total+' jogador(es) neste ritmo: ~'
+    +estMin+'–'+estMax+' minutos de partida estratégica até alguém virar bilionário. '
+    +(total>=5 && state.growth<12 ? 'Com muita gente, o ritmo rápido ajuda a caber no tempo.' : '');
   if(host){
-    $('btn-start').disabled = state.players.length<2;
-    $('btn-start').textContent = state.players.length<2
+    $('btn-start').disabled = !allReady() || (total<2 && session.mode!=='solo');
+    $('btn-start').textContent = total<2 && session.mode!=='solo'
       ? '🎲 Aguardando pelo menos 1 amigo entrar…'
-      : '🎲 Começar com '+state.players.length+' jogadores';
+      : allReady()
+        ? '🎲 Começar a partida ('+ready+'/'+total+' prontos)'
+        : '⏳ Aguardando todos escolherem ('+ready+'/'+total+' prontos)';
   }
-  $('lobby-sub').innerHTML = host
-    ? 'Manda o código <b>'+esc(state.code)+'</b> pros amigos. Quando começar, <b>todos</b> que estiverem na sala entram na partida — ninguém fica de fora.'
-    : 'Você entrou na sala <b>'+esc(state.code)+'</b>. Quando o anfitrião começar, todo mundo da sala joga junto.';
+  $('lobby-sub').innerHTML = session.mode==='local'
+    ? '🛋️ Mesmo aparelho: cada jogador escolhe o personagem na sua vez, passando o aparelho. A partida começa quando <b>todos</b> estiverem prontos.'
+    : session.mode==='solo'
+      ? '🧪 Beta solo com bots: escolha seu personagem e veja os bots escolherem os deles no lobby. Depois é só começar — eles aparecem no placar (TAB) igual todo mundo.'
+      : host
+        ? 'Manda o código <b>'+esc(state.code)+'</b> pros amigos. Cada um escolhe o personagem na sua tela — quem confirmar primeiro garante o seu. Você só começa quando <b>todos</b> estiverem prontos, e ninguém da sala fica de fora.'
+        : 'Você entrou na sala <b>'+esc(state.code)+'</b>. Escolha seu personagem aqui na sua tela: quem confirmar primeiro garante o seu. Quando todo mundo estiver pronto, o anfitrião começa.';
 }
 function renderChat(){
   var el = $('chat-log');
@@ -1901,8 +3310,17 @@ function sendIntent(intent){
     else toast('⚠️ Sem conexão com a sala. Tenta reconectar.');
     return;
   }
-  var actor = session.mode==='local' && state && ['roll','choice','end','ackFuture','ability'].indexOf(intent.type)>=0
-    ? state.players[state.currentIdx].id : session.myId;
+  var actor = session.myId;
+  if(session.mode==='local' && state){
+    if(['roll','choice','end','ackFuture','ability','buy','sell','borrow'].indexOf(intent.type)>=0)
+      actor = state.players[state.currentIdx].id;
+    else if(intent.type==='pick'){
+      var chooser = state.players.filter(function(pl){ return !pl.ready; })[0];
+      actor = chooser ? chooser.id : state.players[0].id;
+    }
+    else if(intent.type==='unpick') actor = intent.targetId || state.players[0].id;
+    else if(intent.type==='start' || intent.type==='playAgain') actor = state.players[0].id;
+  }
   hostHandleIntent(actor, intent);
 }
 function hostHandleIntent(playerId, intent){
@@ -1920,12 +3338,15 @@ function hostHandleIntent(playerId, intent){
     case 'choice':
       if(state.phase!=='choice' || !c || c.id!==playerId) return;
       if(intent.idx!==0 && intent.idx!==1) return;
+      state.choiceDeadline = 0;
       applyChoice(state, intent.idx, Math.random);
+      checkBillionaire(state);
       broadcast();
       break;
     case 'ackFuture':
       if(state.phase!=='future' || !c || c.id!==playerId) return;
       ackFuture(state);
+      checkBillionaire(state);
       broadcast();
       break;
     case 'end':
@@ -1936,6 +3357,7 @@ function hostHandleIntent(playerId, intent){
     case 'ability':
       if(state.phase!=='roll' || !c || c.id!==playerId || c.abilityLeft<=0) return;
       useAbility(state, Math.random);
+      checkBillionaire(state);
       broadcast();
       break;
     case 'chat': {
@@ -1948,28 +3370,112 @@ function hostHandleIntent(playerId, intent){
       });
       break;
     }
+    case 'pick': {
+      if(state.phase!=='lobby' || !p) return;
+      var cls = CLASSES.filter(function(x){ return x.id===intent.classId; })[0];
+      if(!cls) return;
+      if(session.mode==='local'){
+        var first = state.players.filter(function(pl){ return !pl.ready; })[0];
+        if(!first || first.id!==playerId) return; /* um de cada vez, na ordem */
+      }
+      var owner = state.players.filter(function(pl){
+        return pl.ready && pl.classId===cls.id && pl.id!==playerId;
+      })[0];
+      if(owner){
+        state.noticeSeq++;
+        state.notice = { seq:state.noticeSeq, playerId:playerId,
+          msg:'🔒 Tarde demais: '+owner.name+' já garantiu '+cls.char+', '+cls.name+'. Escolhe outro!' };
+        broadcast();
+        return;
+      }
+      p.classId = cls.id; p.ready = true;
+      p.money = cls.money; p.happy = cls.happy; p.abilityLeft = cls.abilityUses;
+      if(session.mode==='solo' && !p.isAI){
+        /* bots do beta escolhem um por um no lobby, dá pra acompanhar */
+        state.botPickSeq = (state.botPickSeq||0)+1;
+        var seq = state.botPickSeq;
+        var free = CLASSES.filter(function(x){ return x.id!==cls.id; })
+          .sort(function(){ return Math.random()-0.5; });
+        state.players.filter(function(pl){ return pl.isAI; }).forEach(function(ai,i){
+          later(function(){
+            if(!state || state.phase!=='lobby' || state.botPickSeq!==seq || ai.ready) return;
+            ai.classId = free[i].id; ai.ready = true;
+            ai.money = free[i].money; ai.happy = free[i].happy; ai.abilityLeft = free[i].abilityUses;
+            toast('🤖 '+ai.name+' escolheu '+free[i].char+', '+free[i].name+'!');
+            broadcast();
+          }, 450*(i+1));
+        });
+      }
+      broadcast();
+      break;
+    }
+    case 'unpick': {
+      if(state.phase!=='lobby' || !p) return;
+      var target = p;
+      if(intent.targetId && intent.targetId!==playerId){
+        if(session.mode!=='local') return; /* online/solo: só troca o seu */
+        target = state.players.filter(function(pl){ return pl.id===intent.targetId; })[0];
+        if(!target) return;
+      }
+      target.classId = null; target.ready = false;
+      if(session.mode==='solo'){
+        state.botPickSeq = (state.botPickSeq||0)+1; /* cancela escolhas pendentes dos bots */
+        state.players.filter(function(pl){ return pl.isAI; }).forEach(function(ai){
+          ai.classId = null; ai.ready = false;
+        });
+      }
+      broadcast();
+      break;
+    }
     case 'start':
-      if(!isHostPlayer || state.phase!=='lobby' || state.players.length<2) return;
+      if(!isHostPlayer || state.phase!=='lobby') return;
+      if(state.players.length < (session.mode==='solo' ? 1 : 2)) return;
+      if(!state.players.every(function(pl){ return pl.ready && pl.classId; })) return;
+      var seenCls = {};
+      for(var si=0;si<state.players.length;si++){
+        if(seenCls[state.players[si].classId]) return; /* ninguém repete personagem */
+        seenCls[state.players[si].classId] = true;
+      }
       startGame(state); /* foto da sala inteira: ninguém fica de fora */
       broadcast();
       break;
     case 'setLaps':
       if(!isHostPlayer || state.phase!=='lobby') return;
-      state.lapsTarget = [3,5,8].indexOf(intent.laps)>=0 ? intent.laps : 5;
+      state.growth = [12,9,7].indexOf(intent.laps)>=0 ? intent.laps : 9;
       broadcast();
+      break;
+    case 'setTimer':
+      if(!isHostPlayer || state.phase!=='lobby') return;
+      state.decisionSecs = [0,60,90,120].indexOf(intent.secs)>=0 ? intent.secs : 0;
+      broadcast();
+      break;
+    case 'buy':
+      if(state.phase!=='roll' || !c || c.id!==playerId) return;
+      if(buyAsset(state, c, intent.assetId)){
+        checkBillionaire(state);
+        broadcast();
+      }
+      break;
+    case 'borrow':
+      if(state.phase!=='roll' || !c || c.id!==playerId) return;
+      if(borrowMoney(state, c, intent.kind, intent.frac)) broadcast();
+      break;
+    case 'sell':
+      if(state.phase!=='roll' || !c || c.id!==playerId) return;
+      if(sellAsset(state, c, intent.assetId)){
+        checkBillionaire(state);
+        broadcast();
+      }
       break;
     case 'playAgain':
       if(!isHostPlayer || state.phase!=='over') return;
       state.phase='lobby'; state.ranking=null; state.result=null; state.event=null; state.log=[];
-      state.players.forEach(function(pl){ pl.finished=false; pl.pos=0; pl.futures=[]; });
-      confettiDoneFor='';
-      broadcast();
-      break;
-    case 'endEarly':
-      if(!isHostPlayer || state.phase==='lobby' || state.phase==='over') return;
-      clearHostTimers();
-      log(state, '🏁 O anfitrião encerrou a partida e chamou todo mundo pro pódio.', 'info');
-      gameOver(state);
+      state.currentIdx=0; state.billionaire=null;
+      state.players.forEach(function(pl){
+        pl.finished=false; pl.pos=0; pl.futures=[];
+        pl.classId=null; pl.ready=false; pl.milestoneIdx=0;
+      });
+      confettiDoneFor=''; pickInitKey='';
       broadcast();
       break;
     case 'skip':
@@ -1982,9 +3488,25 @@ function hostHandleIntent(playerId, intent){
       break;
   }
 }
+function armDecisionTimer(){
+  if(!state || state.phase!=='choice' || !state.decisionSecs) return;
+  state.choiceSeq = (state.choiceSeq||0)+1;
+  var seq = state.choiceSeq;
+  state.choiceDeadline = Date.now() + state.decisionSecs*1000;
+  later(function(){
+    if(!state || state.phase!=='choice' || state.choiceSeq!==seq) return;
+    var c = state.players[state.currentIdx];
+    state.choiceDeadline = 0;
+    log(state, '⏱️ O tempo de <b>'+c.name+'</b> acabou e o destino escolheu por ele(a).', 'bad');
+    applyChoice(state, Math.random()<0.5?0:1, Math.random);
+    checkBillionaire(state);
+    broadcast();
+  }, state.decisionSecs*1000);
+}
 function stepLoop(){
   if(!state || state.phase!=='moving') return;
   stepOnce(state);
+  if(checkBillionaire(state)){ broadcast(); return; }
   broadcast();
   if(state.pendingSteps>0){ later(stepLoop, 380); return; }
   later(function(){
@@ -1995,16 +3517,21 @@ function stepLoop(){
       later(function(){
         if(!state || state.phase!=='event') return;
         applyPendingEvent(state);
+        if(checkBillionaire(state)){ broadcast(); return; }
         broadcast();
         later(function(){
           if(!state || state.phase!=='event') return;
           state.event = null;
           resolveLanding(state, Math.random); /* casa de destino resolve normal, sem novo evento */
+          armDecisionTimer();
+          checkBillionaire(state);
           broadcast();
         }, 1350);
       }, 1550);
     } else {
       resolveLanding(state, Math.random);
+      armDecisionTimer();
+      checkBillionaire(state);
       broadcast();
     }
   }, 420);
@@ -2024,19 +3551,29 @@ function maybeAI(){
     if(!cur2 || cur2.id!==c.id) return;
     if(state.phase==='future') hostHandleIntent(c.id, {type:'ackFuture'});
     else if(state.phase==='roll'){
-      if(c.abilityLeft>0 && Math.random()<0.3){
-        hostHandleIntent(c.id, {type:'ability'});
-        later(function(){ if(state && state.phase==='roll' && state.players[state.currentIdx].id===c.id) hostHandleIntent(c.id,{type:'roll'}); }, 800);
-      } else hostHandleIntent(c.id, {type:'roll'});
+      /* bot do beta investe antes de rolar, em ritmo que dá pra acompanhar */
+      if(c._aiInvestedTurn!==state.turnNumber){
+        c._aiInvestedTurn = state.turnNumber;
+        aiInvest(state, c, Math.random, true); /* bot fácil */
+        if(checkBillionaire(state)){ broadcast(); return; }
+        broadcast();
+        later(function(){
+          if(!state || session.mode!=='solo' || state.phase!=='roll') return;
+          if(state.players[state.currentIdx].id!==c.id) return;
+          if(c.abilityLeft>0 && Math.random()<0.12) hostHandleIntent(c.id, {type:'ability'});
+          later(function(){ if(state && state.phase==='roll' && state.players[state.currentIdx].id===c.id) hostHandleIntent(c.id,{type:'roll'}); }, 450);
+        }, 500);
+      }
     }
     else if(state.phase==='choice'){
+      /* bot fácil: só acerta a melhor opção de vez em quando */
       var tile = TILES[state.pendingTile];
-      var ev0 = expectedValue(tile.opts[0]) + (Math.random()-0.5)*2500;
-      var ev1 = expectedValue(tile.opts[1]) + (Math.random()-0.5)*2500;
-      hostHandleIntent(c.id, {type:'choice', idx: ev0>=ev1?0:1});
+      var best = expectedValue(tile.opts[0])>=expectedValue(tile.opts[1]) ? 0 : 1;
+      var idx = Math.random()<0.22 ? best : (Math.random()<0.65 ? 1-best : best);
+      hostHandleIntent(c.id, {type:'choice', idx: idx});
     }
     else if(['result','card','skipped'].indexOf(state.phase)>=0) hostHandleIntent(c.id, {type:'end'});
-  }, 950 + Math.random()*650);
+  }, 750 + Math.random()*450); /* bots em velocidade normal; burros nas decisões, não lentos */
 }
 </script>
 
@@ -2070,11 +3607,11 @@ function createRoom(attempt){
   peer.on('open', function(){
     session.mode = 'online-host'; session.code = code; session.myId = 'host'; session.conns = {};
     state = newState(code, parseInt($('sel-laps').value,10));
-    state.players.push(newPlayer('host', name, selectedClass, 0, {isHost:true}));
-    chatMsgs = []; renderChat();
+    state.players.push(newPlayer('host', name, null, 0, {isHost:true}));
+    chatMsgs = []; renderChat(); pickInitKey = '';
     prevSnap = { rollId:0, resultId:0, eventSeq:0, positions:{} };
     broadcast();
-    toast('🎉 Sala criada! Código: '+code);
+    toast('🎉 Sala criada! Código: '+code+' — escolhe seu personagem no lobby!');
   });
   peer.on('connection', function(conn){ hostAcceptConn(conn); });
   peer.on('error', function(err){
@@ -2088,14 +3625,7 @@ function hostAcceptConn(conn){
     if(!data) return;
     if(data.type==='hello' && !playerId){
       var name = String(data.name||'Jogador').slice(0,16);
-      var classId = classById(data.classId).id;
       if(state.phase==='lobby'){
-        var taken = state.players.filter(function(p){ return p.classId===classId; })[0];
-        if(taken){
-          conn.send({type:'reject', msg:'A classe '+classById(classId).name+' já foi escolhida por '+taken.name+'. Volta e escolhe outra classe!'});
-          setTimeout(function(){ try{conn.close();}catch(e){} }, 400);
-          return;
-        }
         if(state.players.length>=6){
           conn.send({type:'reject', msg:'A sala já está cheia (6 jogadores).'});
           setTimeout(function(){ try{conn.close();}catch(e){} }, 400);
@@ -2104,11 +3634,11 @@ function hostAcceptConn(conn){
         var baseName = name, n = 2;
         while(state.players.some(function(p){ return p.name.toLowerCase()===name.toLowerCase(); })) name = baseName+' '+(n++);
         playerId = 'g'+Math.random().toString(36).slice(2,9);
-        var np = newPlayer(playerId, name, classId, state.players.length, {});
+        var np = newPlayer(playerId, name, null, state.players.length, {});
         state.players.push(np);
         session.conns[playerId] = conn;
         conn.send({type:'welcome', yourId:playerId});
-        toast('👋 '+name+' entrou na sala como '+classById(classId).name+'!');
+        toast('👋 '+name+' entrou no lobby e está escolhendo o personagem!');
         broadcast();
       } else {
         /* reconexão: mesmo nome de um jogador desconectado volta pro seu lugar */
@@ -2162,16 +3692,16 @@ function joinRoom(codeOverride){
     session.conn = conn;
     var welcomed = false;
     conn.on('open', function(){
-      conn.send({type:'hello', name:name, classId:selectedClass});
+      conn.send({type:'hello', name:name});
     });
     conn.on('data', function(data){
       if(!data) return;
       if(data.type==='welcome'){
         welcomed = true;
         session.mode = 'online-guest'; session.code = code; session.myId = data.yourId;
-        session.reconnectTries = 0;
+        session.reconnectTries = 0; pickInitKey = '';
         $('reconnect-bar').classList.add('hidden');
-        toast('🎉 Você entrou na sala '+code+'!');
+        toast('🎉 Você entrou na sala '+code+'! Escolhe seu personagem no lobby!');
       }
       else if(data.type==='state'){
         state = data.state;
@@ -2210,6 +3740,8 @@ function quitToMenu(silent){
   if(session.peer){ try{session.peer.destroy();}catch(e){} }
   session = { mode:null, myId:null, code:'', peer:null, conn:null, conns:{}, reconnectTries:0, intentionalLeave:false };
   state = null; chatMsgs = []; lastModalKey=''; localModalOpen=false; confettiDoneFor='';
+  pickInitKey=''; pickDragging=false; seenNoticeSeq=0; seenMilestoneSeq=0;
+  shopOpen=false; scoreOpen=false; $('score-overlay').classList.remove('open');
   $('overlay').classList.remove('open');
   $('reconnect-bar').classList.add('hidden');
   $('pawns-layer').innerHTML = '';
@@ -2220,51 +3752,47 @@ function quitToMenu(silent){
 /* ================= Mesmo aparelho e solo de teste ================= */
 function startLocal(){
   var n = parseInt($('sel-local-count').value,10);
-  var players = [], usedClasses = [];
+  var players = [];
   for(var i=0;i<n;i++){
     var name = ($('local-name-'+i).value.trim() || ('Jogador '+(i+1))).slice(0,16);
-    var classId = $('local-class-'+i).value;
-    if(usedClasses.indexOf(classId)>=0){
-      toast('🎭 Ninguém pode repetir classe: dois jogadores escolheram '+classById(classId).name+'. Troca um deles!');
-      return;
-    }
-    usedClasses.push(classId);
-    players.push(newPlayer('p'+i, name, classId, i, {isHost:i===0}));
+    players.push(newPlayer('p'+i, name, null, i, {isHost:i===0}));
   }
   session.mode = 'local'; session.myId = 'p0'; session.code = '';
   state = newState('', parseInt($('sel-laps').value,10));
   state.players = players;
-  chatMsgs = []; renderChat();
+  chatMsgs = []; renderChat(); pickInitKey = '';
   prevSnap = { rollId:0, resultId:0, eventSeq:0, positions:{} };
-  startGame(state);
-  broadcast();
-  toast('🛋️ Partida no mesmo aparelho: passa pra quem for a vez!');
+  broadcast(); /* lobby: cada um escolhe o personagem na sua vez */
+  toast('🎭 Lobby aberto: '+players[0].name+' escolhe primeiro!');
 }
 function startSolo(){
   var name = myName() || 'Você';
   var nAI = parseInt($('sel-solo-count').value,10);
-  var aiNames = ['Zé Simulado','Maria Simulada','João Simulado','Ana Simulada','Pedro Simulado'];
-  var avail = CLASSES.filter(function(c){ return c.id!==selectedClass; })
-    .sort(function(){ return Math.random()-0.5; });
+  var aiNames = ['Beto Bot','Maria Bot','João Bot','Ana Bot','Pedro Bot'];
   session.mode = 'solo'; session.myId = 'p0'; session.code = '';
   state = newState('', parseInt($('sel-laps').value,10));
-  state.players.push(newPlayer('p0', name, selectedClass, 0, {isHost:true}));
+  state.players.push(newPlayer('p0', name, null, 0, {isHost:true}));
   for(var i=0;i<nAI;i++)
-    state.players.push(newPlayer('ai'+i, aiNames[i], avail[i].id, i+1, {isAI:true}));
-  chatMsgs = []; renderChat();
+    state.players.push(newPlayer('ai'+i, aiNames[i], null, i+1, {isAI:true}));
+  chatMsgs = []; renderChat(); pickInitKey = '';
   prevSnap = { rollId:0, resultId:0, eventSeq:0, positions:{} };
-  startGame(state);
-  broadcast();
-  toast('🧪 Modo de teste: você contra oponentes simulados. Com amigos, nada de bot!');
+  broadcast(); /* lobby: você escolhe, os simulados pegam o resto */
+  toast('🎭 Escolhe seu personagem no lobby pra começar o teste!');
 }
 
 /* ================= Ligações da interface ================= */
 function init(){
-  renderClassGrid();
+  renderClassPreview();
   renderLocalNames();
   buildBoard();
+  buildDice();
   setDie($('die1'), 3); setDie($('die2'), 5);
   document.addEventListener('click', ensureAudio, {once:true});
+  document.addEventListener('keydown', function(e){
+    if(!state || state.phase!=='lobby') return;
+    if(e.key==='ArrowLeft'){ e.preventDefault(); movePick(-1); }
+    else if(e.key==='ArrowRight'){ e.preventDefault(); movePick(1); }
+  });
 
   $('sel-local-count').addEventListener('change', renderLocalNames);
   $('btn-create').addEventListener('click', function(){ createRoom(0); });
@@ -2286,19 +3814,29 @@ function init(){
     sendIntent({type:'setLaps', laps:parseInt(this.value,10)});
   });
   $('btn-leave-lobby').addEventListener('click', function(){ quitToMenu(); });
+  $('sel-lobby-timer').addEventListener('change', function(){
+    sendIntent({type:'setTimer', secs:parseInt(this.value,10)});
+  });
+  $('btn-shop').addEventListener('click', function(){ sfx('click'); renderShop(); });
+  $('btn-score').addEventListener('click', toggleScoreboard);
+  $('score-overlay').addEventListener('click', function(e){
+    if(e.target===this) toggleScoreboard();
+  });
+  document.addEventListener('keydown', function(e){
+    if(!state || state.phase==='lobby') return;
+    if(e.key==='Tab'){ e.preventDefault(); toggleScoreboard(); }
+    else if(e.key==='Escape' && scoreOpen) toggleScoreboard();
+  });
+  setInterval(function(){
+    var el = $('choice-timer');
+    if(!el || !state || state.phase!=='choice' || !state.choiceDeadline) return;
+    var left = Math.max(0, Math.ceil((state.choiceDeadline-Date.now())/1000));
+    el.textContent = '⏱️ Tempo pra decidir: '+left+'s (depois o destino escolhe)';
+  }, 400);
 
   $('btn-roll').addEventListener('click', function(){ sendIntent({type:'roll'}); });
   $('btn-ability').addEventListener('click', function(){ sendIntent({type:'ability'}); });
   $('btn-skip').addEventListener('click', function(){ sendIntent({type:'skip'}); });
-  $('btn-end-early').addEventListener('click', function(){
-    if(this.getAttribute('data-armed')==='1'){ this.removeAttribute('data-armed'); sendIntent({type:'endEarly'}); }
-    else {
-      this.setAttribute('data-armed','1');
-      var btn=this, old=btn.textContent;
-      btn.textContent='⚠️ Tem certeza? Clica de novo pra encerrar';
-      setTimeout(function(){ btn.removeAttribute('data-armed'); btn.textContent=old; }, 3500);
-    }
-  });
   $('btn-quit').addEventListener('click', function(){
     if(state && state.phase!=='over' && this.getAttribute('data-armed')!=='1'){
       this.setAttribute('data-armed','1');
