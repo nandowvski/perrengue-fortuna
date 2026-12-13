@@ -494,6 +494,178 @@
     78%{transform:scale(1.12,.9) translateY(4px);}
     100%{transform:scale(1.08) translateY(-10px);}
   }
+  /* ---------- REINO SOBRENATURAL (reputação muito sombria / muito boa) ---------- */
+  body::before{content:"";position:fixed;inset:0;z-index:2;pointer-events:none;opacity:0;transition:opacity 1.2s ease;}
+  body.realm-whisper::before{opacity:1;background:radial-gradient(ellipse at center, transparent 52%, rgba(26,8,44,.42) 100%);}
+  body.realm-dark::before{opacity:1;background:
+    radial-gradient(ellipse at center, rgba(58,16,84,.10) 30%, rgba(10,2,24,.66) 100%),
+    linear-gradient(180deg, rgba(40,8,70,.20), rgba(6,0,16,.34));}
+  body.realm-abyss::before{opacity:1;background:
+    radial-gradient(ellipse at center, rgba(80,10,60,.14) 22%, rgba(4,0,12,.80) 100%),
+    linear-gradient(180deg, rgba(50,4,80,.30), rgba(2,0,10,.48));}
+  body.realm-blessed::before{opacity:1;background:
+    radial-gradient(ellipse at 50% 0%, rgba(255,233,160,.30), transparent 55%),
+    radial-gradient(ellipse at center, transparent 60%, rgba(255,201,60,.14) 100%);}
+  body.realm-whisper .scene{filter:brightness(.82) saturate(.8);}
+  body.realm-dark .scene{filter:brightness(.52) saturate(.55) hue-rotate(18deg);}
+  body.realm-abyss .scene{filter:brightness(.36) saturate(.4) hue-rotate(28deg);}
+  body.realm-blessed .scene{filter:brightness(1.14) saturate(1.12);}
+  .scene{transition:filter 1.2s ease;}
+  body.realm-dark .board,body.realm-abyss .board{border-color:#2a1440;
+    box-shadow:0 24px 60px rgba(0,0,0,.7), 0 0 46px rgba(123,44,191,.55), inset 0 0 0 3px #3a1c5c;}
+  body.realm-dark .board-center,body.realm-abyss .board-center{filter:brightness(.72) saturate(.7) hue-rotate(14deg);}
+  body.realm-blessed .board{box-shadow:0 24px 60px rgba(0,0,0,.5), 0 0 42px rgba(255,217,60,.55), inset 0 0 0 3px #fff8e9;}
+  .pcard.realm-dark{background:linear-gradient(180deg,#2b2135,#1a1226);color:#f3eafd;border-color:#7b2cbf;}
+  .pcard.realm-dark .stats{color:#cdbcf0;} .pcard.realm-dark .stats b{color:#fff;}
+  .pcard.realm-dark .meta{color:#d8b4fe;} .pcard.realm-dark .classline{color:#e9d5ff;}
+  .pcard.realm-blessed{border-color:#ffd93c;background:linear-gradient(180deg,#fffdf6,#fff3cf);}
+  .badge.mystic{background:#3a0d5c;color:#e9d5ff;border:1px solid #a855f7;}
+  .badge.blessed{background:#ffd93c;color:#5a3b00;}
+  .modal.mystic{background:linear-gradient(180deg,#241033,#150824);color:#f3eafd;border-bottom:8px solid #7b2cbf;
+    box-shadow:0 30px 80px rgba(0,0,0,.85), 0 0 60px rgba(147,51,234,.45);}
+  .modal.mystic .m-sub{color:#d8b4fe;} .modal.mystic .m-who{color:#f0abfc;}
+  .modal.mystic .opt{background:#2e1a47;border-color:#6d28d9;color:#f3eafd;}
+  .modal.mystic .opt:hover:not(:disabled){border-color:#e879f9;}
+  .modal.mystic .opt .opt-desc{color:#d8b4fe;}
+  .modal.mystic .opt-info{background:#1c0f30;color:#e9d5ff;}
+  .modal.mystic .waiting-note{color:#d8b4fe;}
+  .modal.blessed{background:linear-gradient(180deg,#fffdf0,#ffedb8);border-bottom:8px solid #e0a800;
+    box-shadow:0 30px 80px rgba(0,0,0,.55), 0 0 55px rgba(255,217,60,.6);}
+  .risk.pacto{background:#6d28d9;} .risk.bencao{background:#e0a800;color:#3d2c00;}
+  .future-item.mystic{background:rgba(88,28,135,.45);border-color:#a855f7;color:#f3e8ff;}
+  .milestone-banner.realm{background:linear-gradient(180deg,#2e1a47,#150824);color:#f3e8ff;border-color:#a855f7;
+    box-shadow:0 22px 54px rgba(0,0,0,.8), 0 0 50px rgba(147,51,234,.6);}
+  .milestone-banner.realm-blessed{background:linear-gradient(180deg,#fff8d6,#ffe29a);border-color:#e0a800;}
+  .event-banner.mystic{background:linear-gradient(180deg,#2e1a47,#150824);color:#f3e8ff;border-color:#a855f7;}
+  .event-banner.blessed{background:linear-gradient(180deg,#fff8d6,#ffe29a);border-color:#e0a800;color:#5a3b00;}
+  /* ---------- POLIMENTO PREMIUM: lobby, tabuleiro, HUD, cartas ---------- */
+  .hero h1{background:linear-gradient(180deg,#ffffff 18%,#ffe9b0 58%,#ffc93c 105%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    filter:drop-shadow(0 4px 0 rgba(0,0,0,.30)) drop-shadow(0 14px 30px rgba(0,0,0,.45));}
+  .hero h1 .amp{background:linear-gradient(180deg,#ffd93c,#ff7b00);-webkit-background-clip:text;background-clip:text;color:transparent;}
+  .hero .kicker{position:relative;overflow:hidden;}
+  .hero .kicker::after{content:"";position:absolute;inset:0;
+    background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.65) 50%,transparent 70%);
+    transform:translateX(-120%);animation:shineSweep 3.6s ease-in-out infinite;}
+  @keyframes shineSweep{0%,55%{transform:translateX(-120%);}85%,100%{transform:translateX(120%);}}
+  .panel{background:linear-gradient(165deg, rgba(10,74,52,.82), rgba(4,36,26,.68));
+    border:1px solid rgba(255,255,255,.30);
+    box-shadow:0 18px 44px rgba(0,0,0,.42), inset 0 1px 0 rgba(255,255,255,.22), inset 0 -14px 28px rgba(0,0,0,.16);}
+  .mode{background:linear-gradient(170deg,#fffef9,#fdf1d3);border:1px solid #eadfc2;
+    box-shadow:0 16px 36px rgba(0,0,0,.38), inset 0 1px 0 #fff;transition:transform .18s ease, box-shadow .18s ease;}
+  .mode:hover{transform:translateY(-4px);box-shadow:0 24px 48px rgba(0,0,0,.45), inset 0 1px 0 #fff;}
+  .btn{position:relative;overflow:hidden;letter-spacing:.01em;
+    box-shadow:0 5px 0 rgba(0,0,0,.30), 0 12px 24px rgba(0,0,0,.28), inset 0 1px 0 rgba(255,255,255,.45);}
+  .btn::after{content:"";position:absolute;inset:0;pointer-events:none;
+    background:linear-gradient(115deg,transparent 32%,rgba(255,255,255,.38) 50%,transparent 68%);
+    transform:translateX(-130%);transition:transform .55s ease;}
+  .btn:hover:not(:disabled)::after{transform:translateX(130%);}
+  .btn:hover:not(:disabled){filter:brightness(1.06);}
+  .preview-item .portrait{border:3px solid rgba(255,255,255,.85);
+    box-shadow:0 10px 22px rgba(0,0,0,.42), 0 0 0 4px rgba(255,201,60,.22);transition:transform .18s ease;}
+  .preview-item:hover .portrait{transform:translateY(-4px) scale(1.06) rotate(-2deg);}
+  /* lobby premium */
+  .pick-card{background:
+      radial-gradient(560px 260px at 50% -60px, rgba(255,217,60,.55), transparent 70%),
+      repeating-linear-gradient(45deg, rgba(122,74,31,.035) 0 12px, transparent 12px 24px),
+      linear-gradient(180deg,#fffef9,#fdf1d3 72%,#f7e3b2);
+    border:1px solid #eadfc2;
+    box-shadow:0 34px 80px rgba(0,0,0,.55), inset 0 1px 0 #fff, inset 0 -18px 34px rgba(224,123,0,.10);}
+  .pick-portrait{border:6px solid #fff;
+    box-shadow:0 20px 44px rgba(0,0,0,.38), 0 0 0 5px rgba(255,201,60,.65), 0 0 46px rgba(255,180,0,.45);
+    animation:portraitIn .45s cubic-bezier(.2,1.6,.4,1);}
+  @keyframes portraitIn{from{transform:scale(.72) translateY(22px) rotate(-4deg);opacity:0;}
+    to{transform:none;opacity:1;}}
+  .pick-hero h2{background:linear-gradient(180deg,#0a3a2a,#0e6e4e);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    filter:drop-shadow(0 2px 0 rgba(255,201,60,.55));}
+  .pick-chips span{background:linear-gradient(180deg,#fff,#f3e8c8);border:1px solid #e3d3a8;
+    box-shadow:0 3px 8px rgba(122,74,31,.16);}
+  .attr-graph{background:linear-gradient(180deg,#ffffff,#fff8e9);
+    box-shadow:inset 0 1px 0 #fff, 0 12px 28px rgba(122,74,31,.14);}
+  .attr-fill{position:relative;overflow:hidden;}
+  .attr-fill::after{content:"";position:absolute;inset:0;
+    background:repeating-linear-gradient(115deg, rgba(255,255,255,.34) 0 9px, transparent 9px 18px);
+    animation:barShine 1.6s linear infinite;}
+  @keyframes barShine{from{transform:translateX(-18px);}to{transform:translateX(18px);}}
+  .trait{box-shadow:0 8px 20px rgba(0,0,0,.10), inset 0 1px 0 rgba(255,255,255,.7);}
+  .pick-thumb{transition:transform .16s ease, border-color .16s ease, box-shadow .16s ease;}
+  .pick-thumb:hover{transform:translateY(-3px);box-shadow:0 12px 24px rgba(0,0,0,.22);}
+  .pick-thumb.sel{box-shadow:0 0 0 3px rgba(255,159,28,.45), 0 14px 28px rgba(0,0,0,.26);}
+  .pick-arrow{background:linear-gradient(180deg,#fff,#f7e3b2);
+    box-shadow:0 6px 0 rgba(0,0,0,.18), 0 14px 28px rgba(0,0,0,.24), inset 0 1px 0 #fff;}
+  .pick-choose{box-shadow:0 7px 0 rgba(0,0,0,.28), 0 18px 36px rgba(224,123,0,.42), inset 0 1px 0 rgba(255,255,255,.55);}
+  .lobby-player{background:linear-gradient(90deg, rgba(255,255,255,.14), rgba(255,255,255,.05));
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.18), 0 10px 24px rgba(0,0,0,.24);}
+  .room-code{background:linear-gradient(180deg, rgba(0,0,0,.42), rgba(0,0,0,.24));
+    text-shadow:0 0 24px rgba(255,201,60,.65), 0 4px 0 rgba(0,0,0,.35);}
+  /* tabuleiro detalhado */
+  .game-layout{perspective:1600px;}
+  .board{background:
+      repeating-linear-gradient(45deg, rgba(122,74,31,.05) 0 10px, transparent 10px 20px),
+      linear-gradient(145deg,#fdf3d8,#f3d894);
+    border:7px solid #6d3f16;outline:3px solid #a06a35;outline-offset:-13px;
+    box-shadow:0 34px 80px rgba(0,0,0,.58), inset 0 0 0 3px #fff8e9, inset 0 0 60px rgba(122,74,31,.20);}
+  .tile{background:linear-gradient(165deg,#fffef9,#fdf1d3);
+    box-shadow:inset 0 1px 0 #fff, inset 0 -7px 12px rgba(122,74,31,.10);transition:filter .15s ease;}
+  .tile:hover{filter:brightness(1.07) saturate(1.12);z-index:3;}
+  .tile .strip{background:linear-gradient(180deg, color-mix(in srgb, var(--tc,#999) 72%, #fff), var(--tc,#999) 55%,
+      color-mix(in srgb, var(--tc,#999) 72%, #000));box-shadow:0 2px 5px rgba(0,0,0,.22);}
+  .tile .ticon{filter:drop-shadow(0 3px 3px rgba(0,0,0,.28));}
+  .tile.corner{background:
+      radial-gradient(circle at 50% 32%, rgba(255,255,255,.95), transparent 58%),
+      linear-gradient(150deg,#fff3cf,#ffcf5c);}
+  .tile.special{background:linear-gradient(150deg,#eaf7ff,#bfe6ff);}
+  .tile.special.reves{background:linear-gradient(150deg,#ffe9f0,#ffb9cd);}
+  .tile.current-tile{animation:tilePulse 1s ease-in-out infinite alternate;}
+  @keyframes tilePulse{from{box-shadow:inset 0 0 0 3px var(--gold), inset 0 0 12px rgba(255,201,60,.65);}
+    to{box-shadow:inset 0 0 0 4px var(--gold2), inset 0 0 26px rgba(255,159,28,.95);}}
+  .board-center{overflow:hidden;box-shadow:inset 0 0 0 3px rgba(122,74,31,.35), inset 0 0 70px rgba(122,74,31,.18);}
+  .board-center .center-art{position:absolute;inset:0;width:100%;height:100%;z-index:0;}
+  .board-center>*:not(.center-art){position:relative;z-index:1;}
+  .board-center .logo{text-shadow:0 3px 0 rgba(255,255,255,.75), 0 10px 26px rgba(10,58,42,.35);}
+  .turn-banner{background:linear-gradient(180deg,#0e4d36,#062a1e);
+    box-shadow:0 8px 20px rgba(0,0,0,.38), inset 0 1px 0 rgba(255,255,255,.28);}
+  .center-hint{box-shadow:0 6px 16px rgba(0,0,0,.18);backdrop-filter:blur(2px);}
+  /* dados 3D */
+  .die{filter:drop-shadow(0 14px 16px rgba(0,0,0,.35));}
+  .cube-face{background:radial-gradient(circle at 32% 26%, #ffffff, #fdf3d8 58%, #ecd9a8);
+    border:2px solid #c9a85c;box-shadow:inset 0 0 18px rgba(122,74,31,.24), inset 0 2px 3px #fff;}
+  .cube.rolling{filter:blur(.4px) brightness(1.05);}
+  .roll-btn{box-shadow:0 7px 0 rgba(0,0,0,.30), 0 18px 38px rgba(224,123,0,.48), inset 0 1px 0 rgba(255,255,255,.6);}
+  /* peões */
+  .pawn .body{border:3px solid #fff;
+    box-shadow:0 8px 18px rgba(0,0,0,.48), 0 0 0 3px rgba(0,0,0,.18), inset 0 2px 4px rgba(255,255,255,.65);}
+  .pawn.active .body{outline:3px solid var(--gold);box-shadow:0 10px 22px rgba(0,0,0,.5), 0 0 24px rgba(255,201,60,.85);}
+  .pawn .pname{box-shadow:0 4px 10px rgba(0,0,0,.35);}
+  /* HUD */
+  .pcard{background:linear-gradient(170deg,#fffef9,#fdf1d3);
+    box-shadow:0 16px 36px rgba(0,0,0,.40), inset 0 1px 0 #fff;transition:transform .2s ease, box-shadow .2s ease;}
+  .pcard.turn{box-shadow:0 20px 44px rgba(0,0,0,.46), 0 0 0 3px rgba(255,201,60,.55), 0 0 34px rgba(255,201,60,.45);}
+  .billion-bar i,.happybar i{position:relative;}
+  .log-item{box-shadow:inset 0 1px 0 rgba(255,255,255,.10);}
+  .tab-btn.sel{box-shadow:0 6px 16px rgba(255,159,28,.38), inset 0 1px 0 rgba(255,255,255,.6);}
+  .asset-card{box-shadow:0 12px 28px rgba(0,0,0,.14), inset 0 1px 0 #fff;transition:transform .16s ease;}
+  .asset-card:hover{transform:translateY(-3px);}
+  /* cartas / modais com moldura */
+  .modal{background:
+      radial-gradient(520px 220px at 50% -70px, rgba(255,217,60,.5), transparent 70%),
+      repeating-linear-gradient(45deg, rgba(122,74,31,.03) 0 12px, transparent 12px 24px),
+      linear-gradient(180deg,#fffef9,#fdf1d3);
+    border:1px solid #eadfc2;outline:4px double rgba(176,111,0,.45);outline-offset:-11px;}
+  .modal .m-icon{filter:drop-shadow(0 10px 14px rgba(0,0,0,.32));animation:iconFloat 2.6s ease-in-out infinite alternate;}
+  @keyframes iconFloat{from{transform:translateY(0) rotate(-2deg);}to{transform:translateY(-7px) rotate(2deg);}}
+  .opt{background:linear-gradient(170deg,#ffffff,#fff6df);
+    box-shadow:0 12px 28px rgba(122,74,31,.16), inset 0 1px 0 #fff;}
+  .opt:hover:not(:disabled){box-shadow:0 20px 40px rgba(122,74,31,.26), inset 0 1px 0 #fff;}
+  .delta{box-shadow:inset 0 1px 0 rgba(255,255,255,.7), 0 4px 10px rgba(0,0,0,.12);}
+  .score-modal{outline:4px double rgba(176,111,0,.45);outline-offset:-11px;}
+  .podium-row{box-shadow:0 10px 24px rgba(122,74,31,.14), inset 0 1px 0 #fff;}
+  /* partículas */
+  .particles-layer{position:absolute;inset:0;z-index:30;pointer-events:none;overflow:hidden;border-radius:26px;}
+  .particle{position:absolute;left:50%;top:46%;font-size:24px;line-height:1;pointer-events:none;
+    filter:drop-shadow(0 4px 6px rgba(0,0,0,.35));will-change:transform,opacity;}
+  .event-actor{text-shadow:0 12px 18px rgba(0,0,0,.45);}
   @media(prefers-reduced-motion:reduce){*{animation:none !important;transition:none !important;}}
 </style>
 </head>
@@ -673,6 +845,7 @@
         <li><b>💸 Só termina no bilhão:</b> a partida continua até alguém juntar <b>R$ 1.000.000.000</b> de fortuna (dinheiro + patrimônio). Marcos de 100 mil, 1 milhão, 10 milhões, 100 milhões e 500 milhões são comemorados no caminho.</li>
         <li><b>Faliu?</b> Calma: o banco libera empréstimo de recuperação e você continua no jogo. Ninguém sai da corrida pelo bilhão.</li>
         <li><b>Sorte e Revés:</b> cartas clássicas de zoeira — restituição do Imposto de Renda ou a geladeira que quebrou no pior dia.</li>
+        <li><b>🔮 E se for muito do mal?</b> A história vive na realidade brasileira — mas se sua reputação despencar pra <b>29 ou menos</b> (negócios sombrios, agiota, batidas policiais), seu mundo escurece e o <b>sobrenatural</b> entra no seu jogo: <b>cartas místicas</b> de pacto na encruzilhada, maldição, espírito cobrador, olho que tudo vê e sorte amaldiçoada aparecem nas suas casas e eventos. Pagam muito bem… e cobram melhor ainda no futuro. Recusar o pacto limpa sua reputação e pode te tirar de lá. E quem é muito bonzinho ganha o espelho: <b>cartas de bênção</b> e sorte luminosa. ✨</li>
       </ul>
     </details>
 
@@ -747,6 +920,65 @@
       <div class="board-shell">
         <div class="board" id="board"></div>
         <div class="board-center">
+          <svg class="center-art" viewBox="0 0 600 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <defs>
+              <linearGradient id="csky" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#8fd8f2"/><stop offset=".55" stop-color="#fdf6dd"/><stop offset="1" stop-color="#f6e2ac"/>
+              </linearGradient>
+              <linearGradient id="criver" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#38b6d9"/><stop offset="1" stop-color="#0d6e91"/>
+              </linearGradient>
+            </defs>
+            <rect width="600" height="600" fill="url(#csky)"/>
+            <circle cx="512" cy="76" r="58" fill="#ffd93c" opacity=".45"/>
+            <circle cx="512" cy="76" r="38" fill="#ffd93c"/>
+            <circle cx="512" cy="76" r="30" fill="#ffe873"/>
+            <g fill="#ffffff" opacity=".92">
+              <ellipse cx="104" cy="72" rx="62" ry="19"/><ellipse cx="146" cy="58" rx="42" ry="16"/>
+              <ellipse cx="392" cy="48" rx="50" ry="15"/><ellipse cx="426" cy="37" rx="34" ry="12"/>
+            </g>
+            <g stroke="#0d4d7a" stroke-width="3.4" fill="none" stroke-linecap="round" opacity=".75">
+              <path d="M210 96 q10 -9 20 0 q10 -9 20 0"/><path d="M300 70 q8 -7 16 0 q8 -7 16 0"/>
+            </g>
+            <path d="M0 430 Q130 340 260 410 Q390 480 520 400 Q570 372 600 392 L600 600 L0 600Z" fill="#12a35f"/>
+            <path d="M0 486 Q160 410 320 472 Q470 528 600 462 L600 600 L0 600Z" fill="#0e7a4d"/>
+            <g fill="#0b4d6e">
+              <rect x="18" y="318" width="44" height="150"/><rect x="70" y="282" width="36" height="186"/>
+              <rect x="112" y="338" width="52" height="130"/><rect x="452" y="306" width="40" height="162"/>
+              <rect x="500" y="268" width="34" height="200"/><rect x="542" y="330" width="50" height="138"/>
+            </g>
+            <g fill="#ffd93c">
+              <rect x="30" y="340" width="9" height="11"/><rect x="48" y="372" width="9" height="11"/><rect x="30" y="404" width="9" height="11"/>
+              <rect x="82" y="306" width="8" height="10"/><rect x="82" y="342" width="8" height="10"/><rect x="82" y="386" width="8" height="10"/>
+              <rect x="128" y="362" width="10" height="11"/><rect x="146" y="396" width="10" height="11"/>
+              <rect x="464" y="330" width="8" height="10"/><rect x="464" y="370" width="8" height="10"/>
+              <rect x="512" y="294" width="8" height="10"/><rect x="512" y="336" width="8" height="10"/><rect x="512" y="384" width="8" height="10"/>
+              <rect x="558" y="356" width="10" height="11"/><rect x="558" y="396" width="10" height="11"/>
+            </g>
+            <g>
+              <rect x="196" y="452" width="9" height="44" fill="#5d3a17"/>
+              <circle cx="200" cy="430" r="34" fill="#0e7a4d"/><circle cx="176" cy="448" r="23" fill="#12a35f"/><circle cx="226" cy="448" r="23" fill="#0a6e4e"/>
+              <rect x="398" y="458" width="9" height="40" fill="#5d3a17"/>
+              <circle cx="402" cy="438" r="30" fill="#0e7a4d"/><circle cx="380" cy="454" r="20" fill="#12a35f"/><circle cx="426" cy="454" r="20" fill="#0a6e4e"/>
+              <path d="M96 512 Q102 462 90 430" stroke="#5d3a17" stroke-width="8" fill="none" stroke-linecap="round"/>
+              <g stroke="#12a35f" stroke-width="7" fill="none" stroke-linecap="round">
+                <path d="M90 430 Q58 408 32 418"/><path d="M90 430 Q82 398 58 386"/>
+                <path d="M90 430 Q108 398 134 392"/><path d="M90 430 Q122 414 146 426"/>
+              </g>
+              <path d="M512 516 Q506 468 518 436" stroke="#5d3a17" stroke-width="8" fill="none" stroke-linecap="round"/>
+              <g stroke="#12a35f" stroke-width="7" fill="none" stroke-linecap="round">
+                <path d="M518 436 Q486 414 460 424"/><path d="M518 436 Q510 404 486 392"/>
+                <path d="M518 436 Q536 404 562 398"/><path d="M518 436 Q550 420 574 432"/>
+              </g>
+            </g>
+            <path d="M0 536 Q150 514 300 536 Q450 558 600 536 L600 600 L0 600Z" fill="url(#criver)"/>
+            <g stroke="#ffe9b0" stroke-width="4" stroke-linecap="round" opacity=".85">
+              <path d="M440 560 h86"/><path d="M472 580 h58"/>
+            </g>
+            <g stroke="#bde7f5" stroke-width="4" stroke-linecap="round" opacity=".8">
+              <path d="M70 566 h64"/><path d="M226 582 h84"/><path d="M330 556 h52"/>
+            </g>
+          </svg>
           <div class="logo">Perrengue <span class="amp">&amp;</span> Fortuna<small>o jogo da vida de adulto</small></div>
           <div class="turn-banner" id="turn-banner">Preparando…</div>
           <div class="dice-row">
@@ -758,6 +990,7 @@
         </div>
         <div class="pawns-layer" id="pawns-layer"></div>
         <div class="event-layer" id="event-layer"></div>
+        <div class="particles-layer" id="particles-layer" aria-hidden="true"></div>
       </div>
 
       <aside class="side">
@@ -1233,6 +1466,136 @@ var REVES = [
   {txt:'Você esqueceu de cancelar o teste grátis do aplicativo. Cobrou o ano todo.', m:-550, h:-10, tags:['tech','moderno']}
 ];
 
+/* ---------- Sobrenatural: cartas místicas e bênçãos ----------
+   A história vive na realidade brasileira — até a reputação despencar.
+   Reputação <= 29: o jogador entra no REINO SOMBRIO e cartas místicas
+   (pactos, maldições, espíritos, encruzilhada, olho que tudo vê, sorte
+   amaldiçoada) passam a aparecer nas casas e eventos dele. Poderosas,
+   mas sempre com preço a pagar no futuro. Reputação 30–44: sussurros
+   (tentação ocasional). Quem é muito bonzinho (reputação alta conquistada
+   ajudando/investindo honesto, sem nunca entrar no sombrio) recebe o
+   espelho leve: cartas de bênção e sorte luminosa. O caminho legal
+   continua viável até o bilhão; o sombrio é atalho perigoso.
+   Desfecho extra: rep = mudança de reputação, shield/extraSteps/prison. */
+function MD(name, icon, q, a, b){ return {type:'mystic', name:name, icon:icon, color:'#6d28d9',
+  tags:['mistico'], q:q, opts:[a,b]}; }
+function BD(name, icon, q, a, b){ return {type:'blessed', name:name, icon:icon, color:'#e0a800',
+  tags:['bencao'], q:q, opts:[a,b]}; }
+var MYSTIC_CARDS = [
+  MD('A Encruzilhada','🕯️',
+    'Meia-noite. A rua acabou, o poste piscou e uma figura de chapéu sorri na encruzilhada: "Dinheiro rápido, patrão? Só assina aqui…"',
+    O('Assinar o pacto','Uma bolada agora. O preço? Ele cobra depois, do jeito dele.',[
+      {w:5,m:9000,h:6,p:0,rep:-8,txt:'Você assinou com a mão tremendo. O dinheiro caiu na conta antes de você chegar em casa. O chapéu sumiu, mas o cheiro de enxofre ficou.',f:[5,-15000,-20,0,'🔮 A COBRANÇA DA ENCRUZILHADA: a figura de chapéu voltou na madrugada e cobrou o pacto com juros que banco nenhum ousaria.']},
+      {w:3,m:9000,h:10,p:0,rep:-8,txt:'Assinou, recebeu, e por um tempo tudo deu certo demais pra ser verdade.',f:[7,16000,8,0,'🔮 O pacto rendeu além do esperado: um "sócio" misterioso multiplicou seu dinheiro. Você não pergunta como. Nunca pergunte.']},
+      {w:2,m:9000,h:-6,p:0,rep:-10,txt:'O dinheiro veio, mas desde então você ouve passos atrás de você em rua vazia.',f:[3,-6000,-26,0,'🔮 A maldição do pacto pesou: noites sem dormir, azar em tudo e uma conta espiritual vencida.']}]),
+    O('Recusar e ir pra casa','Virar as costas, rezar baixinho e andar rápido.',[
+      {w:7,m:0,h:-4,p:0,rep:5,txt:'Você recusou. A figura deu de ombros: "Volta quando precisar." Você correu até em casa e dormiu de luz acesa.',f:[3,1200,12,0,'✨ Recusar o pacto limpou seu nome no bairro (e no outro plano): apareceu um trabalho honesto bem pago.']},
+      {w:3,m:-800,h:-10,p:0,rep:3,txt:'Você recusou, mas tropeçou, perdeu a carteira e chegou em casa todo ralado. Coincidência? Talvez.'}])),
+  MD('O Olho Que Tudo Vê','👁️',
+    'Um olho gigante se abriu no céu sobre o tabuleiro — e ele só olha pra você. Ele sabe onde está cada centavo escondido da cidade.',
+    O('Olhar de volta','Encarar o olho e receber a visão de onde o dinheiro está.',[
+      {w:6,m:7500,h:-8,p:0,rep:-6,txt:'A visão veio: um cofre esquecido, uma conta dormente, um tesouro burocrático. Você pegou tudo. O olho piscou… satisfeito?',f:[4,-9000,-14,0,'🔮 O olho cobrou a visão: todo mundo agora sabe o que você fez. Multa, vergonha e um processo com seu nome em letras garrafais.']},
+      {w:4,m:7500,h:4,p:0,rep:-6,txt:'Você viu o futuro dos números e apostou certo em tudo por uma semana inteira.',f:[6,-4000,-18,0,'🔮 A visão acabou de repente, bem no meio da maior aposta. O olho fecha quando quer.']}]),
+    O('Fechar os olhos e seguir','Não ver, não saber, não dever.',[
+      {w:1,m:0,h:6,p:0,rep:4,txt:'Você fechou os olhos, respirou e seguiu sua vida normal. O céu voltou a ser só céu. Que alívio.'}])),
+  MD('Sorte Amaldiçoada','🍀',
+    'Um trevo de quatro folhas pretas brotou no seu caminho. Desde que você tocou nele, tudo dá certo… certo demais.',
+    O('Guardar o trevo preto','Sorte absurda em tudo que você tocar. Por enquanto.',[
+      {w:5,m:6000,h:18,p:1000,rep:-5,txt:'Você ganhou em tudo: rifa, aposta, promoção, até o sinal abre pra você. A galera tá achando estranho.',f:[4,-12000,-22,-1000,'🔮 A sorte amaldiçoada virou a chave: tudo que deu certo cobrou de uma vez, com juros e plateia.']},
+      {w:5,m:6000,h:14,p:0,rep:-5,txt:'Semana perfeita: dinheiro, elogios e zero boletos. Você nem lembra mais do trevo no bolso.',f:[6,5000,-10,0,'🔮 O trevo secou e a sorte normalizou — mas sobrou um dinheirinho e uma história que ninguém acredita.']}]),
+    O('Queimar o trevo','Jogar no fogo e aceitar a sorte normal de brasileiro.',[
+      {w:1,m:-300,h:8,p:0,rep:5,txt:'O trevo queimou com uma chama verde e um suspiro. Sua sorte voltou ao normal: pouca, mas sua.'}])),
+  MD('O Espírito Cobrador','👻',
+    'O fantasma de um agiota do século passado flutua na sua frente com um carnê transparente: "Sua dívida com o além venceu, meu jovem."',
+    O('Negociar com o espírito','Pagar uma parte agora e dever o resto pro além.',[
+      {w:5,m:5000,h:-6,p:0,rep:-5,txt:'O espírito aceitou um acordo e ainda te emprestou mais um pouco, "pra ajudar". Fantasma agiota é o pior tipo.',f:[4,-11000,-18,0,'🔮 O espírito cobrador voltou atravessando a parede às 3h da manhã. Pagou tudo, com medo e com juros.']},
+      {w:5,m:5000,h:2,p:0,rep:-5,txt:'Você negociou tão bem que o fantasma ficou confuso e te deu um desconto eterno.',f:[5,-3000,-8,0,'🔮 O espírito lembrou do desconto e veio cobrar a diferença, arrastando correntes pelo corredor.']}]),
+    O('Fingir que não vê fantasma','Assobiar, olhar pro celular e andar. Espírito odeia ser ignorado.',[
+      {w:6,m:0,h:-8,p:0,rep:3,txt:'Você ignorou o fantasma por três quarteirões. Ele desistiu, ofendido, e foi assombrar outro devedor.'},
+      {w:4,m:0,h:-12,p:0,rep:3,txt:'O espírito não gostou de ser ignorado e escondeu suas chaves, seu chinelo e sua paz por uma semana.',f:[2,-1500,-10,0,'🔮 As assombrações custaram um benzedor, um chaveiro e muita paciência.']}])),
+  MD('Espelho da Meia-Noite','🪞',
+    'Um espelho antigo numa loja fechada mostra você rico, famoso e… com os olhos completamente pretos. A versão do espelho pisca pra você.',
+    O('Trocar de lugar com o reflexo','Ele vive sua vida por um tempo e volta com tudo resolvido. Quase tudo.',[
+      {w:5,m:10000,h:12,p:2000,rep:-9,txt:'Seu reflexo fechou negócios que você nunca teria coragem. Dinheiro entrando, reputação saindo pela janela.',f:[5,-8000,-24,0,'🔮 Seu reflexo fez inimigos em seu nome. As contas — financeiras e morais — chegaram todas pra você.']},
+      {w:5,m:10000,h:6,p:1000,rep:-9,txt:'Uma semana de sucesso absoluto. Pena que você não lembra de nada dela.',f:[6,-14000,-16,-1000,'🔮 O espelho rachou e o reflexo cobrou o aluguel do corpo: uma bolada e um susto que você nunca vai esquecer.']}]),
+    O('Cobrir o espelho com um lençol','Clássico, seguro e recomendado por nove de cada dez avós.',[
+      {w:1,m:0,h:10,p:0,rep:5,txt:'Você cobriu o espelho, fez o sinal da cruz do seu jeito e foi dormir tranquilo. Sabedoria de vó nunca falha.'}])),
+  MD('A Coruja da Fortuna Sombria','🦉',
+    'Uma coruja enorme pousou no seu ombro e sussurrou o número de um bilhete premiado. O preço é só "um favorzinho futuro".',
+    O('Aceitar o número','Jogar, ganhar e dever um favor pra uma coruja. O que pode dar errado?',[
+      {w:6,m:8500,h:20,p:0,rep:-6,txt:'O número estava certo! Prêmio na conta e uma coruja te olhando da janela toda noite desde então.',f:[5,-7000,-14,0,'🔮 A coruja cobrou o favor: você teve que entregar uma bolada pra um desconhecido na madrugada, sem fazer perguntas.']},
+      {w:4,m:8500,h:16,p:0,rep:-6,txt:'Ganhou! E a coruja virou sua consultora financeira não-oficial.',f:[7,9000,6,0,'🔮 A coruja sussurrou outro número certo. Você está rico e levemente apavorado, mas rico.']}]),
+    O('Dar pipoca pra coruja e dispensar','Agradecer, alimentar e não dever nada pra ave nenhuma.',[
+      {w:1,m:-100,h:12,p:0,rep:4,txt:'A coruja comeu a pipoca, piscou devagar e voou. Você dormiu em paz, sem prêmio e sem dívida sobrenatural.'}])),
+  MD('Vela para o Santo Errado','🕯️',
+    'Você acendeu uma vela pedindo prosperidade… no altar errado, na esquina errada, na hora errada. Algo atendeu.',
+    O('Fazer o pedido mesmo assim','Prosperidade é prosperidade, venha de onde vier.',[
+      {w:5,m:7000,h:8,p:1500,rep:-7,txt:'A prosperidade veio rápida e estranha: clientes de madrugada, dinheiro sem origem clara, vizinhos desconfiados.',f:[4,-10000,-20,-1500,'🔮 O santo errado cobrou a promessa: tudo que veio fácil foi embora difícil, e ainda levou um pedaço do patrimônio.']},
+      {w:5,m:7000,h:12,p:500,rep:-7,txt:'Negócios florescendo, caixa cheio e uma vela que nunca apaga na sua janela.',f:[6,-5000,-12,0,'🔮 A vela finalmente apagou — e com ela, parte do lucro. O resto ficou, junto com a fama de "mexer com coisa estranha".']}]),
+    O('Apagar a vela e pedir desculpa','Desfazer o pedido e voltar pra fila normal da sorte.',[
+      {w:1,m:-400,h:6,p:0,rep:5,txt:'Você apagou a vela, pediu desculpas pro além inteiro e comprou flores pra sua mãe. Equilíbrio restaurado.'}])),
+  MD('A Lua de Sangue','🌕',
+    'A lua ficou vermelha e, por uma noite, todo negócio sombrio rende o dobro — e toda dívida também.',
+    O('Aproveitar a Lua de Sangue','Fechar todos os negócios proibidos de uma vez, sob a lua vermelha.',[
+      {w:5,m:12000,h:4,p:0,rep:-10,txt:'Noite lendária no submundo: você lucrou como nunca e seu nome virou sussurro nas esquinas.',f:[3,-16000,-20,0,'🔮 A Lua de Sangue passou, mas a conta ficou: fiscalização, rivais e um azar que cheira a maldição.']},
+      {w:5,m:12000,h:10,p:1000,rep:-10,txt:'Você saiu da noite vermelha rico e respeitado por quem não devia respeitar ninguém.',f:[6,-6000,-16,0,'🔮 Um rival daquela noite voltou pra cobrar respeito — em dinheiro, claro.']}]),
+    O('Ficar em casa de janela fechada','Lua vermelha é pra lobisomem, não pra você.',[
+      {w:1,m:0,h:8,p:0,rep:4,txt:'Você fechou a janela, fez pipoca e ignorou a lua vermelha. Amanheceu normal, graças a Deus.'}]))
+];
+var MYSTIC_FATE = [
+  {txt:'🔮 Um envelope preto sem remetente tinha dinheiro dentro. Você não perguntou de onde veio.', m:4500, h:8, rep:-4, tags:['mistico'], f:[4,-7000,-14,0,'🔮 O envelope preto voltou — vazio, com seu nome escrito em tinta que não sai. A conta do além chegou.']},
+  {txt:'🔮 Você ganhou uma aposta que nem lembra de ter feito, contra um senhor de chapéu que sumiu rindo.', m:6000, h:12, rep:-5, tags:['mistico'], f:[5,-9000,-16,0,'🔮 O senhor de chapéu voltou pra revanche. Dessa vez, quem pagou foi você.']},
+  {txt:'🔮 MALDIÇÃO: desde ontem, todo boleto seu vem em dobro e todo sinal fecha na sua cara.', m:-3500, h:-18, rep:0, tags:['mistico'], f:[3,-2500,-10,0,'🔮 A maldição apertou mais um pouco antes de enfraquecer. Que fase.']},
+  {txt:'🔮 Um espírito antigo te mostrou onde um tesouro estava enterrado no quintal de uma casa abandonada.', m:8000, h:10, rep:-4, tags:['mistico'], f:[6,-5000,-12,0,'🔮 O espírito do tesouro quer a parte dele. Fantasma também tem família pra sustentar, aparentemente.']},
+  {txt:'🔮 O olho que tudo vê piscou pra você — e sua maior dívida simplesmente sumiu dos sistemas.', m:5500, h:14, rep:-6, tags:['mistico'], f:[5,-8000,-14,0,'🔮 A dívida sumida reapareceu com juros sobrenaturais. O olho dá, o olho cobra.']},
+  {txt:'🔮 Um gato preto de olhos dourados te seguiu o dia todo. À noite, seu dinheiro tinha multiplicado.', m:4000, h:16, rep:-3, tags:['mistico']},
+  {txt:'🔮 PESO ESPIRITUAL: você acordou com o corpo pesado e a conta leve. Alguém andou mexendo nas suas coisas… do outro lado.', m:-3000, h:-20, rep:0, tags:['mistico']},
+  {txt:'🔮 Sorte amaldiçoada em ação: você achou uma carteira cheia. O dono era um bruxo aposentado e muito rancoroso.', m:5000, h:6, rep:-5, tags:['mistico'], f:[3,-6500,-18,0,'🔮 O bruxo aposentado cobrou a carteira com um feitiço de azar que custou caro pra desfazer.']}
+];
+var BLESSED_CARDS = [
+  BD('A Bênção da Vizinha','🕊️',
+    'A vizinha mais antiga do bairro, que viu você crescer ajudando todo mundo, te chamou pra um café e uma conversa séria sobre o futuro.',
+    O('Ouvir e ajudar no mutirão','Passar o sábado reformando a casa dela com a galera.',[
+      {w:1,m:-600,h:20,p:0,rep:3,txt:'Mutirão feito, casa reformada, coração cheio. A vizinha sorriu: "Você vai longe, meu filho."',f:[4,6500,16,0,'✨ A bênção da vizinha abriu portas: ela te indicou pra uma oportunidade que mudou seu patamar.']} ] ),
+    O('Agradecer e seguir seu dia','Café tomado, abraço dado, vida que segue.',[
+      {w:1,m:0,h:12,p:0,rep:1,txt:'Você seguiu seu dia leve, com a sensação boa de ser querido no bairro.',f:[3,1500,8,0,'✨ Quem é querido sempre recebe uma ajudinha do universo.']} ])),
+  BD('Sorte Luminosa','🌟',
+    'Uma estrela cadente cruzou o céu bem na hora do seu pedido. Dessa vez, o universo estava ouvindo.',
+    O('Fazer um pedido grande','Pedir prosperidade pra você e pra quem você ama.',[
+      {w:7,m:3500,h:18,p:0,rep:2,txt:'O pedido foi atendido com juros de carinho: uma oportunidade perfeita caiu no seu colo.',f:[5,4500,12,0,'✨ A sorte luminosa continuou rendendo: outra porta se abriu, do nada, na hora certa.']},
+      {w:3,m:1500,h:16,p:0,rep:2,txt:'Não veio tudo que você pediu, mas veio exatamente o que você precisava.'}]),
+    O('Pedir só saúde e paz','Dinheiro a gente corre atrás; saúde não tem preço.',[
+      {w:1,m:0,h:26,p:0,rep:3,shield:true,txt:'Você dormiu como um bebê e acordou renovado. Uma proteção invisível te acompanha: a próxima perda será anulada.'}])),
+  BD('O Anjo do Ponto de Ônibus','😇',
+    'Um senhorzinho no ponto de ônibus te deu um conselho de investimento tão bom que parecia saber do futuro. Depois sumiu entre um ônibus e outro.',
+    O('Seguir o conselho do anjo','Investir exatamente onde ele apontou, com fé.',[
+      {w:8,m:5000,h:14,p:1000,rep:2,txt:'O conselho era ouro puro! Você procurou o senhorzinho pra agradecer e ninguém no ponto lembra dele.',f:[5,4000,10,500,'✨ O investimento do anjo continuou rendendo. Você doou uma parte, por gratidão.']},
+      {w:2,m:1000,h:12,p:0,rep:2,txt:'Rendeu menos que o prometido, mas rendeu — e a história virou lenda da família.'}]),
+    O('Agradecer e guardar o dinheiro','Conselho bom, mas seu pé continua no chão.',[
+      {w:1,m:0,h:10,p:0,rep:2,txt:'Você guardou o dinheiro e a história. Às vezes a bênção é só o encontro.'}])),
+  BD('Corrente do Bem','🤝',
+    'Aquela ajuda que você deu lá atrás, sem esperar nada, começou a voltar de todos os lados ao mesmo tempo.',
+    O('Receber e passar adiante','Aceitar a ajuda e já ajudar o próximo da fila.',[
+      {w:1,m:2500,h:22,p:0,rep:4,txt:'A corrente do bem girou: você recebeu, repassou e ficou mais rico de tudo que importa.',f:[4,3500,14,0,'✨ A corrente voltou de novo. Quem planta ajuda, colhe oportunidade.']} ] ),
+    O('Receber e guardar tudo','Dessa vez, a ajuda fica com você.',[
+      {w:1,m:4000,h:10,p:0,rep:0,txt:'Você guardou tudo. Justo — mas a corrente deu uma esfriada.'}])),
+  BD('Arco-Íris Depois da Chuva','🌈',
+    'Depois da pior chuva do ano, um arco-íris duplo apontou pra sua rua. A galera do bairro jura que é sinal.',
+    O('Seguir o arco-íris','Ir ver onde ele termina, com o coração aberto.',[
+      {w:6,m:4500,h:20,p:0,rep:2,txt:'No fim do arco-íris tinha uma oportunidade de ouro esperando por você. Literalmente uma proposta irrecusável.'},
+      {w:4,m:500,h:22,p:0,rep:2,txt:'Não tinha pote de ouro, mas tinha um pôr do sol que valeu cada passo.',f:[3,2000,10,0,'✨ Na volta do arco-íris, você conheceu alguém que virou parceiro de negócio.']} ] ),
+    O('Fotografar e voltar pra casa','Registrar o momento e descansar.',[
+      {w:1,m:0,h:16,p:0,rep:1,txt:'Foto linda, alma leve e uma noite de sono perfeita.'}]))
+];
+var BLESSED_FATE = [
+  {txt:'✨ Uma ajuda antiga voltou em dobro: quem você socorreu um dia apareceu com uma oportunidade.', m:3000, h:16, rep:2, tags:['bencao']},
+  {txt:'✨ Sorte luminosa: você achou dinheiro esquecido numa conta antiga, com juros e tudo.', m:3500, h:14, rep:1, tags:['bencao']},
+  {txt:'✨ Um anjo da guarda desviou um prejuízo enorme do seu caminho. Você nem ficou sabendo.', m:0, h:18, rep:2, shield:true, tags:['bencao']},
+  {txt:'✨ A comunidade se juntou e te presenteou em agradecimento por tudo que você faz pelo bairro.', m:2500, h:22, rep:3, tags:['bencao']},
+  {txt:'✨ Estrela cadente, pedido feito, porta aberta: um trabalho dos sonhos te encontrou.', m:4000, h:16, rep:2, tags:['bencao'], f:[4,3000,10,0,'✨ O trabalho dos sonhos rendeu ainda mais do que o prometido.']},
+  {txt:'✨ Dia abençoado: tudo deu certo, do ônibus que chegou na hora ao cliente que pagou adiantado.', m:2000, h:20, rep:2, tags:['bencao']}
+];
+
 /* ---------- Núcleo: estado e regras ----------
    A partida SÓ termina quando alguém virar bilionário:
    fortuna (dinheiro + patrimônio + ativos) >= R$ 1 bilhão.
@@ -1364,6 +1727,45 @@ function repTier(rep){
   for(var i=0;i<REP_TIERS.length;i++) if(rep>=REP_TIERS[i].min) return REP_TIERS[i];
   return REP_TIERS[REP_TIERS.length-1];
 }
+/* Reino do jogador: a realidade brasileira é o padrão. Reputação muito
+   sombria (<=29) abre o sobrenatural; 30–44 são os sussurros (tentação).
+   O espelho luminoso exige reputação alta CONQUISTADA (ajudando ou
+   investindo honesto) e nunca ter entrado no sombrio — ninguém começa
+   abençoado só por ter nascido com reputação 100. */
+function realmOf(p){
+  var rep = p.rep==null?100:p.rep;
+  if(rep<=29) return 'sombrio';
+  if(rep<=44) return 'sussurro';
+  var st = p.stats||{};
+  if(rep>=85 && !p.everDark && ((st.helps||0)>=3 || (st.honestBuys||0)>=3)) return 'abencoado';
+  return 'normal';
+}
+function realmLabel(realm){
+  return realm==='sombrio' ? '🔮 Reino Sombrio' : realm==='sussurro' ? '🌑 Sussurros do Além'
+    : realm==='abencoado' ? '✨ Abençoado' : '🇧🇷 Vida Real';
+}
+function checkRealm(state, p){
+  if(state.phase==='lobby') return;
+  var realm = realmOf(p);
+  var prev = p.realm || 'normal';
+  if(realm===prev) return;
+  p.realm = realm;
+  var dramatic = (realm==='sombrio' && prev!=='sombrio') || (prev==='sombrio' && realm!=='sombrio')
+    || realm==='abencoado' || (realm==='sussurro' && (prev==='normal'||prev==='abencoado'));
+  if(!dramatic) return;
+  state.realmSeq = (state.realmSeq||0)+1;
+  state.realmNotice = { seq:state.realmSeq, playerId:p.id, playerName:p.name,
+    realm:realm, prev:prev, rep:(p.rep==null?100:p.rep) };
+  if(realm==='sombrio')
+    log(state, '🔮🌑 <b>O MUNDO DE '+p.name.toUpperCase()+' ESCURECEU.</b> A reputação despencou pra '+(p.rep==null?100:p.rep)
+      +' e o sobrenatural entrou no jogo dele(a): cartas místicas, pactos e maldições passam a aparecer nas casas e eventos. Poderoso… e perigoso.', 'bad');
+  else if(prev==='sombrio')
+    log(state, '🌅 <b>'+p.name+'</b> saiu do Reino Sombrio: a reputação se recuperou ('+(p.rep==null?100:p.rep)+') e o mundo voltou a ser só o Brasil de sempre. As dívidas com o além, porém, continuam valendo…', 'good');
+  else if(realm==='abencoado')
+    log(state, '✨ <b>'+p.name+'</b> virou <b>Abençoado(a)</b>: tanta ajuda e honestidade que o universo começou a retribuir com cartas de bênção e sorte luminosa.', 'good');
+  else if(realm==='sussurro')
+    log(state, '🌑 <b>'+p.name+'</b> começou a ouvir sussurros: a reputação caiu pra '+(p.rep==null?100:p.rep)+' e algo do outro lado percebeu. Se continuar descendo, o sobrenatural entra no jogo…', 'bad');
+}
 function checkRepTier(state, p){
   if(state.phase==='lobby') return;
   var tier = repTier(p.rep==null?100:p.rep);
@@ -1395,6 +1797,7 @@ function checkMilestones(state, p){
     log(state, '🏅 <b>'+p.name+'</b> atingiu <b>'+ms.label+'</b> de fortuna! Faltam '+fmtShort(Math.max(0,BILLION-f))+' pro bilhão.', 'good');
   }
   checkRepTier(state,p);
+  checkRealm(state,p);
 }
 function checkBillionaire(state){
   if(!state || state.phase==='lobby' || state.phase==='over') return false;
@@ -1455,6 +1858,7 @@ function borrowMoney(state, p, kind, frac){
   }
   p.money += amount;
   if(p.stats) p.stats.loansTaken++;
+  checkRealm(state,p);
   return true;
 }
 function seizeAssets(state, p, upToValue, who){
@@ -1545,7 +1949,7 @@ function sellAsset(state, p, assetId){
 function freshStats(){
   return { earned:0, lost:0, honestBuys:0, darkBuys:0, raids:0, helps:0,
     honestDecisions:0, darkDecisions:0, loansTaken:0, loansPaid:0,
-    bankDefaults:0, sharkDefaults:0, biggestGain:0, biggestGainTxt:'',
+    bankDefaults:0, sharkDefaults:0, mysticCards:0, pacts:0, curses:0, blessings:0, biggestGain:0, biggestGainTxt:'',
     biggestLoss:0, biggestLossTxt:'', peakFortune:0, lowFortune:0, maxGapBehind:0 };
 }
 function newPlayer(id, name, classId, idx, opts){
@@ -1557,7 +1961,7 @@ function newPlayer(id, name, classId, idx, opts){
     connected:true, isHost:!!opts.isHost, isAI:!!opts.isAI,
     money:cls?cls.money:0, happy:cls?cls.happy:50, pat:0, pos:0, laps:0, turnCount:0,
     finished:false, futures:[], abilityLeft:cls?cls.abilityUses:0,
-    assets:[], rep:100, prison:0, milestoneIdx:0, loans:[], everDark:false, shamed:false, creditBlocked:false, stats:freshStats(),
+    assets:[], rep:100, realm:'normal', lastMysticId:'', prison:0, milestoneIdx:0, loans:[], everDark:false, shamed:false, creditBlocked:false, stats:freshStats(),
     shield:false, discountNext:false, extraSteps:0, decisions:0, skipNext:false };
 }
 function newState(code, growth){
@@ -1568,7 +1972,7 @@ function newState(code, growth){
     pendingTile:-1, choiceHint:'', result:null, futureNotes:[],
     log:[], rollId:0, resultId:0, turnNumber:1, ranking:null, lastEvent:'', event:null, eventSeq:0, pendingSkip:false,
     notice:null, noticeSeq:0, market:market, billionaire:null, milestone:null, milestoneSeq:0,
-    decisionSecs:0, choiceDeadline:0, choiceSeq:0 };
+    decisionSecs:0, choiceDeadline:0, choiceSeq:0, pendingMystic:null, realmNotice:null, realmSeq:0 };
 }
 function cur(state){ return state.players[state.currentIdx]; }
 function log(state, txt, kind){
@@ -1650,12 +2054,12 @@ function startGame(state){
     var cls = classById(p.classId);
     p.money=cls.money; p.happy=cls.happy; p.pat=0; p.pos=0; p.laps=0; p.turnCount=0;
     p.finished=false; p.futures=[]; p.abilityLeft=cls.abilityUses;
-    p.assets=[]; p.rep=100; p.prison=0; p.milestoneIdx=0; p.loans=[]; p.everDark=false; p.shamed=false; p.creditBlocked=false; p.stats=freshStats();
+    p.assets=[]; p.rep=100; p.realm='normal'; p.lastMysticId=''; p.prison=0; p.milestoneIdx=0; p.loans=[]; p.everDark=false; p.shamed=false; p.creditBlocked=false; p.stats=freshStats();
     p.shield=false; p.discountNext=false; p.extraSteps=0; p.decisions=0; p.skipNext=false;
     p.color = PLAYER_COLORS[i%PLAYER_COLORS.length];
   });
   state.currentIdx = 0; state.turnNumber = 1; state.ranking = null; state.result = null; state.event = null; state.pendingSkip = false;
-  state.billionaire = null; state.milestone = null;
+  state.billionaire = null; state.milestone = null; state.pendingMystic = null; state.realmNotice = null;
   state.market = {}; ASSETS.forEach(function(a){ state.market[a.id]=1; });
   state.log = [];
   log(state, '🎲 A partida começou! '+state.players.length+' jogadores na corrida: <b>quem juntar R$ 1 BILHÃO de fortuna primeiro vence</b>. Invista na loja 🏢 antes de rolar, fuja dos perrengues e cuidado com o Lado Sombrio 🌑.', 'info');
@@ -1668,10 +2072,10 @@ function beginTurn(state, p){
   p.futures = keep;
   state.futureNotes = due.map(function(f){
     var d = applyDeltas(state, p, f, f.tags);
-    log(state, '⏳ <b>'+p.name+'</b>: '+f.txt, (d.dm+d.dh*30)>=0 ? 'good' : 'bad');
+    log(state, ((f.tags||[]).indexOf('mistico')>=0?'🔮⏳ ':(f.tags||[]).indexOf('bencao')>=0?'✨⏳ ':'⏳ ')+'<b>'+p.name+'</b>: '+f.txt, (d.dm+d.dh*30)>=0 ? 'good' : 'bad');
     return { txt:f.txt, dm:d.dm, dh:d.dh, dp:d.dp, notes:d.notes, from:f.from };
   });
-  state.result = null; state.pendingTile = -1; state.choiceHint = '';
+  state.result = null; state.pendingTile = -1; state.choiceHint = ''; state.pendingMystic = null;
   if(p.prison>0){
     p.prison--; state.pendingSkip = true;
     state.result = { title:'🚔 Preso! Sem vez hoje', icon:'🚔', kind:'skip',
@@ -1830,10 +2234,43 @@ function expectedValue(opt){
   });
   return sum/Math.max(1,totalW);
 }
+/* Casa atual da decisão: normalmente a do tabuleiro, mas no Reino
+   Sombrio (ou abençoado) uma carta mística pode tomar o lugar dela.
+   Fica no state, então sincroniza online igual pra todo mundo. */
+function currentTile(state){
+  return state.pendingMystic || TILES[state.pendingTile];
+}
+function pickRealmCard(state, p, rng){
+  var realm = realmOf(p);
+  var deck = realm==='abencoado' ? BLESSED_CARDS : MYSTIC_CARDS;
+  var pool = deck.filter(function(c){ return c.name!==p.lastMysticId; });
+  var card = pool[Math.floor(rng()*pool.length)];
+  p.lastMysticId = card.name;
+  return card;
+}
 function resolveLanding(state, rng){
   var p = cur(state), tile = TILES[p.pos];
   state.pendingTile = p.pos;
+  state.pendingMystic = null;
+  var realm = realmOf(p);
   if(tile.type==='dec'){
+    /* sobrenatural: carta mística/bênção toma o lugar da decisão normal */
+    var realmChance = realm==='sombrio' ? 0.50 : realm==='sussurro' ? 0.18
+      : realm==='abencoado' ? 0.35 : 0;
+    if(realmChance && rng() < realmChance){
+      var mcard = pickRealmCard(state, p, rng);
+      state.pendingMystic = mcard;
+      state.phase = 'choice'; state.choiceHint = '';
+      if(p.stats){ if(mcard.type==='mystic') p.stats.mysticCards++; else p.stats.blessings++; }
+      if(p.classId==='viajante' && rng()<0.45){
+        var mev0 = expectedValue(mcard.opts[0]), mev1 = expectedValue(mcard.opts[1]);
+        var mbest = mev0>=mev1 ? mcard.opts[0] : mcard.opts[1];
+        state.choiceHint = '🕰️ Premonição do Viajante: "'+mbest.label+'" tende a dar bom. Até no além eu já estive.';
+      }
+      log(state, mcard.icon+' <b>'+p.name+'</b> caiu em <b>'+tile.name+'</b>… mas o '
+        +(mcard.type==='mystic'?'sobrenatural':'universo')+' tinha outros planos: <b>'+mcard.name+'</b>!', mcard.type==='mystic'?'bad':'good');
+      return;
+    }
     state.phase = 'choice'; state.choiceHint = '';
     if(p.classId==='viajante' && rng()<0.45){
       var ev0 = expectedValue(tile.opts[0]), ev1 = expectedValue(tile.opts[1]);
@@ -1842,6 +2279,26 @@ function resolveLanding(state, rng){
     }
     log(state, tile.icon+' <b>'+p.name+'</b> caiu em <b>'+tile.name+'</b> e precisa decidir…', 'info');
   } else if(tile.type==='sorte' || tile.type==='reves'){
+    /* Sorte/Revés viram carta mística (sombrio) ou bênção (abençoado) */
+    var fate = null;
+    if((realm==='sombrio' && rng()<0.75) || (realm==='sussurro' && rng()<0.25)) fate = 'mystic';
+    else if(realm==='abencoado' && rng()<0.60) fate = 'blessed';
+    if(fate){
+      var fdeck = fate==='mystic' ? MYSTIC_FATE : BLESSED_FATE;
+      var fcard = fdeck[Math.floor(rng()*fdeck.length)];
+      var fd = applyDeltas(state, p, fcard, fcard.tags);
+      if(fcard.rep) p.rep = Math.max(0, Math.min(100, (p.rep==null?100:p.rep)+fcard.rep));
+      if(fcard.shield) p.shield = true;
+      var ffuture = scheduleFuture(p, fcard.f, fcard.tags, fate==='mystic'?'🔮 Carta Mística':'✨ Carta de Bênção');
+      if(p.stats){ if(fate==='mystic'){ p.stats.mysticCards++; if(fd.dm<0) p.stats.curses++; } else p.stats.blessings++; }
+      state.phase = 'card'; state.resultId++;
+      state.result = { title:(fate==='mystic'?'🔮 Carta Mística!':'✨ Carta de Bênção!'),
+        icon:(fate==='mystic'?'🔮':'✨'), txt:fcard.txt,
+        dm:fd.dm, dh:fd.dh, dp:fd.dp, notes:fd.notes, futureTxt:ffuture, kind:fate };
+      log(state, (fate==='mystic'?'🔮':'✨')+' <b>'+p.name+'</b>: '+fcard.txt, fd.dm>=0?'good':'bad');
+      checkRealm(state,p);
+      return;
+    }
     var deck = tile.type==='sorte' ? SORTE : REVES;
     var card = deck[Math.floor(rng()*deck.length)];
     var d = applyDeltas(state, p, card, card.tags);
@@ -1865,11 +2322,21 @@ function pickOutcome(opt, rng){
   return opt.outs[opt.outs.length-1];
 }
 function applyChoice(state, optIdx, rng){
-  var p = cur(state), tile = TILES[state.pendingTile];
+  var p = cur(state), tile = currentTile(state);
   var opt = tile.opts[optIdx];
   var out = pickOutcome(opt, rng);
   var d = applyDeltas(state, p, out, tile.tags);
-  var futureTxt = scheduleFuture(p, out.f, tile.tags, tile.name);
+  var futureTxt = scheduleFuture(p, out.f, tile.tags,
+    tile.type==='mystic' ? '🔮 '+tile.name : tile.type==='blessed' ? '✨ '+tile.name : tile.name);
+  /* efeitos sobrenaturais do desfecho */
+  if(out.rep) p.rep = Math.max(0, Math.min(100, (p.rep==null?100:p.rep)+out.rep));
+  if(out.shield) p.shield = true;
+  if(out.extraSteps) p.extraSteps = (p.extraSteps||0)+out.extraSteps;
+  if(out.prison) p.prison = (p.prison||0)+out.prison;
+  if(p.stats && tile.type==='mystic'){
+    if((out.rep||0)<0) p.stats.pacts++;
+    if(d.dm<0) p.stats.curses++;
+  }
   /* Galã: às vezes é descoberto passando a perna */
   if(p.classId==='gala' && (tile.tags.indexOf('social')>=0 || tile.tags.indexOf('negociacao')>=0) && rng()<0.25){
     p.futures.push({ due:p.turnCount+3, m:-800, h:-10, p:0, tags:['social'],
@@ -1891,8 +2358,11 @@ function applyChoice(state, optIdx, rng){
   }
   state.phase = 'result'; state.resultId++;
   state.result = { title:tile.icon+' '+tile.name, icon:tile.icon, txt:out.txt,
-    dm:d.dm, dh:d.dh, dp:d.dp, notes:d.notes, futureTxt:futureTxt, kind:'dec', choiceLabel:opt.label };
+    dm:d.dm, dh:d.dh, dp:d.dp, notes:d.notes, futureTxt:futureTxt,
+    kind:(tile.type==='mystic'||tile.type==='blessed')?tile.type:'dec', choiceLabel:opt.label };
   log(state, tile.icon+' <b>'+p.name+'</b> escolheu "'+opt.label+'". '+out.txt, (d.dm+d.dh*30)>=0?'good':'bad');
+  state.pendingMystic = null;
+  checkRealm(state,p);
 }
 function useAbility(state, rng){
   var p = cur(state), cls = classById(p.classId);
@@ -1932,6 +2402,8 @@ function repTitle(state, p){
   var rep = p.rep==null?100:p.rep;
   var st = p.stats||{};
   var isBil = state.billionaire && state.billionaire.id===p.id;
+  if(isBil && realmOf(p)==='abencoado') return '💸✨ Bilionário Abençoado';
+  if(isBil && (st.pacts||0)>=2) return '💸🔮 Bilionário Amaldiçoado';
   if(isBil && rep>=70) return '💸😇 Bilionário do Bem';
   if(isBil && rep<40) return '💸🌑 Bilionário do Mal';
   if(isBil) return '💸 Bilionário';
@@ -1941,6 +2413,8 @@ function repTitle(state, p){
   if(rep>=75) return '🙂 Honesto Batalhador';
   if(rep>=55 && (st.darkBuys||0)>0) return '😏 Esperto de Bairro';
   if(rep>=55) return '🧢 Lenda do Perrengue';
+  if((st.pacts||0)>=3) return '🔮 Pactuante das Trevas';
+  if(realmOf(p)==='abencoado') return '✨ Abençoado do Bairro';
   if(rep>=35) return '🎩 Malandro Profissional';
   if(rep>=15) return '🌑 Corrupto de Carteirinha';
   return '💀 Nome Queimado da Cidade';
@@ -1951,7 +2425,7 @@ function gameOver(state){
     return { id:p.id, name:p.name, classId:p.classId, color:p.color, money:p.money,
       happy:p.happy, pat:p.pat, assetsValue:assetsValue(state,p),
       fortune:fortuneOf(state,p), score:scoreOf(state,p),
-      rep:(p.rep==null?100:p.rep), decisions:p.decisions, stats:p.stats||freshStats(),
+      rep:(p.rep==null?100:p.rep), realm:realmOf(p), decisions:p.decisions, stats:p.stats||freshStats(),
       shamed:!!p.shamed, everDark:!!p.everDark, title:repTitle(state,p),
       assetCount:(p.assets||[]).reduce(function(s,e){return s+e.qty;},0) };
   }).sort(function(a,b){ return b.fortune-a.fortune || b.happy-a.happy; });
@@ -1966,7 +2440,9 @@ function lifeSummary(r){
   bits.push(r.fortune>=BILLION ? 'virou BILIONÁRIO' : r.fortune>=100000000 ? 'quase chegou no bilhão' : r.fortune>=1000000 ? 'virou milionário' : r.fortune>=0 ? 'sobreviveu aos perrengues' : 'terminou devendo até a alma');
   bits.push(r.happy>=75 ? 'feliz da vida' : r.happy>=50 ? 'de bem com a vida' : r.happy>=30 ? 'meio cansado da vida' : 'precisando de férias eternas');
   if(r.assetCount>0) bits.push('com '+r.assetCount+' investimento(s) no portfólio');
-  if(r.rep<60) bits.push('com a reputação manchada pelo Lado Sombrio');
+  if(r.realm==='sombrio') bits.push('morando no Reino Sombrio, entre pactos e maldições');
+  else if(r.realm==='abencoado') bits.push('abençoado pelo universo e querido pelo bairro');
+  else if(r.rep<60) bits.push('com a reputação manchada pelo Lado Sombrio');
   return bits.join(', ')+'.';
 }
 
@@ -2019,12 +2495,39 @@ var EVENTS = [
    dm:900, dh:10},
   {id:'fiscalizacao', icon:'🚔', anim:'slide', good:false, repMax:50, title:'Fiscalização na área!',
    txt:'A polícia resolveu fiscalizar quem anda com a reputação suja. Multa e constrangimento.',
-   dm:-800, dh:-10}
+   dm:-800, dh:-10},
+  /* sobrenatural: só pra quem está no Reino Sombrio */
+  {id:'olho', icon:'👁️', anim:'pop', good:true, mysticOnly:true, title:'O olho que tudo vê piscou!',
+   txt:'Um olho gigante se abriu no céu e mostrou onde estava um dinheiro esquecido. Ele viu você pegar. Ele sempre vê.',
+   dm:5000, dh:-6, rep:-4, future:[4,-7500,-14,0,'🔮 O olho cobrou a visão: o dinheiro esquecido tinha dono, processo e um olhar que nunca fecha.']},
+  {id:'espirito', icon:'👻', anim:'slide', good:false, mysticOnly:true, title:'Espírito cobrador!',
+   txt:'Um fantasma com carnê transparente arrastou o jogador 3 casas pra trás cobrando uma dívida do além!',
+   move:-3, dh:-12, future:[3,-4000,-10,0,'🔮 O espírito cobrador voltou atravessando a parede. Pagou a dívida do além, com medo e juros.']},
+  {id:'encruzilhada', icon:'🕯️', anim:'pop', good:true, mysticOnly:true, title:'Atalho da encruzilhada!',
+   txt:'Uma figura de chapéu apontou um atalho impossível: o jogador avançou 3 casas. O favor fica pra depois…',
+   move:3, dh:4, rep:-5, future:[5,-8000,-16,0,'🔮 A figura de chapéu cobrou o atalho da encruzilhada. Favor do além nunca é de graça.']},
+  {id:'lua-sangue', icon:'🌕', anim:'rain', good:false, mysticOnly:true, title:'Lua de sangue!',
+   txt:'A lua ficou vermelha sobre o tabuleiro e o azar pesou: conta salgada e noite sem dormir.',
+   dm:-4500, dh:-16},
+  {id:'gato-preto', icon:'🐈‍⬛', anim:'run', good:true, mysticOnly:true, title:'Gato preto da sorte torta!',
+   txt:'Um gato preto de olhos dourados cruzou o caminho e, por um dia, tudo deu certo demais.',
+   dm:4000, dh:12, future:[4,-5500,-14,0,'🔮 A sorte torta do gato preto virou: o que veio fácil cobrou o pedágio.']},
+  /* espelho luminoso: só pra quem está Abençoado */
+  {id:'anjo', icon:'😇', anim:'drop', good:true, blessedOnly:true, title:'Anjo da guarda em ação!',
+   txt:'Um anjo da guarda desviou um prejuízo enorme e ainda deixou uma ajudinha no caminho.',
+   dm:3000, dh:16, shield:true},
+  {id:'arcoiris', icon:'🌈', anim:'pop', good:true, blessedOnly:true, title:'Arco-íris duplo!',
+   txt:'Um arco-íris duplo apontou pro jogador: oportunidade de ouro e coração leve.',
+   dm:3500, dh:18, move:1}
 ];
 function boardDistance(a,b){ var d=Math.abs(a-b); return Math.min(d, 40-d); }
 function maybeTriggerEvent(state, rng){
-  if(rng() >= EVENT_CHANCE) return null;
   var p = cur(state);
+  var realm = realmOf(p);
+  /* no Reino Sombrio o mapa fica mais estranho: evento é mais provável */
+  var chance = realm==='sombrio' ? 0.34 : realm==='sussurro' ? 0.26
+    : realm==='abencoado' ? 0.26 : EVENT_CHANCE;
+  if(rng() >= chance) return null;
   /* evento de virada: quem está muito atrás tem mais chance de evento bom */
   var leaderF = Math.max.apply(null, state.players.map(function(pl){ return fortuneOf(state,pl); }));
   var trailing = leaderF>0 && fortuneOf(state,p) < leaderF*0.35;
@@ -2032,9 +2535,16 @@ function maybeTriggerEvent(state, rng){
   var gated = EVENTS.filter(function(e){
     if(e.repMin!=null && myRep<e.repMin) return false;
     if(e.repMax!=null && myRep>e.repMax) return false;
+    if(e.mysticOnly && realm!=='sombrio') return false;
+    if(e.blessedOnly && realm!=='abencoado') return false;
     return true;
   });
-  var pool = (trailing && rng()<0.75) ? gated.filter(function(e){ return e.good; }) : gated;
+  var pool = gated;
+  /* quem vive no sobrenatural vê evento sobrenatural com frequência */
+  if(realm==='sombrio' && rng()<0.65) pool = gated.filter(function(e){ return e.mysticOnly; });
+  else if(realm==='abencoado' && rng()<0.5) pool = gated.filter(function(e){ return e.blessedOnly; });
+  else if(trailing && rng()<0.75) pool = gated.filter(function(e){ return e.good; });
+  if(!pool.length) pool = gated;
   var ev = pool[Math.floor(rng()*pool.length)];
   var recipient = p;
   if(ev.drop){
@@ -2048,6 +2558,7 @@ function maybeTriggerEvent(state, rng){
   }
   state.eventSeq++;
   state.event = { seq:state.eventSeq, id:ev.id, icon:ev.icon, anim:ev.anim, good:ev.good,
+    mystic:!!ev.mysticOnly, blessed:!!ev.blessedOnly,
     title:ev.title, txt:ev.txt, playerId:p.id, playerName:p.name,
     recipientId:recipient.id, recipientName:recipient.name,
     fromPos:p.pos, move:ev.move||0, applied:false };
@@ -2080,6 +2591,13 @@ function applyPendingEvent(state){
   }
   if(ev.skip) p.skipNext = true;
   if(ev.rollAgain) state.doubles = true;
+  if(ev.shield) p.shield = true;
+  if(ev.rep) p.rep = Math.max(0, Math.min(100, (p.rep==null?100:p.rep)+ev.rep));
+  if(ev.future) scheduleFuture(p, ev.future, ev.mysticOnly?['mistico']:['bencao'],
+    (ev.mysticOnly?'🔮 ':'✨ ')+ev.title);
+  if(p.stats && ev.mysticOnly){ p.stats.mysticCards++; if(!ev.good) p.stats.curses++; }
+  if(p.stats && ev.blessedOnly) p.stats.blessings++;
+  checkRealm(state,p);
   if(ev.move){
     var steps = Math.abs(ev.move), dir = ev.move>0?1:-1;
     for(var i=0;i<steps;i++){
@@ -2104,8 +2622,8 @@ function aiInvest(state, p, rng, easy){
   if(easy){
     /* bot fácil do beta: investe pouco, devagar e às vezes erra feio */
     if(rng() < 0.35) return; /* nem sempre investe */
-    if(p.everDark && rng() < 0.25) borrowMoney(state,p,'agiota',0.5);
-    if(rng() < 0.18){
+    if(p.everDark && rng() < (realmOf(p)==='sombrio' ? 0.45 : 0.25)) borrowMoney(state,p,'agiota',0.5);
+    if(rng() < (realmOf(p)==='sombrio' ? 0.4 : 0.18)){
       var darks = ASSETS.filter(function(a){ return a.dark && assetPrice(state,a) <= p.money*0.6; });
       if(darks.length){ buyAsset(state,p,darks[Math.floor(rng()*darks.length)].id); return; }
     }
@@ -2160,7 +2678,7 @@ function simulateGame(numPlayers, growth, seed){
   return { turns:state.turnNumber, ranking:state.ranking, billionaire:state.billionaire };
 }
 if(typeof module!=='undefined' && module.exports){
-  module.exports = { CLASSES:CLASSES, TILES:TILES, SORTE:SORTE, REVES:REVES, EVENTS:EVENTS, ASSETS:ASSETS,
+  module.exports = { CLASSES:CLASSES, TILES:TILES, SORTE:SORTE, REVES:REVES, EVENTS:EVENTS, ASSETS:ASSETS, MYSTIC_CARDS:MYSTIC_CARDS, MYSTIC_FATE:MYSTIC_FATE, BLESSED_CARDS:BLESSED_CARDS, BLESSED_FATE:BLESSED_FATE, realmOf:realmOf, resolveLanding:resolveLanding, applyChoice:applyChoice, currentTile:currentTile,
     newState:newState, newPlayer:newPlayer, startGame:startGame, simulateGame:simulateGame,
     scoreOf:scoreOf, fortuneOf:fortuneOf, BILLION:BILLION };
 }
@@ -2176,7 +2694,7 @@ var pickIndex = 0, pickDir = 0, pickRenderedIndex = -1, pickInitKey = '';
 var pickDragging = false, pickDragX = 0, pickSuppressClick = false, seenNoticeSeq = 0;
 var soundOn = true, chatMsgs = [], lastModalKey = '', localModalOpen = false;
 var shownEventKey = '', confettiDoneFor = '', aiScheduledKey = '';
-var shopOpen = false, scoreOpen = false, seenMilestoneSeq = 0, seenRepSeq = 0, armedDark = '';
+var shopOpen = false, scoreOpen = false, seenMilestoneSeq = 0, seenRepSeq = 0, seenRealmSeq = 0, armedDark = '';
 var prevSnap = { rollId:0, resultId:0, eventSeq:0, positions:{} };
 var hostTimers = [], diceAnimTimer = null;
 
@@ -2185,6 +2703,37 @@ function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g, function(c){
 function toast(msg){
   var t = $('toast'); t.textContent = msg; t.classList.add('show');
   clearTimeout(t._h); t._h = setTimeout(function(){ t.classList.remove('show'); }, 3400);
+}
+/* Partículas do tabuleiro: moedas, Pix, respingos, fumaça mística… */
+function spawnParticles(kind, count){
+  var layer = $('particles-layer');
+  if(!layer || !layer.offsetParent) return;
+  if(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var sets = {
+    coins:['🪙','💰','✨','⭐'], pix:['💸','📱','✨','💚'], splash:['💦','🫧','💧'],
+    trail:['☁️','✨','💨'], mystic:['🔮','🌑','✨','🕯️'], blessed:['✨','🌟','🕊️','💛'],
+    confetti:['🎉','⭐','🪙','💸']
+  };
+  var icons = sets[kind] || sets.coins;
+  count = count || 18;
+  for(var i=0;i<count;i++){
+    var el = document.createElement('span');
+    el.className = 'particle';
+    el.textContent = icons[i%icons.length];
+    el.style.left = (18+Math.random()*64)+'%';
+    el.style.top = (30+Math.random()*36)+'%';
+    el.style.fontSize = (17+Math.random()*19)+'px';
+    layer.appendChild(el);
+    var dx = (Math.random()-0.5)*260, dy = -(70+Math.random()*190);
+    if(kind==='splash') dy = -(30+Math.random()*110);
+    if(kind==='pix') dy = 90+Math.random()*170;
+    var anim = el.animate([
+      { transform:'translate(-50%,-50%) scale(.5) rotate(0deg)', opacity:0 },
+      { transform:'translate(calc(-50% + '+(dx*0.55)+'px), calc(-50% + '+(dy*0.7)+'px)) scale(1.15) rotate('+(Math.random()*160-80)+'deg)', opacity:1, offset:.45 },
+      { transform:'translate(calc(-50% + '+dx+'px), calc(-50% + '+dy+'px)) scale(.8) rotate('+(Math.random()*320-160)+'deg)', opacity:0 }
+    ], { duration:1150+Math.random()*750, easing:'cubic-bezier(.2,.8,.35,1)', delay:Math.random()*220 });
+    (function(node){ anim.onfinish = function(){ node.remove(); }; })(el);
+  }
 }
 function showScreen(name){
   ['menu','lobby','game'].forEach(function(s){ $('screen-'+s).classList.toggle('hidden', s!==name); });
@@ -2210,15 +2759,29 @@ function portraitSVG(cls){
   else if(p.acc==='rose') acc = '<g transform="translate(76,78)"><path d="M0 14 Q-3 4 0 -4" stroke="#078a63" stroke-width="3" fill="none"/><circle cx="0" cy="-8" r="7" fill="#e63946"/><circle cx="-3" cy="-10" r="3.4" fill="#ff7b93"/></g>';
   else if(p.acc==='clock') acc = '<g transform="translate(78,30)"><circle r="12" fill="#fff8e9" stroke="#b06f00" stroke-width="3"/><path d="M0 0 L0 -7 M0 0 L5 3" stroke="#17231d" stroke-width="2.6" stroke-linecap="round"/></g>';
   else if(p.acc==='music') acc = '<text x="74" y="42" font-size="24" fill="#0d6e91" font-weight="bold">♪</text><text x="12" y="34" font-size="18" fill="#ef476f" font-weight="bold">♫</text>';
+  var gid = 'pg-'+cls.id;
   return '<svg viewBox="0 0 100 100" role="img" aria-label="'+esc(cls.name)+'">'
-    + '<rect width="100" height="100" fill="'+p.bg+'"/>'
-    + '<path d="M14 100 Q18 76 50 74 Q82 76 86 100Z" fill="'+p.shirt+'"/>'
-    + '<rect x="43" y="64" width="14" height="14" rx="5" fill="'+p.skin+'"/>'
+    + '<defs><linearGradient id="'+gid+'" x1="0" y1="0" x2="0" y2="1">'
+    + '<stop offset="0" stop-color="'+p.bg+'"/><stop offset="1" stop-color="#ffffff" stop-opacity=".55"/></linearGradient></defs>'
+    + '<rect width="100" height="100" fill="url(#'+gid+')"/>'
+    + '<circle cx="82" cy="16" r="13" fill="#ffd93c" opacity=".75"/><circle cx="82" cy="16" r="9" fill="#ffe873"/>'
+    + '<ellipse cx="18" cy="20" rx="15" ry="6" fill="#ffffff" opacity=".8"/>'
+    + '<path d="M0 88 Q26 72 52 84 Q78 96 100 82 L100 100 L0 100Z" fill="rgba(14,122,77,.35)"/>'
+    + '<path d="M12 100 Q16 74 50 72 Q84 74 88 100Z" fill="'+p.shirt+'"/>'
+    + '<path d="M38 74 L50 86 L62 74 L56 72 L50 78 L44 72Z" fill="rgba(255,255,255,.75)"/>'
+    + '<rect x="43" y="63" width="14" height="15" rx="5" fill="'+p.skin+'"/>'
+    + '<path d="M43 68 Q50 73 57 68 L57 64 L43 64Z" fill="rgba(0,0,0,.14)"/>'
+    + '<circle cx="31" cy="54" r="4.4" fill="'+p.skin+'"/><circle cx="69" cy="54" r="4.4" fill="'+p.skin+'"/>'
     + '<ellipse cx="50" cy="52" rx="19" ry="21" fill="'+p.skin+'"/>'
+    + '<ellipse cx="43" cy="42" rx="9" ry="7" fill="rgba(255,255,255,.20)"/>'
     + hair + acc
-    + '<circle cx="43" cy="54" r="2.2" fill="#17231d"/><circle cx="57" cy="54" r="2.2" fill="#17231d"/>'
-    + '<path d="M43 64 Q50 70 57 64" stroke="#17231d" stroke-width="2.4" fill="none" stroke-linecap="round"/>'
-    + '<circle cx="37" cy="61" r="3.4" fill="rgba(239,71,111,.35)"/><circle cx="63" cy="61" r="3.4" fill="rgba(239,71,111,.35)"/>'
+    + '<path d="M38 49 Q43 46.5 48 49" stroke="#17231d" stroke-width="1.9" fill="none" stroke-linecap="round"/>'
+    + '<path d="M52 49 Q57 46.5 62 49" stroke="#17231d" stroke-width="1.9" fill="none" stroke-linecap="round"/>'
+    + '<circle cx="43" cy="54" r="2.5" fill="#17231d"/><circle cx="57" cy="54" r="2.5" fill="#17231d"/>'
+    + '<circle cx="43.9" cy="53.1" r=".85" fill="#ffffff"/><circle cx="57.9" cy="53.1" r=".85" fill="#ffffff"/>'
+    + '<path d="M50 56 Q51.6 59.5 49.6 61" stroke="rgba(0,0,0,.35)" stroke-width="1.7" fill="none" stroke-linecap="round"/>'
+    + '<path d="M42.5 64.5 Q50 71 57.5 64.5" stroke="#17231d" stroke-width="2.5" fill="none" stroke-linecap="round"/>'
+    + '<circle cx="36.5" cy="61" r="3.6" fill="rgba(239,71,111,.38)"/><circle cx="63.5" cy="61" r="3.6" fill="rgba(239,71,111,.38)"/>'
     + '</svg>';
 }
 
@@ -2248,6 +2811,10 @@ function sfx(name){
   else if(name==='event'){ [784,988,784,1319].forEach(function(f,i){ tone(f,.14,'square',.08,i*.11); }); }
   else if(name==='click'){ tone(660,.05,'triangle',.06); }
   else if(name==='win'){ [523,659,784,1047,784,1047,1319].forEach(function(f,i){ tone(f,.22,'triangle',.12,i*.14); }); }
+  else if(name==='mystic'){ [196,185,175,147].forEach(function(f,i){ tone(f,.42,'sine',.13,i*.17); tone(f*2.02,.3,'triangle',.045,i*.17); }); }
+  else if(name==='blessed'){ [784,988,1175,1568].forEach(function(f,i){ tone(f,.3,'sine',.09,i*.12); }); }
+  else if(name==='splash'){ [320,240,180].forEach(function(f,i){ tone(f,.14,'triangle',.08,i*.07); }); }
+  else if(name==='pick'){ tone(880,.09,'triangle',.08); tone(1175,.13,'triangle',.08,.07); }
 }
 
 /* ---------- Menu: prévia das classes e nomes locais ---------- */
@@ -2583,13 +3150,18 @@ function renderPlayers(){
     if(p.isHost) badges += ' <span class="badge">anfitrião</span>';
     if(p.isAI) badges += ' <span class="badge ai">simulado</span>';
     if(fortune===leader && fortune>0 && state.players.length>1) badges += ' <span class="badge ready">👑 líder</span>';
+    var realm = realmOf(p);
+    if(realm==='sombrio') badges += ' <span class="badge mystic">🔮 Reino Sombrio</span>';
+    else if(realm==='sussurro') badges += ' <span class="badge grey">🌑 sussurros…</span>';
+    else if(realm==='abencoado') badges += ' <span class="badge blessed">✨ Abençoado</span>';
     if(p.prison>0) badges += ' <span class="badge grey">🚔 preso ('+p.prison+')</span>';
     else if(!p.connected) badges += ' <span class="badge grey">📴 desconectado</span>';
     var assetIcons = (p.assets||[]).map(function(e){
       var a = assetById(e.assetId);
       return a ? a.icon+(e.qty>1?'×'+e.qty:'') : '';
     }).join(' ');
-    return '<div class="pcard'+(idx===state.currentIdx&&state.phase!=='over'?' turn':'')+(p.connected?'':' off')+'" style="--pc:'+p.color+'">'
+    return '<div class="pcard'+(idx===state.currentIdx&&state.phase!=='over'?' turn':'')+(p.connected?'':' off')
+      +(realm==='sombrio'?' realm-dark':realm==='abencoado'?' realm-blessed':'')+'" style="--pc:'+p.color+'">'
       + '<div class="phead"><span class="dot" style="background:'+p.color+'">'+cls.icon+'</span>'
       + '<span class="nm">'+esc(p.name)+'</span>'+(idx===state.currentIdx&&state.phase!=='over'?'<span>🎲</span>':'')+'</div>'
       + '<div class="classline">'+esc(cls.char)+', '+esc(cls.name)+badges+'</div>'
@@ -2616,13 +3188,19 @@ function renderCenter(){
   var banner = '', hint = '';
   if(state.phase==='over') banner = '🏆 Fim de jogo! Veja o pódio';
   else if(c){
-    banner = 'Vez de <span class="who">'+esc(c.name)+'</span> · '+classById(c.classId).icon+' '+esc(classById(c.classId).name);
+    var cRealm = realmOf(c);
+    banner = (cRealm==='sombrio'?'🔮 ':cRealm==='abencoado'?'✨ ':'')
+      + 'Vez de <span class="who">'+esc(c.name)+'</span> · '+classById(c.classId).icon+' '+esc(classById(c.classId).name)
+      + (cRealm==='sombrio'?' · 🌑 Reino Sombrio':cRealm==='abencoado'?' · ✨ Abençoado':'');
     if(state.phase==='roll') hint = isMyTurn()
       ? 'Sua vez! Invista na loja 🏢, use a habilidade e depois role. TAB mostra o placar.'
       : 'Aguardando '+c.name+' jogar… aproveita pra olhar o placar (TAB) e seu portfólio.';
     else if(state.phase==='moving') hint = c.name+' rolou '+state.dice[0]+' + '+state.dice[1]+' e está andando casa por casa…';
     else if(state.phase==='event') hint = '⚡ EVENTO ALEATÓRIO no tabuleiro!';
-    else if(state.phase==='choice') hint = isMyTurn() ? 'Decida com sabedoria (ou com o coração).' : c.name+' está decidindo o futuro…';
+    else if(state.phase==='choice') hint = state.pendingMystic
+      ? (state.pendingMystic.type==='mystic' ? '🔮 CARTA MÍSTICA! O sobrenatural entrou no jogo de '+c.name+'.'
+                                             : '✨ Carta de Bênção! O universo retribuindo '+c.name+'.')
+      : isMyTurn() ? 'Decida com sabedoria (ou com o coração).' : c.name+' está decidindo o futuro…';
     else if(state.phase==='future') hint = 'O passado voltou pra cobrar (ou recompensar) '+c.name+'.';
     else if(state.phase==='skipped') hint = 'O caramelo roubou a vez de '+c.name+'!';
     else hint = state.lastEvent || '';
@@ -2645,7 +3223,10 @@ function renderCenter(){
   if(state.resultId!==prevSnap.resultId){
     prevSnap.resultId = state.resultId;
     if(state.result && (state.phase==='result'||state.phase==='card')){
-      sfx((state.result.dm + state.result.dh*30) >= 0 ? 'coin' : 'bad');
+      var goodRes = (state.result.dm + state.result.dh*30) >= 0;
+      if(state.result.kind==='mystic'){ sfx('mystic'); spawnParticles('mystic', 22); }
+      else if(state.result.kind==='blessed'){ sfx('blessed'); spawnParticles('blessed', 22); }
+      else { sfx(goodRes ? 'coin' : 'bad'); if(goodRes && state.result.dm>0) spawnParticles('coins', 16); }
     }
   }
 }
@@ -2689,7 +3270,9 @@ function renderSidePanels(){
     fp.classList.remove('hidden');
     $('futures-list').innerHTML = me.futures.map(function(f){
       var inTurns = Math.max(0, f.due - me.turnCount);
-      return '<div class="future-item">⏳ '+(inTurns===0?'Na sua próxima vez':('Daqui a '+inTurns+(inTurns===1?' turno seu':' turnos seus')))
+      var isMysticF = (f.tags||[]).indexOf('mistico')>=0;
+      return '<div class="future-item'+(isMysticF?' mystic':'')+'">'+(isMysticF?'🔮⏳ ':'⏳ ')
+        +(inTurns===0?'Na sua próxima vez':('Daqui a '+inTurns+(inTurns===1?' turno seu':' turnos seus')))
         +' — consequência de <b>'+esc(f.from||'uma decisão')+'</b>. O que será que vem aí?</div>';
     }).join('');
   } else fp.classList.add('hidden');
@@ -2730,7 +3313,14 @@ function renderEventLayer(){
   if(key===shownEventKey) return;
   var firstShow = shownEventKey==='';
   shownEventKey = key;
-  if(firstShow) sfx('event');
+  if(firstShow){
+    if(e.mystic){ sfx('mystic'); spawnParticles('mystic', 24); }
+    else if(e.blessed){ sfx('blessed'); spawnParticles('blessed', 22); }
+    else if(e.id==='jacare'){ sfx('splash'); spawnParticles('splash', 22); }
+    else if(e.id==='chuva-pix'){ sfx('coin'); spawnParticles('pix', 26); }
+    else if(e.id==='aviao'){ sfx('event'); spawnParticles('trail', 20); }
+    else sfx('event');
+  }
   var actors = '';
   if(e.anim==='plane') actors = '<div class="event-actor anim-plane" style="left:-16%;top:14%">✈️</div>'
     + '<div class="event-actor anim-drop" style="left:46%">🎁</div>';
@@ -2749,7 +3339,8 @@ function renderEventLayer(){
     else if(e.dm||e.dh) effect = e.playerName+': '+(e.dm?fmt(e.dm):'')+(e.dh?(' · '+(e.dh>0?'+':'')+e.dh+' felicidade'):'');
   }
   layer.innerHTML = actors
-    + '<div class="event-banner'+(e.good?'':' bad')+'"><div class="e-kicker">⚡ Evento aleatório</div>'
+    + '<div class="event-banner'+(e.mystic?' mystic':e.blessed?' blessed':e.good?'':' bad')
+    +'"><div class="e-kicker">'+(e.mystic?'🔮 Evento sobrenatural':e.blessed?'✨ Evento abençoado':'⚡ Evento aleatório')+'</div>'
     + '<div class="e-title">'+e.icon+' '+esc(e.title)+'</div>'
     + '<div class="e-txt">'+esc(e.txt)+'</div>'
     + (effect?'<div class="e-txt" style="margin-top:6px;font-size:1.05em"><b>'+esc(effect)+'</b></div>':'')
@@ -2778,7 +3369,7 @@ function deltaChips(dm,dh,dp,futureTxt,notes){
   if(futureTxt) h += '<p class="m-sub" style="margin:8px 0 0"><span class="delta future">'+esc(futureTxt)+'</span></p>';
   return h;
 }
-function openModal(html){ $('modal').innerHTML = html; $('overlay').classList.add('open'); }
+function openModal(html, cls){ var m=$('modal'); m.className='modal'+(cls?' '+cls:''); m.innerHTML = html; $('overlay').classList.add('open'); }
 function closeModal(){ $('overlay').classList.remove('open'); localModalOpen=false; lastModalKey=''; shopOpen=false; armedDark=''; }
 
 /* ---------- Loja de investimentos ---------- */
@@ -2810,8 +3401,8 @@ function assetCardHTML(asset, me){
     + '</div></div>';
 }
 function pathLabel(rep){
-  return rep>=80 ? '😇 Caminho Legal' : rep>=60 ? '🙂 Reputação boa' : rep>=40 ? '😐 Zona cinzenta'
-    : rep>=20 ? '🌑 Reputação sombria' : '💀 Nome queimado';
+  return rep>=80 ? '😇 Caminho Legal' : rep>=60 ? '🙂 Reputação boa' : rep>=45 ? '😐 Zona cinzenta'
+    : rep>=30 ? '🌑 Sussurros do Além' : rep>=15 ? '🔮 Reino Sombrio' : '💀 Abismo do Além';
 }
 function creditHTML(me){
   var rep = me.rep==null?100:me.rep;
@@ -2870,7 +3461,8 @@ function renderShop(){
     + '<div class="dark-warning">🌑 <b>LADO SOMBRIO</b> — retorno altíssimo e rápido, mas é crime dentro do jogo: '
     + 'a cada volta existe chance de <b>batida policial</b> com perda do ativo, multa pesada, prisão por alguns turnos, '
     + 'queda de felicidade e de reputação, com direito a manchete no jornal. O caminho honesto também chega ao bilhão — '
-    + 'a escolha (e a consequência) é sua.</div>'
+    + 'a escolha (e a consequência) é sua.<br>🔮 <b>AVISO DO ALÉM:</b> se sua reputação cair pra 29 ou menos, seu mundo escurece e '
+    + 'cartas místicas de pacto e maldição entram no seu jogo. O sobrenatural paga bem… e cobra melhor.</div>'
     + '<div class="shop-grid">' + dark.map(function(a){ return assetCardHTML(a,me); }).join('') + '</div>'
     + '<div class="m-actions"><button class="btn btn-gold" id="shop-close">Fechar a loja e rolar 🎲</button></div>'
   );
@@ -2938,6 +3530,8 @@ function renderScoreboard(){
           + '<span>📥 renda/volta <b>~'+fmtShort(incomePerLap(p))+'</b></span>'
           + '<span>'+happyFace(p.happy)+' felicidade <b>'+p.happy+'</b></span>'
           + '<span>🧭 '+pathLabel(p.rep==null?100:p.rep)+' <b>'+(p.rep==null?100:p.rep)+'/100</b></span>'
+          + (realmOf(p)==='sombrio'?'<span>🔮 <b>Reino Sombrio</b> · '+(p.stats?p.stats.pacts:0)+' pacto(s)</span>'
+             :realmOf(p)==='abencoado'?'<span>✨ <b>Abençoado</b></span>':'')
           + (debtOf(p)>0?'<span>💳 dívida <b>'+fmtShort(debtOf(p))+'</b></span>':'')
           + '<span>📅 ano <b>'+(p.laps+1)+'</b></span>'
           + (p.prison>0?'<span>🚔 preso ('+p.prison+' turno(s))</span>':'')
@@ -2987,8 +3581,9 @@ function npcReaction(p){
   if(rep>=80) return '😇 Os vizinhos confiam em '+esc(p.name)+': "esse aí é gente boa, pode negociar de olho fechado."';
   if(rep>=60) return '🙂 O bairro respeita '+esc(p.name)+' e a palavra dele(a) vale alguma coisa.';
   if(rep>=45) return '😐 O pessoal olha '+esc(p.name)+' de canto de olho: nem santo, nem bandido.';
-  if(rep>=30) return '😏 Os comerciantes cochicham quando '+esc(p.name)+' chega: "confere o troco duas vezes…"';
-  return '🚔 Quando '+esc(p.name)+' aparece, o bairro fica quieto e a viatura diminui a velocidade.';
+  if(rep>=45) return '😏 Os comerciantes cochicham quando '+esc(p.name)+' chega: "confere o troco duas vezes…"';
+  if(rep>=30) return '🌑 Quando '+esc(p.name)+' passa, os cachorros latem pro nada e as luzes piscam. Algo do outro lado percebeu.';
+  return '🔮 O ar esfria quando '+esc(p.name)+' chega. Os vizinhos fazem o sinal da cruz e a viatura nem diminui: nem a polícia quer mexer com isso.';
 }
 function renderModal(){
   if(localModalOpen) return;
@@ -3004,16 +3599,21 @@ function renderModal(){
   var mine = isMyTurn();
 
   if(phase==='choice'){
-    var tile = TILES[state.pendingTile];
+    var tile = currentTile(state);
     var cls = classById(c.classId);
+    var isMystic = tile.type==='mystic', isBlessed = tile.type==='blessed';
     openModal(
-      '<div class="m-who">'+cls.icon+' '+esc(c.name)+' caiu aqui</div>'
+      '<div class="m-who">'+(isMystic?'🔮 Carta Mística · o sobrenatural chamou ':isBlessed?'✨ Carta de Bênção · o universo retribuiu ':cls.icon+' ')
+      + esc(c.name)+(isMystic||isBlessed?'':' caiu aqui')+'</div>'
       + '<div class="m-icon">'+tile.icon+'</div><h2>'+esc(tile.name)+'</h2>'
       + '<p class="m-sub">'+esc(tile.q)+'</p>'
       + (state.choiceHint?'<p class="m-sub" style="color:#b06f00">'+esc(state.choiceHint)+'</p>':'')
       + '<p class="m-sub" style="font-size:14px">'+npcReaction(c)+'</p>'
       + '<div class="options">' + tile.opts.map(function(opt,i){
           var r = riskOf(opt);
+          if(isMystic && opt.outs.some(function(o){ return (o.rep||0)<0; })) r = ['pacto','🔮 Pacto · preço no futuro'];
+          else if(isMystic) r = ['seguro','🕯️ Recusar o além'];
+          else if(isBlessed) r = ['bencao','✨ Bênção'];
           return '<button type="button" class="opt" data-opt="'+i+'" '+(mine?'':'disabled')+'>'
             + '<span class="risk '+r[0]+'">'+r[1]+'</span>'
             + '<span class="opt-label">'+esc(opt.label)+'</span>'
@@ -3021,8 +3621,11 @@ function renderModal(){
             + optInfoHTML(opt, c) + '</button>';
         }).join('') + '</div>'
       + '<div class="choice-timer" id="choice-timer"></div>'
-      + (mine ? '<p class="waiting-note">Pensa com calma: custo, risco, retorno e efeito futuro estão em cada opção. Pode ficar no vermelho — a vida é assim mesmo.</p>'
-              : '<p class="waiting-note">⏳ '+esc(c.name)+' está decidindo com calma… torce aí!</p>')
+      + (mine ? '<p class="waiting-note">'+(isMystic
+          ? '⚠️ O além paga bem e cobra melhor: olha o efeito futuro antes de assinar qualquer coisa. Recusar limpa sua reputação.'
+          : 'Pensa com calma: custo, risco, retorno e efeito futuro estão em cada opção. Pode ficar no vermelho — a vida é assim mesmo.')+'</p>'
+              : '<p class="waiting-note">⏳ '+esc(c.name)+' está decidindo com calma… torce aí!</p>'),
+      isMystic?'mystic':isBlessed?'blessed':''
     );
     Array.prototype.forEach.call(document.querySelectorAll('.opt'), function(btn){
       btn.addEventListener('click', function(){
@@ -3040,7 +3643,8 @@ function renderModal(){
       + '<p class="m-sub">'+esc(r.txt||'')+'</p>'
       + deltaChips(r.dm,r.dh,r.dp,r.futureTxt,r.notes)
       + '<div class="m-actions"><button class="btn btn-green" id="m-end" '+(mine?'':'disabled')+'>'+endLabel+'</button></div>'
-      + (mine?'':'<p class="waiting-note">⏳ Aguardando '+esc(c.name)+' encerrar a vez…</p>')
+      + (mine?'':'<p class="waiting-note">⏳ Aguardando '+esc(c.name)+' encerrar a vez…</p>'),
+      r.kind==='mystic'?'mystic':r.kind==='blessed'?'blessed':''
     );
     var eb = $('m-end');
     if(eb) eb.addEventListener('click', function(){ sfx('click'); sendIntent({type:'end'}); });
@@ -3075,6 +3679,8 @@ function renderModal(){
       ['🤝 Quem mais ajudou', topBy(function(r){ return r.stats.helps; }), function(r){ return r.stats.helps+' vezes ajudando família e amigos'; }],
       ['🦈 Quem mais se ferrou com banco/agiota', topBy(function(r){ return r.stats.bankDefaults + r.stats.sharkDefaults*2; }), function(r){ return r.stats.bankDefaults+' calote(s) no banco, '+r.stats.sharkDefaults+' no agiota'; }],
       ['🐢 Maior virada', topBy(function(r){ return r.stats.maxGapBehind; }), function(r){ return 'esteve '+fmtShort(r.stats.maxGapBehind)+' atrás do líder e voltou pra briga'; }],
+      ['🔮 Mais pactuante', topBy(function(r){ return r.stats.pacts*3 + r.stats.mysticCards; }), function(r){ return r.stats.pacts+' pacto(s), '+r.stats.mysticCards+' carta(s) mística(s), '+r.stats.curses+' maldição(ões)'; }],
+      ['✨ Mais abençoado', topBy(function(r){ return r.stats.blessings; }), function(r){ return r.stats.blessings+' bênção(ões) recebida(s)'; }],
       ['💥 Pior decisão', lowBy(function(r){ return r.stats.biggestLoss; }), function(r){ return (r.stats.biggestLossTxt||'nenhuma')+' ('+fmtShort(r.stats.biggestLoss)+')'; }]
     ];
     openModal(
@@ -3093,7 +3699,7 @@ function renderModal(){
             + ' · '+happyFace(r.happy)+' '+r.happy+' felicidade<br>'
             + '📈 lucrou '+fmtShort(st.earned)+' · 📉 perdeu '+fmtShort(st.lost)
             + ' · 🤝 ajudas '+st.helps+' · 🌑 negócios sombrios '+st.darkBuys
-            + ' · 🚨 batidas '+st.raids+' · 💳 dívidas pagas '+st.loansPaid
+            + ' · 🚨 batidas '+st.raids+' · 🔮 pactos '+(st.pacts||0)+' · ✨ bênçãos '+(st.blessings||0)+' · 💳 dívidas pagas '+st.loansPaid
             + ' · calotes banco/agiota '+st.bankDefaults+'/'+st.sharkDefaults+'<br>'
             + '🏆 melhor momento: '+fmtShort(st.biggestGain)+(st.biggestGainTxt?' ('+esc(st.biggestGainTxt)+')':'')
             + '<br>💥 pior decisão: '+fmtShort(st.biggestLoss)+(st.biggestLossTxt?' ('+esc(st.biggestLossTxt)+')':'')
@@ -3145,6 +3751,7 @@ function showRules(){
     + '<li><b>Cada casinha</b> é uma decisão com 2 opções e informações de custo, risco, retorno e efeito futuro. Pensa com calma: sem cronômetro, a menos que o anfitrião configure um generoso.</li>'
     + '<li><b>🏢 Investimentos:</b> food truck, apartamento, ações, fazenda, data center, estação espacial… rendem a cada Ano Novo, valorizam ou entram em crise. Vender rende 85% do valor. Classes rendem +50% nos seus ativos favoritos.</li>'
     + '<li><b>🌑 Lado Sombrio:</b> retorno altíssimo, mas risco de batida policial com multa, prisão e reputação no chão. O caminho honesto também chega lá.</li>'
+    + '<li><b>🔮 Reino Sombrio:</b> se a reputação cair pra <b>29 ou menos</b>, seu jogo passa pro sobrenatural: o tabuleiro escurece e <b>cartas místicas</b> (pacto na encruzilhada, maldição, espírito cobrador, olho que tudo vê, sorte amaldiçoada) tomam o lugar de decisões, Sorte/Revés e eventos. São poderosas, mas quase sempre têm <b>preço a pagar no futuro</b> — e recusar limpa a reputação. Entre 30–44 você só ouve <b>sussurros</b> (tentação ocasional). Quem é muito bonzinho (reputação alta ajudando e investindo honesto, sem nunca entrar no sombrio) recebe <b>cartas de bênção</b> ✨.</li>'
     + '<li><b>🧭 Crédito pelo seu caminho:</b> reputação boa desbloqueia <b>financiamento do banco</b> (juros baixos, limite cresce com fortuna/reputação; atrasar suja o nome, penhora ativos e bloqueia o crédito). Quem entrou no sombrio conhece o <b>agiota</b>: dinheiro alto e rápido, juros altíssimos, prazo curto — não pagar significa perder ativos, patrimônio e ir preso.</li>'
     + '<li><b>Ano Novo:</b> salário, aluguéis e valorização — tudo escala a cada ano, de milhares pra bilhões. Quem está atrás ganha oportunidades de virada; quem disparou paga imposto e fiscalização.</li>'
     + '<li><b>Faliu?</b> Empréstimo de recuperação e volta pro jogo. Ninguém sai da corrida.</li>'
@@ -3175,8 +3782,16 @@ function launchConfetti(){
 
 /* ================= Render geral ================= */
 function render(){
-  if(!state){ showScreen('menu'); return; }
-  if(state.phase==='lobby'){ renderLobby(); showScreen('lobby'); return; }
+  if(!state){ document.body.className=''; showScreen('menu'); return; }
+  if(state.phase==='lobby'){ document.body.className=''; renderLobby(); showScreen('lobby'); return; }
+  /* clima do meu mundo: escurece conforme minha reputação cai
+     (no mesmo aparelho, segue o jogador da vez) */
+  var meR = mePlayer();
+  var myRealm = meR ? realmOf(meR) : 'normal';
+  var myRep = meR ? (meR.rep==null?100:meR.rep) : 100;
+  document.body.className = myRealm==='sombrio' ? (myRep<=14?'realm-abyss':'realm-dark')
+    : myRealm==='sussurro' ? 'realm-whisper'
+    : myRealm==='abencoado' ? 'realm-blessed' : '';
   showScreen('game');
   renderPawns(); renderPlayers(); renderCenter(); renderLog(); renderSidePanels(); renderEventLayer(); renderModal();
   /* marco de fortuna: banner pra todo mundo ver */
@@ -3184,12 +3799,41 @@ function render(){
     seenMilestoneSeq = state.milestone.seq;
     var ms = state.milestone;
     var banner = $('milestone-banner');
+    banner.className = 'milestone-banner';
     banner.innerHTML = '<div class="m-title">🏅 '+esc(ms.playerName)+' atingiu '+esc(ms.label)+'!</div>'
       + '<div class="m-txt">Fortuna de '+fmtShort(ms.amount)+' — a corrida pelo bilhão esquentou! 💸</div>';
     banner.classList.add('show');
-    sfx('good');
+    sfx('good'); spawnParticles('confetti', 30);
     clearTimeout(banner._h);
     banner._h = setTimeout(function(){ banner.classList.remove('show'); }, 3400);
+  }
+  /* transição de reino: banner dramático pra todo mundo ver */
+  if(state.realmNotice && state.realmNotice.seq>seenRealmSeq){
+    seenRealmSeq = state.realmNotice.seq;
+    var rn2 = state.realmNotice;
+    var mine2 = session.mode==='local' || rn2.playerId===session.myId;
+    var banner2 = $('milestone-banner');
+    var title2, txt2;
+    if(rn2.realm==='sombrio'){
+      title2 = '🔮🌑 '+(mine2?'SEU MUNDO ESCURECEU':esc(rn2.playerName)+' ENTROU PRO SOBRENATURAL');
+      txt2 = 'Reputação '+rn2.rep+'/100: cartas místicas, pactos e maldições agora fazem parte do jogo'
+        +(mine2?' — poderosas, mas o além sempre cobra.':' dele(a). Que Deus o(a) proteja… se ainda der.');
+    } else if(rn2.prev==='sombrio'){
+      title2 = '🌅 '+(mine2?'VOCÊ SAIU DO REINO SOMBRIO':esc(rn2.playerName)+' SAIU DO REINO SOMBRIO');
+      txt2 = 'Reputação de volta a '+rn2.rep+'/100: o mundo voltou a ser só o Brasil. As dívidas com o além continuam valendo…';
+    } else if(rn2.realm==='abencoado'){
+      title2 = '✨ '+(mine2?'VOCÊ FOI ABENÇOADO':esc(rn2.playerName)+' FOI ABENÇOADO(A)');
+      txt2 = 'Tanta ajuda e honestidade que o universo começou a retribuir: cartas de bênção e sorte luminosa no caminho.';
+    } else {
+      title2 = '🌑 '+(mine2?'VOCÊ ESTÁ OUVINDO SUSSURROS':esc(rn2.playerName)+' ESTÁ OUVINDO SUSSURROS');
+      txt2 = 'Reputação '+rn2.rep+'/100: algo do outro lado percebeu. Se cair pra 29 ou menos, o sobrenatural entra no jogo.';
+    }
+    banner2.className = 'milestone-banner show'+(rn2.realm==='abencoado'?' realm-blessed':' realm');
+    banner2.innerHTML = '<div class="m-title">'+title2+'</div><div class="m-txt">'+txt2+'</div>';
+    if(rn2.realm==='sombrio'||rn2.realm==='sussurro'){ sfx('mystic'); spawnParticles('mystic', 30); }
+    else { sfx('blessed'); spawnParticles('blessed', 26); }
+    clearTimeout(banner2._h);
+    banner2._h = setTimeout(function(){ banner2.classList.remove('show'); }, 4200);
   }
   if(state.repNotice && state.repNotice.seq>seenRepSeq){
     seenRepSeq = state.repNotice.seq;
@@ -3567,9 +4211,15 @@ function maybeAI(){
     }
     else if(state.phase==='choice'){
       /* bot fácil: só acerta a melhor opção de vez em quando */
-      var tile = TILES[state.pendingTile];
+      var tile = currentTile(state);
       var best = expectedValue(tile.opts[0])>=expectedValue(tile.opts[1]) ? 0 : 1;
       var idx = Math.random()<0.22 ? best : (Math.random()<0.65 ? 1-best : best);
+      /* bot burrinho diante do sobrenatural: quase sempre cai no pacto
+         (a opção que derruba a reputação) e depois se ferra na cobrança */
+      if(tile.type==='mystic'){
+        var pactIdx = tile.opts[0].outs.some(function(o){ return (o.rep||0)<0; }) ? 0 : 1;
+        idx = Math.random()<0.72 ? pactIdx : 1-pactIdx;
+      }
       hostHandleIntent(c.id, {type:'choice', idx: idx});
     }
     else if(['result','card','skipped'].indexOf(state.phase)>=0) hostHandleIntent(c.id, {type:'end'});
@@ -3740,7 +4390,7 @@ function quitToMenu(silent){
   if(session.peer){ try{session.peer.destroy();}catch(e){} }
   session = { mode:null, myId:null, code:'', peer:null, conn:null, conns:{}, reconnectTries:0, intentionalLeave:false };
   state = null; chatMsgs = []; lastModalKey=''; localModalOpen=false; confettiDoneFor='';
-  pickInitKey=''; pickDragging=false; seenNoticeSeq=0; seenMilestoneSeq=0;
+  pickInitKey=''; pickDragging=false; seenNoticeSeq=0; seenMilestoneSeq=0; seenRealmSeq=0; document.body.className='';
   shopOpen=false; scoreOpen=false; $('score-overlay').classList.remove('open');
   $('overlay').classList.remove('open');
   $('reconnect-bar').classList.add('hidden');
@@ -3781,11 +4431,33 @@ function startSolo(){
 }
 
 /* ================= Ligações da interface ================= */
+function initParallax(){
+  var shell = document.querySelector('.board-shell');
+  if(!shell || !window.matchMedia) return;
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if(matchMedia('(hover: none)').matches) return;
+  var raf = 0;
+  document.addEventListener('pointermove', function(ev){
+    if(ev.pointerType && ev.pointerType!=='mouse') return;
+    if($('screen-game').classList.contains('hidden')) return;
+    if(raf) return;
+    raf = requestAnimationFrame(function(){
+      raf = 0;
+      var r = shell.getBoundingClientRect();
+      if(!r.width) return;
+      var x = (ev.clientX - (r.left+r.width/2)) / r.width;
+      var y = (ev.clientY - (r.top+r.height/2)) / r.height;
+      x = Math.max(-1, Math.min(1, x)); y = Math.max(-1, Math.min(1, y));
+      shell.style.transform = 'rotateY('+(x*2.4).toFixed(2)+'deg) rotateX('+(-y*2.4).toFixed(2)+'deg)';
+    });
+  }, {passive:true});
+}
 function init(){
   renderClassPreview();
   renderLocalNames();
   buildBoard();
   buildDice();
+  initParallax();
   setDie($('die1'), 3); setDie($('die2'), 5);
   document.addEventListener('click', ensureAudio, {once:true});
   document.addEventListener('keydown', function(e){
