@@ -171,39 +171,10 @@
   .pick-thumb .thumb-badge{position:absolute;top:-8px;right:-5px;background:#17231d;color:#fff;border-radius:999px;
     font-size:11px;padding:2px 8px;max-width:92px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
   .pick-thumb.mine .thumb-badge{background:#078a63;}
-  /* ---------- BILHÃO / LOJA / PLACAR ---------- */
+  /* ---------- META (500 MILHÕES) / PLACAR ---------- */
   .billion-bar{height:13px;background:#eadfc2;border-radius:99px;margin:7px 0 2px 5px;overflow:hidden;position:relative;}
   .billion-bar i{display:block;height:100%;background:linear-gradient(90deg,#118ab2,#06d6a0,#ffc93c);border-radius:99px;transition:width .6s;}
   .billion-label{margin-left:5px;font-size:12px;font-weight:900;color:#0a6e4e;}
-  .shop-grid{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-top:12px;}
-  @media(max-width:560px){.shop-grid{grid-template-columns:1fr;}}
-  .asset-card{background:#fff;border:3px solid #eadfc2;border-radius:17px;padding:13px 15px;display:flex;flex-direction:column;gap:5px;}
-  .asset-card.dark{background:linear-gradient(180deg,#2b2135,#1d1626);color:#f3eafd;border-color:#7b5ea7;}
-  .asset-card h4{margin:0;font-family:'Fredoka',sans-serif;font-size:18px;line-height:1.15;}
-  .asset-card .a-desc{font-size:13px;font-weight:700;color:#5d6d61;line-height:1.4;flex:1;}
-  .asset-card.dark .a-desc{color:#cdbcf0;}
-  .asset-card .a-meta{font-size:13px;font-weight:900;line-height:1.55;}
-  .asset-card .a-actions{display:flex;gap:8px;margin-top:5px;}
-  .asset-card .a-actions .btn{flex:1;}
-  .risk-tag{display:inline-block;font-size:11px;font-weight:900;letter-spacing:.05em;text-transform:uppercase;
-    padding:2px 9px;border-radius:999px;color:#fff;vertical-align:2px;}
-  .risk-baixo{background:#078a63;} .risk-medio{background:#e07b00;} .risk-alto{background:#d12c57;}
-  .risk-altissimo,.risk-extremo{background:#6a0dad;}
-  .dark-warning{background:#3a1030;border:3px dashed #ef476f;color:#ffd9e4;border-radius:17px;
-    padding:13px 16px;font-weight:800;line-height:1.55;margin-top:20px;font-size:14.5px;}
-  .portfolio-list{display:grid;gap:7px;font-size:13.5px;font-weight:800;color:var(--muted);line-height:1.45;}
-  .path-meter{position:relative;height:18px;border-radius:999px;margin:10px 0 4px;
-    background:linear-gradient(90deg,#6a0dad,#ef476f 35%,#ffc93c 62%,#06d6a0);}
-  .path-meter .marker{position:absolute;top:50%;width:26px;height:26px;border-radius:50%;
-    background:#fff;border:4px solid #17231d;transform:translate(-50%,-50%);box-shadow:0 4px 10px rgba(0,0,0,.4);}
-  .path-labels{display:flex;justify-content:space-between;font-size:12px;font-weight:900;color:#5d6d61;}
-  .credit-grid{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-top:12px;}
-  @media(max-width:560px){.credit-grid{grid-template-columns:1fr;}}
-  .credit-card{background:#eef6ff;border:3px solid #9fd0f5;border-radius:17px;padding:13px 15px;font-size:13.5px;font-weight:800;line-height:1.55;color:#173a52;}
-  .credit-card.shark{background:linear-gradient(180deg,#2b2135,#1d1626);border-color:#ef476f;color:#ffd9e4;}
-  .credit-card h4{margin:0 0 5px;font-family:'Fredoka',sans-serif;font-size:18px;}
-  .credit-card .a-actions{display:flex;gap:7px;margin-top:9px;flex-wrap:wrap;}
-  .credit-card .a-actions .btn{flex:1;min-width:92px;}
   .score-overlay{position:fixed;inset:0;background:rgba(4,26,18,.78);backdrop-filter:blur(3px);z-index:55;
     display:none;align-items:center;justify-content:center;padding:14px;
     padding-bottom:max(14px, env(safe-area-inset-bottom,0px), var(--bottom-padding,0px));}
@@ -219,7 +190,7 @@
   .score-head .nm{font-family:'Fredoka',sans-serif;font-size:21px;}
   .score-head .fortune{margin-left:auto;font-family:'Fredoka',sans-serif;font-size:22px;color:#0a6e4e;}
   .score-stats{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:13.5px;font-weight:800;color:#43544a;margin-top:5px;line-height:1.5;}
-  .score-assets{font-size:13px;font-weight:800;color:#6a4c9e;margin-top:4px;line-height:1.5;}
+  .score-garage{font-size:13px;font-weight:800;color:#6a4c9e;margin-top:4px;line-height:1.5;}
   .opt-info{font-size:12.5px;font-weight:900;color:#43544a;background:#f7efda;border-radius:11px;
     padding:8px 11px;line-height:1.65;}
   .choice-timer{text-align:center;font-weight:900;color:#a1123f;font-size:16px;margin-top:10px;min-height:1.2em;}
@@ -645,8 +616,6 @@
   .billion-bar i,.happybar i{position:relative;}
   .log-item{box-shadow:inset 0 1px 0 rgba(255,255,255,.10);}
   .tab-btn.sel{box-shadow:0 6px 16px rgba(255,159,28,.38), inset 0 1px 0 rgba(255,255,255,.6);}
-  .asset-card{box-shadow:0 12px 28px rgba(0,0,0,.14), inset 0 1px 0 #fff;transition:transform .16s ease;}
-  .asset-card:hover{transform:translateY(-3px);}
   /* cartas / modais com moldura */
   .modal{background:
       radial-gradient(520px 220px at 50% -70px, rgba(255,217,60,.5), transparent 70%),
@@ -1031,7 +1000,7 @@
     .move-timer-track{height:8px;}
   }
   /* ---------- HUD COMPACTA: jogadores no topo, chat embaixo, sem rolagem ----------
-     Adversário = só quem é, quanto dinheiro tem e os investimentos.
+     Adversário = só quem é e quanto dinheiro tem.
      Completo, só o seu cartão (e os detalhes no TAB). */
   body.in-game{overflow:hidden;}
   .game-layout{grid-template-columns:minmax(0,1fr) clamp(320px,25vw,430px);gap:12px;}
@@ -1046,8 +1015,6 @@
     font-family:'Fredoka',sans-serif;font-size:16px;}
   .pcard.opp .opp-money{font-weight:900;font-size:16px;white-space:nowrap;}
   .pcard.opp .opp-money.neg{color:#d12c57;}
-  .pcard.opp .opp-assets{font-size:12px;font-weight:800;color:#6a4c9e;line-height:1.3;
-    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
   .pcard.mine .stats{margin:4px 0 0;display:flex;flex-wrap:wrap;gap:2px 12px;font-size:12.5px;}
   .pcard.mine .stats span{white-space:nowrap;}
   .pcard.mine .stats b{font-size:14px;}
@@ -1062,7 +1029,6 @@
     box-shadow:0 12px 28px rgba(0,0,0,.34), inset 0 1px 0 rgba(255,255,255,.20);}
   .side-actions .btn{flex:1;min-height:37px;padding:6px 9px;font-size:13.5px;white-space:nowrap;
     overflow:hidden;text-overflow:ellipsis;}
-  .side-actions #btn-shop{flex:.62;}
   .side-actions #btn-ability{flex:1.38;}
   .side-action-info{flex:1 1 100%;font-size:12px;font-weight:800;color:var(--muted);line-height:1.35;
     white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
@@ -1106,7 +1072,6 @@
     .pcard .dot{width:29px;height:29px;font-size:15px;}
     .pcard.opp .opp-name{font-size:14.5px;}
     .pcard.opp .opp-money{font-size:14.5px;}
-    .pcard.opp .opp-assets{font-size:11px;}
     .pcard.mine .stats{grid-template-columns:1fr 1fr;font-size:11.5px;}
     .pcard.mine .billion-label,.pcard.mine .meta{display:none;}
     .side-actions{padding:6px;}
@@ -1153,7 +1118,6 @@
     .pcard.opp .opp-name small{display:none;}
     .pcard.opp .opp-money{flex:1 1 100%;font-size:13.5px;}
     .pcard.opp{position:relative;}
-    .pcard.opp .opp-assets{position:absolute;right:7px;bottom:7px;max-width:52%;font-size:10.5px;}
     .pcard.mine .phead{font-size:13.5px;}
     .pcard.mine .phead>span:last-child{display:none;}
     .pcard.mine .classline{font-size:11px;}
@@ -1169,7 +1133,6 @@
     .pcard{padding:5px 7px 5px 11px;}
     .pcard .dot{width:23px;height:23px;}
     .pcard.opp .opp-money{font-size:12.5px;}
-    .pcard.opp .opp-assets.empty{display:none;}
     .pcard.mine .classline .badge-you{display:none;}
     .pcard.mine .stats span:nth-child(2),.pcard.mine .stats span:nth-child(3){display:none;}
     .pcard.mine .billion-bar{display:none;}
@@ -1301,18 +1264,18 @@
           <input id="inp-name" maxlength="16" placeholder="Ex.: Fernando" autocomplete="off">
         </div>
         <div class="field">
-          <label for="sel-laps">Ritmo até o bilhão 💸</label>
+          <label for="sel-laps">Ritmo até os 500 milhões 💸</label>
           <select id="sel-laps">
             <option value="3.4">⚡ Corrida rápida — economia acelera forte</option>
-            <option value="2.8" selected>🎲 Normal — rumo ao bilhão, passando pelas 3 fases do tabuleiro</option>
+            <option value="2.8" selected>🎲 Normal — rumo aos 500 milhões, passando pelas 3 fases do tabuleiro</option>
             <option value="2.3">🏆 Maratona — crescimento mais lento, fases com calma</option>
           </select>
         </div>
         <p style="margin:0;font-weight:700;color:var(--muted);font-size:14px;line-height:1.5">
           A escolha do personagem acontece no lobby, depois de criar/entrar na sala.
           Cada classe começa com dinheiro e felicidade diferentes.
-          Passar pelo Ano Novo rende salário (começa em <b style="color:var(--gold)">R$ 2.500</b> e cresce a cada ano, junto com negócios e investimentos).
-          <b style="color:var(--gold)">A partida só termina quando alguém virar bilionário: R$ 1 bilhão de fortuna!</b>
+          Passar pelo Ano Novo rende salário (começa em <b style="color:var(--gold)">R$ 2.500</b> e cresce a cada ano, junto com os negócios das casinhas).
+          <b style="color:var(--gold)">A partida só termina quando alguém juntar R$ 500 milhões de fortuna (meio bilhão)!</b>
         </p>
       </div>
 
@@ -1346,7 +1309,7 @@
         <div class="mode">
           <span class="tag" style="background:#6a4c9e">🧪 Beta / teste solo</span>
           <h3>Testar sozinho (com bots)</h3>
-          <p>Pra testar o beta agora: você escolhe seu personagem no lobby, os <b>bots</b> escolhem os deles e jogam com você — rolam dado, decidem cartas e investem. Total de 1 a 6 participantes. Os bots são <b>fáceis</b>, pra primeira experiência ser boa e dar confiança pro online. <b>Online com amigos é só humano, sem bot nenhum.</b></p>
+          <p>Pra testar o beta agora: você escolhe seu personagem no lobby, os <b>bots</b> escolhem os deles e jogam com você — rolam dado e decidem cartas. Total de 1 a 6 participantes. Os bots são <b>fáceis</b>, pra primeira experiência ser boa e dar confiança pro online. <b>Online com amigos é só humano, sem bot nenhum.</b></p>
           <select id="sel-solo-count">
             <option value="0">Só eu (1 participante, sem bots)</option><option value="1">1 bot (2 participantes)</option><option value="2">2 bots (3 participantes)</option>
             <option value="3" selected>3 bots (4 participantes)</option><option value="4">4 bots (5 participantes)</option><option value="5">5 bots (6 participantes)</option>
@@ -1364,12 +1327,13 @@
         <li><b>Caiu numa casinha?</b> Ela traz uma decisão da vida com <b>2 opções</b>. Algumas são seguras, outras são aposta: pode dar muito bom ou muito ruim.</li>
         <li><b>Efeitos futuros:</b> muita decisão cobra (ou recompensa) daqui a alguns turnos. A faculdade forma depois da greve, o primo pode ficar rico, o Monza pode fundir o motor…</li>
         <li><b>Dinheiro, felicidade e patrimônio:</b> comprar casa vira patrimônio; ficar no vermelho paga juros no Ano Novo.</li>
-        <li><b>Passou pelo início?</b> Ano novo: salário no bolso, patrimônio valorizando e investimentos rendendo. A cada volta os valores do jogo crescem — de milhares pra milhões, de milhões pra bilhões.</li>
+        <li><b>🚗 Monza ou Gol quadrado:</b> quem já tiver um dos dois na garagem (comprado nas casinhas da Fase 1) e cair no <b>Contrabando de Cigarro</b> da Fase 2 ganha um <b>bônus em dinheiro na hora</b> — porta-malas grande e cara de carro comum ajudam na fronteira. Tem os dois? Bônus dobrado!</li>
+        <li><b>Passou pelo início?</b> Ano novo: salário no bolso, patrimônio valorizando e dinheiro parado rendendo. A cada volta os valores do jogo crescem — de milhares pra milhões, até a casa dos 500 milhões.</li>
         <li><b>🗺️ O tabuleiro evolui:</b> pra não ficar repetitivo, o mapa muda conforme <b>todos</b> os jogadores passam pelo Ano Novo. <b>Fase 1 · Vida de Adulto</b> (Monza, faculdade, primo distante). Quando todos completarem <b>3 voltas</b>, vira a <b>Fase 2 · Império em Construção</b>: apartamentos, concessionárias, prédios, franquias grandes — e o lado ilegal (puteiro de luxo, salão de festas da noite, contrabando de cigarro, esquema de drogas) pagando alto e cobrando caro. Depois de mais <b>4 voltas de todos</b>, a <b>Fase 3 · Vida de Rico</b>: mansões, iates, jatos, ilha particular, empresa aérea, time de futebol, fundação, lobby — valores de milhões, ainda na realidade, com o lado sombrio em escala maior.</li>
-        <li><b>💸 Só termina no bilhão:</b> a partida continua até alguém juntar <b>R$ 1.000.000.000</b> de fortuna (dinheiro + patrimônio). Marcos de 100 mil, 1 milhão, 10 milhões, 100 milhões e 500 milhões são comemorados no caminho.</li>
-        <li><b>Faliu?</b> Calma: o banco libera empréstimo de recuperação e você continua no jogo. Ninguém sai da corrida pelo bilhão.</li>
+        <li><b>💸 Só termina nos 500 milhões:</b> a partida continua até alguém juntar <b>R$ 500.000.000</b> de fortuna (dinheiro + patrimônio). Marcos de 100 mil, 1 milhão, 10 milhões, 100 milhões e 250 milhões são comemorados no caminho — e os 500 milhões encerram a partida!</li>
+        <li><b>Faliu?</b> Calma: o banco libera empréstimo de recuperação e você continua no jogo. Ninguém sai da corrida pelos 500 milhões.</li>
         <li><b>Sorte e Revés:</b> cartas clássicas de zoeira — restituição do Imposto de Renda ou a geladeira que quebrou no pior dia.</li>
-        <li><b>🔮 E se for muito do mal?</b> A história vive na realidade brasileira — mas se sua reputação despencar pra <b>29 ou menos</b> (negócios sombrios, agiota, batidas policiais), seu mundo escurece e o <b>sobrenatural</b> entra no seu jogo: <b>cartas místicas</b> de pacto na encruzilhada, maldição, espírito cobrador, olho que tudo vê e sorte amaldiçoada aparecem nas suas casas e eventos. Pagam muito bem… e cobram melhor ainda no futuro. Recusar o pacto limpa sua reputação e pode te tirar de lá. E quem é muito bonzinho ganha o espelho: <b>cartas de bênção</b> e sorte luminosa. ✨</li>
+        <li><b>🔮 E se for muito do mal?</b> A história vive na realidade brasileira — mas se sua reputação despencar pra <b>29 ou menos</b> (escolhas ilegais, prisão e reputação no chão), seu mundo escurece e o <b>sobrenatural</b> entra no seu jogo: <b>cartas místicas</b> de pacto na encruzilhada, maldição, espírito cobrador, olho que tudo vê e sorte amaldiçoada aparecem nas suas casas e eventos. Pagam muito bem… e cobram melhor ainda no futuro. Recusar o pacto limpa sua reputação e pode te tirar de lá. E quem é muito bonzinho ganha o espelho: <b>cartas de bênção</b> e sorte luminosa. ✨</li>
       </ul>
     </details>
 
@@ -1399,10 +1363,10 @@
         <div class="ready-progress"><i id="ready-bar" style="width:0%"></i></div>
         <div class="lobby-players" id="lobby-players"></div>
         <div class="field" id="lobby-laps-field">
-          <label for="sel-lobby-laps">Ritmo até o bilhão (anfitrião escolhe)</label>
+          <label for="sel-lobby-laps">Ritmo até os 500 milhões (anfitrião escolhe)</label>
           <select id="sel-lobby-laps">
             <option value="3.4">⚡ Corrida rápida — economia acelera forte</option>
-            <option value="2.8" selected>🎲 Normal — rumo ao bilhão, passando pelas 3 fases do tabuleiro</option>
+            <option value="2.8" selected>🎲 Normal — rumo aos 500 milhões, passando pelas 3 fases do tabuleiro</option>
             <option value="2.3">🏆 Maratona — crescimento mais lento, fases com calma</option>
           </select>
         </div>
@@ -1541,7 +1505,6 @@
       <aside class="side">
         <div class="players" id="players"></div>
         <div class="side-actions">
-          <button class="btn btn-gold btn-small" id="btn-shop">🏢 Loja</button>
           <button class="btn btn-purple btn-small" id="btn-ability">✨ Habilidade</button>
           <button class="btn btn-red btn-small hidden" id="btn-skip">⏭️ Pular desconectado</button>
           <span class="side-action-info" id="side-action-info"></span>
@@ -2645,9 +2608,9 @@ var REVES_P3 = [
    amaldiçoada) passam a aparecer nas casas e eventos dele. Poderosas,
    mas sempre com preço a pagar no futuro. Reputação 30–44: sussurros
    (tentação ocasional). Quem é muito bonzinho (reputação alta conquistada
-   ajudando/investindo honesto, sem nunca entrar no sombrio) recebe o
+   ajudando os outros, sem nunca entrar no sombrio) recebe o
    espelho leve: cartas de bênção e sorte luminosa. O caminho legal
-   continua viável até o bilhão; o sombrio é atalho perigoso.
+   continua viável até os 500 milhões; o sombrio é atalho perigoso.
    Desfecho extra: rep = mudança de reputação, shield/extraSteps/prison. */
 function MD(name, icon, q, a, b){ return {type:'mystic', name:name, icon:icon, color:'#6d28d9',
   tags:['mistico'], q:q, opts:[a,b]}; }
@@ -2769,20 +2732,20 @@ var BLESSED_FATE = [
 ];
 
 /* ---------- Núcleo: estado e regras ----------
-   A partida SÓ termina quando alguém virar bilionário:
-   fortuna (dinheiro + patrimônio + ativos) >= R$ 1 bilhão.
+   A partida SÓ termina quando o primeiro jogador juntar
+   R$ 500 milhões de fortuna (dinheiro + patrimônio) — meio bilhão.
    A economia escala a cada volta/ano (state.growth^era), então os
-   valores saem de milhares pra milhões e bilhões numa partida só. */
+   valores saem de milhares pra centenas de milhões numa partida só. */
 var PLAYER_COLORS = ['#ef476f','#118ab2','#06d6a0','#ff9f1c','#7b5ea7','#e63946'];
 var START_SALARY = 2500;
-var BILLION = 1000000000;
+var GOAL_FORTUNE = 500000000; /* meta da partida: primeiro a juntar R$ 500 milhões vence */
 var MILESTONES = [
   { v:100000, label:'R$ 100 mil' },
   { v:1000000, label:'o primeiro milhão' },
   { v:10000000, label:'R$ 10 milhões' },
   { v:100000000, label:'R$ 100 milhões' },
-  { v:500000000, label:'meio bilhão' },
-  { v:BILLION, label:'R$ 1 BILHÃO' }
+  { v:250000000, label:'R$ 250 milhões' },
+  { v:GOAL_FORTUNE, label:'R$ 500 MILHÕES' }
 ];
 
 /* ---------- Fases do tabuleiro ----------
@@ -2792,12 +2755,12 @@ var MILESTONES = [
    em Construção -> mais 4 voltas de todos (7 no total) -> Fase 3
    Vida de Rico. O gatilho é o jogador mais atrasado em voltas,
    nunca um jogador sozinho. Quem desconectou não trava o mapa.
-   mult escala todos os valores da fase (casas, salário, ativos). */
+   mult escala todos os valores da fase (casas e salário). */
 var BOARD_PHASES = [
   { id:1, name:'Vida de Adulto', icon:'🏠', laps:0, mult:1,
     subtitle:'o jogo da vida de adulto',
     banner:'Monza ou faculdade, gato ou casa, primo distante… a vida como ela é.',
-    logTxt:'Casas da vida real, valores de gente comum e o bilhão lá longe.' },
+    logTxt:'Casas da vida real, valores de gente comum e os 500 milhões lá longe.' },
   { id:2, name:'Império em Construção', icon:'🏙️', laps:3, mult:1.5,
     subtitle:'fase 2 · império em construção',
     banner:'Todos completaram 3 voltas! Agora é apartamento, concessionária, prédio e franquia grande — e o lado ilegal pagando alto: puteiro de luxo, salão da noite, contrabando de cigarro e esquema de drogas. Valores maiores, riscos maiores.',
@@ -2857,7 +2820,7 @@ function checkBoardPhase(state){
 function phaseProgressText(state){
   var info = boardPhaseInfo(state);
   var head = info.icon+' Fase '+info.id+'/3 · '+info.name;
-  if(info.id>=3) return head+' — fase final do tabuleiro, rumo ao bilhão!';
+  if(info.id>=3) return head+' — fase final do tabuleiro, rumo aos 500 milhões!';
   var next = BOARD_PHASES[info.id];
   var ml = minLaps(state);
   var behind = state.players.filter(function(p){
@@ -2880,85 +2843,6 @@ function fmtShort(n){
 function clampHappy(h){ return Math.max(0, Math.min(100, h)); }
 function mulberry32(seed){ return function(){ seed|=0; seed=seed+0x6D2B79F5|0; var t=Math.imul(seed^seed>>>15,1|seed); t=t+Math.imul(t^t>>>7,61|t)^t; return ((t^t>>>14)>>>0)/4294967296; }; }
 
-/* ---------- Loja de investimentos ----------
-   base = preço na era inicial; os preços acompanham a economia.
-   yield = renda por volta sobre o valor atual do ativo.
-   dark = categoria Lado Sombrio: retorno altíssimo, risco de batida. */
-var ASSETS = [
-  { id:'foodtruck', icon:'🚚', name:'Food Truck', base:3500, yield:.14, risk:'baixo', eventChance:.08,
-    bonus:['chef'], desc:'Torresmo, pastel e fila na porta. Renda modesta e fiel.' },
-  { id:'apartamento', icon:'🏢', name:'Apartamento pra Alugar', base:12000, yield:.11, risk:'baixo', eventChance:.07,
-    bonus:['mae'], desc:'Inquilino pagando todo mês, condomínio comportado.' },
-  { id:'acoes', icon:'📈', name:'Lote de Ações na Bolsa', base:10000, yield:.07, risk:'médio', eventChance:.16,
-    bonus:['nerd'], desc:'Sobe e desce com as notícias. Dividendos pingando.' },
-  { id:'cripto', icon:'🪙', name:'Criptomoeda Zoeira', base:15000, yield:.10, risk:'altíssimo', eventChance:.30,
-    bonus:['nerd','viajante'], desc:'A moeda do cachorrinho de chapéu. Pode explodir ou sumir.' },
-  { id:'franquia', icon:'🍔', name:'Franquia de Lanche', base:25000, yield:.15, risk:'médio', eventChance:.12,
-    bonus:['chef','mae','gala'], desc:'Marca conhecida, fila no almoço, lucro no caixa.' },
-  { id:'fazenda', icon:'🚜', name:'Fazenda', base:40000, yield:.16, risk:'médio', eventChance:.13,
-    bonus:['cowboy'], desc:'Gado, plantação e cheiro de dinheiro no interior.' },
-  { id:'startup', icon:'🦄', name:'Startup', base:50000, yield:.20, risk:'alto', eventChance:.24,
-    bonus:['nerd'], desc:'Um aplicativo que promete revolucionar… alguma coisa.' },
-  { id:'time', icon:'⚽', name:'Time de Futebol de Várzea', base:70000, yield:.17, risk:'médio', eventChance:.15,
-    bonus:['atleta','musico'], desc:'Bilheteria, patrocínio do açougue e torcida fiel.' },
-  { id:'luxo', icon:'💎', name:'Marca de Luxo', base:200000, yield:.19, risk:'médio', eventChance:.14,
-    bonus:['gala','musico'], desc:'Bolsa que custa um carro e fila de espera pra comprar.' },
-  { id:'carros', icon:'🚙', name:'Empresa de Carros Elétricos', base:300000, yield:.21, risk:'alto', eventChance:.20,
-    bonus:['nerd'], desc:'Carro que acelera igual foguete e carrega na tomada.' },
-  { id:'predio', icon:'🏙️', name:'Prédio Comercial', base:400000, yield:.17, risk:'baixo', eventChance:.09,
-    bonus:['mae','gala'], desc:'Andares de escritório rendendo aluguel gordo.' },
-  { id:'datacenter', icon:'🖥️', name:'Data Center', base:700000, yield:.25, risk:'alto', eventChance:.18,
-    bonus:['nerd'], desc:'Rende muito processando a internet inteira — e gasta uma energia absurda.' },
-  { id:'estacao', icon:'🛰️', name:'Estação Espacial', base:4000000, yield:.32, risk:'extremo', eventChance:.26,
-    bonus:['viajante','nerd'], desc:'Caríssima, retorno gigante, risco de virar sucata orbital.' },
-  /* ----- Lado Sombrio (ficção de tabuleiro, com consequência) ----- */
-  { id:'piramide', icon:'🔺', name:'Esquema de Pirâmide', base:40000, yield:.80, risk:'extremo', eventChance:.10, dark:true, raid:.30,
-    bonus:['nerd','gala'], desc:'"Rende 80% ao ano, confia." Todo mundo sabe como termina.' },
-  { id:'apostas', icon:'🎰', name:'Casa de Apostas Clandestina', base:60000, yield:.55, risk:'extremo', eventChance:.10, dark:true, raid:.20,
-    bonus:['gala','musico'], desc:'Funciona atrás de uma porta sem placa. Lucro rápido, sono leve.' },
-  { id:'contrabando', icon:'📦', name:'Contrabando de Muamba', base:100000, yield:.65, risk:'extremo', eventChance:.10, dark:true, raid:.24,
-    bonus:['cowboy'], desc:'Caixas sem nota cruzando a fronteira de madrugada.' },
-  { id:'casanoturna', icon:'🌃', name:'Puteiro de Luxo', base:20000, yield:.55, risk:'extremo', eventChance:.10, dark:true, raid:.20, phase:2,
-    bonus:['gala','musico'], desc:'Neon, fila na porta e uma contabilidade… criativa.' },
-  { id:'entregas', icon:'🚤', name:'Entregas Misteriosas', base:250000, yield:.70, risk:'extremo', eventChance:.10, dark:true, raid:.26,
-    bonus:['cowboy','gala'], desc:'Ninguém pergunta o que tem na caixa. Ninguém.' },
-  /* ----- Fase 2: Império em Construção (desbloqueia na fase 2) ----- */
-  { id:'concessionaria', icon:'🚘', name:'Concessionária de Carros', base:22000, yield:.18, risk:'médio', eventChance:.12, phase:2,
-    bonus:['gala','cowboy'], desc:'Pátio cheio, sino de vendas e financiamento pra todo mundo.' },
-  { id:'salaofestas', icon:'🎉', name:'Salão de Festas', base:15000, yield:.16, risk:'médio', eventChance:.10, phase:2,
-    bonus:['chef','musico'], desc:'Casamento todo sábado, formatura toda sexta. Agenda lotada.' },
-  { id:'redefranquias', icon:'🍔', name:'Rede de Franquias', base:30000, yield:.19, risk:'médio', eventChance:.12, phase:2,
-    bonus:['chef','mae'], desc:'Dez lojas com sua marca e fila no almoço em todas.' },
-  { id:'logistica', icon:'🚚', name:'Empresa de Logística', base:26000, yield:.17, risk:'médio', eventChance:.13, phase:2,
-    bonus:['cowboy','nerd'], desc:'Caminhões, galpão e contrato de entrega pro estado inteiro.' },
-  { id:'cigarro', icon:'🚬', name:'Contrabando de Cigarro', base:18000, yield:.68, risk:'extremo', eventChance:.10, dark:true, raid:.28, phase:2,
-    bonus:['cowboy'], desc:'Cigarro barato de outro país, vendido aqui sem imposto. A fronteira cobra pedágio.' },
-  { id:'drogas', icon:'💊', name:'Esquema de Drogas Ilícitas', base:24000, yield:.78, risk:'extremo', eventChance:.10, dark:true, raid:.32, phase:2,
-    bonus:['gala'], desc:'Você só entra com o dinheiro. O resto… é o resto. Retorno absurdo, risco absurdo.' },
-  /* ----- Fase 3: Vida de Rico (desbloqueia na fase 3) ----- */
-  { id:'iate', icon:'🛥️', name:'Iate pra Fretar', base:11000, yield:.15, risk:'médio', eventChance:.10, phase:3,
-    bonus:['gala','musico'], desc:'Celebridade fretando seu iate todo fim de semana.' },
-  { id:'jato', icon:'✈️', name:'Jato pra Fretar', base:14000, yield:.16, risk:'médio', eventChance:.11, phase:3,
-    bonus:['viajante','nerd'], desc:'Executivos pagando caro pra não enfrentar fila de aeroporto.' },
-  { id:'ilha', icon:'🏝️', name:'Ilha Resort', base:17000, yield:.18, risk:'alto', eventChance:.13, phase:3,
-    bonus:['chef','gala'], desc:'Diária astronômica, lista de espera de celebridades.' },
-  { id:'timegrande', icon:'⚽', name:'Time de Futebol Grande', base:15000, yield:.17, risk:'alto', eventChance:.18, phase:3,
-    bonus:['atleta','musico'], desc:'Estádio cheio, patrocínio global e torcida que te ama (quase sempre).' },
-  { id:'hotelluxo', icon:'🏨', name:'Hotel de Luxo', base:14000, yield:.16, risk:'baixo', eventChance:.09, phase:3,
-    bonus:['mae','chef'], desc:'Suíte presidencial, hóspede famoso e diária de outro planeta.' },
-  { id:'aerea', icon:'🛫', name:'Empresa Aérea', base:18000, yield:.20, risk:'alto', eventChance:.20, phase:3,
-    bonus:['viajante','nerd'], desc:'Seu nome na cauda dos aviões cruzando o país.' },
-  { id:'offshore', icon:'🏝️', name:'Offshore Secreta', base:12000, yield:.72, risk:'extremo', eventChance:.10, dark:true, raid:.30, phase:3,
-    bonus:['nerd','gala'], desc:'Paraíso fiscal, empresa de fachada e fortuna "invisível". Até vazar.' },
-  { id:'fachada', icon:'❤️', name:'Fundação de Fachada', base:9000, yield:.66, risk:'extremo', eventChance:.10, dark:true, raid:.28, phase:3,
-    bonus:['mae','gala'], desc:'Caridade no papel, lavagem no caixa. O jornalista já está investigando.' },
-  { id:'bancolavagem', icon:'🏦', name:'Banco pra Lavar Dinheiro', base:16000, yield:.80, risk:'extremo', eventChance:.10, dark:true, raid:.34, phase:3,
-    bonus:['nerd'], desc:'Contas fantasmas e dinheiro sujo virando "investimento". O Banco Central observa.' }
-];
-function assetAvailable(state, asset){
-  return (asset.phase||1) <= (state && state.boardPhase ? state.boardPhase : 1);
-}
-function assetById(id){ for(var i=0;i<ASSETS.length;i++) if(ASSETS[i].id===id) return ASSETS[i]; return null; }
 function eraOf(state, p){
   var richest = 0;
   state.players.forEach(function(pl){ richest = Math.max(richest, pl.money + pl.pat); });
@@ -2967,42 +2851,43 @@ function eraOf(state, p){
   return Math.max(p ? p.laps : 0, tier);
 }
 function scaleFor(state, p){ return Math.pow(state.growth||2.8, Math.min(10, eraOf(state,p))) * phaseMult(state); }
-function marketScale(state){
-  var era = 0;
-  state.players.forEach(function(pl){ era = Math.max(era, eraOf(state,pl)); });
-  return Math.pow(state.growth||2.8, Math.min(10, era)) * phaseMult(state);
-}
-function assetPrice(state, asset, buyer){
-  var idx = (state.market && state.market[asset.id]) || 1;
-  var price = asset.base * marketScale(state) * idx;
-  if(buyer){
-    var rep = buyer.rep==null?100:buyer.rep;
-    if(!asset.dark && rep>=80) price *= 0.90;       /* desconto pra quem é bonzinho */
-    if(!asset.dark && rep<40) price *= 1.15;        /* desconfiança cobra mais caro */
-    if(asset.dark && rep<40) price *= 0.85;         /* contatos do submundo */
-  }
-  return Math.round(price);
-}
-function entryValue(state, entry){
-  var asset = assetById(entry.assetId); if(!asset) return 0;
-  return Math.round(assetPrice(state, asset) * entry.qty * (entry.mult||1));
-}
-function assetsValue(state, p){
-  return (p.assets||[]).reduce(function(s,e){ return s + entryValue(state,e); }, 0);
-}
-function debtOf(p){ return (p.loans||[]).reduce(function(s,l){ return s+l.balance; },0); }
-function fortuneOf(state, p){ return p.money + p.pat + assetsValue(state,p) - debtOf(p); }
+function fortuneOf(state, p){ return p.money + p.pat; }
 function scoreOf(state, p){ return fortuneOf(state,p) + p.happy*150; }
-function classAssetBonus(p, asset){
-  return asset.bonus && asset.bonus.indexOf(p.classId)>=0 ? 1.5 : 1;
+
+/* ---------- Carros clássicos: Monza 86 e Gol Quadrado ----------
+   Comprados nas casinhas da Fase 1, ficam na garagem do jogador.
+   Quem já tiver um deles (ou os dois) e cair no Contrabando de
+   Cigarro da Fase 2 ganha um bônus em dinheiro na hora de cair
+   na casa — antes mesmo de escolher a opção da carta. O bônus
+   acompanha a economia do jogo (scaleFor) e dobra com os dois. */
+var CARS = {
+  monza:{ icon:'🚗', name:'Monza 86' },
+  gol:{ icon:'🚙', name:'Gol Quadrado' }
+};
+var CIGARETTE_CAR_BONUS = 4000; /* por carro, na era inicial */
+function carLabel(p){
+  return (p.cars||[]).map(function(id){ return CARS[id] ? CARS[id].icon+' '+CARS[id].name : id; }).join(' + ');
 }
-function raidChance(p, asset){
-  var c = asset.raid || 0;
-  if(asset.bonus && asset.bonus.indexOf(p.classId)>=0) c *= 0.7;
-  if(p.classId==='mae' || p.classId==='atleta') c *= 1.35;
-  var rep = p.rep==null?100:p.rep;
-  if(rep<30) c *= 1.45; else if(rep<50) c *= 1.2;   /* polícia fiscaliza quem é corrupto */
-  return Math.min(.65, c);
+function grantCar(state, p, carId){
+  if(!CARS[carId]) return false;
+  p.cars = p.cars || [];
+  if(p.cars.indexOf(carId)>=0) return false;
+  p.cars.push(carId);
+  log(state, CARS[carId].icon+' <b>'+p.name+'</b> agora tem um <b>'+CARS[carId].name+'</b> na garagem! Se cair no Contrabando de Cigarro na Fase 2, ganha bônus em dinheiro.', 'good');
+  return true;
+}
+function cigaretteCarBonus(state, p){
+  var cars = (p.cars||[]).filter(function(id){ return !!CARS[id]; });
+  if(!cars.length) return null;
+  var amount = Math.round(CIGARETTE_CAR_BONUS * cars.length * scaleFor(state,p));
+  p.money += amount;
+  var info = { amount:amount, cars:cars.slice(), label:carLabel(p) };
+  state.pendingCarBonus = info;
+  log(state, '🚬🚗 <b>BÔNUS DE CARRO CLÁSSICO!</b> <b>'+p.name+'</b> caiu no Contrabando de Cigarro '
+    + (cars.length>1 ? 'com os dois clássicos na garagem ('+info.label+')' : 'com o '+info.label+' na garagem')
+    + ': porta-malas grande, cara de carro comum e <b>+'+fmtShort(amount)+'</b> na conta, na hora!', 'good');
+  checkMilestones(state,p);
+  return info;
 }
 var REP_TIERS = [
   { min:90, label:'😇 Cidadão Exemplar' },
@@ -3020,14 +2905,14 @@ function repTier(rep){
 /* Reino do jogador: a realidade brasileira é o padrão. Reputação muito
    sombria (<=29) abre o sobrenatural; 30–44 são os sussurros (tentação).
    O espelho luminoso exige reputação alta CONQUISTADA (ajudando ou
-   investindo honesto) e nunca ter entrado no sombrio — ninguém começa
+   ajudando os outros) e nunca ter entrado no sombrio — ninguém começa
    abençoado só por ter nascido com reputação 100. */
 function realmOf(p){
   var rep = p.rep==null?100:p.rep;
   if(rep<=29) return 'sombrio';
   if(rep<=44) return 'sussurro';
   var st = p.stats||{};
-  if(rep>=85 && !p.everDark && ((st.helps||0)>=3 || (st.honestBuys||0)>=3)) return 'abencoado';
+  if(rep>=85 && !p.everDark && (st.helps||0)>=3) return 'abencoado';
   return 'normal';
 }
 function realmLabel(realm){
@@ -3084,163 +2969,26 @@ function checkMilestones(state, p){
     state.milestoneSeq = (state.milestoneSeq||0)+1;
     state.milestone = { seq:state.milestoneSeq, playerId:p.id, playerName:p.name,
       amount:ms.v, label:ms.label };
-    log(state, '🏅 <b>'+p.name+'</b> atingiu <b>'+ms.label+'</b> de fortuna! Faltam '+fmtShort(Math.max(0,BILLION-f))+' pro bilhão.', 'good');
+    if(ms.v>=GOAL_FORTUNE)
+      log(state, '🏆 <b>'+p.name+'</b> atingiu <b>'+ms.label+'</b> de fortuna — meio bilhão! Fim da corrida!', 'good');
+    else
+      log(state, '🏅 <b>'+p.name+'</b> atingiu <b>'+ms.label+'</b> de fortuna! '+(f>=GOAL_FORTUNE?'E já bateu a meta!':'Faltam '+fmtShort(GOAL_FORTUNE-f)+' pros 500 milhões.'), 'good');
   }
   checkRepTier(state,p);
   checkRealm(state,p);
 }
 function checkBillionaire(state){
   if(!state || state.phase==='lobby' || state.phase==='over') return false;
-  var w = state.players.filter(function(p){ return fortuneOf(state,p) >= BILLION; })[0];
+  var w = state.players.filter(function(p){ return fortuneOf(state,p) >= GOAL_FORTUNE; })[0];
   if(!w) return false;
   checkMilestones(state, w);
   state.billionaire = { id:w.id, name:w.name, classId:w.classId, fortune:fortuneOf(state,w) };
   gameOver(state);
   return true;
 }
-function buyAsset(state, p, assetId){
-  var asset = assetById(assetId); if(!asset) return false;
-  if(!assetAvailable(state, asset)) return false; /* ainda não desbloqueou nesta fase */
-  var price = assetPrice(state, asset, p);
-  if(p.money < price) return false;
-  p.money -= price;
-  var entry = (p.assets||[]).filter(function(e){ return e.assetId===assetId; })[0];
-  if(entry) entry.qty++;
-  else { p.assets = p.assets||[]; p.assets.push({ assetId:assetId, qty:1, mult:1 }); }
-  if(asset.dark){
-    p.everDark = true;
-    if(p.stats) p.stats.darkBuys++;
-    p.rep = Math.max(0, (p.rep==null?100:p.rep) - 6);
-    p.happy = clampHappy(p.happy - 3);
-    log(state, '🌑 <b>'+p.name+'</b> entrou pro Lado Sombrio: comprou '+asset.icon+' <b>'+asset.name+'</b> por '+fmtShort(price)+'. Retorno altíssimo… e a polícia de olho. (reputação '+p.rep+')', 'bad');
-  } else {
-    p.rep = Math.min(100, (p.rep==null?100:p.rep) + 2);
-    if(p.stats) p.stats.honestBuys++;
-    log(state, '🏢 <b>'+p.name+'</b> investiu em '+asset.icon+' <b>'+asset.name+'</b> por '+fmtShort(price)+' (rende ~'+Math.round(asset.yield*100*classAssetBonus(p,asset))+'% por volta).', 'good');
-  }
-  checkMilestones(state,p);
-  return true;
-}
-/* ---------- Crédito: banco (caminho legal) x agiota (caminho sombrio) ---------- */
-function creditLimit(state, p, kind){
-  var rep = p.rep==null?100:p.rep;
-  var base = Math.max(0, fortuneOf(state,p)) + 15000*scaleFor(state,p);
-  if(kind==='bank'){
-    if(rep<70 || p.creditBlocked) return 0; /* banco recusa quem está sujo */
-    return Math.round(base * 0.8 * rep/100);
-  }
-  if(!p.everDark) return 0; /* agiota só aparece pra quem entrou no sombrio */
-  return Math.round(base * 1.6);
-}
-function borrowMoney(state, p, kind, frac){
-  if([0.25,0.5,1].indexOf(frac)<0) return false;
-  if((p.loans||[]).length>=3) return false;
-  var limit = creditLimit(state,p,kind);
-  var amount = Math.round(limit*frac);
-  if(amount<=0) return false;
-  p.loans = p.loans||[];
-  if(kind==='bank'){
-    p.loans.push({ kind:'bank', balance:amount, rate:.04, lapsLeft:6, misses:0 });
-    log(state, '🏦 <b>'+p.name+'</b> pegou financiamento no banco: <b>'+fmtShort(amount)+'</b> a 4% de juros por volta, em 6 parcelas. Reputação boa abre portas — atrasar suja o nome e penhora ativos.', 'info');
-  } else {
-    p.loans.push({ kind:'agiota', balance:amount, rate:.35, lapsLeft:3, misses:0 });
-    p.rep = Math.max(0,(p.rep==null?100:p.rep)-8);
-    log(state, '🦈 <b>'+p.name+'</b> pegou dinheiro com o AGIOTA: <b>'+fmtShort(amount)+'</b> a 35% de juros por volta, prazo de 3 voltas. Se não pagar, ele cobra do jeito dele…', 'bad');
-  }
-  p.money += amount;
-  if(p.stats) p.stats.loansTaken++;
-  checkRealm(state,p);
-  return true;
-}
-function seizeAssets(state, p, upToValue, who){
-  var seized = [];
-  var sorted = (p.assets||[]).slice().sort(function(a,b){ return entryValue(state,b)-entryValue(state,a); });
-  var total = 0;
-  sorted.forEach(function(e){
-    if(upToValue && total>=upToValue) return;
-    total += entryValue(state,e);
-    var a = assetById(e.assetId);
-    seized.push((a?a.icon+' '+a.name:e.assetId)+(e.qty>1?' ×'+e.qty:''));
-    p.assets = p.assets.filter(function(x){ return x!==e; });
-  });
-  return seized;
-}
-function processLoans(state, p){
-  if(!p.loans || !p.loans.length) return;
-  var remaining = [];
-  p.loans.forEach(function(loan){
-    loan.balance = Math.round(loan.balance*(1+loan.rate));
-    var installment = Math.min(loan.balance, Math.ceil(loan.balance/Math.max(1,loan.lapsLeft)));
-    var isBank = loan.kind==='bank';
-    if(p.money >= installment){
-      p.money -= installment;
-      loan.balance -= installment;
-      loan.lapsLeft--;
-      if(loan.balance<=0){
-        log(state, (isBank?'🏦':'🦈')+' <b>'+p.name+'</b> quitou a dívida com '+(isBank?'o banco':'o agiota')+'! '+(isBank?'Nome limpo e crédito preservado.':'Se livrou dele… dessa vez.'), 'good');
-        if(isBank) p.rep = Math.min(100,(p.rep==null?100:p.rep)+5);
-        if(p.stats) p.stats.loansPaid++;
-        return;
-      }
-      log(state, (isBank?'🏦':'🦈')+' Parcela de '+fmtShort(installment)+' paga por <b>'+p.name+'</b>. Restam '+fmtShort(loan.balance)+' em '+loan.lapsLeft+' volta(s)'+(isBank?'.':' — o agiota está de olho. 👀'), 'info');
-      remaining.push(loan);
-      return;
-    }
-    /* não pagou */
-    loan.misses = (loan.misses||0)+1;
-    loan.lapsLeft--;
-    if(!isBank){
-      var seizedAll = seizeAssets(state,p,0,'agiota');
-      var patTaken = p.pat; p.pat = 0;
-      p.prison = (p.prison||0)+2;
-      p.happy = clampHappy(p.happy-30);
-      p.rep = 0; p.shamed = true;
-      if(p.stats) p.stats.sharkDefaults++;
-      log(state, '🦈💥 <b>O AGIOTA COBROU!</b> <b>'+p.name+'</b> não pagou e perdeu tudo: '
-        + (seizedAll.length?seizedAll.join(', '):'nenhum ativo')+' e '+fmtShort(patTaken)+' de patrimônio tomados, 2 turnos de prisão e humilhação pública. A dívida foi "perdoada" do pior jeito.', 'bad');
-      return; /* dívida encerrada na marra */
-    }
-    /* banco: burocracia fria e legalizada */
-    var fine = Math.round(loan.balance*0.15);
-    loan.balance += fine;
-    p.rep = Math.max(0,(p.rep==null?100:p.rep)-20);
-    p.creditBlocked = true;
-    if(p.stats) p.stats.bankDefaults++;
-    var seized = seizeAssets(state,p,installment,'bank');
-    log(state, '🏦📄 <b>'+p.name+'</b> atrasou o financiamento: nome sujo (reputação '+p.rep+'), multa de '+fmtShort(fine)
-      + (seized.length?', penhora de '+seized.join(', '):'')
-      + ' e crédito bloqueado. Saldo devedor: '+fmtShort(loan.balance)+'.', 'bad');
-    if(loan.lapsLeft<=0 && loan.balance>0){
-      var seizedRest = seizeAssets(state,p,0,'bank');
-      var patRest = p.pat; p.pat = 0; p.shamed = true;
-      p.happy = clampHappy(p.happy-20);
-      log(state, '🏦⚖️ <b>COBRANÇA FINAL DO BANCO!</b> O prazo de <b>'+p.name+'</b> acabou: '
-        + (seizedRest.length?seizedRest.join(', '):'sem ativos')+' e '+fmtShort(patRest)
-        + ' de patrimônio executados judicialmente. Nome sujo pro resto da partida.', 'bad');
-      return;
-    }
-    remaining.push(loan);
-  });
-  p.loans = remaining;
-}
-function sellAsset(state, p, assetId){
-  var entry = (p.assets||[]).filter(function(e){ return e.assetId===assetId && e.qty>0; })[0];
-  if(!entry) return false;
-  var asset = assetById(assetId);
-  var oneValue = Math.round(entryValue(state,entry) / entry.qty);
-  var proceeds = Math.round(oneValue * 0.85);
-  entry.qty--;
-  if(entry.qty<=0) p.assets = p.assets.filter(function(e){ return e!==entry; });
-  p.money += proceeds;
-  log(state, '💸 <b>'+p.name+'</b> vendeu '+asset.icon+' <b>'+asset.name+'</b> por '+fmtShort(proceeds)+' (85% do valor, pra fazer caixa).', 'info');
-  checkMilestones(state,p);
-  return true;
-}
-
 function freshStats(){
-  return { earned:0, lost:0, honestBuys:0, darkBuys:0, raids:0, helps:0,
-    honestDecisions:0, darkDecisions:0, loansTaken:0, loansPaid:0,
-    bankDefaults:0, sharkDefaults:0, mysticCards:0, pacts:0, curses:0, blessings:0, biggestGain:0, biggestGainTxt:'',
+  return { earned:0, lost:0, darkBuys:0, helps:0,
+    honestDecisions:0, darkDecisions:0, mysticCards:0, pacts:0, curses:0, blessings:0, biggestGain:0, biggestGainTxt:'',
     biggestLoss:0, biggestLossTxt:'', peakFortune:0, lowFortune:0, maxGapBehind:0 };
 }
 function newPlayer(id, name, classId, idx, opts){
@@ -3252,17 +3000,15 @@ function newPlayer(id, name, classId, idx, opts){
     connected:true, isHost:!!opts.isHost, isAI:!!opts.isAI,
     money:cls?cls.money:0, happy:cls?cls.happy:50, pat:0, pos:0, laps:0, turnCount:0,
     finished:false, futures:[], abilityLeft:cls?cls.abilityUses:0,
-    assets:[], rep:100, realm:'normal', lastMysticId:'', prison:0, milestoneIdx:0, loans:[], everDark:false, shamed:false, creditBlocked:false, stats:freshStats(),
+    cars:[], rep:100, realm:'normal', lastMysticId:'', prison:0, milestoneIdx:0, everDark:false, stats:freshStats(),
     shield:false, discountNext:false, extraSteps:0, decisions:0, skipNext:false };
 }
 function newState(code, growth){
-  var market = {};
-  ASSETS.forEach(function(a){ market[a.id] = 1; });
   return { v:0, code:code||'', phase:'lobby', growth:[3.4,2.8,2.3].indexOf(growth)>=0?growth:2.8,
     players:[], currentIdx:0, dice:[1,1], doubles:false, pendingSteps:0,
     pendingTile:-1, choiceHint:'', result:null, futureNotes:[],
     log:[], rollId:0, resultId:0, turnNumber:1, ranking:null, lastEvent:'', event:null, eventSeq:0, pendingSkip:false,
-    notice:null, noticeSeq:0, market:market, billionaire:null, milestone:null, milestoneSeq:0,
+    notice:null, noticeSeq:0, pendingCarBonus:null, billionaire:null, milestone:null, milestoneSeq:0,
     moveDeadline:0, moveTimerSeq:0, moveTimerKey:'', moveTimerPhase:'', moveTimerPlayerId:'', timerNow:0,
     timeoutNotice:null, timeoutSeq:0, pendingMystic:null, realmNotice:null, realmSeq:0,
     boardPhase:1, boardPhaseSeq:0, boardPhaseNotice:null };
@@ -3323,11 +3069,11 @@ function applyDeltas(state, p, raw, tags){
   }
   var happyBefore = p.happy;
   p.money += m; p.happy = clampHappy(p.happy + h); p.pat = Math.max(0, p.pat + pat);
-  /* faliu? empréstimo de recuperação: ninguém sai da corrida pelo bilhão */
+  /* faliu? empréstimo de recuperação: ninguém sai da corrida pelos 500 milhões */
   if(p.money < -6000*mult){
     var loan = Math.round(1000*mult - p.money);
     p.money += loan; p.happy = clampHappy(p.happy-8);
-    notes.push('🏦 Você faliu, mas o banco liberou um empréstimo de recuperação de '+fmtShort(loan)+'. Levanta, sacode a poeira e volta pra corrida pelo bilhão!');
+    notes.push('🏦 Você faliu, mas o banco liberou um empréstimo de recuperação de '+fmtShort(loan)+'. Levanta, sacode a poeira e volta pra corrida pelos 500 milhões!');
     log(state, '🏦 <b>'+p.name+'</b> faliu e pegou empréstimo de recuperação de '+fmtShort(loan)+'. Ninguém sai do jogo!', 'bad');
   }
   if(p.stats){
@@ -3347,17 +3093,17 @@ function startGame(state){
     var cls = classById(p.classId);
     p.money=cls.money; p.happy=cls.happy; p.pat=0; p.pos=0; p.laps=0; p.turnCount=0;
     p.finished=false; p.futures=[]; p.abilityLeft=cls.abilityUses;
-    p.assets=[]; p.rep=100; p.realm='normal'; p.lastMysticId=''; p.prison=0; p.milestoneIdx=0; p.loans=[]; p.everDark=false; p.shamed=false; p.creditBlocked=false; p.stats=freshStats();
+    p.cars=[]; p.rep=100; p.realm='normal'; p.lastMysticId=''; p.prison=0; p.milestoneIdx=0; p.everDark=false; p.stats=freshStats();
     p.shield=false; p.discountNext=false; p.extraSteps=0; p.decisions=0; p.skipNext=false;
     p.color = PLAYER_COLORS[i%PLAYER_COLORS.length];
   });
   state.currentIdx = 0; state.turnNumber = 1; state.ranking = null; state.result = null; state.event = null; state.pendingSkip = false;
   state.billionaire = null; state.milestone = null; state.pendingMystic = null; state.realmNotice = null;
   state.boardPhase = 1; state.boardPhaseSeq = (state.boardPhaseSeq||0)+1; state.boardPhaseNotice = null;
-  state.market = {}; ASSETS.forEach(function(a){ state.market[a.id]=1; });
+  state.pendingCarBonus = null;
   state.log = [];
   log(state, '⏱️ <b>45 segundos por jogada</b>: pra rolar os dados e pra escolher a opção da carta. Apita quando faltarem 30s, alarme quando faltarem 5s — estourou, a vez passa e a jogada não vale!', 'info');
-  log(state, '🎲 A partida começou! '+state.players.length+' jogadores na corrida: <b>quem juntar R$ 1 BILHÃO de fortuna primeiro vence</b>. Invista na loja 🏢 antes de rolar, fuja dos perrengues e cuidado com o Lado Sombrio 🌑. 🗺️ O tabuleiro evolui: quando TODOS completarem 3 voltas pelo Ano Novo, vira a Fase 2 (Império em Construção); com 7 voltas de todos, a Fase 3 (Vida de Rico).', 'info');
+  log(state, '🎲 A partida começou! '+state.players.length+' jogadores na corrida: <b>quem juntar R$ 500 MILHÕES de fortuna primeiro vence</b>. Escolha bem nas casinhas, fuja dos perrengues e cuidado com o Lado Sombrio 🌑. 🚗 Quem comprar um Monza 86 ou um Gol Quadrado na Fase 1 ganha bônus se cair no Contrabando de Cigarro na Fase 2! 🗺️ O tabuleiro evolui: quando TODOS completarem 3 voltas pelo Ano Novo, vira a Fase 2 (Império em Construção); com 7 voltas de todos, a Fase 3 (Vida de Rico).', 'info');
   beginTurn(state, state.players[0]);
 }
 function beginTurn(state, p){
@@ -3370,7 +3116,7 @@ function beginTurn(state, p){
     log(state, ((f.tags||[]).indexOf('mistico')>=0?'🔮⏳ ':(f.tags||[]).indexOf('bencao')>=0?'✨⏳ ':'⏳ ')+'<b>'+p.name+'</b>: '+f.txt, (d.dm+d.dh*30)>=0 ? 'good' : 'bad');
     return { txt:f.txt, dm:d.dm, dh:d.dh, dp:d.dp, notes:d.notes, from:f.from };
   });
-  state.result = null; state.pendingTile = -1; state.choiceHint = ''; state.pendingMystic = null;
+  state.result = null; state.pendingTile = -1; state.choiceHint = ''; state.pendingMystic = null; state.pendingCarBonus = null;
   if(p.prison>0){
     p.prison--; state.pendingSkip = true;
     state.result = { title:'🚔 Preso! Sem vez hoje', icon:'🚔', kind:'skip',
@@ -3403,18 +3149,8 @@ function rollDice(state, rng){
   log(state, '🎲 <b>'+p.name+'</b> rolou '+d1+' + '+d2+' = '+(d1+d2)+(extra?' (+'+extra+' da habilidade)':'')+(state.doubles?' — dados iguais, joga de novo depois!':''), 'info');
   return state.dice;
 }
-/* Ano Novo: salário escalado, investimentos rendendo, aluguéis,
-   notícias da bolsa, eventos dos ativos e batidas no Lado Sombrio. */
-var MARKET_NEWS_UP = [
-  '📰 JORNAL: {a} vira febre nacional e dispara {x}%!',
-  '📰 JORNAL: Influenciador posta foto com {a} e o preço explode {x}%!',
-  '📰 JORNAL: {a} bate recorde histórico, +{x}% no ano!'
-];
-var MARKET_NEWS_DOWN = [
-  '📰 JORNAL: Crise no setor derruba {a} em {x}%!',
-  '📰 JORNAL: Escândalo envolvendo {a} assusta investidores: -{x}%.',
-  '📰 JORNAL: {a} decepciona o mercado e cai {x}%.'
-];
+/* Ano Novo: salário escalado, patrimônio valorizando, dinheiro
+   parado rendendo, imposto do líder e incentivo pra quem está atrás. */
 function processAnoNovo(state, p, rng){
   rng = rng || Math.random;
   var cls = classById(p.classId);
@@ -3427,13 +3163,6 @@ function processAnoNovo(state, p, rng){
   var patGain = Math.round(p.pat*0.30);
   var moneyGain = p.money>0 ? Math.round(p.money*0.10) : 0;
   p.pat += patGain; p.money += moneyGain;
-  /* renda dos ativos */
-  var rent = 0;
-  (p.assets||[]).forEach(function(e){
-    var asset = assetById(e.assetId); if(!asset) return;
-    rent += Math.round(entryValue(state,e) * asset.yield * classAssetBonus(p,asset));
-  });
-  p.money += rent;
   /* freio do líder + ajuda pra quem está atrás */
   var myF = fortuneOf(state,p);
   var leaderF = Math.max.apply(null, state.players.map(function(pl){ return fortuneOf(state,pl); }));
@@ -3447,56 +3176,13 @@ function processAnoNovo(state, p, rng){
     p.money += incentive;
   }
   log(state, '🎆 <b>'+p.name+'</b> passou pelo Ano Novo (ano '+(p.laps+1)+'): salário de '+fmtShort(salary)
-    + (rent?', +'+fmtShort(rent)+' de renda dos investimentos':'')
     + (patGain+moneyGain?', +'+fmtShort(patGain+moneyGain)+' de valorização':'')
     + (incentive?', +'+fmtShort(incentive)+' de incentivo pra quem está atrás 🐢':'')
     + (tax?', menos '+fmtShort(tax)+' de imposto sobre grandes fortunas 🦁':'')
     + (juros?', menos '+fmtShort(juros)+' de juros':'')
-    + '. Fortuna: <b>'+fmtShort(fortuneOf(state,p))+'</b> rumo ao bilhão.', 'good');
-  /* eventos dos ativos + batidas policiais */
-  var survivors = [];
-  (p.assets||[]).forEach(function(e){
-    var asset = assetById(e.assetId); if(!asset) return;
-    if(asset.dark && rng() < raidChance(p,asset)){
-      var fine = Math.round(entryValue(state,e)*0.8);
-      p.money -= fine;
-      p.prison = (p.prison||0) + (rng()<0.4 ? 2 : 1);
-      p.happy = clampHappy(p.happy-20);
-      p.rep = Math.max(0,(p.rep==null?100:p.rep)-25);
-      if(p.stats) p.stats.raids++;
-      log(state, '🚨 <b>BATIDA POLICIAL!</b> A polícia fechou '+asset.icon+' <b>'+asset.name+'</b> de <b>'+p.name+'</b>: ativo perdido, multa de '+fmtShort(fine)+', reputação no chão ('+p.rep+') e '+p.prison+' turno(s) de prisão. Saiu no jornal!', 'bad');
-      return; /* ativo apreendido */
-    }
-    if(rng() < asset.eventChance){
-      if(rng() < 0.52){
-        e.mult = Math.min(6,(e.mult||1)*(1.35+rng()*0.65));
-        log(state, '🚀 '+asset.icon+' <b>'+asset.name+'</b> de <b>'+p.name+'</b> valorizou forte'+(asset.id==='cripto'?' (a moeda do cachorrinho voou!)':asset.id==='estacao'?' (turismo espacial bombando!)':'')+'! Agora vale '+fmtShort(entryValue(state,e))+'.', 'good');
-      } else {
-        e.mult = Math.max(0.12,(e.mult||1)*(0.45+rng()*0.35));
-        var maint = Math.round(entryValue(state,e)*0.10);
-        p.money -= maint;
-        log(state, '📉 '+asset.icon+' <b>'+asset.name+'</b> de <b>'+p.name+'</b> passou por crise/manutenção: valor caiu pra '+fmtShort(entryValue(state,e))+' e ainda custou '+fmtShort(maint)+'.', 'bad');
-      }
-    }
-    survivors.push(e);
-  });
-  p.assets = survivors;
-  /* notícia da bolsa: um ativo oscila pra todo mundo */
-  var marketPool = ASSETS.filter(function(a){ return assetAvailable(state,a); });
-  var pick = marketPool[Math.floor(rng()*marketPool.length)];
-  var swing = (pick.id==='cripto'||pick.id==='acoes') ? 0.45 : 0.28;
-  var change = (rng()*2-1)*swing;
-  state.market[pick.id] = Math.max(0.15, Math.min(6, (state.market[pick.id]||1)*(1+change)));
-  var pct = Math.abs(Math.round(change*100));
-  if(pct>=8){
-    var tpl = change>0 ? MARKET_NEWS_UP[Math.floor(rng()*MARKET_NEWS_UP.length)]
-                       : MARKET_NEWS_DOWN[Math.floor(rng()*MARKET_NEWS_DOWN.length)];
-    log(state, tpl.replace('{a}', pick.icon+' <b>'+pick.name+'</b>').replace('{x}', pct), change>0?'good':'bad');
-  }
-  /* reputação: ano limpo sobe, ano com negócio sombrio desce */
-  var hasDark = (p.assets||[]).some(function(e){ var a=assetById(e.assetId); return a && a.dark; });
-  p.rep = Math.max(0, Math.min(100, (p.rep==null?100:p.rep) + (hasDark ? -3 : 3)));
-  processLoans(state,p);
+    + '. Fortuna: <b>'+fmtShort(fortuneOf(state,p))+'</b> rumo aos 500 milhões.', 'good');
+  /* reputação: ano limpo sobe um pouquinho */
+  p.rep = Math.max(0, Math.min(100, (p.rep==null?100:p.rep) + 3));
   var repA = p.rep==null?100:p.rep;
   if(repA>=80 && rng()<0.4){
     var bonus = Math.round(600*scaleFor(state,p));
@@ -3549,6 +3235,9 @@ function resolveLanding(state, rng){
   var p = cur(state), tile = tileAt(state, p.pos);
   state.pendingTile = p.pos;
   state.pendingMystic = null;
+  state.pendingCarBonus = null;
+  /* caiu no Contrabando de Cigarro já tendo Monza/Gol: bônus na hora */
+  if(tile.type==='dec' && tile.name==='Contrabando de Cigarro') cigaretteCarBonus(state, p);
   var realm = realmOf(p);
   if(tile.type==='dec'){
     /* sobrenatural: carta mística/bênção toma o lugar da decisão normal */
@@ -3625,6 +3314,9 @@ function applyChoice(state, optIdx, rng){
   var opt = tile.opts[optIdx];
   var out = pickOutcome(opt, rng);
   var d = applyDeltas(state, p, out, tile.tags);
+  /* comprou o clássico? entra pra garagem (vale pro bônus do cigarro) */
+  if(tile.name==='Monza ou Faculdade' && optIdx===0) grantCar(state, p, 'monza');
+  else if(tile.name==='Gol Quadrado') grantCar(state, p, 'gol'); /* as 2 opções compram o Gol */
   var futureTxt = scheduleFuture(p, out.f, tile.tags,
     tile.type==='mystic' ? '🔮 '+tile.name : tile.type==='blessed' ? '✨ '+tile.name : tile.name);
   /* efeitos sobrenaturais do desfecho */
@@ -3653,19 +3345,20 @@ function applyChoice(state, optIdx, rng){
   p.decisions++;
   if(p.stats){
     var net = d.dm + d.dp;
-    var hasDarkNow = (p.assets||[]).some(function(e){ var a=assetById(e.assetId); return a && a.dark; });
-    if(hasDarkNow || illegalChoice) p.stats.darkDecisions++; else p.stats.honestDecisions++;
+    if(illegalChoice) p.stats.darkDecisions++; else p.stats.honestDecisions++;
     if(tile.tags.indexOf('familia')>=0 || tile.tags.indexOf('social')>=0){
       p.stats.helps++;
       p.rep = Math.min(100,(p.rep==null?100:p.rep)+2);
     }
-    if(hasDarkNow) p.rep = Math.max(0,(p.rep==null?100:p.rep)-1);
     if(net > p.stats.biggestGain){ p.stats.biggestGain = net; p.stats.biggestGainTxt = tile.name+': '+opt.label; }
     if(net < p.stats.biggestLoss){ p.stats.biggestLoss = net; p.stats.biggestLossTxt = tile.name+': '+opt.label; }
   }
+  var carBonus = state.pendingCarBonus; state.pendingCarBonus = null;
   state.phase = 'result'; state.resultId++;
   state.result = { title:tile.icon+' '+tile.name, icon:tile.icon, txt:out.txt,
-    dm:d.dm, dh:d.dh, dp:d.dp, notes:d.notes, futureTxt:futureTxt,
+    dm:d.dm + (carBonus?carBonus.amount:0), dh:d.dh, dp:d.dp,
+    notes:(carBonus?['🚬🚗 Bônus do carro clássico ('+carBonus.label+'): +'+fmtShort(carBonus.amount)+' por cair no Contrabando de Cigarro já tendo o carro na garagem.']:[]).concat(d.notes),
+    futureTxt:futureTxt,
     kind:(tile.type==='mystic'||tile.type==='blessed')?tile.type:'dec', choiceLabel:opt.label };
   log(state, tile.icon+' <b>'+p.name+'</b> escolheu "'+opt.label+'". '+out.txt, (d.dm+d.dh*30)>=0?'good':'bad');
   state.pendingMystic = null;
@@ -3709,13 +3402,11 @@ function repTitle(state, p){
   var rep = p.rep==null?100:p.rep;
   var st = p.stats||{};
   var isBil = state.billionaire && state.billionaire.id===p.id;
-  if(isBil && realmOf(p)==='abencoado') return '💸✨ Bilionário Abençoado';
-  if(isBil && (st.pacts||0)>=2) return '💸🔮 Bilionário Amaldiçoado';
-  if(isBil && rep>=70) return '💸😇 Bilionário do Bem';
-  if(isBil && rep<40) return '💸🌑 Bilionário do Mal';
-  if(isBil) return '💸 Bilionário';
-  if(p.shamed && (st.sharkDefaults||0)>0) return '🦈💥 Humilhado pelo Agiota';
-  if(p.shamed) return '🏦📄 Executado pelo Banco';
+  if(isBil && realmOf(p)==='abencoado') return '💸✨ Meio-Bilionário Abençoado';
+  if(isBil && (st.pacts||0)>=2) return '💸🔮 Meio-Bilionário Amaldiçoado';
+  if(isBil && rep>=70) return '💸😇 Meio-Bilionário do Bem';
+  if(isBil && rep<40) return '💸🌑 Meio-Bilionário do Mal';
+  if(isBil) return '💸 Meio-Bilionário';
   if(rep>=90 && (st.helps||0)>=4) return '😇 Cidadão Exemplar';
   if(rep>=75) return '🙂 Honesto Batalhador';
   if(rep>=55 && (st.darkBuys||0)>0) return '😏 Esperto de Bairro';
@@ -3730,23 +3421,22 @@ function gameOver(state){
   state.phase = 'over';
   state.ranking = state.players.map(function(p){
     return { id:p.id, name:p.name, classId:p.classId, color:p.color, money:p.money,
-      happy:p.happy, pat:p.pat, laps:p.laps, assetsValue:assetsValue(state,p),
+      happy:p.happy, pat:p.pat, laps:p.laps, cars:(p.cars||[]).slice(),
       fortune:fortuneOf(state,p), score:scoreOf(state,p),
       rep:(p.rep==null?100:p.rep), realm:realmOf(p), decisions:p.decisions, stats:p.stats||freshStats(),
-      shamed:!!p.shamed, everDark:!!p.everDark, title:repTitle(state,p),
-      assetCount:(p.assets||[]).reduce(function(s,e){return s+e.qty;},0) };
+      everDark:!!p.everDark, title:repTitle(state,p) };
   }).sort(function(a,b){ return b.fortune-a.fortune || b.happy-a.happy; });
   var w = state.ranking[0];
   if(state.billionaire)
-    log(state, '💸🏆 <b>'+w.name+'</b> ('+classById(w.classId).name+') virou <b>BILIONÁRIO</b> com '+fmtShort(w.fortune)+' de fortuna! Fim da corrida!', 'good');
+    log(state, '💸🏆 <b>'+w.name+'</b> ('+classById(w.classId).name+') juntou <b>MEIO BILHÃO</b> — '+fmtShort(w.fortune)+' de fortuna! Fim da corrida!', 'good');
   else
     log(state, '🏁 Fim de jogo! <b>'+w.name+'</b> ('+classById(w.classId).name+') terminou na frente com '+fmtShort(w.fortune)+' de fortuna.', 'good');
 }
 function lifeSummary(r){
   var bits = [];
-  bits.push(r.fortune>=BILLION ? 'virou BILIONÁRIO' : r.fortune>=100000000 ? 'quase chegou no bilhão' : r.fortune>=1000000 ? 'virou milionário' : r.fortune>=0 ? 'sobreviveu aos perrengues' : 'terminou devendo até a alma');
+  bits.push(r.fortune>=GOAL_FORTUNE ? 'juntou meio bilhão e venceu' : r.fortune>=100000000 ? 'chegou perto dos 500 milhões' : r.fortune>=1000000 ? 'virou milionário' : r.fortune>=0 ? 'sobreviveu aos perrengues' : 'terminou devendo até a alma');
   bits.push(r.happy>=75 ? 'feliz da vida' : r.happy>=50 ? 'de bem com a vida' : r.happy>=30 ? 'meio cansado da vida' : 'precisando de férias eternas');
-  if(r.assetCount>0) bits.push('com '+r.assetCount+' investimento(s) no portfólio');
+  if(r.cars && r.cars.length) bits.push('com '+carLabel(r)+' na garagem');
   if(r.realm==='sombrio') bits.push('morando no Reino Sombrio, entre pactos e maldições');
   else if(r.realm==='abencoado') bits.push('abençoado pelo universo e querido pelo bairro');
   else if(r.rep<60) bits.push('com a reputação manchada pelo Lado Sombrio');
@@ -4039,8 +3729,7 @@ var POST_EVENTS = [
 function boardDistance(a,b){ var d=Math.abs(a-b); return Math.min(d, 40-d); }
 function isDarkPlayer(state, p){
   var rep = p.rep==null?100:p.rep;
-  var hasDark = (p.assets||[]).some(function(e){ var a=assetById(e.assetId); return a && a.dark; });
-  return { dark: hasDark || !!p.everDark || rep<45, hasDarkAsset:hasDark, rep:rep };
+  return { dark: !!p.everDark || rep<45, rep:rep };
 }
 function eventEligible(state, e, p){
   var realm = realmOf(p), rep = p.rep==null?100:p.rep;
@@ -4068,15 +3757,12 @@ function pickWeighted(pool, rng){
 function resolveEventEffect(state, ev, recipient){
   var fx = { dm:ev.dm||0, dh:ev.dh||0, dp:ev.dp||0, rep:ev.rep||0,
     prison:ev.prison||0, skip:!!ev.skip, shield:!!ev.shield,
-    future:ev.future||null, seizeDark:false, good:ev.good, txt:ev.txt };
+    future:ev.future||null, good:ev.good, txt:ev.txt };
   var d = isDarkPlayer(state, recipient);
   if(ev.police){
     if(d.dark){
       fx.dm = -6000; fx.dh = -15; fx.rep = -10; fx.prison = 1; fx.good = false;
-      fx.seizeDark = d.hasDarkAsset;
-      fx.txt = ev.txt+' E deu ruim: '+(d.hasDarkAsset
-        ? 'acharam contrabando/negócio ilegal ligado a '+recipient.name+'! Multa, apreensão, reputação no chão e um turno preso.'
-        : 'o nome de '+recipient.name+' já era conhecido na delegacia. Multa, reputação no chão e um turno preso.');
+      fx.txt = ev.txt+' E deu ruim: o nome de '+recipient.name+' já era conhecido na delegacia. Multa, reputação no chão e um turno preso.';
     } else {
       fx.dm = 0; fx.dh = -6; fx.rep = 2; fx.good = false;
       fx.txt = ev.txt+' Documento em ordem, tudo limpo: '+recipient.name+' só perdeu tempo na abordagem e foi liberado(a) com um "boa viagem".';
@@ -4193,19 +3879,6 @@ function applyPendingEvent(state, rng){
     var d = applyDeltas(state, rec, {m:fx.dm||0, h:fx.dh||0, p:fx.dp||0}, ev.tags||[]);
     e.dm = d.dm; e.dh = d.dh; e.dp = d.dp; e.notes = d.notes;
   }
-  if(fx.seizeDark){
-    var darkEntry = (rec.assets||[]).filter(function(en){
-      var a=assetById(en.assetId); return a && a.dark;
-    })[0];
-    if(darkEntry){
-      var seizedAsset = assetById(darkEntry.assetId);
-      darkEntry.qty--;
-      if(darkEntry.qty<=0) rec.assets = rec.assets.filter(function(x){ return x!==darkEntry; });
-      if(rec.stats) rec.stats.raids++;
-      log(state, '🚨 A polícia apreendeu '+seizedAsset.icon+' <b>'+seizedAsset.name+'</b> de <b>'+rec.name+'</b>!', 'bad');
-      e.seizedTxt = '🚨 Apreendido: '+seizedAsset.icon+' '+seizedAsset.name;
-    }
-  }
   if(fx.skip) rec.skipNext = true;
   if(fx.prison) rec.prison = (rec.prison||0) + fx.prison;
   if(ev.rollAgain && !e.post) state.doubles = true;
@@ -4248,34 +3921,7 @@ function ackFuture(state){
   else state.phase='roll';
 }
 
-/* IA de compra (solo/simululação): investe em ativos honestos quando dá.
-   O caminho honesto precisa ser viável até o bilhão. */
-function aiInvest(state, p, rng, easy){
-  if(easy){
-    /* bot fácil do beta: investe pouco, devagar e às vezes erra feio */
-    if(rng() < 0.35) return; /* nem sempre investe */
-    if(p.everDark && rng() < (realmOf(p)==='sombrio' ? 0.45 : 0.25)) borrowMoney(state,p,'agiota',0.5);
-    if(rng() < (realmOf(p)==='sombrio' ? 0.4 : 0.18)){
-      var darks = ASSETS.filter(function(a){ return a.dark && assetAvailable(state,a) && assetPrice(state,a) <= p.money*0.6; });
-      if(darks.length){ buyAsset(state,p,darks[Math.floor(rng()*darks.length)].id); return; }
-    }
-    var cheap = ASSETS.filter(function(a){
-      return !a.dark && assetAvailable(state,a) && assetPrice(state,a) <= p.money*0.35;
-    }).sort(function(a,b){ return a.yield-b.yield; }); /* prefere o mais fraquinho */
-    if(cheap.length) buyAsset(state,p,cheap[Math.floor(rng()*Math.min(3,cheap.length))].id);
-    return;
-  }
-  var guard = 0;
-  while(guard++<4){
-    var affordable = ASSETS.filter(function(a){
-      return !a.dark && assetAvailable(state,a) && assetPrice(state,a) <= p.money*0.75;
-    }).sort(function(a,b){ return (b.yield*classAssetBonus(p,b))-(a.yield*classAssetBonus(p,a)); });
-    if(!affordable.length) break;
-    var pick = affordable[Math.floor(rng()*Math.min(3,affordable.length))];
-    if(!buyAsset(state,p,pick.id)) break;
-  }
-}
-/* Simulação completa sem interface — mede turnos até o bilhão. */
+/* Simulação completa sem interface — mede turnos até os 500 milhões. */
 function simulateGame(numPlayers, growth, seed){
   var rng = mulberry32(seed);
   var state = newState('TESTE', growth);
@@ -4291,8 +3937,6 @@ function simulateGame(numPlayers, growth, seed){
     if(checkBillionaire(state)) break;
     if(state.phase==='future'){ ackFuture(state); }
     else if(state.phase==='roll'){
-      aiInvest(state,p,rng);
-      if(checkBillionaire(state)) break;
       if(p.abilityLeft>0 && rng()<0.25) useAbility(state, rng);
       rollDice(state, rng);
       while(state.pendingSteps>0) stepOnce(state, rng);
@@ -4312,8 +3956,8 @@ function simulateGame(numPlayers, growth, seed){
     }
     else throw new Error('fase inesperada: '+state.phase);
   }
-  if(state.phase!=='over') throw new Error('jogo não terminou (ninguém virou bilionário)');
-  if(!state.billionaire) throw new Error('terminou sem bilionário');
+  if(state.phase!=='over') throw new Error('jogo não terminou (ninguém chegou aos 500 milhões)');
+  if(!state.billionaire) throw new Error('terminou sem vencedor dos 500 milhões');
   return { turns:state.turnNumber, ranking:state.ranking, billionaire:state.billionaire,
     boardPhase:state.boardPhase||1, minLaps:minLaps(state) };
 }
@@ -4323,10 +3967,10 @@ if(typeof module!=='undefined' && module.exports){
     minLaps:minLaps, phaseProgressText:phaseProgressText, currentTiles:currentTiles, tileAt:tileAt,
     SORTE:SORTE, REVES:REVES, SORTE_P2:SORTE_P2, REVES_P2:REVES_P2, SORTE_P3:SORTE_P3, REVES_P3:REVES_P3,
     EVENTS:EVENTS, POST_EVENTS:POST_EVENTS, maybeTriggerPostEvent:maybeTriggerPostEvent,
-    applyPendingEvent:applyPendingEvent, ASSETS:ASSETS, assetAvailable:assetAvailable,
+    applyPendingEvent:applyPendingEvent, CARS:CARS, carLabel:carLabel, grantCar:grantCar, cigaretteCarBonus:cigaretteCarBonus,
     MYSTIC_CARDS:MYSTIC_CARDS, MYSTIC_FATE:MYSTIC_FATE, BLESSED_CARDS:BLESSED_CARDS, BLESSED_FATE:BLESSED_FATE, realmOf:realmOf, resolveLanding:resolveLanding, applyChoice:applyChoice, currentTile:currentTile,
     newState:newState, newPlayer:newPlayer, startGame:startGame, simulateGame:simulateGame,
-    scoreOf:scoreOf, fortuneOf:fortuneOf, BILLION:BILLION };
+    scoreOf:scoreOf, fortuneOf:fortuneOf, GOAL_FORTUNE:GOAL_FORTUNE, BILLION:GOAL_FORTUNE };
 }
 </script>
 
@@ -4340,7 +3984,7 @@ var pickIndex = 0, pickDir = 0, pickRenderedIndex = -1, pickInitKey = '';
 var pickDragging = false, pickDragX = 0, pickSuppressClick = false, seenNoticeSeq = 0;
 var soundOn = true, chatMsgs = [], lastModalKey = '', localModalOpen = false;
 var shownEventKey = '', confettiDoneFor = '', aiScheduledKey = '';
-var shopOpen = false, scoreOpen = false, seenMilestoneSeq = 0, seenRepSeq = 0, seenRealmSeq = 0, armedDark = '';
+var scoreOpen = false, seenMilestoneSeq = 0, seenRepSeq = 0, seenRealmSeq = 0;
 var seenBoardPhaseSeq = 0, renderedBoardPhase = 1, lastTurnAlertKey = '', titleFlashTimer = null;
 var throwTargetId = '', throwCooldownUntil = 0, throwBarSig = '', throwLayerTimer = null, throwCooldowns = {};
 var prevSnap = { rollId:0, resultId:0, eventSeq:0, positions:{} };
@@ -5199,43 +4843,28 @@ function isMyTurn(){
 function amHost(){ return session.mode!=='online-guest'; }
 function happyFace(h){ return h>=75?'😄':h>=55?'😊':h>=35?'😐':h>=18?'😟':'😭'; }
 
-/* barra até o bilhão em escala logarítmica (senão fica invisível até 100 mi) */
+/* barra até os 500 milhões em escala logarítmica (senão fica invisível até 100 mi) */
 function billionPct(fortune){
   if(fortune<=0) return 0;
-  var pct = (Math.log10(fortune) - 3) / 6 * 100; /* R$ 1 mil = 0%, R$ 1 bi = 100% */
+  var pct = (Math.log10(fortune) - 3) / (Math.log10(GOAL_FORTUNE) - 3) * 100; /* R$ 1 mil = 0%, R$ 500 mi = 100% */
   return Math.max(1, Math.min(100, pct));
 }
 function incomePerLap(p){
   var cls = classById(p.classId);
-  var salary = Math.round((START_SALARY+cls.salaryDelta)*scaleFor(state,p));
-  var rent = (p.assets||[]).reduce(function(s,e){
-    var a = assetById(e.assetId);
-    return s + (a ? Math.round(entryValue(state,e)*a.yield*classAssetBonus(p,a)) : 0);
-  },0);
-  return salary + rent;
+  return Math.round((START_SALARY+cls.salaryDelta)*scaleFor(state,p));
 }
 function renderPlayers(){
-  /* HUD enxuta e com mistério: do adversário só quem é, o dinheiro
-     e os investimentos. Completo, só o seu cartão. */
+  /* HUD enxuta e com mistério: do adversário só quem é e o dinheiro.
+     Completo, só o seu cartão. */
   var me = mePlayer();
   $('players').innerHTML = state.players.map(function(p, idx){
     var cls = classById(p.classId);
     var isTurn = idx===state.currentIdx && state.phase!=='over';
-    var assetIcons = (p.assets||[]).map(function(e){
-      var a = assetById(e.assetId);
-      return a ? a.icon+(e.qty>1?'×'+e.qty:'') : '';
-    }).filter(Boolean).join(' ');
-    var assetNames = (p.assets||[]).map(function(e){
-      var a = assetById(e.assetId);
-      return a ? a.icon+' '+a.name+(e.qty>1?' ×'+e.qty:'') : '';
-    }).filter(Boolean).join(' · ');
     if(!me || p.id!==me.id){
-      return '<div class="pcard opp'+(isTurn?' turn':'')+'" style="--pc:'+p.color+'"'
-        + (assetNames?' title="Investimentos de '+esc(p.name)+': '+esc(assetNames)+'"':'')+'>'
+      return '<div class="pcard opp'+(isTurn?' turn':'')+'" style="--pc:'+p.color+'">'
         + '<div class="opp-line"><span class="dot" style="background:'+p.color+'">'+cls.icon+'</span>'
         + '<span class="opp-name">'+esc(p.name)+' <small style="color:#8a6a2f;font-size:11px">'+esc(cls.char)+'</small></span>'
-        + '<span class="opp-money'+(p.money<0?' neg':'')+'">💰 '+fmtShort(p.money)+'</span></div>'
-        + '<div class="opp-assets'+(assetIcons?'':' empty')+'">🏢 '+(assetIcons || 'nenhum')+'</div></div>';
+        + '<span class="opp-money'+(p.money<0?' neg':'')+'">💰 '+fmtShort(p.money)+'</span></div></div>';
     }
     var fortune = fortuneOf(state,p);
     var realm = realmOf(p);
@@ -5255,12 +4884,12 @@ function renderPlayers(){
       + '<span>💰 <b class="'+(p.money<0?'neg':'')+'">'+fmtShort(p.money)+'</b></span>'
       + '<span>💸 fortuna <b>'+fmtShort(fortune)+'</b></span>'
       + '<span>'+happyFace(p.happy)+' <b>'+p.happy+'</b></span>'
-      + '<span>🏢 ativos <b>'+fmtShort(assetsValue(state,p)+p.pat)+'</b></span></div>'
+      + '<span>🏠 patrimônio <b>'+fmtShort(p.pat)+'</b></span></div>'
       + '<div class="billion-bar"><i style="width:'+billionPct(fortune)+'%"></i></div>'
-      + '<div class="billion-label">🎯 faltam '+fmtShort(Math.max(0,BILLION-fortune))+' · renda/volta ~'+fmtShort(incomePerLap(p))+'</div>'
+      + '<div class="billion-label">🎯 faltam '+fmtShort(Math.max(0,GOAL_FORTUNE-fortune))+' · salário/volta ~'+fmtShort(incomePerLap(p))+'</div>'
       + '<div class="meta">📅 Ano '+(p.laps+1)+' · ✨ habilidade: '+p.abilityLeft+'x'
       + ' · 🧭 reputação '+(p.rep==null?100:p.rep)
-      + (debtOf(p)>0?' · 💳 deve '+fmtShort(debtOf(p)):'')
+      + (p.cars && p.cars.length?' · '+carLabel(p):'')
       + (p.futures.length?' · ⏳ '+p.futures.length+' pendência(s)':'')
       + (p.shield?' · 🕰️ escudo ativo':'')+(p.discountNext?' · 🌹 charme ativo':'')
       + (p.skipNext?' · 🐕 vai perder a vez':'')+'</div></div>';
@@ -5276,8 +4905,8 @@ function renderCenter(){
       + 'Vez de <span class="who">'+esc(c.name)+'</span> · '+classById(c.classId).icon+' '+esc(classById(c.classId).name)
       + (cRealm==='sombrio'?' · 🌑 Reino Sombrio':cRealm==='abencoado'?' · ✨ Abençoado':'');
     if(state.phase==='roll') hint = isMyTurn()
-      ? 'Sua vez! Você tem 45s: invista na loja 🏢, use a habilidade e role. TAB mostra suas informações.'
-      : 'Aguardando '+c.name+' jogar… aproveita pra olhar o placar (TAB) e seu portfólio.';
+      ? 'Sua vez! Você tem 45s: use a habilidade e role. TAB mostra suas informações.'
+      : 'Aguardando '+c.name+' jogar… aproveita pra olhar o placar (TAB).';
     else if(state.phase==='moving') hint = c.name+' rolou '+state.dice[0]+' + '+state.dice[1]+' e está andando casa por casa…';
     else if(state.phase==='event') hint = state.event && state.event.post ? '⚡ EVENTO PÓS-JOGADA! A vida aconteceu…' : '⚡ EVENTO ALEATÓRIO no tabuleiro!';
     else if(state.phase==='choice') hint = state.pendingMystic
@@ -5331,19 +4960,16 @@ function renderSidePanels(){
   /* ações compactas entre os jogadores e o chat; detalhes seus no TAB */
   var me = mePlayer();
   var canAct = !!(me && state.phase==='roll' && isMyTurn());
-  var shopBtn = $('btn-shop'), abilityBtn = $('btn-ability'), info = $('side-action-info');
-  shopBtn.disabled = !canAct;
-  shopBtn.title = canAct ? 'Comprar/vender investimentos antes de rolar (vender rende 85%)'
-    : 'A loja abre na sua vez, antes de rolar os dados';
+  var abilityBtn = $('btn-ability'), info = $('side-action-info');
   if(me){
     var cls = classById(me.classId);
     abilityBtn.textContent = '✨ '+cls.ability+' ('+me.abilityLeft+'x)';
     abilityBtn.disabled = !(canAct && me.abilityLeft>0);
     abilityBtn.title = cls.abilityDesc + (canAct ? ' Use antes de rolar.' : ' Só na sua vez, antes de rolar.');
     info.textContent = '💸 Fortuna '+fmtShort(fortuneOf(state,me))
-      +' · faltam '+fmtShort(Math.max(0,BILLION-fortuneOf(state,me)))
+      +' · faltam '+fmtShort(Math.max(0,GOAL_FORTUNE-fortuneOf(state,me)))
       +(me.futures.length ? ' · ⏳ '+me.futures.length+' pendência(s)' : '')
-      +(debtOf(me)>0 ? ' · 💳 dívida '+fmtShort(debtOf(me)) : '');
+      +(me.cars && me.cars.length ? ' · '+carLabel(me) : '');
   } else {
     abilityBtn.disabled = true;
     info.textContent = '';
@@ -5444,161 +5070,28 @@ function deltaChips(dm,dh,dp,futureTxt,notes){
   return h;
 }
 function openModal(html, cls){ var m=$('modal'); m.className='modal'+(cls?' '+cls:''); m.innerHTML = html; $('overlay').classList.add('open'); }
-function closeModal(){ $('overlay').classList.remove('open'); localModalOpen=false; lastModalKey=''; shopOpen=false; armedDark=''; }
+function closeModal(){ $('overlay').classList.remove('open'); localModalOpen=false; lastModalKey=''; }
 
-/* ---------- Loja de investimentos ---------- */
-function assetCardHTML(asset, me){
-  var price = assetPrice(state, asset, me);
-  var entry = (me.assets||[]).filter(function(e){ return e.assetId===asset.id; })[0];
-  var bonus = classAssetBonus(me, asset);
-  var canBuy = state.phase==='roll' && isMyTurn() && me.money>=price;
-  var riskClass = 'risk-'+asset.risk.replace('í','i').replace('é','e');
-  var darkInfo = asset.dark
-    ? '<div>🚨 Chance de batida policial: <b>'+Math.round(raidChance(me,asset)*100)+'% por volta</b> — perde o ativo, paga multa de ~80% do valor, vai preso e a reputação despenca.</div>'
-    : '';
-  var buyLabel = armedDark===asset.id ? '⚠️ Tem certeza? Clica de novo pra arriscar'
-    : 'Comprar por '+fmtShort(price);
-  return '<div class="asset-card'+(asset.dark?' dark':'')+'">'
-    + '<h4>'+asset.icon+' '+esc(asset.name)+' <span class="risk-tag '+riskClass+'">risco '+esc(asset.risk)+'</span></h4>'
-    + '<div class="a-desc">'+esc(asset.desc)+'</div>'
-    + '<div class="a-meta">'
-    + '<div>💰 Preço agora: <b>'+fmtShort(price)+'</b></div>'
-    + '<div>📥 Renda: ~<b>'+Math.round(asset.yield*100*bonus)+'% por volta</b>'
-    + (bonus>1?' <span style="color:#0a6e4e">(sua classe rende +50% aqui!)</span>':'')+'</div>'
-    + darkInfo
-    + (entry?'<div>✅ Você tem <b>'+entry.qty+'</b> — vale '+fmtShort(entryValue(state,entry))+' no total</div>':'')
-    + '</div>'
-    + '<div class="a-actions">'
-    + '<button type="button" class="btn '+(asset.dark?'btn-red':'btn-green')+' btn-small" data-buy="'+asset.id+'" '+(canBuy?'':'disabled')+'>'+buyLabel+'</button>'
-    + (entry?'<button type="button" class="btn btn-gold btn-small" data-sell="'+asset.id+'" '
-        +((state.phase==='roll'&&isMyTurn())?'':'disabled')+'>Vender 1 ('+fmtShort(Math.round(entryValue(state,entry)/entry.qty*0.85))+')</button>':'')
-    + '</div></div>';
-}
 function pathLabel(rep){
   return rep>=80 ? '😇 Caminho Legal' : rep>=60 ? '🙂 Reputação boa' : rep>=45 ? '😐 Zona cinzenta'
     : rep>=30 ? '🌑 Sussurros do Além' : rep>=15 ? '🔮 Reino Sombrio' : '💀 Abismo do Além';
-}
-function creditHTML(me){
-  var rep = me.rep==null?100:me.rep;
-  var bankLimit = creditLimit(state,me,'bank');
-  var sharkLimit = creditLimit(state,me,'agiota');
-  var canAct = state.phase==='roll' && isMyTurn();
-  function borrowBtns(kind, limit, cls){
-    return [0.25,0.5,1].map(function(f){
-      var key = 'borrow-'+kind+'-'+f;
-      var label = armedDark===key ? '⚠️ Confirma? Clica de novo'
-        : 'Pegar '+fmtShort(Math.round(limit*f));
-      return '<button type="button" class="btn '+cls+' btn-small" data-borrow="'+kind+'" data-frac="'+f+'" '
-        +((canAct&&limit>0)?'':'disabled')+'>'+label+'</button>';
-    }).join('');
-  }
-  var loans = (me.loans||[]).map(function(l){
-    var inst = Math.min(Math.round(l.balance*(1+l.rate)), Math.ceil(l.balance*(1+l.rate)/Math.max(1,l.lapsLeft)));
-    return '<div>'+(l.kind==='bank'?'🏦 Banco':'🦈 Agiota')+': deve <b>'+fmtShort(l.balance)+'</b>'
-      +' · próxima parcela ~'+fmtShort(inst)+' no Ano Novo · '+l.lapsLeft+' volta(s) de prazo'
-      +(l.kind==='agiota'?' · ⚠️ se não pagar, ele toma tudo e você vai preso':' · ⚠️ atrasar suja o nome e penhora ativos')+'</div>';
-  }).join('');
-  return '<div style="max-width:760px;margin:14px auto 0;text-align:left">'
-    + '<div style="font-weight:900;text-align:center">🧭 Seu caminho: '+pathLabel(rep)+' (reputação '+rep+'/100)</div>'
-    + '<div class="path-meter"><span class="marker" style="left:'+rep+'%"></span></div>'
-    + '<div class="path-labels"><span>🌑 Sombrio</span><span>Legal 😇</span></div>'
-    + (loans?'<div class="opt-info" style="margin-top:10px">💳 <b>Suas dívidas:</b><br>'+loans+'</div>':'')
-    + '<div class="credit-grid">'
-    + '<div class="credit-card"><h4>🏦 Financiamento pelo Banco</h4>'
-    + (bankLimit>0
-        ? 'Limite aprovado: <b>'+fmtShort(bankLimit)+'</b> (cresce com fortuna e reputação).<br>'
-          +'Juros baixos: <b>4% por volta</b>, prazo de <b>6 voltas</b>, parcela automática no Ano Novo.<br>'
-          +'⚠️ Não pagar: nome sujo, multa de 15%, penhora de ativos, crédito bloqueado e cobrança final tirando seu patrimônio.'
-        : '🚫 <b>Crédito recusado.</b> '+(me.creditBlocked?'Seu nome está sujo e o crédito está bloqueado.':'Reputação abaixo de 70: o banco não empresta pra quem está sujo. Anos limpos e investimentos honestos recuperam a reputação.'))
-    + '<div class="a-actions">'+borrowBtns('bank',bankLimit,'btn-blue')+'</div></div>'
-    + '<div class="credit-card shark"><h4>🦈 Agiota</h4>'
-    + (me.everDark
-        ? 'Ele sabe seu nome. Limite: <b>'+fmtShort(sharkLimit)+'</b>, dinheiro na hora.<br>'
-          +'Juros altíssimos: <b>35% por volta</b>, prazo curto de <b>3 voltas</b>.<br>'
-          +'⚠️ Não pagar: ele <b>toma seus ativos e patrimônio, você vai preso</b> e sai humilhado no pódio. Pagou? Se livra dele.'
-        : '🌑 Ele só aparece pra quem já entrou no Lado Sombrio. Por enquanto, ele nem sabe que você existe — e isso é bom.')
-    + '<div class="a-actions">'+borrowBtns('agiota',sharkLimit,'btn-red')+'</div></div>'
-    + '</div></div>';
-}
-function renderShop(){
-  var me = mePlayer(); if(!me) return;
-  var honest = ASSETS.filter(function(a){ return !a.dark && assetAvailable(state,a); });
-  var dark = ASSETS.filter(function(a){ return a.dark && assetAvailable(state,a); });
-  var locked = ASSETS.filter(function(a){ return !assetAvailable(state,a); });
-  var pinfo = boardPhaseInfo(state);
-  localModalOpen = true; shopOpen = true;
-  openModal(
-    '<div class="m-icon">🏢</div><h2>Loja de Investimentos</h2>'
-    + '<p class="m-sub">'+esc(me.name)+' · 💰 caixa: <b>'+fmtShort(me.money)+'</b> · 💸 fortuna: <b>'+fmtShort(fortuneOf(state,me))+'</b>'
-    + '<br>'+pinfo.icon+' <b>Fase '+pinfo.id+'/3 · '+esc(pinfo.name)+'</b> — '+esc(phaseProgressText(state))
-    + '<br>Preços acompanham a economia do jogo. Ativos rendem a cada Ano Novo e podem valorizar ou passar por crise. Vender rende 85% do valor.</p>'
-    + creditHTML(me)
-    + '<h3 style="text-align:center;margin:20px 0 0">🏢 Investimentos honestos</h3>'
-    + '<div class="shop-grid">' + honest.map(function(a){ return assetCardHTML(a,me); }).join('') + '</div>'
-    + '<div class="dark-warning">🌑 <b>LADO SOMBRIO</b> — retorno altíssimo e rápido, mas é crime dentro do jogo: '
-    + 'a cada volta existe chance de <b>batida policial</b> com perda do ativo, multa pesada, prisão por alguns turnos, '
-    + 'queda de felicidade e de reputação, com direito a manchete no jornal. O caminho honesto também chega ao bilhão — '
-    + 'a escolha (e a consequência) é sua.<br>🔮 <b>AVISO DO ALÉM:</b> se sua reputação cair pra 29 ou menos, seu mundo escurece e '
-    + 'cartas místicas de pacto e maldição entram no seu jogo. O sobrenatural paga bem… e cobra melhor.</div>'
-    + '<div class="shop-grid">' + dark.map(function(a){ return assetCardHTML(a,me); }).join('') + '</div>'
-    + (locked.length
-        ? '<div class="dark-warning" style="background:#123a52;border-color:#1aa3cf;color:#eaf7ff">🔒 <b>Desbloqueia nas próximas fases do tabuleiro:</b> '
-          + locked.map(function(a){ return a.icon+' '+esc(a.name)+' (fase '+a.phase+')'; }).join(' · ')
-          + '. Continue passando pelo Ano Novo com todo mundo!</div>' : '')
-    + '<div class="m-actions"><button class="btn btn-gold" id="shop-close">Fechar a loja e rolar 🎲</button></div>'
-  );
-  Array.prototype.forEach.call(document.querySelectorAll('[data-buy]'), function(btn){
-    btn.addEventListener('click', function(){
-      var id = btn.getAttribute('data-buy');
-      var asset = assetById(id);
-      if(asset.dark && armedDark!==id){
-        armedDark = id; sfx('bad'); renderShop(); return;
-      }
-      armedDark = ''; sfx('coin');
-      sendIntent({type:'buy', assetId:id});
-      if(session.mode!=='online-guest') renderShop();
-    });
-  });
-  Array.prototype.forEach.call(document.querySelectorAll('[data-sell]'), function(btn){
-    btn.addEventListener('click', function(){
-      sfx('coin');
-      sendIntent({type:'sell', assetId:btn.getAttribute('data-sell')});
-      if(session.mode!=='online-guest') renderShop();
-    });
-  });
-  Array.prototype.forEach.call(document.querySelectorAll('[data-borrow]'), function(btn){
-    btn.addEventListener('click', function(){
-      var kind = btn.getAttribute('data-borrow');
-      var frac = parseFloat(btn.getAttribute('data-frac'));
-      var key = 'borrow-'+kind+'-'+frac;
-      if(armedDark!==key){ armedDark = key; sfx(kind==='agiota'?'bad':'click'); renderShop(); return; }
-      armedDark = ''; sfx('coin');
-      sendIntent({type:'borrow', kind:kind, frac:frac});
-      if(session.mode!=='online-guest') renderShop();
-    });
-  });
-  $('shop-close').addEventListener('click', closeModal);
 }
 
 /* ---------- Placar (TAB) ---------- */
 function renderScoreboard(){
   if(!state || state.phase==='lobby') return;
-  /* TAB com mistério: completo só o seu. Do adversário, só quem é,
-     o dinheiro e os investimentos — sem fortuna, felicidade,
-     reputação, pendências nem renda. E sem ranking que entregue. */
+  /* TAB com mistério: completo só o seu. Do adversário, só quem é
+     e o dinheiro — sem fortuna, felicidade, reputação, pendências
+     nem renda. E sem ranking que entregue. */
   var me = mePlayer();
   var mine = me ? state.players.filter(function(p){ return p.id===me.id; })[0] : null;
   var others = state.players.filter(function(p){ return !mine || p.id!==mine.id; });
   var html = '<div class="m-icon">🕵️</div><h2 style="text-align:center;margin:6px 0 2px">Seu jogo &amp; os adversários</h2>'
-    + '<p class="m-sub">Quem juntar <b>R$ 1.000.000.000</b> de fortuna primeiro vence. TAB ou Esc fecha.<br>🗺️ '+esc(phaseProgressText(state))
-    + '<br>🤫 Dos adversários você só vê o dinheiro e os investimentos. O resto é mistério e estratégia.</p>';
+    + '<p class="m-sub">Quem juntar <b>R$ 500.000.000</b> de fortuna primeiro vence. TAB ou Esc fecha.<br>🗺️ '+esc(phaseProgressText(state))
+    + '<br>🤫 Dos adversários você só vê o dinheiro. O resto é mistério e estratégia.</p>';
   if(mine){
     var cls = classById(mine.classId);
     var fortune = fortuneOf(state,mine);
-    var myAssets = (mine.assets||[]).map(function(e){
-      var a = assetById(e.assetId);
-      return a ? a.icon+' '+esc(a.name)+(e.qty>1?' ×'+e.qty:'')+' ('+fmtShort(entryValue(state,e))+')' : '';
-    }).filter(Boolean).join(' · ');
     html += '<div class="score-row leader"><div class="score-pos">⭐</div><div>'
       + '<div class="score-head"><span class="dot" style="background:'+mine.color+'">'+cls.icon+'</span>'
       + '<span class="nm">'+esc(mine.name)+'</span><span style="color:#b06f00">'+esc(cls.char)+', '+esc(cls.name)+'</span>'
@@ -5606,34 +5099,30 @@ function renderScoreboard(){
       + '<span class="fortune">'+fmtShort(fortune)+'</span></div>'
       + '<div class="billion-bar" style="margin-left:0"><i style="width:'+billionPct(fortune)+'%"></i></div>'
       + '<div class="score-stats">'
-      + '<span>🎯 faltam <b>'+fmtShort(Math.max(0,BILLION-fortune))+'</b></span>'
+      + '<span>🎯 faltam <b>'+fmtShort(Math.max(0,GOAL_FORTUNE-fortune))+'</b></span>'
       + '<span>💰 caixa <b>'+fmtShort(mine.money)+'</b></span>'
-      + '<span>🏢 patrimônio+ativos <b>'+fmtShort(mine.pat+assetsValue(state,mine))+'</b></span>'
-      + '<span>📥 renda/volta <b>~'+fmtShort(incomePerLap(mine))+'</b></span>'
+      + '<span>🏠 patrimônio <b>'+fmtShort(mine.pat)+'</b></span>'
+      + '<span>📥 salário/volta <b>~'+fmtShort(incomePerLap(mine))+'</b></span>'
       + '<span>'+happyFace(mine.happy)+' felicidade <b>'+mine.happy+'</b></span>'
       + '<span>🧭 '+pathLabel(mine.rep==null?100:mine.rep)+' <b>'+(mine.rep==null?100:mine.rep)+'/100</b></span>'
       + (realmOf(mine)==='sombrio'?'<span>🔮 <b>Reino Sombrio</b> · '+(mine.stats?mine.stats.pacts:0)+' pacto(s)</span>'
          :realmOf(mine)==='abencoado'?'<span>✨ <b>Abençoado</b></span>':'')
-      + (debtOf(mine)>0?'<span>💳 dívida <b>'+fmtShort(debtOf(mine))+'</b></span>':'')
       + '<span>📅 ano <b>'+(mine.laps+1)+'</b></span>'
       + '<span>✨ habilidade <b>'+mine.abilityLeft+'x</b></span>'
       + (mine.futures.length?'<span>⏳ pendências <b>'+mine.futures.length+'</b></span>':'')
       + (mine.prison>0?'<span>🚔 preso ('+mine.prison+' turno(s))</span>':'')
       + '</div>'
-      + '<div class="score-assets">'+(myAssets?'Seus investimentos: '+myAssets:'Você ainda não tem investimentos — a loja 🏢 abre na sua vez, antes de rolar.')+'</div>'
+      + '<div class="score-garage">'+(mine.cars && mine.cars.length
+          ? '🚗 Sua garagem: '+esc(carLabel(mine))+' — cair no Contrabando de Cigarro rende bônus em dinheiro!'
+          : '🚗 Garagem vazia: compre um Monza 86 ou um Gol Quadrado na Fase 1 e caia no Contrabando de Cigarro na Fase 2 pra ganhar bônus.')+'</div>'
       + '</div></div>';
   }
   html += others.map(function(p){
     var cls = classById(p.classId);
-    var assets = (p.assets||[]).map(function(e){
-      var a = assetById(e.assetId);
-      return a ? a.icon+' '+esc(a.name)+(e.qty>1?' ×'+e.qty:'') : '';
-    }).filter(Boolean).join(' · ');
     return '<div class="score-row"><div class="score-pos">'+cls.icon+'</div><div>'
       + '<div class="score-head"><span class="dot" style="background:'+p.color+'">'+cls.icon+'</span>'
       + '<span class="nm">'+esc(p.name)+'</span><span style="color:#b06f00">'+esc(cls.char)+', '+esc(cls.name)+'</span>'
       + '<span class="fortune" style="color:#43544a">💰 '+fmtShort(p.money)+'</span></div>'
-      + '<div class="score-assets">🏢 '+(assets || 'Sem investimentos')+'</div>'
       + '</div></div>';
   }).join('')
     + '<div class="m-actions"><button class="btn btn-gold" id="score-close">Voltar ao jogo</button></div>';
@@ -5712,6 +5201,7 @@ function renderModal(){
       + esc(c.name)+(isMystic||isBlessed?'':' caiu aqui')+'</div>'
       + '<div class="m-icon">'+tile.icon+'</div><h2>'+esc(tile.name)+'</h2>'
       + '<p class="m-sub">'+esc(tile.q)+'</p>'
+      + (state.pendingCarBonus?'<p class="m-sub" style="color:#04684c">🚬🚗 <b>Bônus do carro clássico!</b> '+esc(c.name)+' já tem '+esc(state.pendingCarBonus.label)+' na garagem e caiu no Contrabando de Cigarro: <b>+'+fmtShort(state.pendingCarBonus.amount)+'</b> já caiu na conta.</p>':'')
       + (state.choiceHint?'<p class="m-sub" style="color:#b06f00">'+esc(state.choiceHint)+'</p>':'')
       + '<div class="choice-timer" id="choice-timer"></div>'
       + '<p class="m-sub" style="font-size:14px">'+npcReaction(c)+'</p>'
@@ -5779,20 +5269,19 @@ function renderModal(){
     var awards = [
       ['💰 Quem mais lucrou', topBy(function(r){ return r.stats.earned; }), function(r){ return fmtShort(r.stats.earned)+' ganhos no caminho'; }],
       ['📉 Quem menos lucrou', lowBy(function(r){ return r.stats.earned; }), function(r){ return fmtShort(r.stats.earned)+' ganhos (e '+fmtShort(r.stats.lost)+' perdidos)'; }],
-      ['🏢 Maior patrimônio', topBy(function(r){ return r.pat+r.assetsValue; }), function(r){ return fmtShort(r.pat+r.assetsValue)+' em bens e ativos'; }],
+      ['🏠 Maior patrimônio', topBy(function(r){ return r.pat; }), function(r){ return fmtShort(r.pat)+' em bens e patrimônio'; }],
       ['😇 Mais bonzinho', topBy(function(r){ return r.rep + r.stats.helps*4; }), function(r){ return 'reputação '+r.rep+'/100, '+r.stats.helps+' ajudas'; }],
-      ['🙂 Mais honesto', topBy(function(r){ return r.stats.honestDecisions + r.stats.honestBuys*2; }), function(r){ return r.stats.honestDecisions+' decisões honestas'; }],
-      ['🌑 Mais corrupto', topBy(function(r){ return r.stats.darkBuys*3 + r.stats.raids*4 + (100-r.rep); }), function(r){ return r.stats.darkBuys+' negócios sombrios, '+r.stats.raids+' batidas, reputação '+r.rep; }],
+      ['🙂 Mais honesto', topBy(function(r){ return r.stats.honestDecisions; }), function(r){ return r.stats.honestDecisions+' decisões honestas'; }],
+      ['🌑 Mais corrupto', topBy(function(r){ return r.stats.darkBuys*3 + (100-r.rep); }), function(r){ return r.stats.darkBuys+' negócios sombrios, reputação '+r.rep; }],
       ['🤝 Quem mais ajudou', topBy(function(r){ return r.stats.helps; }), function(r){ return r.stats.helps+' vezes ajudando família e amigos'; }],
-      ['🦈 Quem mais se ferrou com banco/agiota', topBy(function(r){ return r.stats.bankDefaults + r.stats.sharkDefaults*2; }), function(r){ return r.stats.bankDefaults+' calote(s) no banco, '+r.stats.sharkDefaults+' no agiota'; }],
       ['🐢 Maior virada', topBy(function(r){ return r.stats.maxGapBehind; }), function(r){ return 'esteve '+fmtShort(r.stats.maxGapBehind)+' atrás do líder e voltou pra briga'; }],
       ['🔮 Mais pactuante', topBy(function(r){ return r.stats.pacts*3 + r.stats.mysticCards; }), function(r){ return r.stats.pacts+' pacto(s), '+r.stats.mysticCards+' carta(s) mística(s), '+r.stats.curses+' maldição(ões)'; }],
       ['✨ Mais abençoado', topBy(function(r){ return r.stats.blessings; }), function(r){ return r.stats.blessings+' bênção(ões) recebida(s)'; }],
       ['💥 Pior decisão', lowBy(function(r){ return r.stats.biggestLoss; }), function(r){ return (r.stats.biggestLossTxt||'nenhuma')+' ('+fmtShort(r.stats.biggestLoss)+')'; }]
     ];
     openModal(
-      '<div class="m-icon">💸</div><h2>'+esc(bil.name)+' VIROU BILIONÁRIO!</h2>'
-      + '<p class="m-sub">🎉 '+esc(bil.name)+' juntou <b>'+fmtShort(bil.fortune)+'</b> de fortuna e venceu a corrida pelo bilhão!'
+      '<div class="m-icon">💸</div><h2>'+esc(bil.name)+' JUNTOU MEIO BILHÃO!</h2>'
+      + '<p class="m-sub">🎉 '+esc(bil.name)+' juntou <b>'+fmtShort(bil.fortune)+'</b> de fortuna e venceu a corrida pelos 500 milhões!'
       + '<br>Abaixo, o resumo de reputação e estatísticas que o jogo mediu a partida inteira.</p>'
       + '<div class="podium">' + R.map(function(r,i){
           var cls = classById(r.classId);
@@ -5802,12 +5291,11 @@ function renderModal(){
             + '<div class="who"><div class="nm">'+esc(r.name)+' <small style="color:#b06f00">· '+esc(cls.char)+', '+esc(cls.name)+'</small></div>'
             + '<div class="life"><b style="color:#6a4c9e">'+esc(r.title)+'</b> · 🧭 reputação '+r.rep+'/100<br>'
             + esc(r.name)+' '+esc(lifeSummary(r))+'<br>'
-            + '💰 caixa '+fmtShort(r.money)+' · 🏢 patrimônio+ativos '+fmtShort(r.pat+r.assetsValue)
+            + '💰 caixa '+fmtShort(r.money)+' · 🏠 patrimônio '+fmtShort(r.pat)
             + ' · '+happyFace(r.happy)+' '+r.happy+' felicidade<br>'
             + '📈 lucrou '+fmtShort(st.earned)+' · 📉 perdeu '+fmtShort(st.lost)
             + ' · 🤝 ajudas '+st.helps+' · 🌑 negócios sombrios '+st.darkBuys
-            + ' · 🚨 batidas '+st.raids+' · 🔮 pactos '+(st.pacts||0)+' · ✨ bênçãos '+(st.blessings||0)+' · 💳 dívidas pagas '+st.loansPaid
-            + ' · calotes banco/agiota '+st.bankDefaults+'/'+st.sharkDefaults+'<br>'
+            + ' · 🔮 pactos '+(st.pacts||0)+' · ✨ bênçãos '+(st.blessings||0)+'<br>'
             + '🏆 melhor momento: '+fmtShort(st.biggestGain)+(st.biggestGainTxt?' ('+esc(st.biggestGainTxt)+')':'')
             + '<br>💥 pior decisão: '+fmtShort(st.biggestLoss)+(st.biggestLossTxt?' ('+esc(st.biggestLossTxt)+')':'')
             + '</div></div>'
@@ -5845,6 +5333,10 @@ function showTileInfo(i){
   } else if(t.type==='sorte') body = '<p class="m-sub">Carta de '+esc(t.name)+': coisa boa vem aí, no tamanho desta fase do tabuleiro.</p>';
   else if(t.type==='reves') body = '<p class="m-sub">Carta de '+esc(t.name)+': problema no tamanho desta fase do tabuleiro… segura firme.</p>';
   else body = '<p class="m-sub">'+esc(t.q||'')+' Passar por aqui rende salário (que cresce a cada ano e a cada fase do tabuleiro).</p>';
+  if(t.name==='Contrabando de Cigarro')
+    body += '<p class="m-sub" style="color:#04684c">🚗 Quem já tiver um <b>Monza 86</b> ou um <b>Gol Quadrado</b> na garagem ganha um <b>bônus em dinheiro</b> ao cair aqui — os dois, bônus dobrado!</p>';
+  else if(t.name==='Monza ou Faculdade' || t.name==='Gol Quadrado')
+    body += '<p class="m-sub" style="color:#04684c">🚗 Comprar o clássico coloca ele na sua garagem: se depois você cair no <b>Contrabando de Cigarro</b> (Fase 2), ganha um bônus em dinheiro.</p>';
   var darkTile = (t.tags||[]).indexOf('sombrio')>=0;
   openModal('<div class="m-who">'+boardPhaseInfo(state).icon+' Fase '+boardPhaseInfo(state).id+'/3 · '+esc(boardPhaseInfo(state).name)
     +(darkTile?' · 🌑 casa com opção ilegal':'')+'</div>'
@@ -5856,16 +5348,15 @@ function showRules(){
   localModalOpen = true;
   openModal('<div class="m-icon">📖</div><h2>Como joga</h2><ul class="rules-list">'
     + '<li><b>🎭 Lobby:</b> antes da partida, cada pessoa passa os 8 personagens pro lado, compara o gráfico de habilidades e confirma o seu. Ninguém repete personagem, e a partida só começa com todos prontos.</li>'
-    + '<li><b>💸 Objetivo:</b> a partida só termina quando alguém juntar <b>R$ 1 bilhão</b> de fortuna (dinheiro + patrimônio + ativos). Partida estratégica de uns 20–45 minutos.</li>'
-    + '<li><b>⏱️ 45 segundos por jogada:</b> na sua vez, invista na loja 🏢, use a habilidade e role os 2 dados — tudo dentro de 45s. Depois, mais 45s pra escolher a opção da carta. Apita quando faltarem 30s e toca alarme quando faltarem 5s. Estourou, a vez passa pro próximo e a jogada não vale (sem rolar, sem escolher). Dados iguais = joga de novo, com o relógio zerado. O cronômetro aparece pra todo mundo e é sincronizado pelo anfitrião.</li>'
-    + '<li><b>Cada casinha</b> é uma decisão com 2 opções e informações de custo, risco, retorno e efeito futuro — e 45 segundos pra decidir, então pensa rápido!</li><li><b>🕵️ Mistério dos adversários:</b> na coluna da direita e no <b>TAB</b>, de cada adversário você só vê quem é, quanto dinheiro ele tem e os investimentos dele. Nada de felicidade, reputação, pendências, renda ou fortuna exata dos outros. Suas informações completas são só suas.</li>'
-    + '<li><b>🏢 Investimentos:</b> food truck, apartamento, ações, fazenda, data center, estação espacial… rendem a cada Ano Novo, valorizam ou entram em crise. Vender rende 85% do valor. Classes rendem +50% nos seus ativos favoritos.</li>'
+    + '<li><b>💸 Objetivo:</b> a partida só termina quando alguém juntar <b>R$ 500 milhões</b> de fortuna (dinheiro + patrimônio). Partida estratégica de uns 20–45 minutos.</li>'
+    + '<li><b>⏱️ 45 segundos por jogada:</b> na sua vez, use a habilidade e role os 2 dados — tudo dentro de 45s. Depois, mais 45s pra escolher a opção da carta. Apita quando faltarem 30s e toca alarme quando faltarem 5s. Estourou, a vez passa pro próximo e a jogada não vale (sem rolar, sem escolher). Dados iguais = joga de novo, com o relógio zerado. O cronômetro aparece pra todo mundo e é sincronizado pelo anfitrião.</li>'
+    + '<li><b>Cada casinha</b> é uma decisão com 2 opções e informações de custo, risco, retorno e efeito futuro — e 45 segundos pra decidir, então pensa rápido!</li><li><b>🕵️ Mistério dos adversários:</b> na coluna da direita e no <b>TAB</b>, de cada adversário você só vê quem é e quanto dinheiro ele tem. Nada de felicidade, reputação, pendências, renda ou fortuna exata dos outros. Suas informações completas são só suas.</li>'
+    + '<li><b>🚗 Monza ou Gol quadrado:</b> comprar um dos clássicos nas casinhas da Fase 1 coloca o carro na sua garagem. Se depois você cair no <b>Contrabando de Cigarro</b> (Fase 2), ganha um <b>bônus em dinheiro na hora</b>, antes de escolher a opção da carta — porta-malas grande e cara de carro comum ajudam na fronteira. Tem os dois na garagem? Bônus dobrado!</li>'
     + '<li><b>🌑 Lado Sombrio:</b> retorno altíssimo, mas risco de batida policial com multa, prisão e reputação no chão. O caminho honesto também chega lá.</li>'
-    + '<li><b>🔮 Reino Sombrio:</b> se a reputação cair pra <b>29 ou menos</b>, seu jogo passa pro sobrenatural: o tabuleiro escurece e <b>cartas místicas</b> (pacto na encruzilhada, maldição, espírito cobrador, olho que tudo vê, sorte amaldiçoada) tomam o lugar de decisões, Sorte/Revés e eventos. São poderosas, mas quase sempre têm <b>preço a pagar no futuro</b> — e recusar limpa a reputação. Entre 30–44 você só ouve <b>sussurros</b> (tentação ocasional). Quem é muito bonzinho (reputação alta ajudando e investindo honesto, sem nunca entrar no sombrio) recebe <b>cartas de bênção</b> ✨.</li>'
-    + '<li><b>🧭 Crédito pelo seu caminho:</b> reputação boa desbloqueia <b>financiamento do banco</b> (juros baixos, limite cresce com fortuna/reputação; atrasar suja o nome, penhora ativos e bloqueia o crédito). Quem entrou no sombrio conhece o <b>agiota</b>: dinheiro alto e rápido, juros altíssimos, prazo curto — não pagar significa perder ativos, patrimônio e ir preso.</li>'
-    + '<li><b>Ano Novo:</b> salário, aluguéis e valorização — tudo escala a cada ano, de milhares pra bilhões. Quem está atrás ganha oportunidades de virada; quem disparou paga imposto e fiscalização.</li>'
+    + '<li><b>🔮 Reino Sombrio:</b> se a reputação cair pra <b>29 ou menos</b>, seu jogo passa pro sobrenatural: o tabuleiro escurece e <b>cartas místicas</b> (pacto na encruzilhada, maldição, espírito cobrador, olho que tudo vê, sorte amaldiçoada) tomam o lugar de decisões, Sorte/Revés e eventos. São poderosas, mas quase sempre têm <b>preço a pagar no futuro</b> — e recusar limpa a reputação. Entre 30–44 você só ouve <b>sussurros</b> (tentação ocasional). Quem é muito bonzinho (reputação alta ajudando os outros, sem nunca entrar no sombrio) recebe <b>cartas de bênção</b> ✨.</li>'
+    + '<li><b>Ano Novo:</b> salário e valorização — tudo escala a cada ano, de milhares pra centenas de milhões. Quem está atrás ganha oportunidades de virada; quem disparou paga imposto e fiscalização.</li>'
     + '<li><b>Faliu?</b> Empréstimo de recuperação e volta pro jogo. Ninguém sai da corrida.</li>'
-    + '<li><b>🗺️ O tabuleiro evolui em 3 fases:</b> <b>Fase 1 · Vida de Adulto</b> (Monza, faculdade, primo distante). Quando <b>todos</b> completarem <b>3 voltas</b> pelo Ano Novo, o mapa vira a <b>Fase 2 · Império em Construção</b>: comprar apartamentos, concessionárias, prédios e franquias grandes — e casas ilegais (puteiro de luxo, salão de festas da noite, contrabando de cigarro de outro país, esquema de drogas ilícitas) pagando alto, com reputação despencando e risco de prisão. Depois de mais <b>4 voltas de todos</b> (7 no total), a <b>Fase 3 · Vida de Rico</b>: mansões, iates, jatos, ilha particular, empresa aérea, time de futebol, fundação de caridade, lobby político, coleção de arte — valores de milhões, ainda na realidade, com o lado sombrio em escala maior (propina, offshore, fundação de fachada). Cada fase tem visual, casas, cartas e investimentos próprios, e a mudança é anunciada pra todo mundo ao mesmo tempo. Quem desconectou não trava a evolução.</li>'
+    + '<li><b>🗺️ O tabuleiro evolui em 3 fases:</b> <b>Fase 1 · Vida de Adulto</b> (Monza, faculdade, primo distante). Quando <b>todos</b> completarem <b>3 voltas</b> pelo Ano Novo, o mapa vira a <b>Fase 2 · Império em Construção</b>: comprar apartamentos, concessionárias, prédios e franquias grandes — e casas ilegais (puteiro de luxo, salão de festas da noite, contrabando de cigarro de outro país, esquema de drogas ilícitas) pagando alto, com reputação despencando e risco de prisão. Depois de mais <b>4 voltas de todos</b> (7 no total), a <b>Fase 3 · Vida de Rico</b>: mansões, iates, jatos, ilha particular, empresa aérea, time de futebol, fundação de caridade, lobby político, coleção de arte — valores de milhões, ainda na realidade, com o lado sombrio em escala maior (propina, offshore, fundação de fachada). Cada fase tem visual, casas e cartas próprias, e a mudança é anunciada pra todo mundo ao mesmo tempo. Quem desconectou não trava a evolução.</li>'
     + '<li><b>⚡ Eventos aleatórios e pós-jogada:</b> aviãozinho dropando presente, jacaré mordendo, chuva de Pix… e depois que você termina a jogada, a vida pode acontecer pra qualquer jogador: polícia pedindo documento (limpo só perde tempo; sombrio/com contrabando dá multa, apreensão e prisão), meteoro na cidade dos pais (viajar pra ajudar, gastar e perder o turno), pais deixando dívida enorme ou um bem de muito valor de herança, agiota cobrando, banco aprovando… com animação e aviso no tabuleiro de <b>todo mundo</b>, som 32 bits próprio e registro no chat dizendo com quem aconteceu — mesmo com o HUD dos adversários sendo mínimo.</li>'
     + '<li><b>🎲 Sua vez, sem dúvida:</b> banner gigante <b>SUA VEZ!</b>, som chiptune chamativo, botão de rolar pulsando, cartão do jogador da vez brilhando e, se a aba estiver em segundo plano, o título da aba pisca até você voltar.</li>'
     + '<li><b>💬 Chat e zoeira:</b> na aba <b>Conversa</b> do menu da partida dá pra conversar (online sincronizado, mesmo aparelho, e no teste solo os bots respondem) e <b>jogar coisas num jogador escolhido</b>: sapo 🐸, foguete 🚀, granada de zoeira 💣, tomate 🍅, torta na cara 🥧, chuva de Pix falso 💸, confete 🎉 e até um beque 🌿 (fumacinha verde, folhinhas, tela ondulando devagar e reggaezinho chiptune por poucos segundos). Quem recebe vê o efeito na tela inteira por uns 2 segundos, com som chiptune — sem mudar dinheiro nem regra, só zoeira. Limite de 4 segundos entre itens pra não virar spam, e fica registrado no chat quem jogou o quê em quem.</li>'
@@ -6023,7 +5514,9 @@ function render(){
     var banner = $('milestone-banner');
     banner.className = 'milestone-banner';
     banner.innerHTML = '<div class="m-title">🏅 '+esc(ms.playerName)+' atingiu '+esc(ms.label)+'!</div>'
-      + '<div class="m-txt">Fortuna de '+fmtShort(ms.amount)+' — a corrida pelo bilhão esquentou! 💸</div>';
+      + '<div class="m-txt">Fortuna de '+fmtShort(ms.amount)+(ms.amount>=GOAL_FORTUNE
+        ? ' — meta batida, meio bilhão! Fim da corrida! 🏆'
+        : ' — a corrida pelos 500 milhões esquentou! 💸')+'</div>';
     banner.classList.add('show');
     sfx('good'); spawnParticles('confetti', 30);
     clearTimeout(banner._h);
@@ -6075,10 +5568,6 @@ function render(){
     sfx('timeout');
     clearTimeout(tbanner._h);
     tbanner._h = setTimeout(function(){ tbanner.classList.remove('show'); }, 3600);
-  }
-  if(shopOpen){
-    if(state.phase==='roll' && isMyTurn()) renderShop();
-    else closeModal();
   }
   if(scoreOpen) renderScoreboard();
 }
@@ -6136,10 +5625,10 @@ function renderLobby(){
   $('sel-lobby-laps').disabled = !host;
   $('sel-lobby-laps').value = String(state.growth);
   /* estimativa de duração: turnos por jogador conforme o ritmo × jogadores */
-  var perPlayer = state.growth>=3.4 ? 40 : state.growth>=2.8 ? 44 : 50;
+  var perPlayer = state.growth>=3.4 ? 38 : state.growth>=2.8 ? 41 : 46; /* turnos/jogador até os 500 milhões */
   var estMin = Math.round(perPlayer*total*12/60), estMax = Math.round(perPlayer*total*18/60);
   $('lobby-estimate').textContent = '⏳ Duração estimada com '+total+' jogador(es) neste ritmo: ~'
-    +estMin+'–'+estMax+' minutos de partida estratégica até alguém virar bilionário. '
+    +estMin+'–'+estMax+' minutos de partida estratégica até alguém juntar 500 milhões. '
     +(total>=5 && state.growth<3.4 ? 'Com muita gente, o ritmo rápido ajuda a caber no tempo.' : '');
   if(host){
     $('btn-start').disabled = !allReady() || (total<2 && session.mode!=='solo');
@@ -6559,24 +6048,6 @@ function hostHandleIntent(playerId, intent){
       state.growth = [3.4,2.8,2.3].indexOf(intent.laps)>=0 ? intent.laps : 2.8;
       broadcast();
       break;
-    case 'buy':
-      if(state.phase!=='roll' || !c || c.id!==playerId || moveExpired()) return;
-      if(buyAsset(state, c, intent.assetId)){
-        checkBillionaire(state);
-        broadcast();
-      }
-      break;
-    case 'borrow':
-      if(state.phase!=='roll' || !c || c.id!==playerId || moveExpired()) return;
-      if(borrowMoney(state, c, intent.kind, intent.frac)) broadcast();
-      break;
-    case 'sell':
-      if(state.phase!=='roll' || !c || c.id!==playerId || moveExpired()) return;
-      if(sellAsset(state, c, intent.assetId)){
-        checkBillionaire(state);
-        broadcast();
-      }
-      break;
     case 'playAgain':
       if(!isHostPlayer || state.phase!=='over') return;
       state.phase='lobby'; state.ranking=null; state.result=null; state.event=null; state.log=[];
@@ -6646,19 +6117,9 @@ function maybeAI(){
     if(!cur2 || cur2.id!==c.id) return;
     if(state.phase==='future') hostHandleIntent(c.id, {type:'ackFuture'});
     else if(state.phase==='roll'){
-      /* bot do beta investe antes de rolar, em ritmo que dá pra acompanhar */
-      if(c._aiInvestedTurn!==state.turnNumber){
-        c._aiInvestedTurn = state.turnNumber;
-        aiInvest(state, c, Math.random, true); /* bot fácil */
-        if(checkBillionaire(state)){ broadcast(); return; }
-        broadcast();
-        later(function(){
-          if(!state || session.mode!=='solo' || state.phase!=='roll') return;
-          if(state.players[state.currentIdx].id!==c.id) return;
-          if(c.abilityLeft>0 && Math.random()<0.12) hostHandleIntent(c.id, {type:'ability'});
-          later(function(){ if(state && state.phase==='roll' && state.players[state.currentIdx].id===c.id) hostHandleIntent(c.id,{type:'roll'}); }, 450);
-        }, 500);
-      }
+      /* bot do beta: às vezes usa a habilidade, depois rola */
+      if(c.abilityLeft>0 && Math.random()<0.12) hostHandleIntent(c.id, {type:'ability'});
+      later(function(){ if(state && state.phase==='roll' && state.players[state.currentIdx].id===c.id) hostHandleIntent(c.id,{type:'roll'}); }, 450);
     }
     else if(state.phase==='choice'){
       /* bot fácil: só acerta a melhor opção de vez em quando */
@@ -6847,7 +6308,7 @@ function quitToMenu(silent){
   session = { mode:null, myId:null, code:'', peer:null, conn:null, conns:{}, reconnectTries:0, intentionalLeave:false };
   state = null; chatMsgs = []; lastModalKey=''; localModalOpen=false; confettiDoneFor='';
   pickInitKey=''; pickDragging=false; seenNoticeSeq=0; seenMilestoneSeq=0; seenRealmSeq=0; seenBoardPhaseSeq=0; seenTimeoutSeq=0; hostClockOffset=0; timerUiSeq=0; timerPrevMs=null; lastTurnAlertKey=''; document.body.className=''; setMusicMood(null); stopTitleFlash();
-  shopOpen=false; scoreOpen=false; $('score-overlay').classList.remove('open');
+  scoreOpen=false; $('score-overlay').classList.remove('open');
   $('overlay').classList.remove('open');
   $('reconnect-bar').classList.add('hidden');
   $('pawns-layer').innerHTML = '';
@@ -6925,7 +6386,6 @@ function init(){
     sendIntent({type:'setLaps', laps:parseFloat(this.value)});
   });
   $('btn-leave-lobby').addEventListener('click', function(){ quitToMenu(); });
-  $('btn-shop').addEventListener('click', function(){ sfx('click'); renderShop(); });
   $('btn-score').addEventListener('click', toggleScoreboard);
   $('score-overlay').addEventListener('click', function(e){
     if(e.target===this) toggleScoreboard();
