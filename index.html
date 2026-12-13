@@ -1,0 +1,2351 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<link rel="icon" href="data:," />
+<title>Perrengue &amp; Fortuna</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+<style>
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  :root{
+    --felt:#0a3a2a; --felt2:#0e4d36; --ink:#17231d; --paper:#fff8e9; --paper2:#fdf1d3;
+    --gold:#ffc93c; --gold2:#ff9f1c; --red:#ef476f; --blue:#118ab2; --green:#06d6a0;
+    --purple:#7b5ea7; --cream:#fff8e9; --muted:#cfe8d8; --card:#fffdf6;
+    --shadow:0 10px 30px rgba(0,0,0,.35);
+  }
+  html,body{margin:0;padding:0;}
+  body{
+    font-family:'Nunito',system-ui,sans-serif; color:var(--cream); min-height:100vh;
+    background:
+      radial-gradient(1100px 600px at 15% -10%, rgba(255,201,60,.20), transparent 60%),
+      radial-gradient(900px 700px at 110% 110%, rgba(17,138,178,.28), transparent 60%),
+      repeating-linear-gradient(45deg, rgba(255,255,255,.022) 0 14px, transparent 14px 28px),
+      linear-gradient(160deg, var(--felt2), var(--felt) 55%, #062a1e);
+    padding-bottom:max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px));
+  }
+  h1,h2,h3,.display{font-family:'Fredoka','Nunito',sans-serif;}
+  button{font-family:inherit; cursor:pointer; min-height:42px;}
+  button:disabled{cursor:not-allowed; opacity:.45;}
+  input,select{font-family:inherit; min-height:44px; border-radius:12px; border:2px solid rgba(255,255,255,.25);
+    background:rgba(0,0,0,.28); color:#fff; padding:8px 12px; font-weight:800; font-size:16px; width:100%;}
+  input::placeholder{color:rgba(255,255,255,.55); font-weight:700;}
+  select option{color:#17231d;}
+  .wrap{max-width:1440px;margin:0 auto;padding:14px 14px 30px;}
+
+  /* ---------- MENU ---------- */
+  .hero{text-align:center;padding:18px 6px 6px;}
+  .hero .kicker{display:inline-block;background:var(--gold);color:#5a3b00;font-weight:900;border-radius:999px;
+    padding:5px 16px;font-size:13px;letter-spacing:.06em;transform:rotate(-1.5deg);box-shadow:var(--shadow);}
+  .hero h1{font-size:clamp(42px,8vw,84px);margin:10px 0 2px;line-height:.95;font-weight:700;
+    text-shadow:0 4px 0 rgba(0,0,0,.28), 0 10px 34px rgba(0,0,0,.45);}
+  .hero h1 .amp{color:var(--gold);}
+  .hero p{max-width:720px;margin:10px auto 0;font-size:clamp(15px,2.4vw,19px);font-weight:700;color:var(--muted);line-height:1.45;}
+  .panel{background:linear-gradient(180deg, rgba(255,255,255,.10), rgba(255,255,255,.05));
+    border:2px solid rgba(255,255,255,.16);border-radius:22px;padding:18px;box-shadow:var(--shadow);backdrop-filter:blur(4px);}
+  .menu-grid{display:grid;grid-template-columns:340px 1fr;gap:16px;margin-top:18px;align-items:start;}
+  @media(max-width:860px){.menu-grid{grid-template-columns:1fr;}}
+  .panel h2{margin:0 0 12px;font-size:22px;}
+  .field{margin-bottom:14px;}
+  .field label{display:block;font-weight:900;font-size:13px;letter-spacing:.05em;text-transform:uppercase;color:var(--gold);margin-bottom:6px;}
+  .pawns{display:flex;flex-wrap:wrap;gap:8px;}
+  .pawn-btn{width:52px;height:52px;border-radius:16px;font-size:27px;border:3px solid rgba(255,255,255,.18);
+    background:rgba(0,0,0,.25);display:grid;place-items:center;transition:transform .12s,border-color .12s;}
+  .pawn-btn:hover{transform:translateY(-2px) rotate(-3deg);}
+  .pawn-btn.sel{border-color:var(--gold);background:rgba(255,201,60,.22);transform:scale(1.08);}
+  .modes{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+  @media(max-width:640px){.modes{grid-template-columns:1fr;}}
+  .mode{background:var(--card);color:var(--ink);border-radius:20px;padding:16px;box-shadow:var(--shadow);
+    border-bottom:6px solid rgba(0,0,0,.18);display:flex;flex-direction:column;gap:8px;}
+  .mode .tag{align-self:flex-start;font-size:11px;font-weight:900;letter-spacing:.07em;text-transform:uppercase;
+    padding:3px 10px;border-radius:999px;color:#fff;}
+  .mode h3{margin:0;font-size:21px;}
+  .mode p{margin:0;font-size:14px;font-weight:700;color:#4a5a50;line-height:1.4;flex:1;}
+  .mode input,.mode select{background:#fff;color:var(--ink);border-color:#ddd2b8;}
+  .btn{border:none;border-radius:14px;padding:12px 18px;font-weight:900;font-size:16px;color:#fff;
+    box-shadow:0 5px 0 rgba(0,0,0,.28);transition:transform .1s, box-shadow .1s;}
+  .btn:active:not(:disabled){transform:translateY(3px);box-shadow:0 2px 0 rgba(0,0,0,.28);}
+  .btn-gold{background:linear-gradient(180deg,var(--gold),var(--gold2));color:#5a3b00;}
+  .btn-green{background:linear-gradient(180deg,#0bbf8a,#078a63);}
+  .btn-blue{background:linear-gradient(180deg,#1aa3cf,#0d6e91);}
+  .btn-red{background:linear-gradient(180deg,#f45d84,#d12c57);}
+  .btn-purple{background:linear-gradient(180deg,#9378c4,#6a4c9e);}
+  .btn-ghost{background:rgba(255,255,255,.12);border:2px solid rgba(255,255,255,.3);box-shadow:none;color:#fff;}
+  .btn-small{padding:8px 13px;font-size:14px;border-radius:11px;min-height:38px;}
+  .alt-names{text-align:center;margin-top:20px;color:var(--muted);font-weight:700;font-size:14px;line-height:1.6;}
+  .alt-names b{color:var(--gold);}
+  .howto{margin-top:16px;}
+  .howto summary{cursor:pointer;font-weight:900;font-size:16px;padding:8px 2px;min-height:38px;}
+  .howto li{margin:6px 0;font-weight:700;color:var(--muted);line-height:1.45;}
+  .local-names{display:grid;gap:8px;}
+  .local-row{display:grid;grid-template-columns:1fr 1.2fr;gap:8px;}
+  /* ---------- CLASSES ---------- */
+  .class-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin-top:14px;}
+  @media(max-width:1100px){.class-grid{grid-template-columns:repeat(2,1fr);}}
+  @media(max-width:560px){.class-grid{grid-template-columns:1fr;}}
+  .class-card{text-align:left;background:var(--card);color:var(--ink);border:3px solid transparent;border-radius:20px;
+    padding:15px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:7px;transition:transform .13s,border-color .13s;width:100%;}
+  .class-card:hover{transform:translateY(-3px) rotate(-.4deg);}
+  .class-card.sel{border-color:var(--gold);outline:3px solid rgba(255,201,60,.45);transform:scale(1.02);}
+  .class-card .portrait{width:92px;height:92px;border-radius:50%;overflow:hidden;margin:0 auto;border:4px solid #fff;
+    box-shadow:0 7px 18px rgba(0,0,0,.3);flex:none;}
+  .class-card .portrait svg{width:100%;height:100%;display:block;}
+  .class-card h3{margin:2px 0 0;text-align:center;font-size:19px;line-height:1.15;}
+  .class-card .cname{text-align:center;font-weight:900;color:#b06f00;font-size:13px;letter-spacing:.04em;text-transform:uppercase;}
+  .class-card .story{font-size:13.5px;font-weight:700;color:#55665a;line-height:1.45;text-align:center;}
+  .class-card .cstats{display:flex;justify-content:center;gap:7px;flex-wrap:wrap;}
+  .class-card .cstats span{background:#f3e8c8;border-radius:999px;padding:3px 11px;font-size:12.5px;font-weight:900;}
+  .class-card ul{margin:2px 0 0;padding-left:19px;font-size:13px;font-weight:800;color:#43544a;line-height:1.5;}
+  .class-card ul .good{color:#04684c;} .class-card ul .bad{color:#a1123f;} .class-card ul .abil{color:#6a4c9e;}
+  .ability-btn{width:100%;font-size:16px;padding:13px;}
+  .mod-list{display:grid;gap:6px;font-size:13.5px;font-weight:800;color:var(--muted);line-height:1.4;}
+  .pawn .body{overflow:hidden;padding:0;}
+  .pawn .body svg{width:100%;height:100%;display:block;}
+  .pcard .classline{margin-left:5px;font-size:12.5px;font-weight:900;color:#b06f00;}
+
+  /* ---------- LOBBY ---------- */
+  .lobby{max-width:760px;margin:26px auto 0;}
+  .room-code{font-family:'Fredoka',sans-serif;font-size:clamp(40px,9vw,64px);letter-spacing:.14em;text-align:center;
+    background:rgba(0,0,0,.3);border:3px dashed var(--gold);border-radius:18px;padding:10px 6px 4px;color:var(--gold);margin:12px 0;}
+  .lobby-players{display:grid;gap:9px;margin:14px 0;}
+  .lobby-player{display:flex;align-items:center;gap:12px;background:rgba(255,255,255,.09);
+    border:2px solid rgba(255,255,255,.14);border-radius:15px;padding:10px 14px;font-weight:900;font-size:17px;}
+  .dot{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-size:19px;border:3px solid #fff;flex:none;}
+  .badge{font-size:11px;font-weight:900;letter-spacing:.05em;text-transform:uppercase;padding:3px 9px;border-radius:999px;background:var(--gold);color:#5a3b00;}
+  .badge.grey{background:rgba(255,255,255,.2);color:#fff;}
+  .badge.ai{background:#9378c4;color:#fff;}
+
+  /* ---------- GAME LAYOUT ---------- */
+  .game-head{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-bottom:10px;}
+  .game-head .title{font-family:'Fredoka',sans-serif;font-size:clamp(20px,3.4vw,30px);font-weight:700;}
+  .game-head .title .amp{color:var(--gold);}
+  .head-btns{display:flex;gap:8px;flex-wrap:wrap;}
+  .game-layout{display:grid;grid-template-columns:minmax(0,1fr) 370px;gap:16px;align-items:start;}
+  @media(max-width:1020px){.game-layout{grid-template-columns:1fr;}}
+
+  /* ---------- BOARD ---------- */
+  .board-shell{position:relative;width:min(100%, calc(100vh - 120px));min-width:280px;margin:0 auto;}
+  @media(max-width:1020px){.board-shell{width:min(100%, 94vw);}}
+  .board{position:relative;width:100%;aspect-ratio:1/1;background:linear-gradient(145deg,#fdf3d8,#f7e3b2);
+    border-radius:26px;border:6px solid #7a4a1f;box-shadow:0 24px 60px rgba(0,0,0,.5), inset 0 0 0 3px #fff8e9;
+    display:grid;grid-template-columns:repeat(11,1fr);grid-template-rows:repeat(11,1fr);overflow:hidden;}
+  .tile{position:relative;background:var(--card);border:1px solid #e3d3a8;color:var(--ink);
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;padding:2px 1px;
+    cursor:pointer;overflow:hidden;text-align:center;}
+  .tile .strip{position:absolute;background:var(--tc,#999);}
+  .tile.side-b .strip{top:0;left:0;right:0;height:22%;}
+  .tile.side-t .strip{bottom:0;left:0;right:0;height:22%;}
+  .tile.side-l .strip{right:0;top:0;bottom:0;width:22%;}
+  .tile.side-r .strip{left:0;top:0;bottom:0;width:22%;}
+  .tile.side-l{padding-right:24%;} .tile.side-r{padding-left:24%;}
+  .tile.side-b{padding-top:24%;} .tile.side-t{padding-bottom:24%;}
+  .tile .ticon{font-size:clamp(13px,2.6vw,26px);line-height:1.05;}
+  .tile .tname{font-size:clamp(6.5px,1.15vw,11px);font-weight:900;line-height:1.08;letter-spacing:-.01em;}
+  .tile.corner{background:linear-gradient(150deg,#fff3cf,#ffe29a);}
+  .tile.corner .ticon{font-size:clamp(18px,3.6vw,36px);}
+  .tile.corner .tname{font-size:clamp(8px,1.5vw,14px);text-transform:uppercase;}
+  .tile.special{background:linear-gradient(150deg,#e8f6ff,#cdeaff);}
+  .tile.special.reves{background:linear-gradient(150deg,#ffe3ec,#ffc9d9);}
+  .tile.current-tile{box-shadow:inset 0 0 0 3px var(--gold), inset 0 0 18px rgba(255,201,60,.8);z-index:2;}
+  @media(max-width:560px){ .tile .tname{display:none;} .tile.corner .tname{display:block;font-size:6.8px;line-height:1.05;word-break:break-word;}
+    .tile .ticon{font-size:16px;} .tile.corner .ticon{font-size:20px;} }
+  .board-center{position:absolute;left:9.09%;top:9.09%;width:81.82%;height:81.82%;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;
+    padding:14px;text-align:center;color:var(--ink);pointer-events:none;
+    background:
+      radial-gradient(circle at 50% 38%, rgba(255,201,60,.35), transparent 55%),
+      repeating-linear-gradient(-45deg, rgba(122,74,31,.05) 0 12px, transparent 12px 24px),
+      linear-gradient(160deg,#fdf6dd,#f6e2ac);}
+  .board-center .logo{font-family:'Fredoka',sans-serif;font-weight:700;font-size:clamp(22px,4.6vw,46px);
+    line-height:.95;color:#0a3a2a;transform:rotate(-2deg);}
+  .board-center .logo .amp{color:#e07b00;}
+  .board-center .logo small{display:block;font-size:.34em;letter-spacing:.22em;color:#8a6a2f;text-transform:uppercase;margin-top:4px;}
+  .turn-banner{background:#0a3a2a;color:#fff;font-weight:900;border-radius:999px;padding:7px 18px;
+    font-size:clamp(13px,2.2vw,18px);box-shadow:0 5px 14px rgba(0,0,0,.3);max-width:96%;}
+  .turn-banner .who{color:var(--gold);}
+  .dice-row{display:flex;gap:14px;align-items:center;pointer-events:none;}
+  .die{width:clamp(46px,8vw,72px);height:clamp(46px,8vw,72px);background:#fff;border-radius:16%;
+    box-shadow:0 8px 18px rgba(0,0,0,.35), inset 0 -5px 0 rgba(0,0,0,.12);display:grid;
+    grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);padding:13%;}
+  .die .pip{border-radius:50%;background:transparent;place-self:center;width:82%;height:82%;}
+  .die .pip.on{background:#17231d;}
+  .die.rolling{animation:shake .12s infinite alternate;}
+  @keyframes shake{from{transform:rotate(-7deg) translateY(-2px);}to{transform:rotate(7deg) translateY(2px);}}
+  .roll-btn{pointer-events:auto;font-size:clamp(17px,3vw,23px);padding:13px 34px;border-radius:999px;}
+  .center-hint{font-weight:800;color:#5d4a22;font-size:clamp(12px,2vw,15px);max-width:92%;line-height:1.35;min-height:1.2em;}
+  .pawns-layer{position:absolute;inset:0;pointer-events:none;z-index:5;}
+  .pawn{position:absolute;width:5.4%;aspect-ratio:1/1;transform:translate(-50%,-50%);
+    transition:left .34s ease, top .34s ease;z-index:6;}
+  .pawn .body{width:100%;height:100%;border-radius:50%;border:3px solid #fff;display:grid;place-items:center;
+    font-size:clamp(13px,2.8vw,27px);box-shadow:0 5px 12px rgba(0,0,0,.45);line-height:1;}
+  .pawn .pname{position:absolute;left:50%;top:96%;transform:translateX(-50%);background:rgba(10,40,28,.88);color:#fff;
+    font-size:clamp(8px,1.4vw,11px);font-weight:900;padding:1px 7px;border-radius:999px;white-space:nowrap;max-width:90px;
+    overflow:hidden;text-overflow:ellipsis;}
+  .pawn.active .body{animation:bob .55s infinite alternate ease-in-out;outline:3px solid var(--gold);}
+  .pawn.label-above .pname{top:auto;bottom:96%;}
+  .pawn.label-left .pname{transform:translateX(-80%);}
+  .pawn.label-right .pname{transform:translateX(-20%);}
+  @keyframes bob{from{transform:translateY(0) scale(1);}to{transform:translateY(-14%) scale(1.1);}}
+  .pawn.finished{opacity:.55;filter:grayscale(.6);}
+
+  /* ---------- SIDEBAR ---------- */
+  .side{display:flex;flex-direction:column;gap:14px;}
+  .players{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+  @media(max-width:480px){.players{grid-template-columns:1fr;}}
+  .pcard{background:var(--card);color:var(--ink);border-radius:17px;padding:11px 13px;box-shadow:var(--shadow);
+    border:3px solid transparent;position:relative;overflow:hidden;}
+  .pcard::before{content:"";position:absolute;left:0;top:0;bottom:0;width:8px;background:var(--pc,#999);}
+  .pcard.turn{border-color:var(--gold);transform:scale(1.02);}
+  .pcard.off{opacity:.55;}
+  .pcard .phead{display:flex;align-items:center;gap:8px;font-weight:900;font-size:16px;margin-left:5px;}
+  .pcard .phead .nm{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .pcard .stats{display:grid;grid-template-columns:1fr 1fr;gap:3px 10px;margin:8px 0 0 5px;font-size:13.5px;font-weight:800;color:#43544a;}
+  .pcard .stats b{color:var(--ink);font-size:15px;}
+  .pcard .stats .neg{color:#d12c57;}
+  .happybar{height:9px;background:#eadfc2;border-radius:99px;margin:8px 0 2px 5px;overflow:hidden;}
+  .happybar i{display:block;height:100%;background:linear-gradient(90deg,#ff9f1c,#06d6a0);border-radius:99px;transition:width .5s;}
+  .pcard .meta{margin-left:5px;font-size:12px;font-weight:900;color:#8a6a2f;}
+  .tabs{display:flex;gap:8px;margin-bottom:10px;}
+  .tab-btn{flex:1;border-radius:12px;border:2px solid rgba(255,255,255,.25);background:rgba(0,0,0,.25);
+    color:#fff;font-weight:900;font-size:15px;padding:9px;}
+  .tab-btn.sel{background:var(--gold);color:#5a3b00;border-color:var(--gold);}
+  .log{height:250px;overflow-y:auto;display:flex;flex-direction:column;gap:6px;padding-right:4px;}
+  .log-item{background:rgba(255,255,255,.08);border-radius:11px;padding:7px 11px;font-size:13.5px;font-weight:700;line-height:1.4;color:#eaf6ee;}
+  .log-item.good{border-left:5px solid var(--green);} .log-item.bad{border-left:5px solid var(--red);}
+  .log-item.info{border-left:5px solid var(--gold);} .log-item b{color:var(--gold);}
+  .chat-row{display:flex;gap:8px;margin-top:10px;}
+  .chat-row input{flex:1;} .chat-row button{flex:none;}
+  .futures-list{display:grid;gap:7px;}
+  .future-item{background:rgba(255,201,60,.14);border:2px dashed rgba(255,201,60,.55);border-radius:12px;
+    padding:8px 12px;font-size:13.5px;font-weight:800;color:#ffe9b0;line-height:1.4;}
+  .side h3{margin:0 0 10px;font-size:18px;}
+
+  /* ---------- MODAL ---------- */
+  .overlay{position:fixed;inset:0;background:rgba(4,26,18,.72);backdrop-filter:blur(3px);z-index:50;
+    display:none;align-items:center;justify-content:center;padding:16px;
+    padding-bottom:max(16px, env(safe-area-inset-bottom,0px), var(--bottom-padding,0px));}
+  .overlay.open{display:flex;}
+  .modal{background:linear-gradient(180deg,#fffdf6,#fdf1d3);color:var(--ink);border-radius:24px;max-width:640px;width:100%;
+    max-height:92vh;overflow-y:auto;padding:24px;box-shadow:0 30px 80px rgba(0,0,0,.6);border-bottom:8px solid rgba(0,0,0,.15);
+    animation:pop .28s cubic-bezier(.2,1.6,.4,1);}
+  @keyframes pop{from{transform:scale(.85) translateY(24px);opacity:0;}to{transform:none;opacity:1;}}
+  .modal .m-icon{font-size:56px;text-align:center;line-height:1;}
+  .modal h2{text-align:center;margin:8px 0 4px;font-size:clamp(24px,5vw,34px);line-height:1.1;}
+  .modal .m-sub{text-align:center;font-weight:800;color:#5d6d61;margin:0 0 16px;line-height:1.45;font-size:16px;}
+  .modal .m-who{text-align:center;font-weight:900;color:#b06f00;margin-bottom:6px;font-size:14px;letter-spacing:.04em;text-transform:uppercase;}
+  .options{display:grid;grid-template-columns:1fr 1fr;gap:13px;}
+  @media(max-width:560px){.options{grid-template-columns:1fr;}}
+  .opt{text-align:left;background:#fff;border:3px solid #eadfc2;border-radius:18px;padding:16px;color:var(--ink);
+    display:flex;flex-direction:column;gap:7px;transition:transform .12s,border-color .12s;min-height:44px;}
+  .opt:hover:not(:disabled){transform:translateY(-3px) rotate(-.5deg);border-color:var(--gold2);}
+  .opt .opt-label{font-family:'Fredoka',sans-serif;font-size:19px;font-weight:600;line-height:1.15;}
+  .opt .opt-desc{font-size:14px;font-weight:700;color:#55665a;line-height:1.45;flex:1;}
+  .risk{align-self:flex-start;font-size:11px;font-weight:900;letter-spacing:.06em;text-transform:uppercase;
+    padding:3px 10px;border-radius:999px;color:#fff;}
+  .risk.seguro{background:#078a63;} .risk.arriscado{background:#e07b00;} .risk.maluco{background:#d12c57;}
+  .deltas{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:14px 0;}
+  .delta{font-weight:900;border-radius:999px;padding:6px 14px;font-size:15px;background:#eee3c4;}
+  .delta.pos{background:#c9f5e3;color:#04684c;} .delta.neg{background:#ffd9e4;color:#a1123f;}
+  .delta.future{background:#ffe9b0;color:#7a5200;}
+  .modal .m-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:16px;}
+  .modal .m-actions .btn{min-width:200px;}
+  .waiting-note{text-align:center;font-weight:900;color:#8a6a2f;margin-top:14px;font-size:15px;}
+  .podium{display:grid;gap:10px;margin:16px 0;}
+  .podium-row{display:flex;align-items:center;gap:12px;background:#fff;border-radius:16px;padding:12px 16px;
+    border:3px solid #eadfc2;font-weight:800;}
+  .podium-row.first{border-color:var(--gold);background:linear-gradient(90deg,#fff3cf,#fff);transform:scale(1.03);}
+  .podium-row .medal{font-size:30px;}
+  .podium-row .who{flex:1;min-width:0;}
+  .podium-row .who .nm{font-family:'Fredoka',sans-serif;font-size:19px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .podium-row .who .life{font-size:13px;color:#5d6d61;font-weight:800;line-height:1.4;}
+  .podium-row .score{font-family:'Fredoka',sans-serif;font-size:21px;color:#0a6e4e;text-align:right;}
+  .podium-row .score small{display:block;font-size:11px;color:#8a6a2f;font-family:'Nunito',sans-serif;font-weight:900;}
+  .rules-list{font-weight:700;color:#43544a;line-height:1.55;font-size:15px;}
+  .rules-list li{margin:7px 0;}
+  #confetti{position:fixed;inset:0;pointer-events:none;z-index:60;display:none;}
+  .toast{position:fixed;left:50%;transform:translateX(-50%) translateY(20px);bottom:calc(18px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
+    background:#17231d;color:#fff;font-weight:900;padding:13px 22px;border-radius:999px;box-shadow:var(--shadow);
+    z-index:70;opacity:0;pointer-events:none;transition:all .3s;max-width:92vw;text-align:center;font-size:15px;}
+  .toast.show{opacity:1;transform:translateX(-50%);}
+  .hidden{display:none !important;}
+  .reconnect-bar{background:#d12c57;color:#fff;font-weight:900;border-radius:15px;padding:12px 16px;
+    display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:12px;}
+  /* ---------- EVENTO ALEATÓRIO ---------- */
+  .event-layer{position:absolute;inset:0;z-index:20;pointer-events:none;overflow:hidden;border-radius:26px;display:none;}
+  .event-layer.show{display:block;}
+  .event-actor{position:absolute;font-size:clamp(44px,9vw,84px);line-height:1;filter:drop-shadow(0 10px 14px rgba(0,0,0,.45));}
+  .event-banner{position:absolute;left:50%;top:12%;transform:translateX(-50%) rotate(-2deg);width:min(92%,560px);
+    background:linear-gradient(180deg,#fff3cf,#ffe29a);color:#5a3b00;border:4px solid #e07b00;border-radius:20px;
+    padding:14px 20px;text-align:center;box-shadow:0 18px 44px rgba(0,0,0,.5);animation:eventPop .35s cubic-bezier(.2,1.7,.4,1);}
+  .event-banner.bad{background:linear-gradient(180deg,#ffe3ec,#ffc9d9);border-color:#d12c57;color:#6d0f2e;}
+  .event-banner .e-kicker{font-size:12px;font-weight:900;letter-spacing:.14em;text-transform:uppercase;}
+  .event-banner .e-title{font-family:'Fredoka',sans-serif;font-size:clamp(24px,5vw,38px);line-height:1.05;margin:2px 0;}
+  .event-banner .e-txt{font-weight:800;font-size:clamp(13px,2.6vw,16px);line-height:1.4;}
+  @keyframes eventPop{from{transform:translateX(-50%) scale(.6) rotate(3deg);opacity:0;}to{transform:translateX(-50%) rotate(-2deg);opacity:1;}}
+  .anim-plane{animation:flyAcross 2.4s ease-in-out forwards;}
+  @keyframes flyAcross{0%{left:-16%;top:16%;transform:rotate(6deg);}55%{top:26%;}100%{left:104%;top:10%;transform:rotate(-4deg);}}
+  .anim-drop{animation:dropDown 1.5s ease-in forwards;}
+  @keyframes dropDown{0%{top:-18%;transform:rotate(-14deg);}70%{transform:rotate(8deg);}100%{top:58%;transform:rotate(0);}}
+  .anim-slide{animation:slideIn 2.2s ease-in-out forwards;}
+  @keyframes slideIn{0%{left:-18%;bottom:8%;transform:scaleX(-1);}45%{left:38%;}60%{left:44%;transform:scaleX(-1) rotate(-6deg);}100%{left:104%;bottom:14%;transform:scaleX(-1);}}
+  .anim-rain{animation:rainDown 2.2s ease-in forwards;}
+  @keyframes rainDown{0%{top:-16%;}100%{top:104%;}}
+  .anim-run{animation:runAcross 2.2s ease-in-out forwards;}
+  @keyframes runAcross{0%{left:-16%;bottom:16%;}50%{bottom:30%;transform:rotate(-5deg);}100%{left:104%;bottom:18%;}}
+  .anim-spin{animation:spinAcross 2.2s ease-in-out forwards;}
+  @keyframes spinAcross{0%{left:-14%;top:30%;transform:rotate(0);}100%{left:104%;top:14%;transform:rotate(720deg);}}
+  .anim-pop{animation:actorPop 2.2s ease-in-out forwards;}
+  @keyframes actorPop{0%{transform:scale(0) rotate(-20deg);}30%{transform:scale(1.25) rotate(6deg);}55%{transform:scale(1);}100%{transform:scale(1.05) translateY(-8px);}}
+  @media(prefers-reduced-motion:reduce){*{animation:none !important;transition:none !important;}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- ================= MENU ================= -->
+  <section id="screen-menu">
+    <div class="hero">
+      <span class="kicker">🎲 O JOGO DA VIDA DE ADULTO BRASILEIRO</span>
+      <h1>Perrengue <span class="amp">&amp;</span> Fortuna</h1>
+      <p>Estilo Monopoly, mas em vez de comprar rua, cada casinha é uma decisão da vida real:
+         tunar um Monza 86 ou pagar a faculdade? Adotar um gato ou dar entrada na casa?
+         Ajudar o primo distante e torcer pra ele virar rico? Role os dados e descubra.</p>
+    </div>
+
+    <div class="panel" style="margin-top:18px">
+      <h2>🎭 Escolha sua classe</h2>
+      <p style="margin:0;font-weight:700;color:var(--muted);line-height:1.5">
+        Nada de peão genérico: cada classe tem história, dinheiro e felicidade iniciais próprios,
+        um ponto forte, uma fraqueza e uma habilidade especial. Os bônus e fraquezas valem de verdade
+        dependendo da casinha em que você cair — e <b style="color:var(--gold)">ninguém pode repetir a mesma classe na sala</b>.
+      </p>
+      <div class="class-grid" id="class-grid"></div>
+    </div>
+
+    <div class="menu-grid">
+      <div class="panel">
+        <h2>👤 Seu jogador</h2>
+        <div class="field">
+          <label for="inp-name">Seu nome</label>
+          <input id="inp-name" maxlength="16" placeholder="Ex.: Fernando" autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="sel-laps">Duração da partida</label>
+          <select id="sel-laps">
+            <option value="3">⚡ Partida rápida — 3 voltas (anos)</option>
+            <option value="5" selected>🎲 Partida normal — 5 voltas (anos)</option>
+            <option value="8">🏆 Vida inteira — 8 voltas (anos)</option>
+          </select>
+        </div>
+        <p style="margin:0;font-weight:700;color:var(--muted);font-size:14px;line-height:1.5">
+          Cada classe começa com dinheiro e felicidade diferentes.
+          Passar pelo Ano Novo rende salário de <b style="color:var(--gold)">R$ 2.500</b> (algumas classes ganham mais, outras têm gastos fixos).
+          No fim, vence quem tiver mais patrimônio + felicidade.
+        </p>
+      </div>
+
+      <div class="modes">
+        <div class="mode">
+          <span class="tag" style="background:#078a63">🌐 Online com amigos</span>
+          <h3>Criar sala</h3>
+          <p>Você vira o anfitrião e ganha um código de sala pra mandar pros amigos. De 2 a 6 jogadores, sem bots, cada um no seu aparelho.</p>
+          <button class="btn btn-green" id="btn-create">Criar sala e pegar o código</button>
+        </div>
+        <div class="mode">
+          <span class="tag" style="background:#0d6e91">🔑 Online com amigos</span>
+          <h3>Entrar numa sala</h3>
+          <p>Um amigo já criou a sala? Digite o código de 6 letras que ele te mandou e entre na partida.</p>
+          <input id="inp-code" maxlength="6" placeholder="CÓDIGO DA SALA" autocomplete="off"
+                 style="text-transform:uppercase;text-align:center;letter-spacing:.3em;font-size:20px;">
+          <button class="btn btn-blue" id="btn-join">Entrar na sala</button>
+        </div>
+        <div class="mode">
+          <span class="tag" style="background:#e07b00">🛋️ Mesmo aparelho</span>
+          <h3>Passa o celular</h3>
+          <p>De 2 a 6 pessoas jogando no mesmo aparelho, um de cada vez. Perfeito pra testar o jogo ou jogar no sofá.</p>
+          <select id="sel-local-count">
+            <option value="2">2 jogadores</option><option value="3">3 jogadores</option>
+            <option value="4" selected>4 jogadores</option><option value="5">5 jogadores</option>
+            <option value="6">6 jogadores</option>
+          </select>
+          <div class="local-names" id="local-names"></div>
+          <button class="btn btn-gold" id="btn-local">Começar no mesmo aparelho</button>
+        </div>
+        <div class="mode">
+          <span class="tag" style="background:#6a4c9e">🧪 Só pra testar</span>
+          <h3>Treinar sozinho</h3>
+          <p>Modo de teste separado: você joga contra oponentes <b>simulados</b> pelo computador. Nas partidas com amigos não tem bot nenhum.</p>
+          <select id="sel-solo-count">
+            <option value="1">1 oponente simulado</option><option value="2">2 oponentes simulados</option>
+            <option value="3" selected>3 oponentes simulados</option><option value="5">5 oponentes simulados</option>
+          </select>
+          <button class="btn btn-purple" id="btn-solo">Testar sozinho</button>
+        </div>
+      </div>
+    </div>
+
+    <details class="panel howto">
+      <summary>📖 Como joga?</summary>
+      <ul>
+        <li><b>Na sua vez</b>, role os 2 dados e ande casa por casa pelo tabuleiro. Tirar dados iguais = joga de novo!</li>
+        <li><b>Caiu numa casinha?</b> Ela traz uma decisão da vida com <b>2 opções</b>. Algumas são seguras, outras são aposta: pode dar muito bom ou muito ruim.</li>
+        <li><b>Efeitos futuros:</b> muita decisão cobra (ou recompensa) daqui a alguns turnos. A faculdade forma depois da greve, o primo pode ficar rico, o Monza pode fundir o motor…</li>
+        <li><b>Dinheiro, felicidade e patrimônio:</b> comprar casa vira patrimônio; ficar no vermelho paga juros no Ano Novo.</li>
+        <li><b>Passou pelo início?</b> Ano novo, salário de R$ 2.500 no bolso. Completou todas as voltas, você se aposenta.</li>
+        <li><b>Vence</b> quem terminar com a maior pontuação: dinheiro + patrimônio + felicidade × 150. Ser rico e infeliz não adianta, e ser feliz sem um real também não.</li>
+        <li><b>Sorte e Revés:</b> cartas clássicas de zoeira — restituição do Imposto de Renda ou a geladeira que quebrou no pior dia.</li>
+      </ul>
+    </details>
+
+    <p class="alt-names">Nome ainda é provisório, meu mestre. Outras ideias na disputa:<br>
+      <b>Boleto &amp; Glória</b> · <b>Vida de Adulto</b> · <b>Corre que é Pix</b> · <b>Monza ou Faculdade</b> · <b>Salário &amp; Perrengue</b>
+    </p>
+  </section>
+
+  <!-- ================= LOBBY ================= -->
+  <section id="screen-lobby" class="hidden">
+    <div class="hero" style="padding-top:8px">
+      <h1 style="font-size:clamp(32px,6vw,54px)">Sala de espera</h1>
+      <p id="lobby-sub">Manda o código pros amigos entrarem. Quando todo mundo estiver aqui, o anfitrião começa a partida com <b>todos</b> que estiverem na sala.</p>
+    </div>
+    <div class="panel lobby">
+      <div style="text-align:center;font-weight:900;letter-spacing:.08em;color:var(--gold)">CÓDIGO DA SALA</div>
+      <div class="room-code" id="lobby-code">------</div>
+      <div style="text-align:center">
+        <button class="btn btn-gold btn-small" id="btn-copy-code">📋 Copiar código</button>
+      </div>
+      <div class="lobby-players" id="lobby-players"></div>
+      <div class="field" id="lobby-laps-field">
+        <label for="sel-lobby-laps">Duração da partida (anfitrião escolhe)</label>
+        <select id="sel-lobby-laps">
+          <option value="3">⚡ Rápida — 3 voltas</option>
+          <option value="5" selected>🎲 Normal — 5 voltas</option>
+          <option value="8">🏆 Vida inteira — 8 voltas</option>
+        </select>
+      </div>
+      <button class="btn btn-green" id="btn-start" style="width:100%;font-size:19px;padding:15px">🎲 Começar a partida</button>
+      <p id="lobby-wait" class="hidden" style="text-align:center;font-weight:900;color:var(--muted);margin:14px 0 0">
+        ⏳ Aguardando o anfitrião começar… fica de olho no tabuleiro!
+      </p>
+      <button class="btn btn-ghost btn-small" id="btn-leave-lobby" style="width:100%;margin-top:14px">Sair da sala</button>
+    </div>
+  </section>
+
+  <!-- ================= GAME ================= -->
+  <section id="screen-game" class="hidden">
+    <div class="game-head">
+      <div class="title">Perrengue <span class="amp">&amp;</span> Fortuna <span id="head-code" style="font-size:.62em;color:var(--gold)"></span></div>
+      <div class="head-btns">
+        <button class="btn btn-ghost btn-small" id="btn-sound">🔊 Som</button>
+        <button class="btn btn-ghost btn-small" id="btn-rules">📖 Regras</button>
+        <button class="btn btn-ghost btn-small" id="btn-quit">🚪 Sair</button>
+      </div>
+    </div>
+    <div id="reconnect-bar" class="reconnect-bar hidden">
+      <span>⚠️ A conexão caiu. Seus amigos estão te esperando na sala!</span>
+      <button class="btn btn-gold btn-small" id="btn-reconnect">Reconectar</button>
+    </div>
+    <div class="game-layout">
+      <div class="board-shell">
+        <div class="board" id="board"></div>
+        <div class="board-center">
+          <div class="logo">Perrengue <span class="amp">&amp;</span> Fortuna<small>o jogo da vida de adulto</small></div>
+          <div class="turn-banner" id="turn-banner">Preparando…</div>
+          <div class="dice-row">
+            <div class="die" id="die1"></div>
+            <div class="die" id="die2"></div>
+          </div>
+          <button class="btn btn-gold roll-btn" id="btn-roll">🎲 Rolar os dados</button>
+          <div class="center-hint" id="center-hint"></div>
+        </div>
+        <div class="pawns-layer" id="pawns-layer"></div>
+        <div class="event-layer" id="event-layer"></div>
+      </div>
+
+      <aside class="side">
+        <div class="players" id="players"></div>
+        <div class="panel hidden" id="ability-panel" style="padding:14px 16px">
+          <h3 id="ability-title">✨ Habilidade especial</h3>
+          <div class="mod-list" id="mod-list" style="margin-bottom:11px"></div>
+          <button class="btn btn-purple ability-btn" id="btn-ability">Usar habilidade</button>
+          <p id="ability-hint" style="margin:9px 0 0;font-size:13px;font-weight:800;color:var(--muted);line-height:1.45"></p>
+        </div>
+        <div class="panel hidden" id="futures-panel" style="padding:14px 16px">
+          <h3>⏳ Suas pendências do futuro</h3>
+          <div class="futures-list" id="futures-list"></div>
+        </div>
+        <div class="panel" style="padding:14px 16px">
+          <div class="tabs">
+            <button class="tab-btn sel" id="tab-log">📰 Aconteceu</button>
+            <button class="tab-btn" id="tab-chat">💬 Conversa</button>
+          </div>
+          <div class="log" id="log"></div>
+          <div id="chat-box" class="hidden">
+            <div class="log" id="chat-log" style="height:196px"></div>
+            <div class="chat-row">
+              <input id="inp-chat" maxlength="140" placeholder="Manda uma zoeira pra galera…">
+              <button class="btn btn-blue btn-small" id="btn-chat">Enviar</button>
+            </div>
+          </div>
+        </div>
+        <div class="panel hidden" id="host-panel" style="padding:14px 16px">
+          <h3>👑 Controles do anfitrião</h3>
+          <div style="display:grid;gap:9px">
+            <button class="btn btn-purple btn-small hidden" id="btn-skip">⏭️ Pular vez de quem desconectou</button>
+            <button class="btn btn-red btn-small" id="btn-end-early">🏁 Encerrar e ir pro pódio</button>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </section>
+</div>
+
+<div class="overlay" id="overlay"><div class="modal" id="modal"></div></div>
+<canvas id="confetti"></canvas>
+<div class="toast" id="toast"></div>
+
+<script>
+'use strict';
+/* ============================================================
+   PERRENGUE & FORTUNA — núcleo do jogo (regras puras, sem DOM)
+   O anfitrião valida todos os turnos; ninguém joga fora da vez.
+   ============================================================ */
+
+/* ---------- Classes ----------
+   mods: quando a casa/carta tem uma das tags, ganhos em dinheiro sobem
+   `gain`%, gastos sobem `loss`% (negativo = desconto) e a felicidade
+   muda `happy`. salaryDelta entra no salário do Ano Novo.          */
+var CLASSES = [
+  { id:'viajante', char:'Theo', name:'Viajante do Tempo', icon:'🕰️',
+    story:'Veio de 2087, não sabe como o mundo funciona hoje, mas já viu esse filme antes. Literalmente.',
+    money:4000, happy:55, salaryDelta:0, abilityUses:2,
+    forte:'Premonição: às vezes prevê qual opção tende a dar bom antes de escolher.',
+    fraqueza:'Paga 20% mais caro em tudo que é moderno (celular, Pix, cripto…).',
+    ability:'Escudo Temporal', abilityDesc:'Anula a próxima perda de dinheiro que você sofreria.',
+    mods:[{tags:['moderno','tech'], gain:0, loss:20, happy:0, txt:'🕰️ Viajante: pagou mais caro por não entender o mundo de hoje'}],
+    portrait:{skin:'#e8b08a', hair:'#5b4636', style:'messy', shirt:'#118ab2', bg:'#bde7f5', acc:'clock'} },
+  { id:'nerd', char:'Nina', name:'Nerd de Tecnologia', icon:'💻',
+    story:'Sabe tudo de computador, conserta o Wi-Fi da família inteira, mas trava numa conversa de elevador.',
+    money:5500, happy:40, salaryDelta:300, abilityUses:2,
+    forte:'+40% de ganho e 20% de desconto em casas de tecnologia.',
+    fraqueza:'Gasta 25% mais e perde felicidade em casas sociais e de esporte.',
+    ability:'Hackear o Sistema', abilityDesc:'Vira a noite programando: +R$ 700, −4 de felicidade.',
+    mods:[{tags:['tech'], gain:40, loss:-20, happy:3, txt:'💻 Nerd: dominou a tecnologia e saiu no lucro'},
+          {tags:['social','esporte'], gain:0, loss:25, happy:-4, txt:'💻 Nerd: fora do elemento, gastou mais e ficou desconfortável'}],
+    portrait:{skin:'#8a5a3b', hair:'#1d1d1d', style:'long', shirt:'#7b5ea7', bg:'#e4dbf7', acc:'glasses'} },
+  { id:'gala', char:'Rafa', name:'Galã Malandro', icon:'🌹',
+    story:'Muito bonito, sorriso de comercial de pasta de dente. Trabalhar que é bom, nada — vive de charme e conversa.',
+    money:3000, happy:70, salaryDelta:-800, abilityUses:2,
+    forte:'Paga 25% menos em negociações e casas sociais, no puro charme.',
+    fraqueza:'Salário 800 menor (não sabe trabalhar) e às vezes é descoberto passando a perna.',
+    ability:'Charme Irresistível', abilityDesc:'Sua próxima decisão custa metade do preço.',
+    mods:[{tags:['social','negociacao'], gain:20, loss:-25, happy:4, txt:'🌹 Galã: convenceu todo mundo no charme'}],
+    portrait:{skin:'#c98a5e', hair:'#2b1c10', style:'slick', shirt:'#ef476f', bg:'#ffd9e4', acc:'rose'} },
+  { id:'mae', char:'Dona Cida', name:'Mãe Guerreira', icon:'💪',
+    story:'Três filhos pra cuidar, já fez milagre com um salário mínimo. Teve uma oportunidade na vida e agarrou com as duas mãos.',
+    money:6500, happy:45, salaryDelta:-500, abilityUses:3,
+    forte:'25% de desconto e +6 de felicidade em tudo de família e casa.',
+    fraqueza:'Gastos fixos: R$ 500 a menos de salário todo Ano Novo (fralda, escola, lanche…).',
+    ability:'Rede de Apoio', abilityDesc:'A família e as vizinhas se juntam: +R$ 500 e +16 de felicidade.',
+    mods:[{tags:['familia','casa'], gain:25, loss:-25, happy:6, txt:'💪 Mãe Guerreira: fez render como só ela sabe'}],
+    portrait:{skin:'#6e4525', hair:'#241a12', style:'bun', shirt:'#ff9f1c', bg:'#ffe9b0', acc:'earrings'} },
+  { id:'cowboy', char:'Zé', name:'Cowboy', icon:'🤠',
+    story:'Acorda com o galo, conhece cada boi pelo nome e resolve tudo no laço e na conversa mansa.',
+    money:4500, happy:60, salaryDelta:0, abilityUses:2,
+    forte:'+30% de ganho e 20% de desconto no interior e com animais.',
+    fraqueza:'Na cidade grande paga 20% mais caro em tudo (trânsito, estacionamento, café de 18 reais…).',
+    ability:'Laço Certeiro', abilityDesc:'Seu próximo rolamento anda 3 casas a mais.',
+    mods:[{tags:['interior','animal'], gain:30, loss:-20, happy:5, txt:'🤠 Cowboy: no mato ele é rei'},
+          {tags:['cidade'], gain:0, loss:20, happy:-3, txt:'🤠 Cowboy: a cidade grande cobrou caro'}],
+    portrait:{skin:'#d99a68', hair:'#3a2614', style:'short', shirt:'#2a9d8f', bg:'#d8f3dc', acc:'cowboy'} },
+  { id:'chef', char:'Bia', name:'Chef de Boteco', icon:'🍳',
+    story:'O torresmo dela já salvou casamento e fechou negócio. Se tem comida, tem festa — e tem ela no comando.',
+    money:4500, happy:58, salaryDelta:200, abilityUses:2,
+    forte:'+35% de ganho e +6 de felicidade em comida, churrasco e festa.',
+    fraqueza:'Prova tudo que faz: casas de dieta e saúde custam 20% mais e tiram felicidade.',
+    ability:'Banquete da Casa', abilityDesc:'Vende marmita pra firma toda: +R$ 350 e +14 de felicidade.',
+    mods:[{tags:['comida','festa'], gain:35, loss:-15, happy:6, txt:'🍳 Chef: tempero certo, lucro certo'},
+          {tags:['saude','dieta'], gain:0, loss:20, happy:-5, txt:'🍳 Chef: dieta pra quem cozinha assim é castigo'}],
+    portrait:{skin:'#f0c39a', hair:'#7a3b12', style:'bun', shirt:'#e63946', bg:'#ffe5d9', acc:'chef'} },
+  { id:'atleta', char:'Léo', name:'Atleta Amador', icon:'🏃',
+    story:'Corre 10 km antes do trabalho, posta o treino, e jura que segunda-feira começa a dieta pra valer.',
+    money:5000, happy:62, salaryDelta:0, abilityUses:2,
+    forte:'+30% de ganho, desconto e felicidade em esporte e saúde.',
+    fraqueza:'Delivery e festa tiram ele do foco: gasta 15% mais e perde felicidade.',
+    ability:'Fôlego Extra', abilityDesc:'+8 de felicidade e seu próximo rolamento anda 2 casas a mais.',
+    mods:[{tags:['esporte','saude'], gain:30, loss:-20, happy:6, txt:'🏃 Atleta: corpo em dia, bolso também'},
+          {tags:['comida','festa'], gain:0, loss:15, happy:-5, txt:'🏃 Atleta: saiu da dieta e pagou por isso'}],
+    portrait:{skin:'#a06a42', hair:'#141414', style:'short', shirt:'#06d6a0', bg:'#d3f9ee', acc:'headband'} },
+  { id:'musico', char:'Caio', name:'Músico de Barzinho', icon:'🎸',
+    story:'Toca de MPB a sertanejo universitário, conhece todo mundo da noite, mas CLT ele só viu de longe.',
+    money:3500, happy:68, salaryDelta:-400, abilityUses:3,
+    forte:'+35% de ganho e +6 de felicidade em festa, bar e vida social.',
+    fraqueza:'Renda instável: salário 400 menor e casas de dinheiro/trabalho custam 20% mais.',
+    ability:'Showzinho Extra', abilityDesc:'Toca no bar da esquina e ganha de R$ 300 a R$ 1.500, +8 de felicidade.',
+    mods:[{tags:['festa','social'], gain:35, loss:-15, happy:6, txt:'🎸 Músico: a noite é dele'},
+          {tags:['dinheiro','trabalho'], gain:0, loss:20, happy:-3, txt:'🎸 Músico: burocracia e boleto não combinam com arte'}],
+    portrait:{skin:'#7c4f2c', hair:'#0f0f0f', style:'curly', shirt:'#118ab2', bg:'#caf0f8', acc:'music'} }
+];
+function classById(id){ for(var i=0;i<CLASSES.length;i++) if(CLASSES[i].id===id) return CLASSES[i]; return CLASSES[0]; }
+
+/* ---------- Tabuleiro: 40 casas ----------
+   Cada decisão tem 2 opções; cada opção tem desfechos com peso (w).
+   Desfecho: m=dinheiro h=felicidade p=patrimônio txt, e f=[turnos,m,h,p,txt]
+   é o efeito futuro que volta daqui a alguns turnos do jogador.     */
+function O(label, desc, outs){ return {label:label, desc:desc, outs:outs}; }
+function D(name, icon, color, tags, q, a, b){ return {type:'dec', name:name, icon:icon, color:color, tags:tags, q:q, opts:[a,b]}; }
+
+var TILES = [
+  {type:'start', name:'Ano Novo', icon:'🎆', color:'#ffc93c', tags:[], q:'Começo de ano, salário no bolso e promessa de que agora vai.'},
+
+  D('Monza ou Faculdade','🚗','#ef476f',['moderno','trabalho'],
+    'Você juntou uma grana e bateu a encruzilhada clássica da vida:',
+    O('Comprar um Monza 86 e tunar','Gastar quase tudo deixando o bicho lindo, com som, roda e neon.',[
+      {w:6,m:-3500,h:20,p:1500,txt:'O Monza ficou um espetáculo! A vizinhança inteira veio ver. Você é feliz, mas a oficina já virou sua segunda casa.',f:[3,-900,-4,0,'O Monza pediu manutenção: correia, radiador e aquele barulhinho que ninguém sabe de onde vem.']},
+      {w:4,m:-3500,h:8,p:600,txt:'O Monza é lindo por fora… mas o motor já vinha cansado. O mecânico fez aquela cara.',f:[2,-1800,-12,-600,'O motor do Monza fundiu no meio da avenida. Guincho, oficina e lágrimas.']}]),
+    O('Pagar a faculdade','Investir em você e esperar anos pra formar — se não tiver greve.',[
+      {w:7,m:-2500,h:-5,p:0,txt:'Você entrou na faculdade! Aulas, trabalhos em grupo e um professor que adora prova surpresa.',f:[6,4500,16,0,'Você se formou (apesar de uma grevezinha no caminho) e arrumou um emprego bem melhor!']},
+      {w:3,m:-2500,h:-8,p:0,txt:'Você entrou na faculdade… e no segundo semestre começou uma greve histórica.',f:[9,3000,6,0,'Depois de anos, greves e um TCC feito na véspera, você finalmente se formou e melhorou de vida.']}])),
+
+  {type:'sorte', name:'Sorte', icon:'🍀', color:'#06d6a0', tags:[]},
+
+  D('Gato ou Casa','🐱','#ff9f1c',['familia','casa','animal'],
+    'O dinheiro só dá pra uma coisa. E agora?',
+    O('Adotar um gato','Um gatinho da feira de adoção, com ração, areia e o coração rendido.',[
+      {w:7,m:-300,h:22,p:0,txt:'O gato escolheu você, não o contrário. Agora a casa é dele e você paga o aluguel em sachê.',f:[4,-400,10,0,'O gato derrubou um vaso, foi ao veterinário e mesmo assim continua sendo o amor da sua vida.']},
+      {w:3,m:-300,h:16,p:0,txt:'O gato é lindo, mas tem energia de três crianças e um furacão.',f:[3,-700,-3,0,'O gato arranhou o sofá novo e mordeu o cabo do carregador. Custo da fofura.']}]),
+    O('Dar entrada numa casa','Juntar tudo e finalmente sair do aluguel.',[
+      {w:6,m:-4000,h:12,p:5600,txt:'Você comprou sua casinha! Chave na mão, choro de alegria e uma parede pra pintar do seu jeito.',f:[5,-800,10,1500,'A casa valorizou e o bairro melhorou. Patrimônio crescendo!']},
+      {w:4,m:-4000,h:6,p:4800,txt:'Casa comprada! Pena que o telhado tinha um segredo guardado.',f:[3,-1600,-8,400,'Descobriu infiltração no telhado. Obra cara, mas a casa é sua.']}])),
+
+  D('Ajudar o Pai','👨','#118ab2',['familia','negociacao'],
+    'Seu pai teve uma ideia de negócio e pediu sua ajuda com o investimento:',
+    O('Ajudar o pai a comprar um trailer de lanche','Entrar com a grana e torcer pro lanche do pai bombar.',[
+      {w:5,m:-3000,h:14,p:0,txt:'O trailer do pai abriu e o x-tudo dele virou lenda do bairro!',f:[5,5000,16,0,'O trailer bombou tanto que seu pai te devolveu o investimento com lucro e um abraço apertado.']},
+      {w:5,m:-3000,h:-10,p:0,txt:'Seu pai comprou o trailer… e também umas coisas que não estavam no plano.',f:[3,-1000,-14,0,'O pai torrou parte do dinheiro numas ideias malucas e o trailer fechou. Família é família, mas doeu no bolso.']}]),
+    O('Guardar o dinheiro e dar conselho','Você não tem como ajudar agora, mas apoia moralmente.',[
+      {w:6,m:0,h:-8,p:0,txt:'Você explicou que estava apertado. Seu pai entendeu, mas ficou aquele clima.',f:[4,800,12,0,'Seu pai se virou sozinho, deu certo e ainda te mandou uma grana de agradecimento pelo apoio.']},
+      {w:4,m:0,h:-12,p:0,txt:'Você não ajudou e a culpa bateu forte no almoço de domingo.',f:[3,-600,-6,0,'Pra compensar a culpa, você bancou o churrasco da família inteira.']}])),
+
+  D('Primo Distante','🧑‍🤝‍🧑','#7b5ea7',['familia','dinheiro'],
+    'Um primo que você mal conhece apareceu pedindo uma ajuda grande pra começar um negócio:',
+    O('Bancar o primo distante','Emprestar uma bolada e torcer pra ele virar gente grande.',[
+      {w:4,m:-3500,h:6,p:0,txt:'Você ajudou o primo. Ele sumiu por um tempo e você já achava que tinha perdido tudo…',f:[7,12000,22,0,'O primo virou um cara muito rico e te recompensou com juros, gratidão e um churrasco inesquecível!']},
+      {w:6,m:-3500,h:-8,p:0,txt:'Você ajudou o primo. Ele agradeceu muito… e nunca mais deu sinal de vida.',f:[4,-1500,-16,0,'O primo gastou tudo, trocou de número e ainda deixou uma dívida no seu nome. Perrengue total.']}]),
+    O('Dizer que tá apertado','Recusar com jeitinho e proteger seu bolso.',[
+      {w:5,m:0,h:-5,p:0,txt:'Você recusou. O primo entendeu (ou fingiu que entendeu).',f:[5,-500,-6,0,'O primo guarda mágoa até hoje e não te convidou pro aniversário dele.']},
+      {w:5,m:0,h:2,p:0,txt:'Você recusou e dormiu tranquilo com seu dinheiro guardado.',f:[6,0,-10,0,'O primo ficou rico sem você e agora esnoba no grupo da família. Ai, o arrependimento.']}])),
+
+  D('Boleto Vencido','🧾','#e63946',['dinheiro','cidade'],
+    'Chegou aquele boleto que você fingiu que não viu. Ele venceu.',
+    O('Pagar agora com juros','Doer uma vez só e ficar livre.',[
+      {w:1,m:-900,h:-8,p:0,txt:'Boleto pago, juros engolidos a seco. Pelo menos o nome continua limpo.'}]),
+    O('Deixar pra depois','Quem sabe mês que vem melhora…',[
+      {w:6,m:0,h:-4,p:0,txt:'Você empurrou com a barriga. O boleto, infelizmente, sabe esperar.',f:[2,-1600,-14,0,'O boleto voltou com juros, multa e seu nome quase foi pro SPC. Pagou bem mais caro.']},
+      {w:4,m:0,h:0,p:0,txt:'Você ligou pra negociar e a atendente foi um anjo.',f:[2,-500,4,0,'Conseguiu negociar o boleto com desconto. Vitória do brasileiro!']}])),
+
+  D('Pix Errado','📱','#06d6a0',['moderno','tech','dinheiro'],
+    'Caiu um Pix de R$ 2.000 na sua conta. Não é seu. E agora?',
+    O('Devolver o Pix','Fazer o certo e devolver pra pessoa que errou.',[
+      {w:6,m:0,h:16,p:0,txt:'Você devolveu. A pessoa chorou de alívio no áudio do WhatsApp.',f:[3,1000,10,0,'O karma pagou: a pessoa que você ajudou te indicou pra um trabalho ótimo!']},
+      {w:4,m:0,h:12,p:0,txt:'Você devolveu e dormiu com a consciência leve.',f:[4,400,8,0,'A história se espalhou e você virou referência de honestidade no bairro. Ganhou até cliente novo.']}]),
+    O('Fingir que não viu','Dois mil caindo do céu… quem sou eu pra questionar?',[
+      {w:5,m:2000,h:8,p:0,txt:'Você gastou o Pix errado como se fosse seu. A culpa aparece às 3h da manhã.',f:[2,-2600,-16,0,'O banco estornou o Pix com multa e juros. O céu cobrou de volta.']},
+      {w:5,m:2000,h:4,p:0,txt:'Ninguém reclamou. Você comprou umas coisinhas e seguiu a vida.',f:[6,-500,-10,0,'A culpa bateu meses depois e você doou parte do dinheiro pra dormir em paz.']}])),
+
+  D('Churrasco da Galera','🍖','#e07b00',['comida','festa','social'],
+    'Sábado, sol, e a galera olhando pra você com aquela cara de quem quer churrasco:',
+    O('Bancar o churrasco pra todo mundo','Picanha, linguiça, pão de alho e você como herói do sábado.',[
+      {w:1,m:-1200,h:24,p:0,txt:'Churrasco lendário! Você virou oficialmente a pessoa favorita da galera.'}]),
+    O('Levar só a farofa','Chegar com a farofa, o sorriso e a fome.',[
+      {w:6,m:-150,h:6,p:0,txt:'Você comeu bem, gastou pouco e a farofa foi elogiada.',f:[3,-600,-4,0,'A galera cobrou: agora é sua vez de bancar o próximo churrasco.']},
+      {w:4,m:-150,h:-6,p:0,txt:'A farofa estava murcha e o pessoal percebeu a economia.',f:[2,0,-8,0,'Você virou meme do grupo: "o cara da farofa".']}])),
+
+  D('Academia em Janeiro','🏋️','#2a9d8f',['esporte','saude'],
+    'Ano novo, promessa nova: esse ano o shape vem.',
+    O('Assinar o plano anual','Pagar o ano todo de uma vez pra se obrigar a ir.',[
+      {w:5,m:-1800,h:6,p:0,txt:'Você foi firme nas primeiras semanas. O espelho já nota diferença.',f:[4,0,18,0,'O shape veio! Saúde, disposição e autoestima lá em cima.']},
+      {w:5,m:-1800,h:2,p:0,txt:'Janeiro você foi todo dia. Fevereiro… bem, fevereiro foi fevereiro.',f:[3,0,-12,0,'Você desistiu da academia e o plano anual virou doação pra academia.']} ] ),
+    O('Correr na rua, de graça','Tênis velho, fone no ouvido e a rua como academia.',[
+      {w:7,m:0,h:12,p:0,txt:'Corrida no parque, ar puro e zero mensalidade. O shape agradece.'},
+      {w:3,m:0,h:6,p:0,txt:'Você começou animado demais, sem aquecer.',f:[2,-700,-10,0,'Torceu o tornozelo e gastou com fisioterapia.']}])),
+
+  D('Férias','🏖️','#ffc93c',['festa','social'],
+    'Chegaram as férias! Uma semana inteirinha sua.',
+    O('Praia com tudo que tem direito','Pousada, caipirinha, passeio de barco e foto pro Instagram.',[
+      {w:1,m:-2800,h:30,p:0,txt:'Férias perfeitas! Você voltou bronzeado, descansado e com 400 fotos iguais do pôr do sol.'}]),
+    O('Ficar em casa maratonando série','Sofá, pipoca, ar-condicionado e zero compromisso.',[
+      {w:1,m:-200,h:16,p:0,txt:'Você zerou três séries, dormiu até tarde e economizou uma fortuna.',f:[2,600,8,0,'Descansado, você rendeu o dobro no trabalho e ganhou um bônus.']}])),
+
+  D('Celular Novo','📲','#118ab2',['moderno','tech','cidade'],
+    'Seu celular tá pedindo aposentadoria e o lançamento novo tá piscando pra você:',
+    O('Comprar o top de linha parcelado','Câmera absurda, tela linda e 12 parcelas de preocupação.',[
+      {w:6,m:-3200,h:18,p:1800,txt:'Celular novo na mão, foto linda, status atualizado. Você se sente do futuro.'},
+      {w:4,m:-3200,h:12,p:1400,txt:'Celular lindo… até a primeira queda sem capinha.',f:[3,-800,-10,-500,'A tela trincou e o conserto custou um rim.']} ] ),
+    O('Trocar só a tela do velho','O guerreiro ainda aguenta mais um ano.',[
+      {w:1,m:-450,h:5,p:0,txt:'Tela nova, celular velho, bolso agradecido. Ele ainda manda bem.'}])),
+
+  D('Consórcio','🎟️','#7b5ea7',['dinheiro','casa'],
+    'O vendedor do consórcio jura que você vai ser contemplado rapidinho:',
+    O('Entrar no consórcio do carro','Parcela todo mês e o sonho do carro zero no horizonte.',[
+      {w:4,m:-1500,h:8,p:0,txt:'Você entrou no consórcio e já se imagina de carro novo.',f:[6,0,16,6000,'VOCÊ FOI CONTEMPLADO! Carro novo na garagem e a família inteira querendo carona.']},
+      {w:6,m:-1500,h:2,p:0,txt:'Você entrou no consórcio. A assembleia mensal virou seu programa favorito (mentira).',f:[8,-1500,-10,0,'Anos pagando e nada de contemplação. O sonho continua no papel.']} ] ),
+    O('Guardar na poupança mesmo','Rende pouco, mas é seu e tá ali.',[
+      {w:1,m:0,h:3,p:0,txt:'Você guardou o dinheiro sem emoção nenhuma.',f:[5,700,4,0,'A poupança rendeu um pouquinho e você não deve nada pra ninguém.']}])),
+
+  {type:'reves', name:'Revés', icon:'🌧️', color:'#ef476f', tags:[]},
+
+  D('Concurso Público','📚','#0d6e91',['trabalho','dinheiro'],
+    'Saiu o edital dos seus sonhos. Estabilidade, salário bom, aposentadoria tranquila:',
+    O('Largar tudo e só estudar','Cursinho, apostila, café e fé.',[
+      {w:4,m:-1000,h:-10,p:0,txt:'Você virou rato de biblioteca. A família já nem lembra seu rosto.',f:[7,7000,22,0,'VOCÊ PASSOU NO CONCURSO! Estabilidade, salário ótimo e a mãe contando pra vizinhança inteira.']},
+      {w:6,m:-1000,h:-12,p:0,txt:'Você estudou até decorar a Constituição de trás pra frente.',f:[5,-500,-16,0,'Não passou por pouquíssimo. Doeu, mas o conhecimento ficou.']} ] ),
+    O('Continuar no emprego atual','Segurança hoje, sonho depois.',[
+      {w:1,m:800,h:-3,p:0,txt:'Você fez hora extra, juntou uma grana e seguiu a vida sem edital.'}])),
+
+  D('Cachorro Caramelo','🐕','#e07b00',['animal','familia','interior'],
+    'Um cachorro caramelo te seguiu até em casa e sentou na porta com aquela cara:',
+    O('Adotar o caramelo','Ele já escolheu você. Aceita que dói menos.',[
+      {w:7,m:-400,h:26,p:0,txt:'O caramelo virou o dono da casa e o melhor amigo que você já teve.',f:[3,-500,10,0,'O caramelo comeu seu chinelo favorito e foi ao veterinário. Vale cada centavo.']},
+      {w:3,m:-400,h:18,p:0,txt:'O caramelo é um furacão de quatro patas e coração gigante.',f:[2,-800,-4,0,'O caramelo cavou o jardim inteiro atrás de um tesouro imaginário.']} ] ),
+    O('Fazer carinho e ir embora','Você não pode ter cachorro agora… pode?',[
+      {w:5,m:0,h:6,p:0,txt:'Você fez carinho, deu água e seguiu. Ele ficou olhando.',f:[2,-300,-10,0,'A saudade bateu e você voltou pra buscar o caramelo. Tarde demais pra resistir: gastou com casinha e tudo.']},
+      {w:5,m:0,h:-4,p:0,txt:'Você foi embora e pensou naquele olhar o dia inteiro.'}])),
+
+  D('Casamento','💍','#ef476f',['familia','festa','social'],
+    'O pedido foi feito, o sim foi dito. Agora: como vai ser a festa?',
+    O('Festa dos sonhos','Salão, banda, bolo de três andares e a família inteira dançando.',[
+      {w:1,m:-4500,h:32,p:500,txt:'Casamento inesquecível! Você chorou, dançou e comeu bem-casado até dizer chega.',f:[4,1500,12,0,'Os presentes de casamento chegaram: envelope, panela e uma grana boa.']} ] ),
+    O('Cartório e pizza com os íntimos','Simples, barato e cheio de amor.',[
+      {w:1,m:-600,h:20,p:0,txt:'Casou no cartório, comeu pizza com quem importa e sobrou dinheiro pra lua de mel.',f:[3,800,10,0,'Com o que economizou, vocês fizeram uma viagem linda a dois.']}])),
+
+  D('Almoço na Sogra','🍲','#ff9f1c',['familia','comida','social'],
+    'Domingo, almoço na casa da sogra. O frango com quiabo tá no fogo:',
+    O('Ir e elogiar tudo','Comer dois pratos, elogiar o tempero e ajudar na louça.',[
+      {w:1,m:-200,h:14,p:0,txt:'Você virou o genro/nora favorito. A sogra já te defende nas discussões de família.',f:[3,900,10,0,'A sogra, agradecida, te ajudou com uma grana num aperto. Família é rede de apoio.']} ] ),
+    O('Inventar uma desculpa','"Tô com uma dor de cabeça terrível…"',[
+      {w:5,m:0,h:6,p:0,txt:'Você ficou em casa de boa e ninguém desconfiou.'},
+      {w:5,m:0,h:2,p:0,txt:'Você faltou… e postou foto no futebol no mesmo horário.',f:[2,-700,-16,0,'A sogra viu a foto. O clima pesou e você pagou um almoço de desculpas pra família toda.']}])),
+
+  D('Pedir Aumento','💼','#0d6e91',['trabalho','negociacao'],
+    'Você entrega resultado, segura as pontas e o salário continua o mesmo:',
+    O('Entrar na sala do chefe e pedir','Respirar fundo e pedir o aumento que você merece.',[
+      {w:5,m:2000,h:16,p:0,txt:'O chefe reconheceu seu trabalho e deu o aumento! Você saiu da sala flutuando.',f:[4,1500,8,0,'Com o salário maior, sobrou grana todo mês.']},
+      {w:5,m:0,h:-12,p:0,txt:'O chefe disse que "o momento da empresa é delicado". Pela quinta vez.',f:[3,-800,-8,0,'Desmotivado, você gastou com besteira pra compensar a frustração.']} ] ),
+    O('Fazer hora extra calado','Juntar a grana sem confronto.',[
+      {w:1,m:900,h:-10,p:0,txt:'Hora extra feita, dinheiro no bolso, cansaço no corpo.'}])),
+
+  D('Raspadinha da Sorte','🍀','#06d6a0',['dinheiro'],
+    'A lotérica tá ali, a raspadinha tá piscando, o universo tá conspirando:',
+    O('Gastar 500 em raspadinhas','Vai que hoje é o dia, né?',[
+      {w:2,m:6000,h:28,p:0,txt:'VOCÊ GANHOU! Raspou, viu os números e quase desmaiou na lotérica!'},
+      {w:8,m:-500,h:-10,p:0,txt:'Raspou tudo. Ganhou exatamente nada, mas a esperança foi emocionante.'}]),
+    O('Guardar os 500','A sorte de verdade é ter reserva.',[
+      {w:1,m:0,h:4,p:0,txt:'Você guardou o dinheiro e foi embora de cabeça erguida.',f:[3,550,4,0,'Os 500 guardados viraram 550 e te salvaram num imprevisto.']}])),
+
+  D('Receita Federal','🦁','#ffc93c',['dinheiro','trabalho'],
+    'Chegou a época do Imposto de Renda. O leão tá de olho:',
+    O('Declarar tudo certinho','Pagar o que deve e dormir tranquilo.',[
+      {w:1,m:-1200,h:6,p:0,txt:'Declaração feita, tudo nos conformes. O leão nem rugiu.',f:[3,900,8,0,'Caiu a restituição do Imposto de Renda! Dinheiro de volta, que delícia.']} ] ),
+    O('Deixar pra lá esse ano','Quem vai perceber, né? …né?',[
+      {w:5,m:0,h:4,p:0,txt:'Você não declarou e nada aconteceu. Por enquanto.'},
+      {w:5,m:0,h:0,p:0,txt:'Você não declarou e fingiu que o leão não existe.',f:[3,-3200,-18,0,'MALHA FINA! O leão percebeu, cobrou com multa e juros, e você aprendeu a lição.']}])),
+
+  D('Gol Quadrado','🚙','#e63946',['moderno','negociacao','cidade'],
+    'Um Gol quadrado inteiro, "de garagem", por um preço que parece bom demais:',
+    O('Comprar sem levar mecânico','Confiar no vendedor e na emoção.',[
+      {w:5,m:-2800,h:16,p:1900,txt:'O Gol era bom mesmo! Você virou o rei do bairro com o quadradinho.'},
+      {w:5,m:-2800,h:6,p:900,txt:'O Gol anda… fazendo uns barulhos criativos.',f:[2,-2200,-14,-700,'O Gol era uma bomba disfarçada: motor, câmbio e suspensão pediram socorro juntos.']} ] ),
+    O('Pagar vistoria e negociar','Levar o mecânico de confiança antes de fechar.',[
+      {w:1,m:-3100,h:13,p:2300,txt:'Vistoria feita, preço negociado, carro honesto. Sem surpresa desagradável.'}])),
+
+  D('Delivery ou Marmita','🍔','#e07b00',['comida','dieta','saude'],
+    'O aplicativo de delivery conhece seu endereço de cor:',
+    O('Delivery todo dia','Hambúrguer, pizza, sushi… a vida é curta.',[
+      {w:1,m:-1100,h:15,p:0,txt:'Você comeu como um rei o mês inteiro. O entregador já te chama pelo nome.',f:[3,-600,-12,0,'A balança e o bolso cobraram juntos. Hora de maneirar.']} ] ),
+    O('Marmita da semana','Cozinhar no domingo e comer bem a semana toda.',[
+      {w:1,m:-350,h:7,p:0,txt:'Marmitas prontas, bolso cheio e consciência leve.',f:[4,800,12,0,'Economizou tanto que sobrou pra um passeio no fim de semana.']}])),
+
+  D('Viagem com a Galera','✈️','#118ab2',['festa','social'],
+    'A galera fechou uma viagem pro Nordeste e só falta você confirmar:',
+    O('Ir pra viagem','Praia, forró, água de coco e histórias pra vida toda.',[
+      {w:1,m:-2600,h:28,p:0,txt:'Viagem lendária! Você voltou com areia na mala e alma lavada.'}]),
+    O('Ficar e ver os stories','Economizar e acompanhar tudo pelo celular.',[
+      {w:1,m:0,h:-14,p:0,txt:'Você viu cada story com uma pontada no coração.',f:[2,700,2,0,'Enquanto a galera viajava, você pegou um trabalho extra e juntou uma grana.']}])),
+
+  {type:'sorte', name:'Sorte', icon:'🍀', color:'#06d6a0', tags:[]},
+
+  D('Fatura do Cartão','💳','#7b5ea7',['dinheiro','moderno'],
+    'A fatura do cartão chegou e ela não está pra brincadeira:',
+    O('Pagar a fatura inteira','Apertar o cinto um mês e ficar livre.',[
+      {w:1,m:-2000,h:9,p:0,txt:'Fatura zerada! A sensação de liberdade não tem preço (tem: dois mil).'}]),
+    O('Pagar só o mínimo','Empurrar o problema pra frente, com juros de presente.',[
+      {w:6,m:-300,h:2,p:0,txt:'Pagou o mínimo e respirou. O cartão, coitado, virou uma bola de neve.',f:[3,-2800,-18,0,'Os juros do rotativo devoraram você. A fatura voltou gigante.']},
+      {w:4,m:-300,h:0,p:0,txt:'Pagou o mínimo e ligou pro banco pra negociar.',f:[3,-1200,-6,0,'Negociou a dívida em parcelas menores. Doeu, mas resolveu.']}])),
+
+  D('Filho ou Viagem dos Sonhos','👶','#ef476f',['familia'],
+    'A vida bateu na porta com a maior decisão de todas:',
+    O('Ter um filho agora','Fralda, noite sem dormir e o maior amor do mundo.',[
+      {w:1,m:-2500,h:30,p:0,txt:'Nasceu! Você chorou, riu e descobriu um amor que não cabe no peito.',f:[5,-1800,16,0,'Fraldas, leite e roupinha: filho custa caro, mas cada sorriso paga tudo.']} ] ),
+    O('Adiar e fazer a viagem dos sonhos','Conhecer o mundo antes de aumentar a família.',[
+      {w:1,m:-2000,h:22,p:0,txt:'Viagem dos sonhos feita! Fotos, memórias e histórias pra contar pros netos um dia.'}])),
+
+  D('Inglês ou Intercâmbio','🌎','#0d6e91',['trabalho','moderno'],
+    'O inglês é a chave pra ganhar mais. Como você vai aprender?',
+    O('Fazer intercâmbio','Morar fora, passar vergonha no começo e voltar fluente.',[
+      {w:6,m:-4000,h:20,p:0,txt:'Intercâmbio feito! Você voltou falando inglês e com amigos do mundo todo.',f:[6,5500,16,0,'Com o inglês fluente, você pegou um trabalho remoto ganhando em dólar!']},
+      {w:4,m:-4000,h:14,p:0,txt:'O intercâmbio foi incrível, mas você andou muito com brasileiros.',f:[6,1500,6,0,'O inglês melhorou o suficiente pra um aumento modesto.']} ] ),
+    O('Aprender no aplicativo grátis','15 minutinhos por dia, sem gastar nada.',[
+      {w:1,m:0,h:6,p:0,txt:'Você manteve a sequência no aplicativo e já se vira bem.',f:[4,900,6,0,'O inglês do aplicativo rendeu uma promoçãozinha.']}])),
+
+  {type:'reves', name:'Revés', icon:'🌧️', color:'#ef476f', tags:[]},
+
+  D('Aposta com os Amigos','⚽','#2a9d8f',['social','esporte'],
+    'Domingo tem jogo do seu time e os amigos querem apostar:',
+    O('Apostar 600 no seu time','Confiança total, coração na mão.',[
+      {w:5,m:1800,h:20,p:0,txt:'SEU TIME GANHOU! Você lucrou, zoou os amigos e ainda pagou a rodada.'},
+      {w:5,m:-600,h:-16,p:0,txt:'Seu time perdeu no último minuto. Você pagou a aposta ouvindo zoação a semana toda.'}]),
+    O('Só torcer, sem apostar','Coração sim, bolso não.',[
+      {w:1,m:0,h:9,p:0,txt:'Você torceu, gritou, sofreu e não perdeu um real. Sabedoria.'}])),
+
+  D('Crise dos 30','🎂','#ffc93c',['social','cidade'],
+    'Bateu aquela crise: "o que eu tô fazendo da minha vida?"',
+    O('Comprar uma moto e mudar o visual','Tatuagem nova, moto na garagem, alma renovada.',[
+      {w:1,m:-2200,h:20,p:1200,txt:'Você se sente com 20 de novo! A moto e o visual novo levantaram a moral.'}]),
+    O('Terapia e plano de vida','Cuidar da cabeça e organizar os próximos anos.',[
+      {w:1,m:-900,h:17,p:0,txt:'Terapia em dia, metas claras e uma paz que dinheiro nenhum compra (essa custou 900).',f:[4,1200,12,0,'Com a cabeça no lugar, você organizou as finanças e sobrou grana.']}])),
+
+  D('Sítio da Família','🌳','#2a9d8f',['interior','casa','familia'],
+    'Apareceu a chance de ter um cantinho no mato pra fugir da cidade:',
+    O('Comprar sua parte no sítio','Rede na varanda, rio no fundo e churrasco todo feriado.',[
+      {w:1,m:-3800,h:16,p:5200,txt:'Sítio comprado! Você já plantou mandioca e adotou três galinhas.',f:[5,-800,12,600,'O sítio deu trabalho e festa na mesma medida — e valorizou.']} ] ),
+    O('Alugar um fim de semana','Curtir o mato sem virar dono de cerca pra consertar.',[
+      {w:1,m:-700,h:17,p:0,txt:'Fim de semana no sítio alugado: descanso total, zero manutenção.'}])),
+
+  D('Abrir um Negócio','🍺','#e63946',['trabalho','comida','negociacao'],
+    'A ideia de ser seu próprio chefe não sai da sua cabeça:',
+    O('Abrir um food truck','Investir tudo no seu tempero e na sua coragem.',[
+      {w:4,m:-4500,h:14,p:1500,txt:'O food truck abriu e a fila já dobra a esquina!',f:[6,9000,22,3000,'O negócio bombou! Você virou referência e o dinheiro voltou multiplicado.']},
+      {w:6,m:-4500,h:4,p:800,txt:'O food truck abriu… mas o ponto era fraco e o movimento não veio.',f:[4,-2500,-20,-800,'O negócio não vingou e você fechou as portas. Lição cara, mas lição.']} ] ),
+    O('Vender bolo no trabalho','Começar pequeno, sem largar o emprego.',[
+      {w:1,m:-300,h:10,p:0,txt:'O bolo de cenoura com chocolate virou sucesso no escritório.',f:[4,1600,12,0,'A renda extra do bolo virou um segundo salário.']}])),
+
+  {type:'sorte', name:'Sorte', icon:'🍀', color:'#06d6a0', tags:[]},
+
+  D('Herança da Tia Distante','🏠','#7b5ea7',['familia','casa','dinheiro'],
+    'Uma tia distante que você viu duas vezes na vida te deixou uma casa:',
+    O('Aceitar a casa da tia','Assinar o inventário e virar proprietário.',[
+      {w:7,m:0,h:12,p:6000,txt:'Você herdou uma casinha charmosa! A tia, onde estiver, está sorrindo.',f:[4,-2200,-6,800,'Inventário, IPTU e uma reforma: herança também tem boleto, mas o patrimônio é seu.']},
+      {w:3,m:0,h:6,p:4000,txt:'Você herdou a casa, mas um primo apareceu contestando.',f:[5,-3500,-14,1000,'A briga pelo inventário custou caro em advogado e paz familiar.']} ] ),
+    O('Vender sua parte pros primos','Dinheiro na mão, sem dor de cabeça.',[
+      {w:1,m:2800,h:7,p:0,txt:'Você vendeu sua parte, pegou a grana e deixou a burocracia pros outros.'}])),
+
+  D('Seu Aniversário','🎉','#ff9f1c',['festa','social','comida'],
+    'Seu aniversário chegou e todo mundo quer saber: vai ter festa?',
+    O('Festão com todo mundo','Salão, DJ, bolo gigante e a galera inteira.',[
+      {w:1,m:-1800,h:26,p:0,txt:'Festão inesquecível! Você dançou até o pé pedir arrego.',f:[2,700,8,0,'Os presentes de aniversário renderam uma grana boa.']} ] ),
+    O('Bolinho em casa','Só os mais chegados, bolo de cenoura e parabéns.',[
+      {w:1,m:-250,h:14,p:0,txt:'Aniversário simples e cheio de amor. Às vezes é o melhor.'}])),
+
+  D('Moto ou Bike Elétrica','🛵','#118ab2',['moderno','cidade','esporte'],
+    'O trânsito te venceu. Você precisa de um jeito novo de se locomover:',
+    O('Financiar uma moto','Liberdade sobre duas rodas e capacete estiloso.',[
+      {w:6,m:-3000,h:18,p:2000,txt:'Moto na garagem! Você corta o trânsito e chega sorrindo.'},
+      {w:4,m:-3000,h:12,p:1500,txt:'A moto é ótima, mas a cidade cobra pedágio de quem anda nela.',f:[3,-900,-10,0,'Multa, manutenção e um tombo bobo no estacionamento.']} ] ),
+    O('Comprar uma bike elétrica','Econômica, silenciosa e ainda faz exercício (mais ou menos).',[
+      {w:1,m:-1600,h:13,p:900,txt:'Bike elétrica aprovada! Você chega no trabalho sem suar e sem gastar gasolina.',f:[4,600,8,0,'A economia de gasolina e ônibus somou uma grana boa.']}])),
+
+  D('Cripto ou Poupança','📈','#0d6e91',['tech','moderno','dinheiro'],
+    'Todo mundo tem um primo que "ficou rico com cripto". E você?',
+    O('All-in na criptomoeda da moda','Colocar tudo e torcer pra lua.',[
+      {w:4,m:-2500,h:10,p:0,txt:'Você comprou a cripto que todo mundo falava. O gráfico sobe e desce que nem montanha-russa.',f:[4,7000,24,0,'A CRIPTO EXPLODIU! Você vendeu no topo e virou o primo rico da família!']},
+      {w:6,m:-2500,h:4,p:0,txt:'Você comprou a cripto da moda bem no topo do gráfico.',f:[3,-1200,-18,0,'A cripto despencou. Você aprendeu o que é "comprar na alta" da pior forma.']} ] ),
+    O('Tesouro Direto, sem emoção','Rende devagar, mas rende sempre.',[
+      {w:1,m:-1500,h:5,p:0,txt:'Dinheiro aplicado com calma e sem frio na barriga.',f:[5,2100,7,0,'O investimento rendeu direitinho. Chato e lucrativo.']}])),
+
+  {type:'reves', name:'Revés', icon:'🌧️', color:'#ef476f', tags:[]},
+
+  D('Réveillon','🎆','#ef476f',['festa','social'],
+    'O ano tá acabando e a virada pede uma decisão:',
+    O('Festa na praia','Roupa branca, champanhe, fogos e promessas novas.',[
+      {w:1,m:-1700,h:24,p:0,txt:'Réveillon perfeito! Você pulou as sete ondas e fez todos os pedidos.'}]),
+    O('Dormir cedo e guardar a grana','Começar o ano descansado e com dinheiro.',[
+      {w:1,m:0,h:10,p:0,txt:'Você dormiu antes da meia-noite e acordou novo no dia 1º.',f:[2,900,8,0,'Começar o ano descansado e com reserva rendeu frutos rapidinho.']}]) )
+];
+
+var SORTE = [
+  {txt:'Caiu a restituição do Imposto de Renda! O leão devolveu.', m:1200, h:10, tags:['dinheiro']},
+  {txt:'Você achou dinheiro esquecido no bolso de uma calça velha.', m:250, h:8, tags:[]},
+  {txt:'Promoção no trabalho! Reconhecimento e salário maior.', m:1800, h:16, tags:['trabalho']},
+  {txt:'Aquele amigo finalmente pagou a dívida antiga.', m:800, h:10, tags:['social']},
+  {txt:'Você vendeu umas tralhas paradas na internet e rendeu bem.', m:650, h:8, tags:['tech','moderno']},
+  {txt:'Bônus de fim de ano da firma caiu na conta!', m:1500, h:14, tags:['trabalho']},
+  {txt:'Você ganhou a rifa da igreja/bairro/empresa. Sorte grande!', m:1000, h:16, tags:['social']},
+  {txt:'O boleto veio com desconto por pagar adiantado.', m:400, h:6, tags:['dinheiro']},
+  {txt:'Um primo rico pagou o churrasco da família inteira.', m:0, h:14, tags:['familia','comida','festa']},
+  {txt:'Seu time ganhou e você tinha apostado uma cervejinha (e uns trocados).', m:500, h:14, tags:['esporte','social']},
+  {txt:'A vizinha te deu uma muda de planta e um bolo. Dia bom.', m:0, h:12, tags:['familia','comida']},
+  {txt:'Você consertou o Wi-Fi do prédio e o síndico te pagou pelo serviço.', m:700, h:8, tags:['tech']}
+];
+var REVES = [
+  {txt:'O pneu furou bem no dia da reunião importante.', m:-600, h:-10, tags:['cidade']},
+  {txt:'O celular caiu na privada. Sim, na privada.', m:-900, h:-14, tags:['tech','moderno']},
+  {txt:'Multa de trânsito por 5 km/h a mais. Cinco!', m:-700, h:-12, tags:['cidade']},
+  {txt:'A geladeira quebrou e levou a feira do mês junto.', m:-1100, h:-14, tags:['casa']},
+  {txt:'Visita inesperada de parente por uma semana. Comilança e conta alta.', m:-500, h:-6, tags:['familia']},
+  {txt:'Você perdeu a carteira no ônibus. Documentos, cartão, tudo.', m:-800, h:-16, tags:['cidade']},
+  {txt:'Um cano estourou e alagou a cozinha.', m:-950, h:-14, tags:['casa']},
+  {txt:'Chegou um imposto que você nem sabia que existia.', m:-1000, h:-12, tags:['dinheiro']},
+  {txt:'Um amigo pediu emprestado, sumiu e trocou de número.', m:-700, h:-14, tags:['social']},
+  {txt:'Dor de dente às 2h da manhã. Dentista de emergência custa caro.', m:-850, h:-16, tags:['saude']},
+  {txt:'O chuveiro queimou no dia mais frio do ano.', m:-450, h:-12, tags:['casa']},
+  {txt:'Você esqueceu de cancelar o teste grátis do aplicativo. Cobrou o ano todo.', m:-550, h:-10, tags:['tech','moderno']}
+];
+
+/* ---------- Núcleo: estado e regras ---------- */
+var PLAYER_COLORS = ['#ef476f','#118ab2','#06d6a0','#ff9f1c','#7b5ea7','#e63946'];
+var START_SALARY = 2500;
+
+function fmt(n){ var s = Math.abs(Math.round(n)).toString().replace(/\B(?=(\d{3})+(?!\d))/g,'.'); return (n<0?'-R$ ':'R$ ')+s; }
+function clampHappy(h){ return Math.max(0, Math.min(100, h)); }
+function scoreOf(p){ return p.money + p.pat + p.happy*150; }
+function mulberry32(seed){ return function(){ seed|=0; seed=seed+0x6D2B79F5|0; var t=Math.imul(seed^seed>>>15,1|seed); t=t+Math.imul(t^t>>>7,61|t)^t; return ((t^t>>>14)>>>0)/4294967296; }; }
+
+function newPlayer(id, name, classId, idx, opts){
+  opts = opts || {};
+  var cls = classById(classId);
+  return { id:id, name:name, classId:cls.id, color:PLAYER_COLORS[idx%PLAYER_COLORS.length],
+    connected:true, isHost:!!opts.isHost, isAI:!!opts.isAI,
+    money:cls.money, happy:cls.happy, pat:0, pos:0, laps:0, turnCount:0,
+    finished:false, futures:[], abilityLeft:cls.abilityUses,
+    shield:false, discountNext:false, extraSteps:0, decisions:0, skipNext:false };
+}
+function newState(code, lapsTarget){
+  return { v:0, code:code||'', phase:'lobby', lapsTarget:lapsTarget||5,
+    players:[], currentIdx:0, dice:[1,1], doubles:false, pendingSteps:0,
+    pendingTile:-1, choiceHint:'', result:null, futureNotes:[],
+    log:[], rollId:0, resultId:0, turnNumber:1, ranking:null, lastEvent:'', event:null, eventSeq:0, pendingSkip:false };
+}
+function cur(state){ return state.players[state.currentIdx]; }
+function log(state, txt, kind){
+  state.log.push({txt:txt, kind:kind||'info'});
+  if(state.log.length>90) state.log.splice(0, state.log.length-90);
+  state.lastEvent = txt.replace(/<[^>]+>/g,'');
+}
+
+/* Aplica modificadores de classe + escudo + desconto sobre um desfecho.
+   Retorna os deltas reais aplicados e notas explicando o porquê. */
+function applyDeltas(state, p, raw, tags){
+  var cls = classById(p.classId);
+  var m = raw.m||0, h = raw.h||0, pat = raw.p||0, notes = [];
+  tags = tags||[];
+  cls.mods.forEach(function(mod){
+    var hit = mod.tags.some(function(t){ return tags.indexOf(t)>=0; });
+    if(!hit) return;
+    var before = m;
+    if(m>0 && mod.gain) m = Math.round(m*(1+mod.gain/100));
+    if(m<0 && mod.loss) m = Math.round(m*(1+mod.loss/100));
+    if(mod.happy) h += mod.happy;
+    if(m!==before || mod.happy) notes.push(mod.txt);
+  });
+  if(m<0 && p.discountNext){
+    m = Math.round(m/2); p.discountNext = false;
+    notes.push('🌹 Charme Irresistível: você pagou só metade!');
+  }
+  if(m<0 && p.shield){
+    notes.push('🕰️ Escudo Temporal: a perda de '+fmt(-m)+' foi anulada!');
+    m = 0; p.shield = false;
+  }
+  var happyBefore = p.happy;
+  p.money += m; p.happy = clampHappy(p.happy + h); p.pat = Math.max(0, p.pat + pat);
+  return { dm:m, dh:p.happy-happyBefore, dp:pat, notes:notes };
+}
+function scheduleFuture(p, f, tags, fromName){
+  if(!f) return '';
+  p.futures.push({ due:p.turnCount + f[0], m:f[1], h:f[2], p:f[3], txt:f[4], tags:tags||[], from:fromName||'' });
+  return '⏳ Daqui a '+f[0]+(f[0]===1?' turno':' turnos')+' isso volta pra te cobrar (ou recompensar)…';
+}
+
+function startGame(state){
+  state.players.forEach(function(p, i){
+    var cls = classById(p.classId);
+    p.money=cls.money; p.happy=cls.happy; p.pat=0; p.pos=0; p.laps=0; p.turnCount=0;
+    p.finished=false; p.futures=[]; p.abilityLeft=cls.abilityUses;
+    p.shield=false; p.discountNext=false; p.extraSteps=0; p.decisions=0; p.skipNext=false;
+    p.color = PLAYER_COLORS[i%PLAYER_COLORS.length];
+  });
+  state.currentIdx = 0; state.turnNumber = 1; state.ranking = null; state.result = null; state.event = null; state.pendingSkip = false;
+  state.log = [];
+  log(state, '🎲 A partida começou! '+state.players.length+' jogadores, '+state.lapsTarget+' voltas (anos) até a aposentadoria. Que vença a melhor vida!', 'info');
+  beginTurn(state, state.players[0]);
+}
+function beginTurn(state, p){
+  p.turnCount++;
+  var due = [], keep = [];
+  p.futures.forEach(function(f){ (f.due<=p.turnCount ? due : keep).push(f); });
+  p.futures = keep;
+  state.futureNotes = due.map(function(f){
+    var d = applyDeltas(state, p, f, f.tags);
+    log(state, '⏳ <b>'+p.name+'</b>: '+f.txt, (d.dm+d.dh*30)>=0 ? 'good' : 'bad');
+    return { txt:f.txt, dm:d.dm, dh:d.dh, dp:d.dp, notes:d.notes, from:f.from };
+  });
+  state.result = null; state.pendingTile = -1; state.choiceHint = '';
+  if(p.skipNext){
+    p.skipNext = false; state.pendingSkip = true;
+    state.result = { title:'🐕 O caramelo roubou a vez!', icon:'🐕', kind:'skip',
+      txt:'O cachorro caramelo pegou o chinelo de '+p.name+' e saiu correndo. Sem chinelo, sem vez: '+p.name+' perde este turno.',
+      dm:0, dh:0, dp:0, notes:[], futureTxt:'' };
+    state.resultId++;
+    log(state, '🐕 <b>'+p.name+'</b> perdeu a vez: o caramelo roubou o chinelo!', 'bad');
+  }
+  state.phase = state.futureNotes.length ? 'future' : (state.pendingSkip ? 'skipped' : 'roll');
+  if(state.phase==='skipped') state.pendingSkip = false;
+}
+
+/* Rolagem: só valida e sorteia; o anfitrião anima casa por casa. */
+function rollDice(state, rng){
+  var p = cur(state);
+  var d1 = 1+Math.floor(rng()*6), d2 = 1+Math.floor(rng()*6);
+  state.dice = [d1,d2]; state.doubles = (d1===d2); state.rollId++;
+  var extra = p.extraSteps||0; p.extraSteps = 0;
+  state.pendingSteps = d1+d2+extra;
+  state.phase = 'moving';
+  log(state, '🎲 <b>'+p.name+'</b> rolou '+d1+' + '+d2+' = '+(d1+d2)+(extra?' (+'+extra+' da habilidade)':'')+(state.doubles?' — dados iguais, joga de novo depois!':''), 'info');
+  return state.dice;
+}
+/* Um passo do peão; cruzar o Ano Novo paga salário. */
+function stepOnce(state){
+  var p = cur(state);
+  if(state.pendingSteps<=0) return false;
+  state.pendingSteps--;
+  p.pos = (p.pos+1)%40;
+  if(p.pos===0){
+    p.laps++;
+    var cls = classById(p.classId);
+    var salary = START_SALARY + cls.salaryDelta;
+    var juros = p.money<0 ? Math.round(-p.money*0.10) : 0;
+    p.money += salary - juros;
+    p.happy = clampHappy(p.happy+5);
+    log(state, '🎆 <b>'+p.name+'</b> passou pelo Ano Novo: salário de '+fmt(salary)+(cls.salaryDelta?' (classe '+(cls.salaryDelta>0?'+':'')+fmt(cls.salaryDelta)+')':'')+(juros?', menos '+fmt(juros)+' de juros da dívida':'')+'. Volta '+p.laps+' de '+state.lapsTarget+'.', 'good');
+  }
+  return state.pendingSteps>0;
+}
+function expectedValue(opt){
+  var totalW=0, sum=0;
+  opt.outs.forEach(function(o){
+    var v = (o.m||0)+(o.p||0)+(o.h||0)*150;
+    if(o.f) v += o.f[1]+o.f[3]+o.f[2]*150;
+    sum += v*o.w; totalW += o.w;
+  });
+  return sum/Math.max(1,totalW);
+}
+function resolveLanding(state, rng){
+  var p = cur(state), tile = TILES[p.pos];
+  state.pendingTile = p.pos;
+  if(tile.type==='dec'){
+    state.phase = 'choice'; state.choiceHint = '';
+    if(p.classId==='viajante' && rng()<0.45){
+      var ev0 = expectedValue(tile.opts[0]), ev1 = expectedValue(tile.opts[1]);
+      var best = ev0>=ev1 ? tile.opts[0] : tile.opts[1];
+      state.choiceHint = '🕰️ Premonição do Viajante: "'+best.label+'" tende a dar bom. Confia, já vi esse ano antes.';
+    }
+    log(state, tile.icon+' <b>'+p.name+'</b> caiu em <b>'+tile.name+'</b> e precisa decidir…', 'info');
+  } else if(tile.type==='sorte' || tile.type==='reves'){
+    var deck = tile.type==='sorte' ? SORTE : REVES;
+    var card = deck[Math.floor(rng()*deck.length)];
+    var d = applyDeltas(state, p, card, card.tags);
+    state.phase = 'card'; state.resultId++;
+    state.result = { title:(tile.type==='sorte'?'🍀 Sorte!':'🌧️ Revés!'), icon:tile.icon, txt:card.txt,
+      dm:d.dm, dh:d.dh, dp:d.dp, notes:d.notes, futureTxt:'', kind:tile.type };
+    log(state, tile.icon+' <b>'+p.name+'</b>: '+card.txt, tile.type==='sorte'?'good':'bad');
+  } else { /* start exato */
+    var d2 = applyDeltas(state, p, {m:500,h:10,p:0}, []);
+    state.phase = 'result'; state.resultId++;
+    state.result = { title:'🎆 Caiu no Ano Novo!', icon:'🎆',
+      txt:'Parou exatamente no começo do ano: bônus de '+fmt(500)+' e aquela sensação de recomeço.',
+      dm:d2.dm, dh:d2.dh, dp:0, notes:[], futureTxt:'', kind:'start' };
+    log(state, '🎆 <b>'+p.name+'</b> caiu exatamente no Ano Novo e ganhou bônus!', 'good');
+  }
+}
+function pickOutcome(opt, rng){
+  var totalW = 0; opt.outs.forEach(function(o){ totalW+=o.w; });
+  var r = rng()*totalW;
+  for(var i=0;i<opt.outs.length;i++){ r-=opt.outs[i].w; if(r<0) return opt.outs[i]; }
+  return opt.outs[opt.outs.length-1];
+}
+function applyChoice(state, optIdx, rng){
+  var p = cur(state), tile = TILES[state.pendingTile];
+  var opt = tile.opts[optIdx];
+  var out = pickOutcome(opt, rng);
+  var d = applyDeltas(state, p, out, tile.tags);
+  var futureTxt = scheduleFuture(p, out.f, tile.tags, tile.name);
+  /* Galã: às vezes é descoberto passando a perna */
+  if(p.classId==='gala' && (tile.tags.indexOf('social')>=0 || tile.tags.indexOf('negociacao')>=0) && rng()<0.25){
+    p.futures.push({ due:p.turnCount+3, m:-800, h:-10, p:0, tags:['social'],
+      txt:'Alguém descobriu as malandragens do Galã e veio cobrar a conta, com juros e vergonha.', from:'Galã descoberto' });
+    futureTxt = (futureTxt?futureTxt+' ':'')+'🌹 Você sente um calafrio… alguém pode ter percebido a malandragem.';
+  }
+  p.decisions++;
+  state.phase = 'result'; state.resultId++;
+  state.result = { title:tile.icon+' '+tile.name, icon:tile.icon, txt:out.txt,
+    dm:d.dm, dh:d.dh, dp:d.dp, notes:d.notes, futureTxt:futureTxt, kind:'dec', choiceLabel:opt.label };
+  log(state, tile.icon+' <b>'+p.name+'</b> escolheu "'+opt.label+'". '+out.txt, (d.dm+d.dh*30)>=0?'good':'bad');
+}
+function useAbility(state, rng){
+  var p = cur(state), cls = classById(p.classId);
+  if(p.abilityLeft<=0) return null;
+  p.abilityLeft--;
+  var txt = '', dm=0, dh=0;
+  if(p.classId==='viajante'){ p.shield = true; txt = 'ativou o Escudo Temporal: a próxima perda de dinheiro será anulada.'; }
+  else if(p.classId==='nerd'){ dm=700; dh=-4; txt='virou a noite hackeando (um freela, calma) e ganhou '+fmt(700)+'.'; }
+  else if(p.classId==='gala'){ p.discountNext = true; txt='ligou o Charme Irresistível: a próxima decisão custa metade.'; }
+  else if(p.classId==='mae'){ dm=500; dh=16; txt='acionou a Rede de Apoio: família e vizinhas juntaram '+fmt(500)+' e muito carinho.'; }
+  else if(p.classId==='cowboy'){ p.extraSteps = 3; txt='preparou o Laço Certeiro: o próximo rolamento anda 3 casas a mais.'; }
+  else if(p.classId==='chef'){ dm=350; dh=14; txt='fez o Banquete da Casa e vendeu marmita pra firma toda: +'+fmt(350)+'.'; }
+  else if(p.classId==='atleta'){ p.extraSteps = 2; dh=8; txt='entrou no Fôlego Extra: +8 de felicidade e 2 casas a mais no próximo rolamento.'; }
+  else if(p.classId==='musico'){ dm = 300+Math.floor(rng()*13)*100; dh=8; txt='fez um showzinho extra no bar da esquina e ganhou '+fmt(dm)+' de couvert.'; }
+  var happyBefore = p.happy;
+  p.money += dm; p.happy = clampHappy(p.happy+dh);
+  log(state, cls.icon+' <b>'+p.name+'</b> '+txt, 'good');
+  return { txt:txt, dm:dm, dh:p.happy-happyBefore };
+}
+function finishIfDone(state, p){
+  if(!p.finished && p.laps>=state.lapsTarget){
+    p.finished = true;
+    var bonus = p.happy*10;
+    p.money += bonus;
+    log(state, '🏖️ <b>'+p.name+'</b> completou as '+state.lapsTarget+' voltas e se aposentou! Bônus de aposentadoria: '+fmt(bonus)+' (felicidade × 10).', 'good');
+    return true;
+  }
+  return false;
+}
+function endTurn(state){
+  var p = cur(state);
+  var justFinished = finishIfDone(state, p);
+  if(state.doubles && !justFinished && !p.finished){
+    state.doubles = false; state.turnNumber++;
+    log(state, '🎲 <b>'+p.name+'</b> tirou dados iguais e joga de novo!', 'info');
+    beginTurn(state, p);
+    return;
+  }
+  state.doubles = false;
+  var n = state.players.length, next = -1;
+  for(var i=1;i<=n;i++){
+    var idx = (state.currentIdx+i)%n;
+    if(!state.players[idx].finished){ next = idx; break; }
+  }
+  if(next<0){ gameOver(state); return; }
+  state.currentIdx = next; state.turnNumber++;
+  beginTurn(state, state.players[next]);
+}
+function gameOver(state){
+  state.phase = 'over';
+  state.ranking = state.players.map(function(p){
+    return { id:p.id, name:p.name, classId:p.classId, color:p.color, money:p.money,
+      happy:p.happy, pat:p.pat, score:scoreOf(p), decisions:p.decisions };
+  }).sort(function(a,b){ return b.score-a.score; });
+  var w = state.ranking[0];
+  log(state, '🏆 Fim de jogo! <b>'+w.name+'</b> ('+classById(w.classId).name+') teve a melhor vida, com '+fmt(w.score)+' pontos!', 'good');
+}
+function lifeSummary(r){
+  var bits = [];
+  bits.push(r.money>=8000 ? 'terminou rico' : r.money>=2000 ? 'terminou com uma reserva boa' : r.money>=0 ? 'terminou no azul, por pouco' : 'terminou devendo até a alma');
+  bits.push(r.happy>=75 ? 'feliz da vida' : r.happy>=50 ? 'de bem com a vida' : r.happy>=30 ? 'meio cansado da vida' : 'precisando de férias eternas');
+  if(r.pat>=6000) bits.push('com patrimônio de respeito');
+  else if(r.pat>0) bits.push('com um patrimôniozinho');
+  else bits.push('sem patrimônio nenhum');
+  return bits.join(', ')+'.';
+}
+
+
+/* ---------- Eventos aleatórios do mapa ----------
+   Chance de 20% ao fim do movimento, antes de resolver a casa.
+   Se o evento mover o jogador, a casa de destino resolve normal
+   (um evento por rolagem, sem loop). O anfitrião sorteia e todos
+   veem a mesma animação.                                        */
+var EVENT_CHANCE = 0.20;
+var EVENTS = [
+  {id:'aviao', icon:'✈️', anim:'plane', good:true, title:'Aviãozinho de presente!',
+   txt:'Um aviãozinho passou por cima do tabuleiro e dropou uma caixa de presente com dinheiro!',
+   drop:1200},
+  {id:'jacare', icon:'🐊', anim:'slide', good:false, title:'JACARÉ!',
+   txt:'Um jacaré apareceu do nada, mordeu a barra da calça e arrastou o jogador 2 casas pra trás!',
+   move:-2, dh:-6},
+  {id:'ceu', icon:'🪂', anim:'drop', good:true, title:'Um cara caiu do céu!',
+   txt:'Um paraquedista pousou do nada, deu uma carona e o jogador avançou 2 casas!',
+   move:2, dh:6},
+  {id:'chuva-pix', icon:'🌧️', anim:'rain', good:true, title:'Chuva de Pix!',
+   txt:'Choveu Pix no tabuleiro inteiro! Todo mundo ganhou um pouquinho.',
+   allMoney:300, dm:300, dh:8},
+  {id:'caramelo', icon:'🐕', anim:'run', good:false, title:'O caramelo roubou a vez!',
+   txt:'O cachorro caramelo pegou o chinelo do jogador e saiu correndo. Na próxima vez dele, ele perde o turno!',
+   skip:true, dh:-5},
+  {id:'vento', icon:'🌪️', anim:'spin', good:false, title:'Vento levou o chapéu!',
+   txt:'Um redemoinho levou o chapéu e atrasou o jogador em 1 casa. Chapéu novo custa caro.',
+   move:-1, dm:-200, dh:-6},
+  {id:'motoqueiro', icon:'🏍️', anim:'run', good:true, title:'Atalho de motoqueiro!',
+   txt:'Um motoqueiro gente boa deu carona pelo corredor e o jogador avançou 3 casas!',
+   move:3, dh:8},
+  {id:'buraco', icon:'🕳️', anim:'pop', good:false, title:'Buraco na rua!',
+   txt:'Um buraco gigante no caminho: pneu, suspensão e paciência foram pro espaço.',
+   dm:-700, dh:-10},
+  {id:'festa', icon:'🎉', anim:'pop', good:true, title:'Festa surpresa!',
+   txt:'Era aniversário surpresa e ninguém avisou! Bolo, presente e todo mundo feliz.',
+   dm:400, dh:16, allHappy:6},
+  {id:'fiscal', icon:'🧾', anim:'slide', good:false, title:'Fiscal do boleto!',
+   txt:'O fiscal do boleto apareceu cobrando aquela conta esquecida, com juros e olhar de julgamento.',
+   dm:-900, dh:-10},
+  {id:'pombo', icon:'🕊️', anim:'rain', good:false, title:'Pombo certeiro!',
+   txt:'Um pombo fez mira perfeita na cabeça do jogador, que perdeu tempo se limpando e voltou 1 casa.',
+   move:-1, dh:-8},
+  {id:'sinal', icon:'🚦', anim:'pop', good:true, title:'Sinal abriu!',
+   txt:'Todos os sinais abriram de uma vez: o jogador avança 1 casa e ainda joga de novo!',
+   move:1, dh:6, rollAgain:true}
+];
+function boardDistance(a,b){ var d=Math.abs(a-b); return Math.min(d, 40-d); }
+function maybeTriggerEvent(state, rng){
+  if(rng() >= EVENT_CHANCE) return null;
+  var p = cur(state);
+  var ev = EVENTS[Math.floor(rng()*EVENTS.length)];
+  var recipient = p;
+  if(ev.drop){
+    /* a caixa cai perto de quem estiver mais perto da casa do jogador da vez */
+    var best = 999;
+    state.players.forEach(function(pl){
+      if(pl.finished) return;
+      var d = boardDistance(pl.pos, p.pos);
+      if(d<best){ best=d; recipient=pl; }
+    });
+  }
+  state.eventSeq++;
+  state.event = { seq:state.eventSeq, id:ev.id, icon:ev.icon, anim:ev.anim, good:ev.good,
+    title:ev.title, txt:ev.txt, playerId:p.id, playerName:p.name,
+    recipientId:recipient.id, recipientName:recipient.name,
+    fromPos:p.pos, move:ev.move||0, applied:false };
+  state.phase = 'event';
+  log(state, ev.icon+' <b>EVENTO:</b> '+ev.title+' '+ev.txt, ev.good?'good':'bad');
+  return state.event;
+}
+function applyPendingEvent(state){
+  var e = state.event; if(!e || e.applied) return;
+  var ev = null;
+  EVENTS.forEach(function(x){ if(x.id===e.id) ev=x; });
+  var p = cur(state);
+  e.applied = true;
+  if(ev.drop){
+    var rec = state.players.filter(function(pl){return pl.id===e.recipientId;})[0] || p;
+    rec.money += ev.drop; rec.happy = clampHappy(rec.happy+10);
+    e.effectTxt = '🎁 '+rec.name+' pegou a caixa: +'+fmt(ev.drop)+'!';
+    log(state, '🎁 <b>'+rec.name+'</b> estava perto e pegou a caixa do avião: +'+fmt(ev.drop)+'!', 'good');
+  }
+  if(ev.allMoney) state.players.forEach(function(pl){ if(!pl.finished) pl.money += ev.allMoney; });
+  if(ev.allHappy) state.players.forEach(function(pl){ if(!pl.finished) pl.happy = clampHappy(pl.happy+ev.allHappy); });
+  if(ev.dm || ev.dh){
+    var d = applyDeltas(state, p, {m:ev.dm||0, h:ev.dh||0, p:0}, []);
+    e.dm = d.dm; e.dh = d.dh; e.notes = d.notes;
+  }
+  if(ev.skip) p.skipNext = true;
+  if(ev.rollAgain) state.doubles = true;
+  if(ev.move){
+    var steps = Math.abs(ev.move), dir = ev.move>0?1:-1;
+    for(var i=0;i<steps;i++){
+      p.pos = (p.pos+dir+40)%40;
+      if(dir>0 && p.pos===0){
+        p.laps++;
+        var salary = START_SALARY + classById(p.classId).salaryDelta;
+        p.money += salary; p.happy = clampHappy(p.happy+5);
+        log(state, '🎆 <b>'+p.name+'</b> cruzou o Ano Novo no embalo do evento: salário de '+fmt(salary)+'!', 'good');
+      }
+    }
+    e.toPos = p.pos;
+    log(state, ev.icon+' <b>'+p.name+'</b> '+(ev.move>0?'avançou '+ev.move:'voltou '+(-ev.move))+' casas e caiu em <b>'+TILES[p.pos].name+'</b>.', ev.good?'good':'bad');
+  }
+}
+function ackFuture(state){
+  if(state.pendingSkip){ state.pendingSkip=false; state.phase='skipped'; }
+  else state.phase='roll';
+}
+
+/* Simulação completa sem interface — usada nos testes de 2, 4 e 6 jogadores. */
+function simulateGame(numPlayers, laps, seed){
+  var rng = mulberry32(seed);
+  var state = newState('TESTE', laps);
+  var classIds = CLASSES.map(function(c){return c.id;});
+  for(var i=0;i<numPlayers;i++)
+    state.players.push(newPlayer('p'+i, 'Jogador '+(i+1), classIds[i%classIds.length], i, {isAI:true}));
+  startGame(state);
+  var guard = 0;
+  while(state.phase!=='over' && guard++<20000){
+    var p = cur(state);
+    if(p.happy<0||p.happy>100) throw new Error('felicidade fora do limite');
+    if(p.pos<0||p.pos>39) throw new Error('posição fora do tabuleiro');
+    if(state.phase==='future'){ ackFuture(state); }
+    else if(state.phase==='roll'){
+      if(p.abilityLeft>0 && rng()<0.25) useAbility(state, rng);
+      rollDice(state, rng);
+      while(state.pendingSteps>0) stepOnce(state);
+      if(maybeTriggerEvent(state, rng)) applyPendingEvent(state);
+      resolveLanding(state, rng);
+    }
+    else if(state.phase==='choice'){ applyChoice(state, rng()<0.5?0:1, rng); }
+    else if(state.phase==='result' || state.phase==='card' || state.phase==='skipped'){ endTurn(state); }
+    else throw new Error('fase inesperada: '+state.phase);
+  }
+  if(state.phase!=='over') throw new Error('jogo não terminou');
+  if(!state.players.every(function(pl){return pl.finished;})) throw new Error('nem todos se aposentaram');
+  return { turns:state.turnNumber, ranking:state.ranking };
+}
+if(typeof module!=='undefined' && module.exports){
+  module.exports = { CLASSES:CLASSES, TILES:TILES, SORTE:SORTE, REVES:REVES, EVENTS:EVENTS,
+    newState:newState, newPlayer:newPlayer, startGame:startGame, simulateGame:simulateGame, scoreOf:scoreOf };
+}
+</script>
+
+<script>
+'use strict';
+/* ================= Interface ================= */
+var $ = function(id){ return document.getElementById(id); };
+var state = null;
+var session = { mode:null, myId:null, code:'', peer:null, conn:null, conns:{}, reconnectTries:0, intentionalLeave:false };
+var selectedClass = 'viajante';
+var soundOn = true, chatMsgs = [], lastModalKey = '', localModalOpen = false;
+var shownEventKey = '', confettiDoneFor = '', aiScheduledKey = '';
+var prevSnap = { rollId:0, resultId:0, eventSeq:0, positions:{} };
+var hostTimers = [], diceAnimTimer = null;
+
+function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g, function(c){
+  return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+function toast(msg){
+  var t = $('toast'); t.textContent = msg; t.classList.add('show');
+  clearTimeout(t._h); t._h = setTimeout(function(){ t.classList.remove('show'); }, 3400);
+}
+function showScreen(name){
+  ['menu','lobby','game'].forEach(function(s){ $('screen-'+s).classList.toggle('hidden', s!==name); });
+  window.scrollTo(0,0);
+}
+
+/* ---------- Retratos desenhados das classes (SVG) ---------- */
+function portraitSVG(cls){
+  var p = cls.portrait;
+  var hair = '';
+  if(p.style==='long') hair = '<path d="M28 96 L30 38 Q50 16 70 38 L72 96 L60 96 L59 52 Q50 40 41 52 L40 96 Z" fill="'+p.hair+'"/>';
+  else if(p.style==='bun') hair = '<circle cx="50" cy="24" r="11" fill="'+p.hair+'"/><path d="M31 52 Q32 28 50 27 Q68 28 69 52 Q60 40 50 40 Q40 40 31 52Z" fill="'+p.hair+'"/>';
+  else if(p.style==='curly') hair = '<circle cx="36" cy="38" r="11" fill="'+p.hair+'"/><circle cx="50" cy="30" r="13" fill="'+p.hair+'"/><circle cx="64" cy="38" r="11" fill="'+p.hair+'"/><circle cx="31" cy="50" r="8" fill="'+p.hair+'"/><circle cx="69" cy="50" r="8" fill="'+p.hair+'"/>';
+  else if(p.style==='slick') hair = '<path d="M31 50 Q33 26 54 27 Q70 29 69 48 Q58 36 44 39 Q35 41 31 50Z" fill="'+p.hair+'"/>';
+  else if(p.style==='messy') hair = '<path d="M30 52 L36 32 L44 42 L50 26 L57 40 L65 30 L70 52 Q60 39 50 39 Q40 39 30 52Z" fill="'+p.hair+'"/>';
+  else hair = '<path d="M31 50 Q33 29 50 28 Q67 29 69 50 Q59 39 50 39 Q41 39 31 50Z" fill="'+p.hair+'"/>';
+  var acc = '';
+  if(p.acc==='glasses') acc = '<g stroke="#17231d" stroke-width="2.6" fill="rgba(255,255,255,.18)"><rect x="34" y="50" width="13" height="11" rx="3"/><rect x="53" y="50" width="13" height="11" rx="3"/><path d="M47 54 L53 54" fill="none"/></g>';
+  else if(p.acc==='cowboy') acc = '<ellipse cx="50" cy="36" rx="34" ry="8" fill="#8a5a2b"/><path d="M34 36 Q36 16 50 16 Q64 16 66 36 Q50 30 34 36Z" fill="#a06a35"/><rect x="34" y="31" width="32" height="5" fill="#5d3a17"/>';
+  else if(p.acc==='chef') acc = '<g fill="#ffffff"><circle cx="38" cy="28" r="11"/><circle cx="50" cy="21" r="13"/><circle cx="62" cy="28" r="11"/><rect x="34" y="30" width="32" height="10" rx="3"/></g>';
+  else if(p.acc==='headband') acc = '<path d="M30 44 Q50 32 70 44 L70 36 Q50 25 30 36Z" fill="#ef476f"/>';
+  else if(p.acc==='earrings') acc = '<circle cx="31" cy="62" r="3.4" fill="#ffc93c"/><circle cx="69" cy="62" r="3.4" fill="#ffc93c"/>';
+  else if(p.acc==='rose') acc = '<g transform="translate(76,78)"><path d="M0 14 Q-3 4 0 -4" stroke="#078a63" stroke-width="3" fill="none"/><circle cx="0" cy="-8" r="7" fill="#e63946"/><circle cx="-3" cy="-10" r="3.4" fill="#ff7b93"/></g>';
+  else if(p.acc==='clock') acc = '<g transform="translate(78,30)"><circle r="12" fill="#fff8e9" stroke="#b06f00" stroke-width="3"/><path d="M0 0 L0 -7 M0 0 L5 3" stroke="#17231d" stroke-width="2.6" stroke-linecap="round"/></g>';
+  else if(p.acc==='music') acc = '<text x="74" y="42" font-size="24" fill="#0d6e91" font-weight="bold">♪</text><text x="12" y="34" font-size="18" fill="#ef476f" font-weight="bold">♫</text>';
+  return '<svg viewBox="0 0 100 100" role="img" aria-label="'+esc(cls.name)+'">'
+    + '<rect width="100" height="100" fill="'+p.bg+'"/>'
+    + '<path d="M14 100 Q18 76 50 74 Q82 76 86 100Z" fill="'+p.shirt+'"/>'
+    + '<rect x="43" y="64" width="14" height="14" rx="5" fill="'+p.skin+'"/>'
+    + '<ellipse cx="50" cy="52" rx="19" ry="21" fill="'+p.skin+'"/>'
+    + hair + acc
+    + '<circle cx="43" cy="54" r="2.2" fill="#17231d"/><circle cx="57" cy="54" r="2.2" fill="#17231d"/>'
+    + '<path d="M43 64 Q50 70 57 64" stroke="#17231d" stroke-width="2.4" fill="none" stroke-linecap="round"/>'
+    + '<circle cx="37" cy="61" r="3.4" fill="rgba(239,71,111,.35)"/><circle cx="63" cy="61" r="3.4" fill="rgba(239,71,111,.35)"/>'
+    + '</svg>';
+}
+
+/* ---------- Sons sintetizados ---------- */
+var audioCtx = null;
+function ensureAudio(){
+  if(!audioCtx){ try{ audioCtx = new (window.AudioContext||window.webkitAudioContext)(); }catch(e){} }
+  if(audioCtx && audioCtx.state==='suspended') audioCtx.resume();
+}
+function tone(freq, dur, type, vol, delay){
+  if(!soundOn || !audioCtx) return;
+  var t = audioCtx.currentTime + (delay||0);
+  var o = audioCtx.createOscillator(), g = audioCtx.createGain();
+  o.type = type||'sine'; o.frequency.setValueAtTime(freq, t);
+  g.gain.setValueAtTime(vol||0.12, t);
+  g.gain.exponentialRampToValueAtTime(0.001, t+dur);
+  o.connect(g); g.connect(audioCtx.destination);
+  o.start(t); o.stop(t+dur+0.02);
+}
+function sfx(name){
+  ensureAudio(); if(!audioCtx || !soundOn) return;
+  if(name==='dice'){ for(var i=0;i<7;i++) tone(180+Math.random()*260, .05, 'square', .05, i*.09); }
+  else if(name==='step'){ tone(520, .06, 'triangle', .07); }
+  else if(name==='coin'){ tone(988,.1,'square',.07); tone(1319,.16,'square',.07,.09); }
+  else if(name==='good'){ [523,659,784,1047].forEach(function(f,i){ tone(f,.16,'triangle',.11,i*.1); }); }
+  else if(name==='bad'){ [392,330,262].forEach(function(f,i){ tone(f,.2,'sawtooth',.06,i*.13); }); }
+  else if(name==='event'){ [784,988,784,1319].forEach(function(f,i){ tone(f,.14,'square',.08,i*.11); }); }
+  else if(name==='click'){ tone(660,.05,'triangle',.06); }
+  else if(name==='win'){ [523,659,784,1047,784,1047,1319].forEach(function(f,i){ tone(f,.22,'triangle',.12,i*.14); }); }
+}
+
+/* ---------- Menu: classes e nomes locais ---------- */
+function renderClassGrid(){
+  $('class-grid').innerHTML = CLASSES.map(function(cls){
+    return '<button type="button" class="class-card'+(cls.id===selectedClass?' sel':'')+'" data-class="'+cls.id+'" aria-pressed="'+(cls.id===selectedClass)+'">'
+      + '<span class="portrait">'+portraitSVG(cls)+'</span>'
+      + '<span class="cname">'+esc(cls.char)+' apresenta</span>'
+      + '<h3>'+cls.icon+' '+esc(cls.name)+'</h3>'
+      + '<span class="story">'+esc(cls.story)+'</span>'
+      + '<span class="cstats"><span>💰 '+fmt(cls.money)+'</span><span>😊 '+cls.happy+' felicidade</span></span>'
+      + '<ul><li class="good">💪 '+esc(cls.forte)+'</li>'
+      + '<li class="bad">🩹 '+esc(cls.fraqueza)+'</li>'
+      + '<li class="abil">✨ <b>'+esc(cls.ability)+'</b> ('+cls.abilityUses+'x): '+esc(cls.abilityDesc)+'</li></ul>'
+      + '</button>';
+  }).join('');
+  Array.prototype.forEach.call(document.querySelectorAll('.class-card'), function(btn){
+    btn.addEventListener('click', function(){
+      selectedClass = btn.getAttribute('data-class'); sfx('click'); renderClassGrid();
+    });
+  });
+}
+function renderLocalNames(){
+  var n = parseInt($('sel-local-count').value,10);
+  var defaults = ['Fernando','Amigo 2','Amiga 3','Amigo 4','Amiga 5','Amigo 6'];
+  var used = [selectedClass];
+  var html = '';
+  for(var i=0;i<n;i++){
+    var clsId = i===0 ? selectedClass : CLASSES.filter(function(c){ return used.indexOf(c.id)<0; })[0].id;
+    if(i>0) used.push(clsId);
+    html += '<div class="local-row"><input maxlength="16" id="local-name-'+i+'" value="'+defaults[i]+'" aria-label="Nome do jogador '+(i+1)+'">'
+      + '<select id="local-class-'+i+'" aria-label="Classe do jogador '+(i+1)+'">'
+      + CLASSES.map(function(c){ return '<option value="'+c.id+'"'+(c.id===clsId?' selected':'')+'>'+c.icon+' '+esc(c.name)+'</option>'; }).join('')
+      + '</select></div>';
+  }
+  $('local-names').innerHTML = html;
+}
+
+/* ---------- Tabuleiro ---------- */
+function tileCoord(i){
+  if(i<=10) return {row:11, col:11-i};
+  if(i<=20) return {row:11-(i-10), col:1};
+  if(i<=30) return {row:1, col:1+(i-20)};
+  return {row:1+(i-30), col:11};
+}
+function tileSide(i){ return i<10?'side-b':i<20?'side-l':i<30?'side-t':'side-r'; }
+function buildBoard(){
+  $('board').innerHTML = TILES.map(function(t,i){
+    var c = tileCoord(i), corner = (i%10===0);
+    return '<div class="tile '+tileSide(i)+(corner?' corner':'')+(t.type==='sorte'||t.type==='reves'?' special '+t.type:'')+'"'
+      + ' id="tile-'+i+'" style="grid-row:'+c.row+';grid-column:'+c.col+';--tc:'+t.color+'" title="'+esc(t.name)+'">'
+      + '<span class="strip"></span><span class="ticon">'+t.icon+'</span><span class="tname">'+esc(t.name)+'</span></div>';
+  }).join('');
+  TILES.forEach(function(t,i){
+    $('tile-'+i).addEventListener('click', function(){ showTileInfo(i); });
+  });
+}
+function pawnCenter(pos){
+  var c = tileCoord(pos);
+  return { x:(c.col-0.5)/11*100, y:(c.row-0.5)/11*100 };
+}
+var PAWN_OFFSETS = [[0,0],[-1.9,-1.9],[1.9,-1.9],[-1.9,1.9],[1.9,1.9],[0,-2.6]];
+function renderPawns(){
+  var layer = $('pawns-layer');
+  var byPos = {};
+  state.players.forEach(function(p){ (byPos[p.pos]=byPos[p.pos]||[]).push(p); });
+  var seen = {};
+  state.players.forEach(function(p, idx){
+    seen[p.id] = true;
+    var el = document.getElementById('pawn-'+p.id);
+    if(!el){
+      el = document.createElement('div');
+      el.id = 'pawn-'+p.id; el.className = 'pawn';
+      el.innerHTML = '<div class="body"></div><div class="pname"></div>';
+      layer.appendChild(el);
+    }
+    var group = byPos[p.pos], gi = group.indexOf(p);
+    var off = group.length>1 ? PAWN_OFFSETS[gi%PAWN_OFFSETS.length] : [0,0];
+    var c = pawnCenter(p.pos);
+    el.style.left = (c.x+off[0])+'%'; el.style.top = (c.y+off[1])+'%';
+    var tc = tileCoord(p.pos);
+    el.className = 'pawn' + (idx===state.currentIdx && state.phase!=='over' ? ' active':'') + (p.finished?' finished':'')
+      + (tc.row>=10?' label-above':'') + (tc.col>=10?' label-left':'') + (tc.col<=2?' label-right':'');
+    var body = el.querySelector('.body');
+    body.style.background = p.color; body.style.borderColor = p.color;
+    body.style.boxShadow = '0 5px 12px rgba(0,0,0,.45), 0 0 0 3px #fff';
+    var clsKey = p.classId;
+    if(body.getAttribute('data-cls')!==clsKey){
+      body.setAttribute('data-cls', clsKey);
+      body.innerHTML = portraitSVG(classById(p.classId));
+    }
+    el.querySelector('.pname').textContent = p.name;
+    el.title = p.name+' — '+classById(p.classId).name;
+  });
+  Array.prototype.forEach.call(layer.children, function(el){
+    if(!seen[el.id.replace('pawn-','')]) el.remove();
+  });
+  TILES.forEach(function(t,i){
+    var el = $('tile-'+i);
+    if(el) el.classList.toggle('current-tile', state.players[state.currentIdx] && state.players[state.currentIdx].pos===i && state.phase!=='over');
+  });
+}
+
+/* ---------- Dados ---------- */
+var PIP_MAP = {1:[4],2:[0,8],3:[0,4,8],4:[0,2,6,8],5:[0,2,4,6,8],6:[0,2,3,5,6,8]};
+function setDie(el, val){
+  var html = '';
+  for(var i=0;i<9;i++) html += '<span class="pip'+(PIP_MAP[val].indexOf(i)>=0?' on':'')+'"></span>';
+  el.innerHTML = html;
+}
+function animateDice(finalDice){
+  var d1=$('die1'), d2=$('die2');
+  d1.classList.add('rolling'); d2.classList.add('rolling');
+  clearInterval(diceAnimTimer);
+  var ticks = 0;
+  diceAnimTimer = setInterval(function(){
+    setDie(d1, 1+Math.floor(Math.random()*6));
+    setDie(d2, 1+Math.floor(Math.random()*6));
+    if(++ticks>=8){
+      clearInterval(diceAnimTimer);
+      d1.classList.remove('rolling'); d2.classList.remove('rolling');
+      setDie(d1, finalDice[0]); setDie(d2, finalDice[1]);
+    }
+  }, 85);
+}
+
+/* ---------- Quem sou eu / é minha vez ---------- */
+function mePlayer(){
+  if(!state) return null;
+  if(session.mode==='local') return state.players[state.currentIdx] || state.players[0];
+  return state.players.filter(function(p){ return p.id===session.myId; })[0] || null;
+}
+function isMyTurn(){
+  if(!state || !state.players.length) return false;
+  if(session.mode==='local') return true;
+  var c = state.players[state.currentIdx];
+  return c && c.id===session.myId;
+}
+function amHost(){ return session.mode!=='online-guest'; }
+function happyFace(h){ return h>=75?'😄':h>=55?'😊':h>=35?'😐':h>=18?'😟':'😭'; }
+
+function renderPlayers(){
+  $('players').innerHTML = state.players.map(function(p, idx){
+    var cls = classById(p.classId);
+    var badges = '';
+    if(p.isHost) badges += ' <span class="badge">anfitrião</span>';
+    if(p.isAI) badges += ' <span class="badge ai">simulado</span>';
+    if(p.finished) badges += ' <span class="badge grey">🏖️ aposentado</span>';
+    else if(!p.connected) badges += ' <span class="badge grey">📴 desconectado</span>';
+    return '<div class="pcard'+(idx===state.currentIdx&&state.phase!=='over'?' turn':'')+(p.connected?'':' off')+'" style="--pc:'+p.color+'">'
+      + '<div class="phead"><span class="dot" style="background:'+p.color+'">'+cls.icon+'</span>'
+      + '<span class="nm">'+esc(p.name)+'</span>'+(idx===state.currentIdx&&state.phase!=='over'?'<span>🎲</span>':'')+'</div>'
+      + '<div class="classline">'+esc(cls.char)+', '+esc(cls.name)+badges+'</div>'
+      + '<div class="stats">'
+      + '<span>💰 <b class="'+(p.money<0?'neg':'')+'">'+fmt(p.money)+'</b></span>'
+      + '<span>'+happyFace(p.happy)+' <b>'+p.happy+'</b> felicidade</span>'
+      + '<span>🏠 patrimônio <b>'+fmt(p.pat)+'</b></span>'
+      + '<span>⭐ pontos <b>'+fmt(scoreOf(p))+'</b></span></div>'
+      + '<div class="happybar"><i style="width:'+p.happy+'%"></i></div>'
+      + '<div class="meta">📅 Volta '+Math.min(p.laps+ (p.finished?0:1), state.lapsTarget)+' de '+state.lapsTarget
+      + ' · ✨ habilidade: '+p.abilityLeft+'x'
+      + (p.futures.length?' · ⏳ '+p.futures.length+' pendência(s)':'')
+      + (p.shield?' · 🕰️ escudo ativo':'')+(p.discountNext?' · 🌹 charme ativo':'')
+      + (p.skipNext?' · 🐕 vai perder a vez':'')+'</div></div>';
+  }).join('');
+}
+function renderCenter(){
+  var c = state.players[state.currentIdx];
+  var banner = '', hint = '';
+  if(state.phase==='over') banner = '🏆 Fim de jogo! Veja o pódio';
+  else if(c){
+    banner = 'Vez de <span class="who">'+esc(c.name)+'</span> · '+classById(c.classId).icon+' '+esc(classById(c.classId).name);
+    if(state.phase==='roll') hint = isMyTurn() ? 'Sua vez! Pode usar a habilidade e depois rolar os dados.' : 'Aguardando '+c.name+' rolar os dados…';
+    else if(state.phase==='moving') hint = c.name+' rolou '+state.dice[0]+' + '+state.dice[1]+' e está andando casa por casa…';
+    else if(state.phase==='event') hint = '⚡ EVENTO ALEATÓRIO no tabuleiro!';
+    else if(state.phase==='choice') hint = isMyTurn() ? 'Decida com sabedoria (ou com o coração).' : c.name+' está decidindo o futuro…';
+    else if(state.phase==='future') hint = 'O passado voltou pra cobrar (ou recompensar) '+c.name+'.';
+    else if(state.phase==='skipped') hint = 'O caramelo roubou a vez de '+c.name+'!';
+    else hint = state.lastEvent || '';
+  }
+  $('turn-banner').innerHTML = banner;
+  $('center-hint').textContent = hint;
+  var btn = $('btn-roll');
+  btn.disabled = !(state.phase==='roll' && isMyTurn());
+  btn.textContent = state.phase==='roll' && isMyTurn() ? '🎲 Rolar os dados' : '🎲 '+(c?('Vez de '+c.name):'Aguarde');
+  if(state.rollId!==prevSnap.rollId){
+    prevSnap.rollId = state.rollId;
+    if(state.rollId>0){ animateDice(state.dice); sfx('dice'); }
+    else { setDie($('die1'), state.dice[0]); setDie($('die2'), state.dice[1]); }
+  }
+  /* sons de passo */
+  state.players.forEach(function(p){
+    if(prevSnap.positions[p.id]!==undefined && prevSnap.positions[p.id]!==p.pos && state.phase==='moving') sfx('step');
+    prevSnap.positions[p.id] = p.pos;
+  });
+  if(state.resultId!==prevSnap.resultId){
+    prevSnap.resultId = state.resultId;
+    if(state.result && (state.phase==='result'||state.phase==='card')){
+      sfx((state.result.dm + state.result.dh*30) >= 0 ? 'coin' : 'bad');
+    }
+  }
+}
+function renderLog(){
+  var el = $('log');
+  var html = state.log.slice().reverse().map(function(l){
+    return '<div class="log-item '+l.kind+'">'+l.txt+'</div>';
+  }).join('');
+  if(el.getAttribute('data-html')!==html){ el.setAttribute('data-html', html); el.innerHTML = html || '<div class="log-item">A partida ainda não começou.</div>'; }
+}
+function renderSidePanels(){
+  var me = mePlayer();
+  /* futuros */
+  var fp = $('futures-panel');
+  if(me && me.futures.length && state.phase!=='lobby'){
+    fp.classList.remove('hidden');
+    $('futures-list').innerHTML = me.futures.map(function(f){
+      var inTurns = Math.max(0, f.due - me.turnCount);
+      return '<div class="future-item">⏳ '+(inTurns===0?'Na sua próxima vez':('Daqui a '+inTurns+(inTurns===1?' turno seu':' turnos seus')))
+        +' — consequência de <b>'+esc(f.from||'uma decisão')+'</b>. O que será que vem aí?</div>';
+    }).join('');
+  } else fp.classList.add('hidden');
+  /* habilidade + modificadores */
+  var ap = $('ability-panel');
+  if(me && state.phase!=='lobby' && state.phase!=='over'){
+    var cls = classById(me.classId);
+    ap.classList.remove('hidden');
+    $('ability-title').textContent = cls.icon+' '+cls.char+', '+cls.name+(session.mode==='local'?' (vez de '+me.name+')':'');
+    $('mod-list').innerHTML =
+      '<div>💪 <b>Forte:</b> '+esc(cls.forte)+'</div>'
+      + '<div>🩹 <b>Fraqueza:</b> '+esc(cls.fraqueza)+'</div>'
+      + (me.shield?'<div>🕰️ Escudo Temporal ativo: próxima perda anulada.</div>':'')
+      + (me.discountNext?'<div>🌹 Charme ativo: próxima decisão pela metade.</div>':'')
+      + (me.extraSteps?'<div>🏃 Bônus de +'+me.extraSteps+' casas no próximo rolamento.</div>':'');
+    var btn = $('btn-ability');
+    btn.textContent = '✨ '+cls.ability+' ('+me.abilityLeft+'x restantes)';
+    btn.disabled = !(state.phase==='roll' && isMyTurn() && me.abilityLeft>0);
+    $('ability-hint').textContent = cls.abilityDesc
+      + (state.phase==='roll' && isMyTurn() ? ' Use antes de rolar os dados, se quiser.' : ' Só pode usar na sua vez, antes de rolar.');
+  } else ap.classList.add('hidden');
+  /* anfitrião */
+  var hp = $('host-panel');
+  var showHost = amHost() && state.phase!=='lobby' && state.phase!=='over' && session.mode!=='local';
+  hp.classList.toggle('hidden', !showHost);
+  if(showHost){
+    var c = state.players[state.currentIdx];
+    $('btn-skip').classList.toggle('hidden', !(c && !c.connected && ['roll','choice','result','card','future','skipped'].indexOf(state.phase)>=0));
+    if(c) $('btn-skip').textContent = '⏭️ Pular vez de '+c.name+' (desconectado)';
+  }
+  $('head-code').textContent = session.mode==='online-host'||session.mode==='online-guest'
+    ? '· Sala '+state.code : session.mode==='solo' ? '· 🧪 teste solo' : '· 🛋️ mesmo aparelho';
+}
+function renderEventLayer(){
+  var layer = $('event-layer');
+  if(state.phase!=='event' || !state.event){ layer.classList.remove('show'); shownEventKey=''; return; }
+  var e = state.event, key = e.seq+'-'+(e.applied?'1':'0');
+  if(key===shownEventKey) return;
+  var firstShow = shownEventKey==='';
+  shownEventKey = key;
+  if(firstShow) sfx('event');
+  var actors = '';
+  if(e.anim==='plane') actors = '<div class="event-actor anim-plane" style="left:-16%;top:14%">✈️</div>'
+    + '<div class="event-actor anim-drop" style="left:46%">🎁</div>';
+  else if(e.anim==='drop') actors = '<div class="event-actor anim-drop" style="left:44%">🪂</div>';
+  else if(e.anim==='rain') actors = [12,30,48,66,84].map(function(x,i){
+    return '<div class="event-actor anim-rain" style="left:'+x+'%;animation-delay:'+(i*0.18)+'s;font-size:clamp(30px,6vw,54px)">'+(e.id==='chuva-pix'?'💸':'🕊️')+'</div>';
+  }).join('');
+  else if(e.anim==='slide') actors = '<div class="event-actor anim-slide" style="left:-18%;bottom:8%">'+e.icon+'</div>';
+  else if(e.anim==='run') actors = '<div class="event-actor anim-run" style="left:-16%;bottom:16%">'+e.icon+'</div>';
+  else if(e.anim==='spin') actors = '<div class="event-actor anim-spin" style="left:-14%;top:28%">🎩</div>';
+  else actors = '<div class="event-actor anim-pop" style="left:42%;top:44%">'+e.icon+'</div>';
+  var effect = '';
+  if(e.applied){
+    if(e.effectTxt) effect = e.effectTxt;
+    else if(e.move) effect = e.playerName+' '+(e.move>0?'avançou '+e.move:'voltou '+(-e.move))+' casas!';
+    else if(e.dm||e.dh) effect = e.playerName+': '+(e.dm?fmt(e.dm):'')+(e.dh?(' · '+(e.dh>0?'+':'')+e.dh+' felicidade'):'');
+  }
+  layer.innerHTML = actors
+    + '<div class="event-banner'+(e.good?'':' bad')+'"><div class="e-kicker">⚡ Evento aleatório</div>'
+    + '<div class="e-title">'+e.icon+' '+esc(e.title)+'</div>'
+    + '<div class="e-txt">'+esc(e.txt)+'</div>'
+    + (effect?'<div class="e-txt" style="margin-top:6px;font-size:1.05em"><b>'+esc(effect)+'</b></div>':'')
+    + '</div>';
+  layer.classList.add('show');
+}
+</script>
+
+<script>
+'use strict';
+/* ================= Modais ================= */
+function riskOf(opt){
+  if(opt.outs.length===1) return ['seguro','🟢 Seguro'];
+  var vals = opt.outs.map(function(o){ return (o.m||0)+(o.p||0)+((o.f)?o.f[1]+o.f[3]:0); });
+  var spread = Math.max.apply(null,vals)-Math.min.apply(null,vals);
+  return spread>=4500 ? ['maluco','🔴 Maluco'] : ['arriscado','🟠 Arriscado'];
+}
+function deltaChips(dm,dh,dp,futureTxt,notes){
+  var h = '<div class="deltas">';
+  if(dm) h += '<span class="delta '+(dm>0?'pos':'neg')+'">💰 '+(dm>0?'+':'')+fmt(dm)+'</span>';
+  if(dh) h += '<span class="delta '+(dh>0?'pos':'neg')+'">'+happyFace(50+dh)+' '+(dh>0?'+':'')+dh+' felicidade</span>';
+  if(dp) h += '<span class="delta '+(dp>0?'pos':'neg')+'">🏠 '+(dp>0?'+':'')+fmt(dp)+' patrimônio</span>';
+  if(!dm&&!dh&&!dp) h += '<span class="delta">Sem mudança imediata</span>';
+  h += '</div>';
+  if(notes && notes.length) h += notes.map(function(n){ return '<p class="m-sub" style="margin:4px 0">'+esc(n)+'</p>'; }).join('');
+  if(futureTxt) h += '<p class="m-sub" style="margin:8px 0 0"><span class="delta future">'+esc(futureTxt)+'</span></p>';
+  return h;
+}
+function openModal(html){ $('modal').innerHTML = html; $('overlay').classList.add('open'); }
+function closeModal(){ $('overlay').classList.remove('open'); localModalOpen=false; lastModalKey=''; }
+
+function renderModal(){
+  if(localModalOpen) return;
+  var phase = state.phase, c = state.players[state.currentIdx];
+  var key = [phase, state.currentIdx, state.pendingTile, state.resultId,
+    state.futureNotes.length, isMyTurn()?'me':'other'].join('|');
+  if(['choice','result','card','future','skipped','over'].indexOf(phase)<0){
+    if(lastModalKey){ closeModal(); }
+    return;
+  }
+  if(key===lastModalKey) return;
+  lastModalKey = key;
+  var mine = isMyTurn();
+
+  if(phase==='choice'){
+    var tile = TILES[state.pendingTile];
+    var cls = classById(c.classId);
+    openModal(
+      '<div class="m-who">'+cls.icon+' '+esc(c.name)+' caiu aqui</div>'
+      + '<div class="m-icon">'+tile.icon+'</div><h2>'+esc(tile.name)+'</h2>'
+      + '<p class="m-sub">'+esc(tile.q)+'</p>'
+      + (state.choiceHint?'<p class="m-sub" style="color:#b06f00">'+esc(state.choiceHint)+'</p>':'')
+      + '<div class="options">' + tile.opts.map(function(opt,i){
+          var r = riskOf(opt);
+          return '<button type="button" class="opt" data-opt="'+i+'" '+(mine?'':'disabled')+'>'
+            + '<span class="risk '+r[0]+'">'+r[1]+'</span>'
+            + '<span class="opt-label">'+esc(opt.label)+'</span>'
+            + '<span class="opt-desc">'+esc(opt.desc)+'</span></button>';
+        }).join('') + '</div>'
+      + (mine ? '<p class="waiting-note">Escolha uma opção pra continuar. Pode ficar no vermelho — a vida é assim mesmo.</p>'
+              : '<p class="waiting-note">⏳ '+esc(c.name)+' está decidindo… torce aí!</p>')
+    );
+    Array.prototype.forEach.call(document.querySelectorAll('.opt'), function(btn){
+      btn.addEventListener('click', function(){
+        sfx('click');
+        sendIntent({type:'choice', idx:parseInt(btn.getAttribute('data-opt'),10)});
+      });
+    });
+  }
+  else if(phase==='result' || phase==='card' || phase==='skipped'){
+    var r = state.result || {};
+    var endLabel = state.doubles && phase!=='skipped' ? '🎲 Dados iguais: jogar de novo!' : 'Encerrar vez ➡️';
+    openModal(
+      '<div class="m-who">'+esc(c.name)+(r.choiceLabel?(' escolheu: '+esc(r.choiceLabel)):'')+'</div>'
+      + '<div class="m-icon">'+(r.icon||'🎲')+'</div><h2>'+esc(r.title||'Resultado')+'</h2>'
+      + '<p class="m-sub">'+esc(r.txt||'')+'</p>'
+      + deltaChips(r.dm,r.dh,r.dp,r.futureTxt,r.notes)
+      + '<div class="m-actions"><button class="btn btn-green" id="m-end" '+(mine?'':'disabled')+'>'+endLabel+'</button></div>'
+      + (mine?'':'<p class="waiting-note">⏳ Aguardando '+esc(c.name)+' encerrar a vez…</p>')
+    );
+    var eb = $('m-end');
+    if(eb) eb.addEventListener('click', function(){ sfx('click'); sendIntent({type:'end'}); });
+  }
+  else if(phase==='future'){
+    openModal(
+      '<div class="m-who">⏳ O passado voltou pra '+esc(c.name)+'</div>'
+      + '<div class="m-icon">⏳</div><h2>Consequências!</h2>'
+      + state.futureNotes.map(function(n){
+          return '<p class="m-sub" style="margin-bottom:2px">'+esc(n.txt)+'</p>'
+            + deltaChips(n.dm,n.dh,n.dp,'',n.notes);
+        }).join('')
+      + '<div class="m-actions"><button class="btn btn-gold" id="m-ack" '+(mine?'':'disabled')+'>Beleza, minha vez de rolar 🎲</button></div>'
+      + (mine?'':'<p class="waiting-note">⏳ Aguardando '+esc(c.name)+'…</p>')
+    );
+    var ab = $('m-ack');
+    if(ab) ab.addEventListener('click', function(){ sfx('click'); sendIntent({type:'ackFuture'}); });
+  }
+  else if(phase==='over'){
+    var medals = ['🥇','🥈','🥉','4º','5º','6º'];
+    openModal(
+      '<div class="m-icon">🏆</div><h2>Pódio da Vida</h2>'
+      + '<p class="m-sub">Todo mundo se aposentou. Pontuação = dinheiro + patrimônio + felicidade × 150.</p>'
+      + '<div class="podium">' + state.ranking.map(function(r,i){
+          var cls = classById(r.classId);
+          return '<div class="podium-row'+(i===0?' first':'')+'"><span class="medal">'+medals[i]+'</span>'
+            + '<span class="dot" style="background:'+r.color+'">'+cls.icon+'</span>'
+            + '<div class="who"><div class="nm">'+esc(r.name)+' <small style="color:#b06f00">· '+esc(cls.char)+', '+esc(cls.name)+'</small></div>'
+            + '<div class="life">'+esc(r.name)+' '+esc(lifeSummary(r))+'<br>💰 '+fmt(r.money)+' · 🏠 '+fmt(r.pat)+' · '+happyFace(r.happy)+' '+r.happy+' felicidade · '+r.decisions+' decisões</div></div>'
+            + '<div class="score">'+fmt(r.score)+'<small>pontos</small></div></div>';
+        }).join('') + '</div>'
+      + '<div class="m-actions">'
+      + (amHost() ? '<button class="btn btn-green" id="m-again">🔁 Jogar de novo com a mesma galera</button>' : '<p class="waiting-note">⏳ O anfitrião pode começar outra partida com a mesma galera.</p>')
+      + '<button class="btn btn-ghost" id="m-menu" style="color:#5d4a22;border-color:#d8c690">Voltar ao menu</button></div>'
+    );
+    var again = $('m-again');
+    if(again) again.addEventListener('click', function(){ sendIntent({type:'playAgain'}); });
+    $('m-menu').addEventListener('click', function(){ quitToMenu(); });
+    if(confettiDoneFor!==String(state.turnNumber)+state.ranking[0].id){
+      confettiDoneFor = String(state.turnNumber)+state.ranking[0].id;
+      sfx('win'); launchConfetti();
+    }
+  }
+}
+function showTileInfo(i){
+  if(state && ['choice','result','card','future','skipped','over'].indexOf(state.phase)>=0) return;
+  var t = TILES[i];
+  localModalOpen = true;
+  var body = '';
+  if(t.type==='dec'){
+    body = '<p class="m-sub">'+esc(t.q)+'</p><div class="options">'
+      + t.opts.map(function(o){ var r=riskOf(o);
+          return '<div class="opt" style="cursor:default"><span class="risk '+r[0]+'">'+r[1]+'</span>'
+            + '<span class="opt-label">'+esc(o.label)+'</span><span class="opt-desc">'+esc(o.desc)+'</span></div>';
+        }).join('') + '</div>';
+  } else if(t.type==='sorte') body = '<p class="m-sub">Carta de Sorte: restituição, promoção, bônus… coisa boa vem aí.</p>';
+  else if(t.type==='reves') body = '<p class="m-sub">Carta de Revés: pneu furado, celular na privada, boleto surpresa… segura firme.</p>';
+  else body = '<p class="m-sub">'+esc(t.q||'')+' Passar por aqui rende salário de '+fmt(START_SALARY)+'.</p>';
+  openModal('<div class="m-icon">'+t.icon+'</div><h2>'+esc(t.name)+'</h2>'+body
+    + '<div class="m-actions"><button class="btn btn-gold" id="m-close">Fechar</button></div>');
+  $('m-close').addEventListener('click', closeModal);
+}
+function showRules(){
+  localModalOpen = true;
+  openModal('<div class="m-icon">📖</div><h2>Como joga</h2><ul class="rules-list">'
+    + '<li><b>Na sua vez</b>, role os 2 dados e ande casa por casa. Dados iguais = joga de novo.</li>'
+    + '<li><b>Cada casinha</b> é uma decisão da vida com 2 opções: segura, arriscada ou maluca. Muita decisão volta daqui a alguns turnos (a faculdade forma, o primo enriquece, o Monza quebra…).</li>'
+    + '<li><b>Classes:</b> cada personagem tem forte, fraqueza e habilidade especial que valem de verdade conforme a casa. Ninguém repete classe na sala.</li>'
+    + '<li><b>Eventos aleatórios:</b> aviãozinho dropando presente, jacaré mordendo, chuva de Pix… acontecem de surpresa e todo mundo vê.</li>'
+    + '<li><b>Dinheiro, felicidade e patrimônio:</b> ficar no vermelho paga 10% de juros no Ano Novo.</li>'
+    + '<li><b>Ano Novo:</b> passar pelo início paga salário. Completar todas as voltas = aposentadoria.</li>'
+    + '<li><b>Vence</b> quem tiver mais pontos: dinheiro + patrimônio + felicidade × 150.</li></ul>'
+    + '<div class="m-actions"><button class="btn btn-gold" id="m-close">Entendi, bora jogar</button></div>');
+  $('m-close').addEventListener('click', closeModal);
+}
+function launchConfetti(){
+  var cv = $('confetti'), ctx = cv.getContext('2d');
+  cv.width = innerWidth; cv.height = innerHeight; cv.style.display='block';
+  var colors = ['#ffc93c','#ef476f','#06d6a0','#118ab2','#ff9f1c','#7b5ea7'];
+  var parts = [];
+  for(var i=0;i<160;i++) parts.push({x:Math.random()*cv.width, y:-20-Math.random()*cv.height*.5,
+    w:6+Math.random()*7, h:8+Math.random()*9, vy:2.2+Math.random()*3.2, vx:-1.6+Math.random()*3.2,
+    rot:Math.random()*Math.PI, vr:-.12+Math.random()*.24, c:colors[i%colors.length]});
+  var start = Date.now();
+  (function frame(){
+    ctx.clearRect(0,0,cv.width,cv.height);
+    parts.forEach(function(p){
+      p.x+=p.vx; p.y+=p.vy; p.rot+=p.vr;
+      ctx.save(); ctx.translate(p.x,p.y); ctx.rotate(p.rot);
+      ctx.fillStyle=p.c; ctx.fillRect(-p.w/2,-p.h/2,p.w,p.h); ctx.restore();
+    });
+    if(Date.now()-start<4200) requestAnimationFrame(frame);
+    else { cv.style.display='none'; ctx.clearRect(0,0,cv.width,cv.height); }
+  })();
+}
+
+/* ================= Render geral ================= */
+function render(){
+  if(!state){ showScreen('menu'); return; }
+  if(state.phase==='lobby'){ renderLobby(); showScreen('lobby'); return; }
+  showScreen('game');
+  renderPawns(); renderPlayers(); renderCenter(); renderLog(); renderSidePanels(); renderEventLayer(); renderModal();
+}
+function renderLobby(){
+  $('lobby-code').textContent = state.code || '------';
+  $('lobby-players').innerHTML = state.players.map(function(p){
+    var cls = classById(p.classId);
+    return '<div class="lobby-player"><span class="dot" style="background:'+p.color+'">'+cls.icon+'</span>'
+      + '<span style="flex:1">'+esc(p.name)+' <small style="color:var(--gold)">· '+esc(cls.char)+', '+esc(cls.name)+'</small></span>'
+      + (p.isHost?'<span class="badge">👑 anfitrião</span>':'')
+      + (p.id===session.myId?'<span class="badge grey">você</span>':'')
+      + (p.connected?'':'<span class="badge grey">📴</span>') + '</div>';
+  }).join('') + (state.players.length<6
+      ? '<div class="lobby-player" style="opacity:.55"><span class="dot" style="background:rgba(255,255,255,.2)">⏳</span><span>Aguardando amigos entrarem com o código… ('+state.players.length+'/6)</span></div>' : '');
+  var host = amHost();
+  $('btn-start').classList.toggle('hidden', !host);
+  $('lobby-wait').classList.toggle('hidden', host);
+  $('sel-lobby-laps').disabled = !host;
+  $('sel-lobby-laps').value = String(state.lapsTarget);
+  if(host){
+    $('btn-start').disabled = state.players.length<2;
+    $('btn-start').textContent = state.players.length<2
+      ? '🎲 Aguardando pelo menos 1 amigo entrar…'
+      : '🎲 Começar com '+state.players.length+' jogadores';
+  }
+  $('lobby-sub').innerHTML = host
+    ? 'Manda o código <b>'+esc(state.code)+'</b> pros amigos. Quando começar, <b>todos</b> que estiverem na sala entram na partida — ninguém fica de fora.'
+    : 'Você entrou na sala <b>'+esc(state.code)+'</b>. Quando o anfitrião começar, todo mundo da sala joga junto.';
+}
+function renderChat(){
+  var el = $('chat-log');
+  el.innerHTML = chatMsgs.map(function(m){
+    return '<div class="log-item"><b style="color:'+(m.color||'#ffc93c')+'">'+esc(m.from)+':</b> '+esc(m.text)+'</div>';
+  }).join('') || '<div class="log-item">Nenhuma mensagem ainda. Manda a primeira zoeira!</div>';
+  el.scrollTop = el.scrollHeight;
+}
+
+/* ================= Anfitrião: valida e sincroniza ================= */
+function later(fn, ms){ var t=setTimeout(fn,ms); hostTimers.push(t); return t; }
+function clearHostTimers(){ hostTimers.forEach(clearTimeout); hostTimers=[]; }
+function broadcast(){
+  if(!state) return;
+  state.v++;
+  render();
+  if(session.mode==='online-host'){
+    Object.keys(session.conns).forEach(function(id){
+      var conn = session.conns[id];
+      if(conn && conn.open){ try{ conn.send({type:'state', state:state}); }catch(e){} }
+    });
+  }
+  maybeAI();
+}
+function sendIntent(intent){
+  ensureAudio();
+  if(session.mode==='online-guest'){
+    if(session.conn && session.conn.open) session.conn.send({type:'intent', intent:intent});
+    else toast('⚠️ Sem conexão com a sala. Tenta reconectar.');
+    return;
+  }
+  var actor = session.mode==='local' && state && ['roll','choice','end','ackFuture','ability'].indexOf(intent.type)>=0
+    ? state.players[state.currentIdx].id : session.myId;
+  hostHandleIntent(actor, intent);
+}
+function hostHandleIntent(playerId, intent){
+  if(!state || !intent) return;
+  var p = state.players.filter(function(x){ return x.id===playerId; })[0];
+  var c = state.players[state.currentIdx];
+  var isHostPlayer = p && p.isHost;
+  switch(intent.type){
+    case 'roll':
+      if(state.phase!=='roll' || !c || c.id!==playerId) return;
+      rollDice(state, Math.random);
+      broadcast();
+      later(stepLoop, 820);
+      break;
+    case 'choice':
+      if(state.phase!=='choice' || !c || c.id!==playerId) return;
+      if(intent.idx!==0 && intent.idx!==1) return;
+      applyChoice(state, intent.idx, Math.random);
+      broadcast();
+      break;
+    case 'ackFuture':
+      if(state.phase!=='future' || !c || c.id!==playerId) return;
+      ackFuture(state);
+      broadcast();
+      break;
+    case 'end':
+      if(['result','card','skipped'].indexOf(state.phase)<0 || !c || c.id!==playerId) return;
+      endTurn(state);
+      broadcast();
+      break;
+    case 'ability':
+      if(state.phase!=='roll' || !c || c.id!==playerId || c.abilityLeft<=0) return;
+      useAbility(state, Math.random);
+      broadcast();
+      break;
+    case 'chat': {
+      if(!p || !intent.text) return;
+      var msg = { from:p.name, text:String(intent.text).slice(0,140), color:p.color };
+      chatMsgs.push(msg); renderChat();
+      Object.keys(session.conns).forEach(function(id){
+        var conn = session.conns[id];
+        if(conn && conn.open){ try{ conn.send({type:'chat', msg:msg}); }catch(e){} }
+      });
+      break;
+    }
+    case 'start':
+      if(!isHostPlayer || state.phase!=='lobby' || state.players.length<2) return;
+      startGame(state); /* foto da sala inteira: ninguém fica de fora */
+      broadcast();
+      break;
+    case 'setLaps':
+      if(!isHostPlayer || state.phase!=='lobby') return;
+      state.lapsTarget = [3,5,8].indexOf(intent.laps)>=0 ? intent.laps : 5;
+      broadcast();
+      break;
+    case 'playAgain':
+      if(!isHostPlayer || state.phase!=='over') return;
+      state.phase='lobby'; state.ranking=null; state.result=null; state.event=null; state.log=[];
+      state.players.forEach(function(pl){ pl.finished=false; pl.pos=0; pl.futures=[]; });
+      confettiDoneFor='';
+      broadcast();
+      break;
+    case 'endEarly':
+      if(!isHostPlayer || state.phase==='lobby' || state.phase==='over') return;
+      clearHostTimers();
+      log(state, '🏁 O anfitrião encerrou a partida e chamou todo mundo pro pódio.', 'info');
+      gameOver(state);
+      broadcast();
+      break;
+    case 'skip':
+      if(!isHostPlayer || !c || c.connected) return;
+      if(['roll','choice','result','card','future','skipped'].indexOf(state.phase)<0) return;
+      log(state, '⏭️ O anfitrião pulou a vez de <b>'+c.name+'</b> (desconectado).', 'info');
+      state.doubles = false; state.pendingSkip = false;
+      endTurn(state);
+      broadcast();
+      break;
+  }
+}
+function stepLoop(){
+  if(!state || state.phase!=='moving') return;
+  stepOnce(state);
+  broadcast();
+  if(state.pendingSteps>0){ later(stepLoop, 380); return; }
+  later(function(){
+    if(!state || state.phase!=='moving') return;
+    var ev = maybeTriggerEvent(state, Math.random);
+    if(ev){
+      broadcast(); /* todos veem a animação do evento */
+      later(function(){
+        if(!state || state.phase!=='event') return;
+        applyPendingEvent(state);
+        broadcast();
+        later(function(){
+          if(!state || state.phase!=='event') return;
+          state.event = null;
+          resolveLanding(state, Math.random); /* casa de destino resolve normal, sem novo evento */
+          broadcast();
+        }, 1350);
+      }, 1550);
+    } else {
+      resolveLanding(state, Math.random);
+      broadcast();
+    }
+  }, 420);
+}
+/* Oponentes simulados: SÓ no modo solo de teste, nunca com amigos. */
+function maybeAI(){
+  if(session.mode!=='solo' || !state) return;
+  var c = state.players[state.currentIdx];
+  if(!c || !c.isAI) return;
+  if(['roll','choice','result','card','future','skipped'].indexOf(state.phase)<0) return;
+  var key = state.v+'|'+state.phase+'|'+c.id;
+  if(key===aiScheduledKey) return;
+  aiScheduledKey = key;
+  later(function(){
+    if(!state || session.mode!=='solo') return;
+    var cur2 = state.players[state.currentIdx];
+    if(!cur2 || cur2.id!==c.id) return;
+    if(state.phase==='future') hostHandleIntent(c.id, {type:'ackFuture'});
+    else if(state.phase==='roll'){
+      if(c.abilityLeft>0 && Math.random()<0.3){
+        hostHandleIntent(c.id, {type:'ability'});
+        later(function(){ if(state && state.phase==='roll' && state.players[state.currentIdx].id===c.id) hostHandleIntent(c.id,{type:'roll'}); }, 800);
+      } else hostHandleIntent(c.id, {type:'roll'});
+    }
+    else if(state.phase==='choice'){
+      var tile = TILES[state.pendingTile];
+      var ev0 = expectedValue(tile.opts[0]) + (Math.random()-0.5)*2500;
+      var ev1 = expectedValue(tile.opts[1]) + (Math.random()-0.5)*2500;
+      hostHandleIntent(c.id, {type:'choice', idx: ev0>=ev1?0:1});
+    }
+    else if(['result','card','skipped'].indexOf(state.phase)>=0) hostHandleIntent(c.id, {type:'end'});
+  }, 950 + Math.random()*650);
+}
+</script>
+
+<script>
+'use strict';
+/* ================= Online (sala por código, anfitrião manda) ================= */
+var PEER_PREFIX = 'perrengue-fortuna-';
+function genCode(){
+  var chars = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789', code = '';
+  for(var i=0;i<6;i++) code += chars[Math.floor(Math.random()*chars.length)];
+  return code;
+}
+function myName(){
+  var n = $('inp-name').value.trim();
+  return n ? n.slice(0,16) : '';
+}
+function peerAvailable(){
+  if(typeof Peer==='undefined'){ toast('⚠️ Não consegui carregar o modo online. Verifica a internet e tenta de novo.'); return false; }
+  return true;
+}
+function createRoom(attempt){
+  attempt = attempt||0;
+  var name = myName();
+  if(!name){ toast('✏️ Escreve seu nome primeiro, meu mestre!'); $('inp-name').focus(); return; }
+  if(!peerAvailable()) return;
+  ensureAudio();
+  var code = genCode();
+  toast('🌐 Criando sua sala…');
+  var peer = new Peer(PEER_PREFIX+code);
+  session.peer = peer; session.intentionalLeave = false;
+  peer.on('open', function(){
+    session.mode = 'online-host'; session.code = code; session.myId = 'host'; session.conns = {};
+    state = newState(code, parseInt($('sel-laps').value,10));
+    state.players.push(newPlayer('host', name, selectedClass, 0, {isHost:true}));
+    chatMsgs = []; renderChat();
+    prevSnap = { rollId:0, resultId:0, eventSeq:0, positions:{} };
+    broadcast();
+    toast('🎉 Sala criada! Código: '+code);
+  });
+  peer.on('connection', function(conn){ hostAcceptConn(conn); });
+  peer.on('error', function(err){
+    if(err && err.type==='unavailable-id' && attempt<5){ try{peer.destroy();}catch(e){} createRoom(attempt+1); }
+    else toast('⚠️ Erro ao criar a sala: '+(err&&err.type?err.type:'tenta de novo'));
+  });
+}
+function hostAcceptConn(conn){
+  var playerId = null;
+  conn.on('data', function(data){
+    if(!data) return;
+    if(data.type==='hello' && !playerId){
+      var name = String(data.name||'Jogador').slice(0,16);
+      var classId = classById(data.classId).id;
+      if(state.phase==='lobby'){
+        var taken = state.players.filter(function(p){ return p.classId===classId; })[0];
+        if(taken){
+          conn.send({type:'reject', msg:'A classe '+classById(classId).name+' já foi escolhida por '+taken.name+'. Volta e escolhe outra classe!'});
+          setTimeout(function(){ try{conn.close();}catch(e){} }, 400);
+          return;
+        }
+        if(state.players.length>=6){
+          conn.send({type:'reject', msg:'A sala já está cheia (6 jogadores).'});
+          setTimeout(function(){ try{conn.close();}catch(e){} }, 400);
+          return;
+        }
+        var baseName = name, n = 2;
+        while(state.players.some(function(p){ return p.name.toLowerCase()===name.toLowerCase(); })) name = baseName+' '+(n++);
+        playerId = 'g'+Math.random().toString(36).slice(2,9);
+        var np = newPlayer(playerId, name, classId, state.players.length, {});
+        state.players.push(np);
+        session.conns[playerId] = conn;
+        conn.send({type:'welcome', yourId:playerId});
+        toast('👋 '+name+' entrou na sala como '+classById(classId).name+'!');
+        broadcast();
+      } else {
+        /* reconexão: mesmo nome de um jogador desconectado volta pro seu lugar */
+        var back = state.players.filter(function(p){
+          return !p.connected && p.name.toLowerCase()===name.toLowerCase();
+        })[0];
+        if(back){
+          playerId = back.id; back.connected = true;
+          session.conns[playerId] = conn;
+          conn.send({type:'welcome', yourId:playerId});
+          log(state, '📶 <b>'+back.name+'</b> reconectou e voltou pra partida!', 'good');
+          broadcast();
+        } else {
+          conn.send({type:'reject', msg:'Essa partida já começou. Pede pro anfitrião te chamar pra próxima (ou entra com o mesmo nome se você caiu).'});
+          setTimeout(function(){ try{conn.close();}catch(e){} }, 400);
+        }
+      }
+    }
+    else if(data.type==='intent' && playerId){
+      hostHandleIntent(playerId, data.intent);
+    }
+  });
+  conn.on('close', function(){
+    if(!playerId || !state) return;
+    delete session.conns[playerId];
+    var p = state.players.filter(function(x){ return x.id===playerId; })[0];
+    if(!p) return;
+    if(state.phase==='lobby'){
+      state.players = state.players.filter(function(x){ return x.id!==playerId; });
+      toast('👋 '+p.name+' saiu da sala.');
+    } else {
+      p.connected = false;
+      log(state, '📴 <b>'+p.name+'</b> desconectou. Se voltar com o mesmo nome, retoma o lugar.', 'bad');
+    }
+    broadcast();
+  });
+}
+function joinRoom(codeOverride){
+  var name = myName();
+  if(!name){ toast('✏️ Escreve seu nome primeiro, meu mestre!'); $('inp-name').focus(); return; }
+  var code = (codeOverride || $('inp-code').value || '').trim().toUpperCase();
+  if(code.length!==6){ toast('🔑 O código da sala tem 6 letras/números.'); $('inp-code').focus(); return; }
+  if(!peerAvailable()) return;
+  ensureAudio();
+  toast('🌐 Entrando na sala '+code+'…');
+  if(session.peer){ try{session.peer.destroy();}catch(e){} }
+  var peer = new Peer();
+  session.peer = peer; session.intentionalLeave = false;
+  peer.on('open', function(){
+    var conn = peer.connect(PEER_PREFIX+code, {reliable:true});
+    session.conn = conn;
+    var welcomed = false;
+    conn.on('open', function(){
+      conn.send({type:'hello', name:name, classId:selectedClass});
+    });
+    conn.on('data', function(data){
+      if(!data) return;
+      if(data.type==='welcome'){
+        welcomed = true;
+        session.mode = 'online-guest'; session.code = code; session.myId = data.yourId;
+        session.reconnectTries = 0;
+        $('reconnect-bar').classList.add('hidden');
+        toast('🎉 Você entrou na sala '+code+'!');
+      }
+      else if(data.type==='state'){
+        state = data.state;
+        render();
+      }
+      else if(data.type==='chat'){
+        chatMsgs.push(data.msg); renderChat();
+      }
+      else if(data.type==='reject'){
+        toast('🚫 '+data.msg);
+        session.intentionalLeave = true;
+        quitToMenu(true);
+      }
+    });
+    conn.on('close', function(){
+      if(session.intentionalLeave || !welcomed) return;
+      $('reconnect-bar').classList.remove('hidden');
+      toast('⚠️ A conexão com a sala caiu.');
+      if(session.reconnectTries<3){
+        session.reconnectTries++;
+        setTimeout(function(){
+          if(!session.intentionalLeave && session.mode==='online-guest') joinRoom(code);
+        }, 2500);
+      }
+    });
+    conn.on('error', function(){ toast('⚠️ Erro de conexão com a sala.'); });
+  });
+  peer.on('error', function(err){
+    if(err && err.type==='peer-unavailable') toast('🚫 Sala não encontrada. Confere o código com seu amigo.');
+    else if(!session.intentionalLeave) toast('⚠️ Erro de conexão: '+(err&&err.type?err.type:'tenta de novo'));
+  });
+}
+function quitToMenu(silent){
+  session.intentionalLeave = true;
+  clearHostTimers();
+  if(session.peer){ try{session.peer.destroy();}catch(e){} }
+  session = { mode:null, myId:null, code:'', peer:null, conn:null, conns:{}, reconnectTries:0, intentionalLeave:false };
+  state = null; chatMsgs = []; lastModalKey=''; localModalOpen=false; confettiDoneFor='';
+  $('overlay').classList.remove('open');
+  $('reconnect-bar').classList.add('hidden');
+  $('pawns-layer').innerHTML = '';
+  showScreen('menu');
+  if(!silent) toast('👋 Você saiu da partida.');
+}
+
+/* ================= Mesmo aparelho e solo de teste ================= */
+function startLocal(){
+  var n = parseInt($('sel-local-count').value,10);
+  var players = [], usedClasses = [];
+  for(var i=0;i<n;i++){
+    var name = ($('local-name-'+i).value.trim() || ('Jogador '+(i+1))).slice(0,16);
+    var classId = $('local-class-'+i).value;
+    if(usedClasses.indexOf(classId)>=0){
+      toast('🎭 Ninguém pode repetir classe: dois jogadores escolheram '+classById(classId).name+'. Troca um deles!');
+      return;
+    }
+    usedClasses.push(classId);
+    players.push(newPlayer('p'+i, name, classId, i, {isHost:i===0}));
+  }
+  session.mode = 'local'; session.myId = 'p0'; session.code = '';
+  state = newState('', parseInt($('sel-laps').value,10));
+  state.players = players;
+  chatMsgs = []; renderChat();
+  prevSnap = { rollId:0, resultId:0, eventSeq:0, positions:{} };
+  startGame(state);
+  broadcast();
+  toast('🛋️ Partida no mesmo aparelho: passa pra quem for a vez!');
+}
+function startSolo(){
+  var name = myName() || 'Você';
+  var nAI = parseInt($('sel-solo-count').value,10);
+  var aiNames = ['Zé Simulado','Maria Simulada','João Simulado','Ana Simulada','Pedro Simulado'];
+  var avail = CLASSES.filter(function(c){ return c.id!==selectedClass; })
+    .sort(function(){ return Math.random()-0.5; });
+  session.mode = 'solo'; session.myId = 'p0'; session.code = '';
+  state = newState('', parseInt($('sel-laps').value,10));
+  state.players.push(newPlayer('p0', name, selectedClass, 0, {isHost:true}));
+  for(var i=0;i<nAI;i++)
+    state.players.push(newPlayer('ai'+i, aiNames[i], avail[i].id, i+1, {isAI:true}));
+  chatMsgs = []; renderChat();
+  prevSnap = { rollId:0, resultId:0, eventSeq:0, positions:{} };
+  startGame(state);
+  broadcast();
+  toast('🧪 Modo de teste: você contra oponentes simulados. Com amigos, nada de bot!');
+}
+
+/* ================= Ligações da interface ================= */
+function init(){
+  renderClassGrid();
+  renderLocalNames();
+  buildBoard();
+  setDie($('die1'), 3); setDie($('die2'), 5);
+  document.addEventListener('click', ensureAudio, {once:true});
+
+  $('sel-local-count').addEventListener('change', renderLocalNames);
+  $('btn-create').addEventListener('click', function(){ createRoom(0); });
+  $('btn-join').addEventListener('click', function(){ joinRoom(); });
+  $('inp-code').addEventListener('keydown', function(e){ if(e.key==='Enter') joinRoom(); });
+  $('btn-local').addEventListener('click', startLocal);
+  $('btn-solo').addEventListener('click', startSolo);
+
+  $('btn-copy-code').addEventListener('click', function(){
+    var code = state ? state.code : '';
+    if(navigator.clipboard && code){
+      navigator.clipboard.writeText(code).then(
+        function(){ toast('📋 Código '+code+' copiado! Manda pros amigos.'); },
+        function(){ toast('Código da sala: '+code); });
+    } else toast('Código da sala: '+code);
+  });
+  $('btn-start').addEventListener('click', function(){ sendIntent({type:'start'}); });
+  $('sel-lobby-laps').addEventListener('change', function(){
+    sendIntent({type:'setLaps', laps:parseInt(this.value,10)});
+  });
+  $('btn-leave-lobby').addEventListener('click', function(){ quitToMenu(); });
+
+  $('btn-roll').addEventListener('click', function(){ sendIntent({type:'roll'}); });
+  $('btn-ability').addEventListener('click', function(){ sendIntent({type:'ability'}); });
+  $('btn-skip').addEventListener('click', function(){ sendIntent({type:'skip'}); });
+  $('btn-end-early').addEventListener('click', function(){
+    if(this.getAttribute('data-armed')==='1'){ this.removeAttribute('data-armed'); sendIntent({type:'endEarly'}); }
+    else {
+      this.setAttribute('data-armed','1');
+      var btn=this, old=btn.textContent;
+      btn.textContent='⚠️ Tem certeza? Clica de novo pra encerrar';
+      setTimeout(function(){ btn.removeAttribute('data-armed'); btn.textContent=old; }, 3500);
+    }
+  });
+  $('btn-quit').addEventListener('click', function(){
+    if(state && state.phase!=='over' && this.getAttribute('data-armed')!=='1'){
+      this.setAttribute('data-armed','1');
+      var btn=this, old=btn.textContent;
+      btn.textContent='⚠️ Sair mesmo?';
+      setTimeout(function(){ btn.removeAttribute('data-armed'); btn.textContent=old; }, 3500);
+      return;
+    }
+    quitToMenu();
+  });
+  $('btn-rules').addEventListener('click', showRules);
+  $('btn-sound').addEventListener('click', function(){
+    soundOn = !soundOn;
+    this.textContent = soundOn ? '🔊 Som' : '🔇 Mudo';
+    if(soundOn) sfx('click');
+  });
+  $('btn-reconnect').addEventListener('click', function(){
+    session.reconnectTries = 0;
+    joinRoom(session.code);
+  });
+
+  $('tab-log').addEventListener('click', function(){
+    this.classList.add('sel'); $('tab-chat').classList.remove('sel');
+    $('log').classList.remove('hidden'); $('chat-box').classList.add('hidden');
+  });
+  $('tab-chat').addEventListener('click', function(){
+    this.classList.add('sel'); $('tab-log').classList.remove('sel');
+    $('log').classList.add('hidden'); $('chat-box').classList.remove('hidden');
+    if(session.mode==='local' || session.mode==='solo'){
+      $('chat-log').innerHTML = '<div class="log-item">💬 A conversa é só nas partidas online com amigos. Aqui, grita pro lado que a pessoa tá do seu lado mesmo!</div>';
+    } else renderChat();
+  });
+  function sendChat(){
+    var txt = $('inp-chat').value.trim();
+    if(!txt) return;
+    if(session.mode==='local' || session.mode==='solo'){ toast('💬 Chat só no modo online.'); return; }
+    $('inp-chat').value = '';
+    sendIntent({type:'chat', text:txt});
+  }
+  $('btn-chat').addEventListener('click', sendChat);
+  $('inp-chat').addEventListener('keydown', function(e){ if(e.key==='Enter') sendChat(); });
+
+  $('overlay').addEventListener('click', function(e){
+    if(e.target===this && localModalOpen) closeModal();
+  });
+}
+document.addEventListener('DOMContentLoaded', init);
+</script>
+</body>
+</html>
