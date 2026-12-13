@@ -1678,7 +1678,7 @@ var CLASSES = [
     money:4000, happy:55, salaryDelta:0, abilityUses:2,
     forte:'Premonição: às vezes prevê qual opção tende a dar bom antes de escolher.',
     fraqueza:'Paga 12% mais caro em tudo que é moderno (celular, Pix, cripto…) — mas já está aprendendo.',
-    ability:'Escudo Temporal', abilityDesc:'Anula a próxima perda de dinheiro que você sofreria.',
+    ability:'Já Vi Esse Ano', abilityDesc:'Ele já viveu esse ano: volta rapidinho, compra barato o que vai valorizar, aposta no placar que já sabe e ainda anula a próxima perda de dinheiro. Lucro agora + escudo temporal, e o valor cresce com a rodada e a fase.',
     mods:[{tags:['moderno','tech'], gain:0, loss:12, happy:0, txt:'🕰️ Nando, o Viajante: pagou um pouco mais caro por ainda estar aprendendo o mundo de hoje'},
           {tags:['social'], gain:10, loss:-10, happy:3, txt:'🕰️ Nando, o Viajante: já conhecia esse povo de outra época e se enturmou rapidinho'}],
     portrait:{skin:'#e8b08a', hair:'#5b4636', style:'messy', shirt:'#118ab2', bg:'#bde7f5', acc:'clock'} },
@@ -1687,7 +1687,7 @@ var CLASSES = [
     money:5500, happy:40, salaryDelta:300, abilityUses:2,
     forte:'+40% de ganho e 20% de desconto em casas de tecnologia.',
     fraqueza:'Gasta 25% mais e perde felicidade em casas sociais e de esporte.',
-    ability:'Hackear o Sistema', abilityDesc:'Vira a noite programando: +R$ 700, −4 de felicidade.',
+    ability:'Hackear o Sistema', abilityDesc:'Hackeia o sistema de uma empresa e desvia uma quantia que cresce com a rodada e a fase (uns R$ 1.800 na Fase 1, muito mais nas Fases 2 e 3). Metade sai do bolso do jogador mais rico. −4 de felicidade, −3 de reputação.',
     mods:[{tags:['tech'], gain:40, loss:-20, happy:3, txt:'💻 Nerd: dominou a tecnologia e saiu no lucro'},
           {tags:['social','esporte'], gain:0, loss:25, happy:-4, txt:'💻 Nerd: fora do elemento, gastou mais e ficou desconfortável'}],
     portrait:{skin:'#f2c9a4', hair:'#1d1d1d', style:'short', shirt:'#4361ee', bg:'#dbe7ff', acc:'none', beard:true} },
@@ -1696,15 +1696,15 @@ var CLASSES = [
     money:3000, happy:70, salaryDelta:-800, abilityUses:2,
     forte:'Paga 25% menos em negociações e casas sociais, no puro charme.',
     fraqueza:'Salário 800 menor (não sabe trabalhar) e às vezes é descoberto passando a perna.',
-    ability:'Charme Irresistível', abilityDesc:'Sua próxima decisão custa metade do preço.',
+    ability:'Passar a Pernada', abilityDesc:'No charme, pega pra você — de graça — a última empresa/investimento que outro jogador comprou, com patrimônio e tudo. Se ninguém comprou nada ainda, rouba 15% do patrimônio do mais rico.',
     mods:[{tags:['social','negociacao'], gain:20, loss:-25, happy:4, txt:'🌹 Galã: convenceu todo mundo no charme'}],
     portrait:{skin:'#c98a5e', hair:'#2b1c10', style:'slick', shirt:'#ef476f', bg:'#ffd9e4', acc:'rose'} },
   { id:'mae', char:'Dona Cida', name:'Mãe Guerreira', icon:'💪',
     story:'Três filhos pra cuidar, já fez milagre com um salário mínimo. Teve uma oportunidade na vida e agarrou com as duas mãos.',
-    money:6500, happy:45, salaryDelta:-500, abilityUses:3,
+    money:6500, happy:45, salaryDelta:-500, abilityUses:2,
     forte:'25% de desconto e +6 de felicidade em tudo de família e casa.',
     fraqueza:'Gastos fixos: R$ 500 a menos de salário todo Ano Novo (fralda, escola, lanche…).',
-    ability:'Rede de Apoio', abilityDesc:'A família e as vizinhas se juntam: +R$ 500 e +16 de felicidade.',
+    ability:'Os Filhos Venceram', abilityDesc:'Os três filhos se formaram, arrumaram empregos bons e agora retribuem tudo que ela fez: transferem uma bolada pra conta da mãe, que cresce com a rodada e a fase. +14 de felicidade e +4 de reputação.',
     mods:[{tags:['familia','casa'], gain:25, loss:-25, happy:6, txt:'💪 Mãe Guerreira: fez render como só ela sabe'}],
     portrait:{skin:'#6e4525', hair:'#241a12', style:'bun', shirt:'#ff9f1c', bg:'#ffe9b0', acc:'earrings'} },
   { id:'cowboy', char:'Romanele', name:'Cowboy', icon:'🤠',
@@ -1712,7 +1712,7 @@ var CLASSES = [
     money:4500, happy:60, salaryDelta:0, abilityUses:2,
     forte:'+30% de ganho e 20% de desconto no interior e com animais.',
     fraqueza:'Na cidade grande paga 20% mais caro em tudo (trânsito, estacionamento, café de 18 reais…).',
-    ability:'Laço Certeiro', abilityDesc:'Seu próximo rolamento anda 3 casas a mais.',
+    ability:'Laço no Bolso', abilityDesc:'Laça o jogador mais rico da mesa, rouba uma parte boa do dinheiro dele (cresce com a rodada e a fase) e ainda arrasta o coitado 2 casas pra trás. Sem oponente com grana, vende gado e fatura do mesmo jeito.',
     mods:[{tags:['interior','animal'], gain:30, loss:-20, happy:5, txt:'🤠 Cowboy: no mato ele é rei'},
           {tags:['cidade'], gain:0, loss:20, happy:-3, txt:'🤠 Cowboy: a cidade grande cobrou caro'}],
     portrait:{skin:'#d99a68', hair:'#3a2614', style:'short', shirt:'#2a9d8f', bg:'#d8f3dc', acc:'cowboy', chubby:true, mustache:true} },
@@ -1721,7 +1721,7 @@ var CLASSES = [
     money:4500, happy:58, salaryDelta:200, abilityUses:2,
     forte:'+35% de ganho e +6 de felicidade em comida, churrasco e festa.',
     fraqueza:'Prova tudo que faz: casas de dieta e saúde custam 20% mais e tiram felicidade.',
-    ability:'Banquete da Casa', abilityDesc:'Vende marmita pra firma toda: +R$ 350 e +14 de felicidade.',
+    ability:'Boteco Lotado', abilityDesc:'Sextou no boteco da Laura: vende bebida e petisco pra cidade inteira numa noite só e fatura uma bolada na hora, que cresce com a rodada e a fase. +10 de felicidade e +3 de reputação.',
     mods:[{tags:['comida','festa'], gain:35, loss:-15, happy:6, txt:'🍳 Chef: tempero certo, lucro certo'},
           {tags:['saude','dieta'], gain:0, loss:20, happy:-5, txt:'🍳 Chef: dieta pra quem cozinha assim é castigo'}],
     portrait:{skin:'#f0c39a', hair:'#7a3b12', style:'bun', shirt:'#e63946', bg:'#ffe5d9', acc:'chef'} },
@@ -1730,16 +1730,16 @@ var CLASSES = [
     money:5000, happy:62, salaryDelta:0, abilityUses:2,
     forte:'+30% de ganho, desconto e felicidade em esporte e saúde.',
     fraqueza:'Delivery e festa tiram ele do foco: gasta 15% mais e perde felicidade.',
-    ability:'Fôlego Extra', abilityDesc:'+8 de felicidade e seu próximo rolamento anda 2 casas a mais.',
+    ability:'Contrato Profissional', abilityDesc:'Vira atleta de alta performance e assina contrato profissional: bônus de assinatura na hora e um salário bem maior em TODA passagem pelo Ano Novo, pelo resto da partida. Usar 2x renova o contrato ainda maior. +10 de felicidade.',
     mods:[{tags:['esporte','saude'], gain:30, loss:-20, happy:6, txt:'🏃 Atleta: corpo em dia, bolso também'},
           {tags:['comida','festa'], gain:0, loss:15, happy:-5, txt:'🏃 Atleta: saiu da dieta e pagou por isso'}],
     portrait:{skin:'#eec39e', hair:'#141414', style:'short', shirt:'#06d6a0', bg:'#d3f9ee', acc:'headband'} },
   { id:'musico', char:'Samuel', name:'Músico de Barzinho', icon:'🎸',
     story:'Toca de MPB a sertanejo universitário, conhece todo mundo da noite, mas CLT ele só viu de longe.',
-    money:3500, happy:68, salaryDelta:-400, abilityUses:3,
+    money:3500, happy:68, salaryDelta:-400, abilityUses:2,
     forte:'+35% de ganho e +6 de felicidade em festa, bar e vida social.',
     fraqueza:'Renda instável: salário 400 menor e casas de dinheiro/trabalho custam 20% mais.',
-    ability:'Showzinho Extra', abilityDesc:'Toca no bar da esquina e ganha de R$ 300 a R$ 1.500, +8 de felicidade.',
+    ability:'Hit Viral', abilityDesc:'A música dele viraliza: bilheteria de show lotado na hora e royalties de streaming caindo daqui a 3 turnos seus, tudo crescendo com a rodada e a fase. +12 de felicidade.',
     mods:[{tags:['festa','social'], gain:35, loss:-15, happy:6, txt:'🎸 Músico: a noite é dele'},
           {tags:['dinheiro','trabalho'], gain:0, loss:20, happy:-3, txt:'🎸 Músico: burocracia e boleto não combinam com arte'}],
     portrait:{skin:'#f4cfa8', hair:'#0f0f0f', style:'curly', shirt:'#118ab2', bg:'#caf0f8', acc:'music'} }
@@ -3170,7 +3170,8 @@ function newPlayer(id, name, classId, idx, opts){
     money:cls?cls.money:0, happy:cls?cls.happy:50, pat:0, pos:0, laps:0, turnCount:0,
     finished:false, futures:[], abilityLeft:cls?cls.abilityUses:0,
     cars:[], casinos:[], rep:100, realm:'normal', lastMysticId:'', prison:0, milestoneIdx:0, everDark:false, stats:freshStats(),
-    shield:false, discountNext:false, extraSteps:0, decisions:0, skipNext:false };
+    shield:false, discountNext:false, extraSteps:0, decisions:0, skipNext:false, skipReason:'',
+    extraTurn:false, reveillonBonus:false, proSalary:0 };
 }
 function newState(code, growth){
   return { v:0, code:code||'', phase:'lobby', growth:[3.4,2.8,2.3].indexOf(growth)>=0?growth:2.8,
@@ -3180,7 +3181,7 @@ function newState(code, growth){
     notice:null, noticeSeq:0, pendingCarBonus:null, billionaire:null, milestone:null, milestoneSeq:0,
     moveDeadline:0, moveTimerSeq:0, moveTimerKey:'', moveTimerPhase:'', moveTimerPlayerId:'', timerNow:0,
     timeoutNotice:null, timeoutSeq:0, pendingMystic:null, pendingAngel:null, realmNotice:null, realmSeq:0,
-    boardPhase:1, boardPhaseSeq:0, boardPhaseNotice:null };
+    boardPhase:1, boardPhaseSeq:0, boardPhaseNotice:null, lastPurchase:null };
 }
 function cur(state){ return state.players[state.currentIdx]; }
 function log(state, txt, kind){
@@ -3263,13 +3264,14 @@ function startGame(state){
     p.money=cls.money; p.happy=cls.happy; p.pat=0; p.pos=0; p.laps=0; p.turnCount=0;
     p.finished=false; p.futures=[]; p.abilityLeft=cls.abilityUses;
     p.cars=[]; p.casinos=[]; p.rep=100; p.realm='normal'; p.lastMysticId=''; p.prison=0; p.milestoneIdx=0; p.everDark=false; p.stats=freshStats();
-    p.shield=false; p.discountNext=false; p.extraSteps=0; p.decisions=0; p.skipNext=false;
+    p.shield=false; p.discountNext=false; p.extraSteps=0; p.decisions=0; p.skipNext=false; p.skipReason='';
+    p.extraTurn=false; p.reveillonBonus=false; p.proSalary=0;
     p.color = PLAYER_COLORS[i%PLAYER_COLORS.length];
   });
   state.currentIdx = 0; state.turnNumber = 1; state.ranking = null; state.result = null; state.event = null; state.pendingSkip = false;
   state.billionaire = null; state.milestone = null; state.pendingMystic = null; state.pendingAngel = null; state.realmNotice = null;
   state.boardPhase = 1; state.boardPhaseSeq = (state.boardPhaseSeq||0)+1; state.boardPhaseNotice = null;
-  state.pendingCarBonus = null;
+  state.pendingCarBonus = null; state.lastPurchase = null;
   state.log = [];
   log(state, '⏱️ <b>45 segundos por jogada</b>: pra rolar os dados e pra escolher a opção da carta. Apita quando faltarem 30s, alarme quando faltarem 5s — estourou, a vez passa e a jogada não vale!', 'info');
   log(state, '🎲 A partida começou! '+state.players.length+' jogadores na corrida: <b>quem juntar R$ 500 MILHÕES de fortuna primeiro vence</b>. Escolha bem nas casinhas, fuja dos perrengues e cuidado com o Lado Sombrio 🌑. 🚗 Quem comprar um Monza 86 ou um Gol Quadrado na Fase 1 ganha bônus se cair no Contrabando de Cigarro na Fase 2! 🗺️ O tabuleiro evolui: quando TODOS completarem 3 voltas pelo Ano Novo, vira a Fase 2 (Império em Construção); com 7 voltas de todos, a Fase 3 (Vida de Rico).', 'info');
@@ -3296,12 +3298,18 @@ function beginTurn(state, p){
     log(state, '🚔 <b>'+p.name+'</b> está preso e perde a vez.', 'bad');
   }
   else if(p.skipNext){
-    p.skipNext = false; state.pendingSkip = true;
-    state.result = { title:'🐕 O caramelo roubou a vez!', icon:'🐕', kind:'skip',
-      txt:'O cachorro caramelo pegou o chinelo de '+p.name+' e saiu correndo. Sem chinelo, sem vez: '+p.name+' perde este turno.',
-      dm:0, dh:0, dp:0, notes:[], futureTxt:'' };
+    var laco = p.skipReason==='laco';
+    p.skipNext = false; p.skipReason = ''; state.pendingSkip = true;
+    state.result = laco
+      ? { title:'🤠 Laçado! Sem vez hoje', icon:'🤠', kind:'skip',
+          txt:'O Cowboy laçou '+p.name+' bem na hora de jogar. Amarrado no poste, sem dados e sem vez: '+p.name+' perde este turno.',
+          dm:0, dh:0, dp:0, notes:[], futureTxt:'' }
+      : { title:'🐕 O caramelo roubou a vez!', icon:'🐕', kind:'skip',
+          txt:'O cachorro caramelo pegou o chinelo de '+p.name+' e saiu correndo. Sem chinelo, sem vez: '+p.name+' perde este turno.',
+          dm:0, dh:0, dp:0, notes:[], futureTxt:'' };
     state.resultId++;
-    log(state, '🐕 <b>'+p.name+'</b> perdeu a vez: o caramelo roubou o chinelo!', 'bad');
+    log(state, laco ? '🤠 <b>'+p.name+'</b> foi laçado pelo Cowboy e perdeu a vez!'
+                    : '🐕 <b>'+p.name+'</b> perdeu a vez: o caramelo roubou o chinelo!', 'bad');
   }
   state.phase = state.futureNotes.length ? 'future' : (state.pendingSkip ? 'skipped' : 'roll');
   if(state.phase==='skipped') state.pendingSkip = false;
@@ -3324,7 +3332,8 @@ function processAnoNovo(state, p, rng){
   rng = rng || Math.random;
   var cls = classById(p.classId);
   var mult = scaleFor(state,p);
-  var salary = Math.round((START_SALARY + cls.salaryDelta) * mult);
+  var proBonus = p.proSalary||0;
+  var salary = Math.round((START_SALARY + cls.salaryDelta + proBonus) * mult);
   var juros = p.money<0 ? Math.min(Math.round(-p.money*0.10), Math.round(salary*0.5)) : 0;
   p.money += salary - juros;
   p.happy = clampHappy(p.happy+5);
@@ -3344,9 +3353,13 @@ function processAnoNovo(state, p, rng){
     incentive = Math.round(salary*0.6);
     p.money += incentive;
   }
+  /* Contrato Profissional (Juninho): o salário de atleta de alta
+     performance já entrou na conta acima (proSalary x escala do ano). */
+  var reveillon = 0;
   log(state, '🎆 <b>'+p.name+'</b> passou pelo Ano Novo (ano '+(p.laps+1)+'): salário de '+fmtShort(salary)
     + (patGain+moneyGain?', +'+fmtShort(patGain+moneyGain)+' de valorização':'')
     + (incentive?', +'+fmtShort(incentive)+' de incentivo pra quem está atrás 🐢':'')
+    +(proBonus?', com salário de atleta profissional 🏃💸':'')
     + (tax?', menos '+fmtShort(tax)+' de imposto sobre grandes fortunas 🦁':'')
     + (juros?', menos '+fmtShort(juros)+' de juros':'')
     + '. Fortuna: <b>'+fmtShort(fortuneOf(state,p))+'</b> rumo aos 500 milhões.', 'good');
@@ -3497,6 +3510,14 @@ function applyChoice(state, optIdx, rng){
   if(tile.name==='Monza ou Faculdade' && optIdx===0) grantCar(state, p, 'monza');
   else if(tile.name==='Gol Quadrado') grantCar(state, p, 'gol'); /* as 2 opções compram o Gol */
   if(boughtCasinoId) grantCasino(state, p, boughtCasinoId);
+  /* última empresa/investimento comprado: o Galã pode passar a pernada */
+  if(d.dp>0 && tile.type!=='mystic' && tile.type!=='blessed'){
+    state.lastPurchase = { playerId:p.id, amount:d.dp, label:tile.name,
+      casinoId:boughtCasinoId||null,
+      carId:(tile.name==='Monza ou Faculdade' && optIdx===0)?'monza'
+           :(tile.name==='Gol Quadrado')?'gol':null,
+      turn:state.turnNumber };
+  }
   /* às vezes, DEPOIS de comprar o cassino, o anjo aparece na saída:
      fica pendente e só entra quando o jogador fechar o resultado */
   state.pendingAngel = (boughtCasinoId && rng() < ANGEL_AFTER_CASINO_CHANCE)
@@ -3550,25 +3571,139 @@ function applyChoice(state, optIdx, rng){
   state.pendingMystic = null;
   checkRealm(state,p);
 }
+/* ---------- Habilidades especiais ----------
+   Poder de verdade, com a cara de cada personagem: o viajante
+   lucra com o futuro e anula a próxima perda, o nerd hackeia, o
+   galã passa a pernada na empresa recém-comprada, os filhos da
+   mãe guerreira retribuem com uma bolada, o cowboy laça o bolso
+   do mais rico, a chef lota o boteco, o atleta assina contrato
+   profissional com salário maior pra sempre e o músico emplaca
+   um hit viral com royalties. Os valores acompanham scaleFor
+   (rodada + fase), então nunca viram trocado. */
+function richestOpponent(state, p){
+  var best = null;
+  state.players.forEach(function(pl){
+    if(pl.id===p.id) return;
+    if(!best || fortuneOf(state,pl) > fortuneOf(state,best)) best = pl;
+  });
+  return best;
+}
 function useAbility(state, rng){
   var p = cur(state), cls = classById(p.classId);
   if(p.abilityLeft<=0) return null;
   p.abilityLeft--;
-  var txt = '', dm=0, dh=0;
-  if(p.classId==='viajante'){ p.shield = true; txt = 'ativou o Escudo Temporal: a próxima perda de dinheiro será anulada.'; }
-  else if(p.classId==='nerd'){ dm=700; dh=-4; txt='virou a noite hackeando (um freela, calma)'; }
-  else if(p.classId==='gala'){ p.discountNext = true; txt='ligou o Charme Irresistível: a próxima decisão custa metade.'; }
-  else if(p.classId==='mae'){ dm=500; dh=16; txt='acionou a Rede de Apoio: família e vizinhas se juntaram'; }
-  else if(p.classId==='cowboy'){ p.extraSteps = 3; txt='preparou o Laço Certeiro: o próximo rolamento anda 3 casas a mais.'; }
-  else if(p.classId==='chef'){ dm=350; dh=14; txt='fez o Banquete da Casa e vendeu marmita pra firma toda'; }
-  else if(p.classId==='atleta'){ p.extraSteps = 2; dh=8; txt='entrou no Fôlego Extra: +8 de felicidade e 2 casas a mais no próximo rolamento.'; }
-  else if(p.classId==='musico'){ dm = 300+Math.floor(rng()*13)*100; dh=8; txt='fez um showzinho extra no bar da esquina'; }
-  dm = Math.round(dm * scaleFor(state,p));
+  var txt = '', dm=0, dh=0, dp=0;
+  var scale = scaleFor(state,p);
+  var phase = (state.boardPhase||1);
+  if(p.classId==='viajante'){
+    /* ele já viu esse ano: lucra com o futuro e desvia do prejuízo */
+    p.shield = true;
+    dm = Math.round(1500*scale); dh = 6;
+    txt = 'voltou rapidinho no tempo, comprou barato o que ia valorizar, apostou no placar que já sabia e faturou <b>'+fmtShort(dm)+'</b> — e ainda ativou o Escudo Temporal: a próxima perda de dinheiro dele será anulada, seja do tamanho que for.';
+  }
+  else if(p.classId==='nerd'){
+    /* hack: quantia cresce com a fase (base maior) e com a rodada (scale) */
+    dm = Math.round((1800 + 900*(phase-1)) * scale);
+    dh = -4;
+    p.rep = Math.max(0, (p.rep==null?100:p.rep)-3);
+    var alvoHack = richestOpponent(state,p), tirouHack = 0;
+    if(alvoHack){
+      tirouHack = Math.min(Math.round(dm/2), Math.max(0, Math.round(fortuneOf(state,alvoHack)*0.2)));
+      alvoHack.money -= tirouHack;
+    }
+    txt = 'hackeou o sistema de uma empresa na Fase '+phase+' e desviou <b>'+fmtShort(dm)+'</b>'
+      + (tirouHack ? ' (metade saiu do caixa de <b>'+alvoHack.name+'</b>, o mais rico da mesa)' : '')
+      + '. Reputação −3: alguém pode ter visto o log.';
+  }
+  else if(p.classId==='gala'){
+    var compra = state.lastPurchase;
+    var dono = compra ? state.players.filter(function(pl){ return pl.id===compra.playerId; })[0] : null;
+    if(compra && dono && dono.id!==p.id && dono.pat>0
+       && state.turnNumber - (compra.turn||0) <= state.players.length*2){
+      dp = Math.min(compra.amount, dono.pat);
+      dono.pat -= dp; p.pat += dp;
+      var extra = '';
+      if(compra.casinoId && (dono.casinos||[]).indexOf(compra.casinoId)>=0){
+        dono.casinos = dono.casinos.filter(function(id){ return id!==compra.casinoId; });
+        p.casinos = p.casinos||[];
+        if(p.casinos.indexOf(compra.casinoId)<0) p.casinos.push(compra.casinoId);
+        extra = ' O cassino agora é dele(a)!';
+      }
+      if(compra.carId && (dono.cars||[]).indexOf(compra.carId)>=0){
+        dono.cars = dono.cars.filter(function(id){ return id!==compra.carId; });
+        p.cars = p.cars||[];
+        if(p.cars.indexOf(compra.carId)<0) p.cars.push(compra.carId);
+        extra += ' E o clássico foi junto pra garagem dele(a)!';
+      }
+      txt = 'passou a pernada em <b>'+dono.name+'</b> e pegou pra si, de graça, <b>'+compra.label+'</b> ('+fmtShort(dp)+' de patrimônio) que ele(a) tinha acabado de comprar.'+extra;
+      state.lastPurchase = null;
+    } else {
+      var alvoGala = richestOpponent(state,p);
+      if(alvoGala && alvoGala.pat>0){
+        dp = Math.round(alvoGala.pat*0.15);
+        alvoGala.pat -= dp; p.pat += dp;
+        txt = 'passou a pernada em <b>'+alvoGala.name+'</b>, o mais rico da mesa, e levou 15% do patrimônio dele(a): <b>'+fmtShort(dp)+'</b>, sem gastar um real.';
+      } else {
+        dm = Math.round(1500*scale);
+        txt = 'convenceu um investidor apaixonado a bancar os sonhos dele(a): <b>'+fmtShort(dm)+'</b> no puro charme.';
+      }
+    }
+    dh = 6;
+  }
+  else if(p.classId==='mae'){
+    /* os filhos se formaram e agora cuidam dela: bolada sem tirar de ninguém */
+    dm = Math.round(2400*scale); dh = 14;
+    p.rep = Math.min(100, (p.rep==null?100:p.rep)+4);
+    txt = (p.abilityLeft>=1
+      ? 'viu os três filhos se formarem, arrumarem empregos bons e retribuírem tudo que ela fez por eles'
+      : 'viu os filhos serem promovidos e aumentarem a ajuda pra mãe que segurou tudo sozinha')
+      +': caíram <b>'+fmtShort(dm)+'</b> na conta dela. Mãe guerreira colhendo o que plantou!';
+  }
+  else if(p.classId==='cowboy'){
+    /* laço no bolso do mais rico: rouba grana e arrasta pra trás */
+    var alvoLaco = richestOpponent(state,p);
+    dh = 6;
+    if(alvoLaco && alvoLaco.money>0){
+      dm = Math.min(Math.round(4000*scale),
+        Math.max(Math.round(1100*scale), Math.round(alvoLaco.money*0.15)));
+      dm = Math.min(dm, alvoLaco.money);
+      alvoLaco.money -= dm;
+      alvoLaco.pos = (alvoLaco.pos + 38) % 40; /* arrastado 2 casas pra trás */
+      txt = 'jogou o Laço no Bolso de <b>'+alvoLaco.name+'</b>, o mais rico da mesa, roubou <b>'+fmtShort(dm)+'</b> e ainda arrastou o coitado 2 casas pra trás!';
+    } else {
+      dm = Math.round(2000*scale);
+      txt = 'não achou bolso cheio pra laçar, então vendeu um lote de gado premiado e faturou <b>'+fmtShort(dm)+'</b>.';
+    }
+  }
+  else if(p.classId==='chef'){
+    /* sextou: bebida e petisco pra cidade inteira, dinheiro na hora */
+    dm = Math.round(2300*scale); dh = 10;
+    p.rep = Math.min(100, (p.rep==null?100:p.rep)+3);
+    txt = 'lotou o boteco numa sexta-feira histórica: vendeu bebida e petisco pra cidade inteira e faturou <b>'+fmtShort(dm)+'</b> numa noite só. O torresmo dela virou lenda!';
+  }
+  else if(p.classId==='atleta'){
+    /* alta performance: bônus agora + salário maior todo Ano Novo */
+    var renovacao = (p.proSalary||0) > 0;
+    p.proSalary = (p.proSalary||0) + 1100;
+    dm = Math.round(1100*scale); dh = 10;
+    txt = (renovacao
+      ? 'renovou o contrato como estrela do time, com salário ainda maior'
+      : 'virou atleta de alta performance e assinou contrato profissional')
+      +': bônus de assinatura de <b>'+fmtShort(dm)+'</b> agora e salário bem maior em toda passagem pelo Ano Novo, pelo resto da partida!';
+  }
+  else if(p.classId==='musico'){
+    /* hit viral: bilheteria agora + royalties daqui a 3 turnos */
+    dm = Math.round(1700*scale); dh = 12;
+    p.futures.push({ due:p.turnCount+3, m:1300, h:6, p:0, tags:['festa','social'],
+      txt:'Os royalties do hit viral caíram: streaming, rádio e show em cidade vizinha pagaram de uma vez!',
+      from:'🎸 Royalties do Hit Viral' });
+    txt = 'emplacou um Hit Viral: show lotado e bilheteria de <b>'+fmtShort(dm)+'</b> na hora — e os royalties de streaming ainda caem daqui a 3 turnos dele!';
+  }
   var happyBefore = p.happy;
   p.money += dm; p.happy = clampHappy(p.happy+dh);
-  log(state, cls.icon+' <b>'+p.name+'</b> '+txt+(dm?' e ganhou <b>'+fmtShort(dm)+'</b>.':''), 'good');
+  log(state, cls.icon+' <b>'+p.name+'</b> '+txt, 'good');
   checkMilestones(state,p);
-  return { txt:txt, dm:dm, dh:p.happy-happyBefore };
+  return { txt:txt, dm:dm, dh:p.happy-happyBefore, dp:dp };
 }
 function endTurn(state){
   var p = cur(state);
@@ -3576,6 +3711,12 @@ function endTurn(state){
   if(state.doubles){
     state.doubles = false; state.turnNumber++;
     log(state, '🎲 <b>'+p.name+'</b> tirou dados iguais e joga de novo!', 'info');
+    beginTurn(state, p);
+    return;
+  }
+  if(p.extraTurn){
+    p.extraTurn = false; state.turnNumber++;
+    log(state, '🎲 <b>'+p.name+'</b> joga outro turno completo!', 'good');
     beginTurn(state, p);
     return;
   }
@@ -4161,6 +4302,7 @@ if(typeof module!=='undefined' && module.exports){
     ANGEL_AFTER_CASINO_CHANCE:ANGEL_AFTER_CASINO_CHANCE, maybeShowAngelAfterCasino:maybeShowAngelAfterCasino,
     MYSTIC_CARDS:MYSTIC_CARDS, MYSTIC_FATE:MYSTIC_FATE, BLESSED_CARDS:BLESSED_CARDS, BLESSED_FATE:BLESSED_FATE, realmOf:realmOf, resolveLanding:resolveLanding, applyChoice:applyChoice, currentTile:currentTile,
     newState:newState, newPlayer:newPlayer, startGame:startGame, simulateGame:simulateGame,
+    useAbility:useAbility, endTurn:endTurn, processAnoNovo:processAnoNovo, scaleFor:scaleFor,
     scoreOf:scoreOf, fortuneOf:fortuneOf, GOAL_FORTUNE:GOAL_FORTUNE, BILLION:GOAL_FORTUNE };
 }
 </script>
@@ -5071,7 +5213,7 @@ function billionPct(fortune){
 }
 function incomePerLap(p){
   var cls = classById(p.classId);
-  return Math.round((START_SALARY+cls.salaryDelta)*scaleFor(state,p));
+  return Math.round((START_SALARY+cls.salaryDelta+(p.proSalary||0))*scaleFor(state,p));
 }
 function renderPlayers(){
   /* HUD enxuta e com mistério: do adversário só quem é e o dinheiro.
@@ -5113,7 +5255,8 @@ function renderPlayers(){
       + (p.casinos && p.casinos.length?' · dono(a) do '+casinoLabel(p):'')
       + (p.futures.length?' · ⏳ '+p.futures.length+' pendência(s)':'')
       + (p.shield?' · 🕰️ escudo ativo':'')+(p.discountNext?' · 🌹 charme ativo':'')
-      + (p.skipNext?' · 🐕 vai perder a vez':'')+'</div></div>';
+       + (p.proSalary?' · 🏃💸 contrato profissional: salário maior todo Ano Novo':'')
+      + (p.skipNext?' · ⏭️ vai perder a vez':'')+'</div></div>';
   }).join('');
 }
 function renderCenter(){
@@ -5135,7 +5278,7 @@ function renderCenter(){
                                              : '✨ Carta de Bênção! O universo retribuindo '+c.name+'.')
       : isMyTurn() ? 'Decida com sabedoria (ou com o coração).' : c.name+' está decidindo o futuro…';
     else if(state.phase==='future') hint = 'O passado voltou pra cobrar (ou recompensar) '+c.name+'.';
-    else if(state.phase==='skipped') hint = 'O caramelo roubou a vez de '+c.name+'!';
+    else if(state.phase==='skipped') hint = c.name+' perdeu a vez!';
     else hint = state.lastEvent || '';
   }
   $('turn-banner').innerHTML = banner;
@@ -5245,8 +5388,9 @@ function renderPendencies(){
     if(mine.cars && mine.cars.length) chips.push(esc(carLabel(mine))+' na garagem');
     if(mine.casinos && mine.casinos.length) chips.push('dono(a) do '+esc(casinoLabel(mine)));
     if(mine.prison>0) chips.push('🚔 preso: perde '+mine.prison+' turno(s)');
-    if(mine.skipNext) chips.push('🐕 vai perder a próxima vez');
-    if(mine.shield) chips.push('🕰️ escudo temporal ativo');
+    if(mine.skipNext) chips.push('⏭️ vai perder a próxima vez');
+    if(mine.proSalary) chips.push('🏃💸 Contrato profissional: salário de atleta de alta performance em todo Ano Novo');
+    if(mine.shield) chips.push('🕰️ Escudo Temporal ativo: próxima perda anulada');
     if(mine.discountNext) chips.push('🌹 próximo gasto pela metade');
     html += '<div class="pend-sec">⭐ Você · investimentos e pendências</div>'
       + '<div class="pend-chips">'+chips.map(function(c){
@@ -5288,7 +5432,7 @@ function renderPendencies(){
             +(next===1?' turno':' turnos')+' · potencial <span class="pend-amt '
             +(net>=0?'pos':'neg')+'">'+(net>0?'+':'')+fmtShort(net)+'</span>');
           if(p.prison>0) bits.push('🚔 preso ('+p.prison+')');
-          if(p.skipNext) bits.push('🐕 vai perder a vez');
+          if(p.skipNext) bits.push('⏭️ vai perder a vez');
           if(!bits.length) bits.push('sem pendências nem investimentos');
           return '<div class="pend-opp"><span class="who">'+cls.icon+' '+esc(p.name)+'</span>'
             + '<span>'+bits.join(' · ')+'</span></div>';
@@ -5679,6 +5823,7 @@ function showRules(){
     + '<li><b>🚗 Monza ou Gol quadrado:</b> comprar um dos clássicos nas casinhas da Fase 1 coloca o carro na sua garagem. Se depois você cair no <b>Contrabando de Cigarro</b> (Fase 2), ganha um <b>bônus em dinheiro na hora</b>, antes de escolher a opção da carta — porta-malas grande e cara de carro comum ajudam na fronteira. Tem os dois na garagem? Bônus dobrado!</li>'
     + '<li><b>🌑 Lado Sombrio:</b> retorno altíssimo, mas risco de batida policial com multa, prisão e reputação no chão. O caminho honesto também chega lá.</li>'
     + '<li><b>🔮 Reino Sombrio:</b> se a reputação cair pra <b>29 ou menos</b>, seu jogo passa pro sobrenatural: o tabuleiro escurece e <b>cartas místicas</b> (pacto na encruzilhada, maldição, espírito cobrador, olho que tudo vê, sorte amaldiçoada) tomam o lugar de decisões, Sorte/Revés e eventos. São poderosas, mas quase sempre têm <b>preço a pagar no futuro</b> — e recusar limpa a reputação. Entre 30–44 você só ouve <b>sussurros</b> (tentação ocasional). Quem é muito bonzinho (reputação alta ajudando os outros, sem nunca entrar no sombrio) recebe <b>cartas de bênção</b> ✨.</li>'
+    + '<li><b>✨ Habilidades especiais (2x por partida, na sua vez, antes de rolar):</b> poder de verdade, pra usar na hora do aperto — e os valores em dinheiro <b>crescem com a rodada e a fase</b>. 🕰️ Nando, o viajante do tempo, lucra com o que já viu acontecer e anula a próxima perda inteira; 💻 Gustavo hackeia o sistema de uma empresa e desvia uma quantia cada vez maior (metade sai do mais rico); 🌹 Mercer passa a pernada e pega de graça a última empresa que outro jogador comprou; 💪 os filhos da Dona Cida se formam, vencem na vida e transferem uma bolada pra mãe; 🤠 Romanele laça o bolso do mais rico, rouba parte do dinheiro e arrasta ele 2 casas pra trás; 🍳 Laura lota o boteco e fatura vendendo bebida e petisco pra cidade inteira; 🏃 Juninho vira atleta de alta performance, assina contrato profissional e passa a ganhar um salário bem maior em todo Ano Novo; 🎸 Samuel emplaca um hit viral, fatura a bilheteria e ainda recebe royalties depois.</li>'
     + '<li><b>Ano Novo:</b> salário e valorização — tudo escala a cada ano, de milhares pra centenas de milhões. Quem está atrás ganha oportunidades de virada; quem disparou paga imposto e fiscalização.</li>'
     + '<li><b>Faliu?</b> Empréstimo de recuperação e volta pro jogo. Ninguém sai da corrida.</li>'
     + '<li><b>🗺️ O tabuleiro evolui em 3 fases:</b> <b>Fase 1 · Vida de Adulto</b> (Monza, faculdade, primo distante). Quando <b>todos</b> completarem <b>3 voltas</b> pelo Ano Novo, o mapa vira a <b>Fase 2 · Império em Construção</b>: comprar apartamentos, concessionárias, prédios e franquias grandes — e casas ilegais (puteiro de luxo, salão de festas da noite, contrabando de cigarro de outro país, esquema de drogas ilícitas) pagando alto, com reputação despencando e risco de prisão. Depois de mais <b>4 voltas de todos</b> (7 no total), a <b>Fase 3 · Vida de Rico</b>: mansões, iates, jatos, ilha particular, empresa aérea, time de futebol, fundação de caridade, lobby político, coleção de arte — valores de milhões, ainda na realidade, com o lado sombrio em escala maior (propina, offshore, fundação de fachada). Cada fase tem visual, casas e cartas próprias, e a mudança é anunciada pra todo mundo ao mesmo tempo. Quem desconectou não trava a evolução.</li>'
