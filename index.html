@@ -1432,7 +1432,7 @@
         <li><b>🎰 Cassino:</b> cair no <b>Cassino Clandestino</b> (Fase 2) ou no <b>Cassino em Las Vegas</b> (Fase 3) mostra sempre a carta do cassino, com <b>3 opções: comprar o cassino</b>, apostar alto ou ir embora. Nenhuma carta de bênção/mística toma o lugar do cassino — o <b>Anjo do Ponto de Ônibus</b> só pode aparecer <b>depois</b>, às vezes, na saída de quem comprou o cassino. 😇</li>
         <li><b>⚡ Eventos aleatórios:</b> o aviso fica <b>uns 7 segundos na tela de todo mundo</b>, mostrando o que aconteceu e o efeito, pra ninguém perder a fofoca.</li>
         <li><b>Passou pelo início?</b> Ano novo: salário no bolso, patrimônio valorizando e dinheiro parado rendendo. A cada volta os valores do jogo crescem — de milhares pra milhões, até a casa dos 500 milhões.</li>
-        <li><b>🗺️ O tabuleiro evolui:</b> pra não ficar repetitivo, o mapa muda conforme <b>todos</b> os jogadores passam pelo Ano Novo. <b>Fase 1 · Vida de Adulto</b> (Monza, faculdade, primo distante). Quando todos completarem <b>3 voltas</b>, vira a <b>Fase 2 · Império em Construção</b>: apartamentos, concessionárias, prédios, franquias grandes — e o lado ilegal (puteiro de luxo, salão de festas da noite, contrabando de cigarro, esquema de drogas) pagando alto e cobrando caro. Depois de mais <b>4 voltas de todos</b>, a <b>Fase 3 · Vida de Rico</b>: mansões, iates, jatos, ilha particular, empresa aérea, time de futebol, fundação, lobby — valores de milhões, ainda na realidade, com o lado sombrio em escala maior.</li>
+        <li><b>🗺️ O tabuleiro evolui:</b> pra não ficar repetitivo, o mapa muda conforme <b>todos</b> os jogadores passam pelo Ano Novo. <b>Fase 1 · Vida de Adulto</b> (Monza, faculdade, primo distante). Quando todos completarem <b>3 voltas</b>, vira a <b>Fase 2 · Império em Construção</b>: apartamentos, concessionárias, prédios, franquias grandes — e o lado ilegal (puteiro de luxo, salão de festas da noite, contrabando de cigarro, esquema de drogas) pagando <b>muito alto, com chance baixa de dar ruim</b> — mas quando dá, a multa e a prisão pesam. Depois de mais <b>4 voltas de todos</b>, a <b>Fase 3 · Vida de Rico</b>: mansões, iates, jatos, ilha particular, empresa aérea, time de futebol, fundação, lobby — valores de milhões, ainda na realidade, com o lado sombrio em escala maior.</li>
         <li><b>💸 Só termina nos 500 milhões:</b> a partida continua até alguém juntar <b>R$ 500.000.000</b> de fortuna (dinheiro + patrimônio). Marcos de 100 mil, 1 milhão, 10 milhões, 100 milhões e 250 milhões são comemorados no caminho — e os 500 milhões encerram a partida!</li>
         <li><b>Faliu?</b> Calma: o banco libera empréstimo de recuperação e você continua no jogo. Ninguém sai da corrida pelos 500 milhões.</li>
         <li><b>Sorte e Revés:</b> cartas clássicas de zoeira — restituição do Imposto de Renda ou a geladeira que quebrou no pior dia.</li>
@@ -1835,8 +1835,8 @@ var TILES = [
       {w:6,m:0,h:16,p:0,txt:'Você devolveu. A pessoa chorou de alívio no áudio do WhatsApp.',f:[3,1000,10,0,'O karma pagou: a pessoa que você ajudou te indicou pra um trabalho ótimo!']},
       {w:4,m:0,h:12,p:0,txt:'Você devolveu e dormiu com a consciência leve.',f:[4,400,8,0,'A história se espalhou e você virou referência de honestidade no bairro. Ganhou até cliente novo.']}]),
     O('Fingir que não viu','Dois mil caindo do céu… quem sou eu pra questionar?',[
-      {w:5,m:2000,h:8,p:0,txt:'Você gastou o Pix errado como se fosse seu. A culpa aparece às 3h da manhã.',f:[2,-2600,-16,0,'O banco estornou o Pix com multa e juros. O céu cobrou de volta.']},
-      {w:5,m:2000,h:4,p:0,txt:'Ninguém reclamou. Você comprou umas coisinhas e seguiu a vida.',f:[6,-500,-10,0,'A culpa bateu meses depois e você doou parte do dinheiro pra dormir em paz.']}])),
+      {w:8,m:2000,h:8,p:0,txt:'Você gastou o Pix errado como se fosse seu. Ninguém reclamou — a culpa aparece às 3h da manhã, mas o dinheiro ficou.'},
+      {w:2,m:2000,h:4,p:0,txt:'Você comprou umas coisinhas e seguiu a vida… até o banco perceber.',f:[2,-2600,-16,0,'O banco estornou o Pix com multa e juros. O céu cobrou de volta, e cobrou caro.']}])),
 
   D('Churrasco da Galera','🍖','#e07b00',['comida','festa','social'],
     'Sábado, sol, e a galera olhando pra você com aquela cara de quem quer churrasco:',
@@ -1933,8 +1933,8 @@ var TILES = [
     O('Declarar tudo certinho','Pagar o que deve e dormir tranquilo.',[
       {w:1,m:-1200,h:6,p:0,txt:'Declaração feita, tudo nos conformes. O leão nem rugiu.',f:[3,900,8,0,'Caiu a restituição do Imposto de Renda! Dinheiro de volta, que delícia.']} ] ),
     O('Deixar pra lá esse ano','Quem vai perceber, né? …né?',[
-      {w:5,m:0,h:4,p:0,txt:'Você não declarou e nada aconteceu. Por enquanto.'},
-      {w:5,m:0,h:0,p:0,txt:'Você não declarou e fingiu que o leão não existe.',f:[3,-3200,-18,0,'MALHA FINA! O leão percebeu, cobrou com multa e juros, e você aprendeu a lição.']}])),
+      {w:8,m:0,h:4,p:0,txt:'Você não declarou e nada aconteceu. O leão nem percebeu — dessa vez.'},
+      {w:2,m:0,h:0,p:0,txt:'Você não declarou e fingiu que o leão não existe. O leão existia.',f:[3,-3200,-18,0,'MALHA FINA! O leão percebeu, cobrou com multa e juros, e você aprendeu a lição.']}])),
 
   D('Gol Quadrado','🚙','#e63946',['moderno','negociacao','cidade'],
     'Um Gol quadrado inteiro, "de garagem", por um preço que parece bom demais:',
@@ -2061,9 +2061,12 @@ var TILES = [
 /* ---------- FASE 2: Império em Construção ----------
    Mesmas posições/tipos da fase 1, outra realidade: comprar
    apartamentos, concessionárias, prédios e franquias grandes —
-   e o lado ilegal pagando alto (puteiro, salão da noite,
-   contrabando, drogas), com reputação, prisão e cobrança.
-   Opção ilegal: desfechos com rep bem negativo (marca everDark). */
+   e o lado ilegal pagando MUITO alto (puteiro, salão da noite,
+   contrabando, drogas): desfecho bom com peso 9 (sem cobrança
+   futura) e desfecho ruim raro, peso 1, com multa gigante e
+   prisão. Ilegal rende muito mais que o legal; o risco de
+   perder muito existe, mas é baixo. Rep bem negativo marca
+   everDark. */
 var TILES_P2 = [
   {type:'start', name:'Ano Novo', icon:'🎆', color:'#ffc93c', tags:[], q:'Ano novo de empresário: salário, aluguéis e a promessa de que agora o império decola.'},
 
@@ -2106,9 +2109,9 @@ var TILES_P2 = [
     O('Alugar pra casamentos e formaturas','Festa bonita, contrato assinado, tudo legal.',[
       {w:6,m:-4500,h:14,p:5500,txt:'Salão seu, agenda lotada de casamento todo sábado.',f:[5,6000,14,1000,'O salão virou o mais disputado da cidade. Noiva nenhuma casa sem passar por você.']},
       {w:4,m:-4500,h:6,p:4500,txt:'Salão comprado, mas a vizinhança reclama do barulho todo fim de semana.',f:[3,-2200,-8,0,'Multa de som e isolamento acústico: custo de ser o dono da festa.']} ] ),
-    O('Alugar de noite, sem fazer perguntas','De madrugada o salão vira outra coisa: festa clandestina e droga rolando. O aluguel é o triplo.',[
-      {w:5,m:6500,h:8,p:2000,rep:-12,txt:'O salão da noite lota toda madrugada e o dinheiro entra em espécie, sem nota.',f:[4,-9000,-18,-1000,'A polícia fez uma batida no salão: multa gigante, nome no jornal e reputação no chão.']},
-      {w:5,m:6500,h:2,p:2000,rep:-12,prison:1,txt:'A festa clandestina rendeu muito — até a viatura parar na porta com a sirene ligada.',f:[3,-7000,-16,0,'Processo, advogado e vizinho filmando tudo. O salão da noite saiu caríssimo.']} ] )),
+    O('Alugar de noite, sem fazer perguntas','De madrugada o salão vira outra coisa: festa clandestina e droga rolando. O aluguel é uma fortuna — e a chance de dar ruim é baixa.',[
+      {w:9,m:13000,h:10,p:3000,rep:-12,txt:'O salão da noite lota toda madrugada e o dinheiro entra em espécie, sem nota. Uma fortuna por noite, e ninguém pergunta nada.'},
+      {w:1,m:13000,h:2,p:3000,rep:-12,prison:1,txt:'A festa clandestina rendeu uma fortuna — até a viatura parar na porta com a sirene ligada. Deu ruim, e deu ruim feio.',f:[3,-23000,-20,-3000,'BATIDA POLICIAL no salão: multa gigante, nome no jornal e reputação no chão. Era raro acontecer, mas aconteceu com você.']} ] )),
 
   D('Puteiro de Luxo','🌃','#ef476f',['festa','social','sombrio'],
     'Um casarão com neon na porta, fila de carro importado e um sócio sussurrando: "é só assinar, patrão".',
@@ -2116,26 +2119,26 @@ var TILES_P2 = [
       {w:6,m:-5000,h:16,p:6000,rep:4,txt:'Você virou o ponto e fez a casa de shows mais legal da cidade, tudo com alvará.',f:[5,6500,16,1200,'Show lotado toda semana e a prefeitura te deu até prêmio de revitalização do bairro.']},
       {w:4,m:-5000,h:8,p:4800,rep:4,txt:'Casa de shows aberta, mas o público ainda procura o neon antigo.',f:[3,-1800,-4,0,'Meses de divulgação até a casa pegar. Pegou.']} ] ),
     O('Comprar o puteiro e tocar o negócio','Neon, contabilidade criativa e dinheiro que não pode aparecer no banco.',[
-      {w:5,m:8000,h:10,p:2500,rep:-14,txt:'O puteiro de luxo virou a casa mais lucrativa da noite. Ninguém pergunta de onde vem o dinheiro.',f:[4,-11000,-20,-1500,'Batida policial, imprensa na porta e seu nome na manchete. O luxo virou escândalo.']},
-      {w:5,m:8000,h:4,p:2500,rep:-14,prison:1,txt:'Lucro alto, sono leve: toda sirene na rua faz seu coração parar.',f:[3,-8500,-18,0,'Um sócio sumiu com o caixa e a polícia quer conversar com você. Que fase.']} ] )),
+      {w:9,m:16000,h:12,p:4000,rep:-14,txt:'O puteiro de luxo virou a casa mais lucrativa da noite. Dinheiro entrando sem parar e ninguém pergunta de onde vem.'},
+      {w:1,m:16000,h:4,p:4000,rep:-14,prison:1,txt:'Lucro absurdo, sono leve: toda sirene na rua faz seu coração parar. E dessa vez a sirene era pra você.',f:[3,-28000,-22,-4000,'Batida policial, imprensa na porta e seu nome na manchete. O luxo virou escândalo — raro, mas devastador.']} ] )),
 
   D('Contrabando de Cigarro','🚬','#5d6d61',['dinheiro','sombrio','interior'],
     'Um conhecido cruza a fronteira toda semana: cigarro barato de outro país, vendido aqui pelo triplo, sem imposto.',
     O('Importar produto legal com nota','Trazer mercadoria declarada, pagar imposto e dormir tranquilo.',[
       {w:6,m:-3000,h:8,p:2500,rep:4,txt:'Importação legal, margem menor, consciência limpa e cliente fiel.',f:[4,4200,10,500,'Seu canal de importação virou referência de preço justo.']},
       {w:4,m:-3000,h:4,p:2000,rep:4,txt:'A alfândega segurou sua carga por semanas, mas liberou tudo certinho.',f:[3,-1200,-6,0,'Taxa de armazenagem comeu parte do lucro. Vida de importador honesto.']} ] ),
-    O('Bancar o contrabando de cigarro','Caixas sem nota cruzando a fronteira de madrugada. Lucro rápido, risco de prisão.',[
-      {w:5,m:7500,h:6,p:0,rep:-13,txt:'As caixas cruzaram, venderam tudo em dias e o lucro foi absurdo.',f:[4,-10000,-18,0,'A Receita Federal mapeou a rota: multa, apreensão e seu nome na lista.']},
-      {w:5,m:7500,h:0,p:0,rep:-13,prison:1,txt:'Na terceira viagem, a blitz estava esperando na estrada.',f:[3,-8000,-20,0,'Carga apreendida, processo nas costas e o "sócio" sumiu do mapa.']} ] )),
+    O('Bancar o contrabando de cigarro','Caixas sem nota cruzando a fronteira de madrugada. Lucro absurdo e rápido, com chance baixa de dar ruim — mas se der, perde muito.',[
+      {w:9,m:15000,h:8,p:0,rep:-13,txt:'As caixas cruzaram, venderam tudo em dias e o lucro foi absurdo — muito mais que qualquer importação legal pagaria.'},
+      {w:1,m:15000,h:0,p:0,rep:-13,prison:1,txt:'O lucro foi absurdo, mas na terceira viagem a blitz estava esperando na estrada. Azar raro e caro.',f:[3,-24000,-20,0,'Carga apreendida, multa gigante, processo nas costas e o "sócio" sumiu do mapa.']} ] )),
 
   D('Esquema de Drogas Ilícitas','💊','#6a0dad',['dinheiro','sombrio','cidade'],
     'Um contato do submundo oferece sociedade: "você só entra com o dinheiro, a gente cuida do resto".',
     O('Recusar e denunciar anonimamente','Você não entra nessa. E ainda avisa a polícia, sem se expor.',[
       {w:6,m:0,h:14,p:0,rep:7,txt:'Você recusou e denunciou. O bairro dorme mais tranquilo e sua consciência também.',f:[4,2500,12,0,'A comunidade reconheceu sua coragem e um empresário honesto te ofereceu sociedade limpa.']},
       {w:4,m:-500,h:8,p:0,rep:7,txt:'Você recusou, mas ficou com medo de retaliação por um tempo.',f:[3,1500,10,0,'Nada aconteceu — e sua reputação de gente decente só cresceu.']} ] ),
-    O('Entrar no esquema','Dinheiro rápido de verdade. E todos os riscos que vêm com ele.',[
-      {w:4,m:11000,h:8,p:0,rep:-16,txt:'O esquema pagou como prometido: uma bolada que nenhum trabalho honesto pagaria tão rápido.',f:[4,-14000,-22,0,'A polícia desmontou a rede e seu nome apareceu na investigação. Advogado caro, sono perdido.']},
-      {w:6,m:11000,h:2,p:0,rep:-16,prison:2,txt:'O dinheiro veio, mas junto veio gente perigosa cobrando favores.',f:[3,-12000,-24,0,'Você pagou pra sair do esquema — e mesmo assim a polícia bateu na sua porta.']} ] )),
+    O('Entrar no esquema','Dinheiro rápido e muito. A chance de dar ruim é baixa — mas se der, perde muito e pode ir preso.',[
+      {w:9,m:22000,h:10,p:0,rep:-16,txt:'O esquema pagou como prometido: uma bolada gigante que nenhum trabalho honesto pagaria tão rápido. Dinheiro de verdade, na hora.'},
+      {w:1,m:22000,h:2,p:0,rep:-16,prison:2,txt:'O dinheiro veio, mas junto veio gente perigosa cobrando favores — e a polícia atrás. A chance era baixa, mas caiu no seu colo.',f:[3,-34000,-24,0,'A polícia desmontou a rede e seu nome apareceu na investigação. Advogado caríssimo, fortuna congelada e sono perdido.']} ] )),
 
   D('Férias de Empresário','🏝️','#ffc93c',['festa','social'],
     'Você virou empresário e as férias agora têm outro nível:',
@@ -2208,11 +2211,11 @@ var TILES_P2 = [
   D('Cassino Clandestino','🎰','#6a0dad',['festa','sombrio','dinheiro'],
     'Nos fundos de um restaurante, uma porta sem placa: roleta, pôquer e gente apostando alto. E o dono quer vender o ponto — pra quem tiver coragem (e dinheiro):',
     O('Comprar o cassino clandestino','Virar dono da roleta, do pôquer e do problema com a polícia. A casa sempre vence… se a polícia deixar.',[
-      {w:6,m:-8000,h:16,p:10500,rep:-12,txt:'O CASSINO CLANDESTINO É SEU! Roleta girando, pôquer lotado e a casa lucrando toda noite.',f:[5,12000,14,2000,'A casa sempre vence: seu cassino virou o ponto mais lucrativo (e mais escondido) da cidade.']},
-      {w:4,m:-8000,h:4,p:8000,rep:-12,txt:'Cassino comprado! Pena que o antigo dono devia pra gente perigosa — e a dívida veio junto.',f:[4,-11000,-18,-1500,'BATIDA POLICIAL no seu cassino: multa gigante, roleta apreendida e seu nome no jornal. Ser dono do submundo cobra caro.']} ] ),
+      {w:9,m:-8000,h:16,p:12000,rep:-12,txt:'O CASSINO CLANDESTINO É SEU! Roleta girando, pôquer lotado e a casa lucrando uma fortuna toda noite.',f:[5,15000,14,2500,'A casa sempre vence: seu cassino virou o ponto mais lucrativo (e mais escondido) da cidade.']},
+      {w:1,m:-8000,h:4,p:8000,rep:-12,prison:1,txt:'Cassino comprado! Pena que o antigo dono devia pra gente perigosa — e a dívida veio junto com a polícia.',f:[4,-14000,-18,-1500,'BATIDA POLICIAL no seu cassino: multa gigante, roleta apreendida e seu nome no jornal. Raro, mas quando acontece, dói muito.']} ] ),
     O('Apostar alto a noite toda','Fichas, uísque e a sensação de que hoje é seu dia.',[
-      {w:4,m:9000,h:16,p:0,rep:-8,txt:'NOITE LENDÁRIA! Você saiu do cassino com uma mala de dinheiro.',f:[4,-8000,-16,0,'O dono do cassino quer revanche — e mandou um recado nada amigável.']},
-      {w:6,m:-7000,h:-14,p:0,rep:-8,prison:1,txt:'Você perdeu tudo e ainda estava lá quando a polícia entrou.',f:[3,-6000,-18,0,'Processo por jogo ilegal e a vergonha de sair no jornal local.']} ] ),
+      {w:8,m:18000,h:18,p:0,rep:-8,txt:'NOITE LENDÁRIA! Você saiu do cassino clandestino com uma mala de dinheiro — a casa pagou, e pagou muito.'},
+      {w:2,m:-7000,h:-14,p:0,rep:-8,prison:1,txt:'Você perdeu tudo e ainda estava lá quando a polícia entrou. Noite pra esquecer.',f:[3,-6000,-18,0,'Processo por jogo ilegal e a vergonha de sair no jornal local.']} ] ),
     O('Só olhar e ir embora','Você viu, entendeu o risco e saiu de fininho.',[
       {w:1,m:0,h:8,p:0,rep:4,txt:'Você foi embora e dormiu com o dinheiro (e a liberdade) intactos.',f:[3,1800,8,0,'No dia seguinte, o cassino foi fechado pela polícia. Você escapou por pouco!']} ] )),
 
@@ -2222,8 +2225,8 @@ var TILES_P2 = [
       {w:6,m:-3000,h:10,p:1000,rep:6,txt:'Tudo declarado, certidões negativas em dia. O banco te ama.',f:[4,5000,12,0,'Com nome limpo, você ganhou uma licitação pública gigante!']},
       {w:4,m:-3000,h:6,p:800,rep:6,txt:'Imposto pago, doeu, mas a empresa está blindada.',f:[3,2500,8,0,'Restituição e crédito aprovado: honestidade também rende.']} ] ),
     O('Sonegar e esconder no caixa dois','Nota fria, empresa de fachada e lucro "invisível".',[
-      {w:5,m:7000,h:6,p:1500,rep:-13,txt:'O caixa dois engordou e ninguém percebeu. Por enquanto.',f:[5,-12000,-20,-1000,'MALHA FINA EMPRESARIAL: multa, juros e seu nome no cadastro de devedores.']},
-      {w:5,m:7000,h:0,p:1500,rep:-13,prison:1,txt:'Um ex-funcionário denunciou o esquema por vingança.',f:[3,-9500,-18,0,'Fiscalização, apreensão de documentos e meses de advogado.']} ] )),
+      {w:9,m:14000,h:8,p:2500,rep:-13,txt:'O caixa dois engordou de verdade: o imposto que você não pagou virou lucro puro no seu bolso.'},
+      {w:1,m:14000,h:0,p:2500,rep:-13,prison:1,txt:'Um ex-funcionário denunciou o esquema por vingança. A chance era baixa, mas denúncia é denúncia.',f:[3,-26000,-22,-2500,'MALHA FINA EMPRESARIAL: multa gigante, juros e seu nome no cadastro de devedores.']} ] )),
 
   D('Carro de Luxo','🏎️','#e63946',['moderno','cidade','social'],
     'O Monza ficou pra história. Agora a vitrine é outra:',
@@ -2409,9 +2412,9 @@ var TILES_P3 = [
     O('Comprar e gerir com responsabilidade','Base forte, finanças limpas e paciência com a torcida.',[
       {w:5,m:-9000,h:20,p:10500,rep:5,txt:'Time seu! A torcida te abraçou e o estádio lota todo jogo.',f:[6,14000,22,2500,'CAMPEÃO! O título veio, a cidade parou e seu nome virou canto de torcida!']},
       {w:5,m:-9000,h:8,p:8500,rep:5,txt:'Time comprado, mas o elenco é caro e a bola não entra.',f:[4,-6000,-14,-800,'Rebaixamento rondando e torcida protestando na porta do CT.']} ] ),
-    O('Manipular resultado e apostar por fora','Esquema com apostador e jogador comprado. Dinheiro sujo, risco gigante.',[
-      {w:4,m:13000,h:10,p:3000,rep:-16,txt:'O esquema pagou alto e ninguém percebeu. Por enquanto.',f:[4,-16000,-22,-2000,'A investigação esportiva estourou: seu nome em todas as manchetes do país.']},
-      {w:6,m:13000,h:2,p:3000,rep:-16,prison:2,txt:'Um jogador gravou a conversa e entregou pra polícia.',f:[3,-14000,-24,0,'Processo, banimento do esporte e a torcida queimando sua camisa.']} ] )),
+    O('Manipular resultado e apostar por fora','Esquema com apostador e jogador comprado. Paga uma fortuna e a chance de cair é baixa — mas a queda é feia.',[
+      {w:9,m:26000,h:12,p:5000,rep:-16,txt:'O esquema pagou uma fortuna e ninguém percebeu. Apostar sabendo o resultado é dinheiro quase garantido.'},
+      {w:1,m:26000,h:2,p:5000,rep:-16,prison:2,txt:'Um jogador gravou a conversa e entregou pra polícia. Raro — mas a gravação existia.',f:[3,-42000,-24,-5000,'A investigação esportiva estourou: processo, banimento do esporte e a torcida queimando sua camisa.']} ] )),
 
   D('Fundação de Caridade','❤️','#ef476f',['familia','social','dinheiro'],
     'Com sua fortuna, dá pra mudar a vida de muita gente — ou fingir que muda:',
@@ -2419,8 +2422,8 @@ var TILES_P3 = [
       {w:6,m:-5000,h:28,p:2000,rep:10,txt:'Sua fundação inaugurou uma escola e você chorou cortando a fita.',f:[5,6000,20,0,'O trabalho da fundação atraiu doadores e parceiros do mundo todo. Nome limpo vale ouro.']},
       {w:4,m:-5000,h:22,p:1500,rep:10,txt:'Fundação criada, burocracia vencida, primeira turma formada.',f:[4,3500,16,0,'Uma criança da sua escola passou em medicina. Você guarda a carta dela até hoje.']} ] ),
     O('Fundação de fachada pra lavar dinheiro','Caridade no papel, dinheiro sujo limpo no caixa.',[
-      {w:5,m:10000,h:8,p:2500,rep:-15,txt:'A fundação "recebe doações" misteriosas e seu dinheiro sujo sai limpo.',f:[5,-15000,-20,-1500,'A Receita e a polícia federal bateram juntas: fundação fechada e nome destruído.']},
-      {w:5,m:10000,h:2,p:2500,rep:-15,prison:2,txt:'Um jornalista investigou as "doações" e publicou tudo.',f:[3,-12000,-22,0,'Escândalo nacional: até sua família ficou com vergonha.']} ] )),
+      {w:9,m:20000,h:10,p:4000,rep:-15,txt:'A fundação "recebe doações" misteriosas e seu dinheiro sujo sai limpo — e multiplicado.'},
+      {w:1,m:20000,h:2,p:4000,rep:-15,prison:2,txt:'Um jornalista investigou as "doações" e publicou tudo. A chance era baixa, a manchete foi gigante.',f:[4,-34000,-22,-4000,'A Receita e a polícia federal bateram juntas: fundação fechada, multa histórica e nome destruído.']} ] )),
 
   D('Lobby Político','🏛️','#7b5ea7',['negociacao','social','sombrio'],
     'Seus negócios agora dependem de lei, licença e caneta de político:',
@@ -2428,8 +2431,8 @@ var TILES_P3 = [
       {w:6,m:-3500,h:12,p:3000,rep:6,txt:'Você defendeu seu setor na audiência e a lei saiu justa.',f:[5,8000,12,1200,'Com regras claras, seu negócio cresceu sem medo de fiscalização surpresa.']},
       {w:4,m:-3500,h:8,p:2000,rep:6,txt:'O processo é lento, mas anda sem envelope por baixo da mesa.',f:[4,4000,8,0,'A licença saiu, limpa e definitiva.']} ] ),
     O('Propina pra acelerar tudo','Envelope, intermediário e a caneta anda sozinha.',[
-      {w:5,m:11000,h:8,p:4000,rep:-16,txt:'Licenças liberadas em tempo recorde. Que eficiência misteriosa…',f:[5,-17000,-22,-2000,'OPERAÇÃO POLICIAL: gravações, delação e seu nome no centro do escândalo.']},
-      {w:5,m:11000,h:2,p:4000,rep:-16,prison:2,txt:'O intermediário foi preso e começou a falar nomes. O seu foi o primeiro.',f:[3,-13000,-24,0,'Advogados caríssimos e a fortuna congelada pela justiça.']} ] )),
+      {w:9,m:22000,h:10,p:6000,rep:-16,txt:'Licenças liberadas em tempo recorde e contratos destravados. Que eficiência misteriosa — e lucrativa…' },
+      {w:1,m:22000,h:2,p:6000,rep:-16,prison:2,txt:'O intermediário foi preso e começou a falar nomes. O seu foi o primeiro.',f:[4,-40000,-24,-6000,'OPERAÇÃO POLICIAL: gravações, delação, advogados caríssimos e a fortuna congelada pela justiça.']} ] )),
 
   D('Férias no Caribe','🍹','#ffc93c',['festa','social'],
     'Férias de rico de verdade: Caribe, iate e zero preocupação:',
@@ -2453,8 +2456,8 @@ var TILES_P3 = [
       {w:5,m:-8000,h:14,p:10000,rep:5,txt:'Seu banco digital explodiu em clientes!',f:[6,15000,16,3000,'IPO bilionário no horizonte: seu banco virou unicórnio de verdade.']},
       {w:5,m:-8000,h:6,p:7000,rep:5,txt:'O banco cresceu, mas o custo de captar cliente é brutal.',f:[4,-4500,-10,-500,'Você ajustou o modelo e o banco entrou no azul.']} ] ),
     O('Banco pra lavar dinheiro do submundo','Contas fantasmas e dinheiro sujo virando "investimento".',[
-      {w:4,m:14000,h:8,p:4000,rep:-17,txt:'O banco virou a lavanderia favorita do crime organizado. Lucro absurdo.',f:[5,-18000,-24,-2500,'BANCO CENTRAL INTERVIU: liquidação, prisão e fortuna congelada.']},
-      {w:6,m:14000,h:2,p:4000,rep:-17,prison:2,txt:'Um funcionário denunciou o esquema com provas.',f:[3,-15000,-24,0,'Você virou réu no maior escândalo financeiro do ano.']} ] )),
+      {w:9,m:28000,h:12,p:6000,rep:-17,txt:'O banco virou a lavanderia favorita do crime organizado. Lucro absurdo, de outro planeta.'},
+      {w:1,m:28000,h:2,p:6000,rep:-17,prison:2,txt:'Um funcionário denunciou o esquema com provas. Quase nunca acontece — aconteceu.',f:[4,-46000,-24,-6000,'BANCO CENTRAL INTERVIU: liquidação, prisão e fortuna congelada. O maior escândalo financeiro do ano.']} ] )),
 
   {type:'reves', name:'Revés de Rico', icon:'🌧️', color:'#ef476f', tags:[]},
 
@@ -2514,8 +2517,8 @@ var TILES_P3 = [
       {w:6,m:-4000,h:10,p:2000,rep:6,txt:'Imposto pago do jeito certo, com economia legal e nome limpo.',f:[4,7000,12,0,'Com certidões perfeitas, você ganhou contratos com o governo e bancos.']},
       {w:4,m:-4000,h:6,p:1500,rep:6,txt:'Doeu pagar, mas a estrutura protegeu seu patrimônio.',f:[3,3500,8,0,'Restituição e crédito barato: o leão respeita quem declara.']} ] ),
     O('Offshore secreta pra sonegar','Paraíso fiscal, empresa de fachada e fortuna "invisível".',[
-      {w:5,m:12000,h:8,p:4000,rep:-16,txt:'A offshore escondeu uma fortuna e o imposto sumiu.',f:[6,-20000,-24,-2500,'VAZAMENTO INTERNACIONAL: seu nome na lista dos sonegadores globais.']},
-      {w:5,m:12000,h:2,p:4000,rep:-16,prison:2,txt:'O banco do paraíso fiscal foi investigado e entregou os clientes.',f:[3,-16000,-24,0,'Multa histórica e processo em dois países ao mesmo tempo.']} ] )),
+      {w:9,m:24000,h:10,p:6000,rep:-16,txt:'A offshore escondeu uma fortuna, o imposto sumiu e o dinheiro rendeu lá fora, longe de qualquer leão.'},
+      {w:1,m:24000,h:2,p:6000,rep:-16,prison:2,txt:'O banco do paraíso fiscal foi investigado e entregou os clientes. Seu nome estava na lista.',f:[4,-44000,-24,-6000,'VAZAMENTO INTERNACIONAL: multa histórica e processo em dois países ao mesmo tempo.']} ] )),
 
   D('Supercarro de Coleção','🏎️','#e63946',['moderno','social','cidade'],
     'Leilão de carros clássicos: um modelo raro, um lance, uma lenda:',
@@ -2558,8 +2561,8 @@ var TILES_P3 = [
       {w:5,m:-8000,h:16,p:10000,rep:6,txt:'Seu canal virou referência de jornalismo no país.',f:[6,12000,16,2000,'Audiência recorde e prêmios internacionais de jornalismo.']},
       {w:5,m:-8000,h:8,p:8000,rep:6,txt:'TV é um negócio caro e a audiência migrou pro streaming.',f:[4,-5000,-10,-800,'Você reinventou o canal como streaming e voltou a crescer.']} ] ),
     O('Comprar pra manipular e silenciar','Notícia só a que te convém, escândalo seu nunca sai.',[
-      {w:5,m:11000,h:8,p:5000,rep:-15,txt:'Seu canal virou máquina de propaganda e seus negócios agradecem.',f:[5,-16000,-22,-2000,'Jornalistas vazaram as ordens de censura: escândalo nacional.']},
-      {w:5,m:11000,h:2,p:5000,rep:-15,prison:1,txt:'Uma reportagem proibida vazou e o país inteiro viu.',f:[3,-12000,-20,0,'Processos, boicote de anunciantes e sua imagem destruída.']} ] )),
+      {w:9,m:22000,h:10,p:7000,rep:-15,txt:'Seu canal virou máquina de propaganda, seus negócios agradecem e o caixa transborda.'},
+      {w:1,m:22000,h:2,p:7000,rep:-15,prison:1,txt:'Uma reportagem proibida vazou e o país inteiro viu. A chance era baixa, o estrago foi nacional.',f:[4,-38000,-22,-7000,'Jornalistas vazaram as ordens de censura: processos, boicote de anunciantes e imagem destruída.']} ] )),
 
   D('Instituto com Seu Nome','🎓','#0d6e91',['trabalho','social','familia'],
     'Eternizar o nome: um instituto de educação e pesquisa:',
@@ -2887,7 +2890,7 @@ var BOARD_PHASES = [
     logTxt:'Casas da vida real, valores de gente comum e os 500 milhões lá longe.' },
   { id:2, name:'Império em Construção', icon:'🏙️', laps:3, mult:1.5,
     subtitle:'fase 2 · império em construção',
-    banner:'Todos completaram 3 voltas! Agora é apartamento, concessionária, prédio e franquia grande — e o lado ilegal pagando alto: puteiro de luxo, salão da noite, contrabando de cigarro e esquema de drogas. Valores maiores, riscos maiores.',
+    banner:'Todos completaram 3 voltas! Agora é apartamento, concessionária, prédio e franquia grande — e o lado ilegal pagando MUITO alto, com chance baixa de dar ruim: puteiro de luxo, salão da noite, contrabando de cigarro e esquema de drogas. Quando dá ruim, perde muito — mas é raro.',
     logTxt:'O tabuleiro mudou pra todo mundo: negócios grandes, dinheiro maior e o submundo chamando pelo nome.' },
   { id:3, name:'Vida de Rico', icon:'👑', laps:7, mult:2.6,
     subtitle:'fase 3 · vida de rico',
@@ -5616,13 +5619,14 @@ function optInfoHTML(opt, player){
   }
   var reps = opt.outs.map(function(o){ return o.rep||0; });
   var prisons = opt.outs.map(function(o){ return o.prison||0; });
+  var prisonChance = Math.round(opt.outs.reduce(function(s,o){ return s+(o.prison?o.w:0); },0)/totalW*100);
   var html = '<span class="opt-info">'
     + '💰 Agora: <b>'+range(imm, fmtShort)+'</b><br>'
     + '😊 Felicidade: <b>'+range(happy, function(v){ return (v>0?'+':'')+v; })+'</b><br>'
     + (reps.some(function(r){ return r!==0; })
         ? '🧭 Reputação: <b>'+range(reps, function(v){ return (v>0?'+':'')+v; })+'</b><br>' : '')
     + (prisons.some(function(pr){ return pr>0; })
-        ? '🚔 Risco de prisão: <b>até '+Math.max.apply(null,prisons)+' turno(s)</b><br>' : '')
+        ? '🚔 Risco de prisão: <b>'+prisonChance+'% de chance, até '+Math.max.apply(null,prisons)+' turno(s)</b><br>' : '')
     + '📊 Retorno esperado: <b>'+fmtShort(ev)+'</b>';
   if(futOuts.length){
     var futVals = futOuts.map(function(o){ return (o.f[1]+o.f[3])*mult; });
@@ -5674,7 +5678,7 @@ function renderModal(){
           if(isMystic && opt.outs.some(function(o){ return (o.rep||0)<0; })) r = ['pacto','🔮 Pacto · preço no futuro'];
           else if(isMystic) r = ['seguro','🕯️ Recusar o além'];
           else if(isBlessed) r = ['bencao','✨ Bênção'];
-          else if(opt.outs.some(function(o){ return (o.rep||0)<=-5; })) r = ['ilegal','🌑 Ilegal · reputação despenca'];
+          else if(opt.outs.some(function(o){ return (o.rep||0)<=-5; })) r = ['ilegal','🌑 Ilegal · paga muito · risco baixo'];
           else if(opt.outs.some(function(o){ return (o.rep||0)>=4; })) r = ['seguro','😇 Caminho legal · reputação sobe'];
           return '<button type="button" class="opt" data-opt="'+i+'" '+(mine?'':'disabled')+'>'
             + '<span class="risk '+r[0]+'">'+r[1]+'</span>'
@@ -5821,12 +5825,12 @@ function showRules(){
     + '<li><b>Cada casinha</b> é uma decisão com 2 opções e informações de custo, risco, retorno e efeito futuro — e 45 segundos pra decidir, então pensa rápido! O <b>cassino</b> tem <b>3 opções: comprar o cassino</b>, apostar alto ou ir embora.</li><li><b>🕵️ Mistério dos adversários:</b> na coluna da direita e no <b>TAB</b>, de cada adversário você só vê quem é e quanto dinheiro ele tem. Nada de felicidade, reputação, pendências, renda ou fortuna exata dos outros. Suas informações completas são só suas.</li>'
     + '<li><b>🎰 Cassino e o anjo:</b> cair no <b>Cassino Clandestino</b> (Fase 2) ou no <b>Cassino em Las Vegas</b> (Fase 3) mostra <b>sempre</b> a carta do cassino — carta de bênção/mística <b>não</b> toma o lugar dela. Você decide: <b>comprar o cassino</b> (vira dono, patrimônio e lucro da casa; o clandestino derruba a reputação), apostar alto ou ir embora. <b>Às vezes, depois de comprar</b>, o <b>Anjo do Ponto de Ônibus</b> aparece na saída com um conselho de investimento — uma segunda decisão na mesma jogada, com cronômetro novo. 😇</li>'
     + '<li><b>🚗 Monza ou Gol quadrado:</b> comprar um dos clássicos nas casinhas da Fase 1 coloca o carro na sua garagem. Se depois você cair no <b>Contrabando de Cigarro</b> (Fase 2), ganha um <b>bônus em dinheiro na hora</b>, antes de escolher a opção da carta — porta-malas grande e cara de carro comum ajudam na fronteira. Tem os dois na garagem? Bônus dobrado!</li>'
-    + '<li><b>🌑 Lado Sombrio:</b> retorno altíssimo, mas risco de batida policial com multa, prisão e reputação no chão. O caminho honesto também chega lá.</li>'
+    + '<li><b>🌑 Lado Sombrio:</b> o ilegal paga <b>muito mais</b> que o caminho legal e a <b>chance de dar ruim é baixa</b> (perto de 10% na maioria das casas). Mas quando dá ruim, perde muito: batida policial, multa gigante, prisão e reputação no chão. O caminho honesto também chega lá, só que mais devagar.</li>'
     + '<li><b>🔮 Reino Sombrio:</b> se a reputação cair pra <b>29 ou menos</b>, seu jogo passa pro sobrenatural: o tabuleiro escurece e <b>cartas místicas</b> (pacto na encruzilhada, maldição, espírito cobrador, olho que tudo vê, sorte amaldiçoada) tomam o lugar de decisões, Sorte/Revés e eventos. São poderosas, mas quase sempre têm <b>preço a pagar no futuro</b> — e recusar limpa a reputação. Entre 30–44 você só ouve <b>sussurros</b> (tentação ocasional). Quem é muito bonzinho (reputação alta ajudando os outros, sem nunca entrar no sombrio) recebe <b>cartas de bênção</b> ✨.</li>'
     + '<li><b>✨ Habilidades especiais (2x por partida, na sua vez, antes de rolar):</b> poder de verdade, pra usar na hora do aperto — e os valores em dinheiro <b>crescem com a rodada e a fase</b>. 🕰️ Nando, o viajante do tempo, lucra com o que já viu acontecer e anula a próxima perda inteira; 💻 Gustavo hackeia o sistema de uma empresa e desvia uma quantia cada vez maior (metade sai do mais rico); 🌹 Mercer passa a pernada e pega de graça a última empresa que outro jogador comprou; 💪 os filhos da Samara se formam, vencem na vida e transferem uma bolada pra mãe; 🤠 Romanele laça o bolso do mais rico, rouba parte do dinheiro e arrasta ele 2 casas pra trás; 🍳 Laura lota o boteco e fatura vendendo bebida e petisco pra cidade inteira; 🏃 Juninho vira atleta de alta performance, assina contrato profissional e passa a ganhar um salário bem maior em todo Ano Novo; 🎸 Samuel emplaca um hit viral, fatura a bilheteria e ainda recebe royalties depois.</li>'
     + '<li><b>Ano Novo:</b> salário e valorização — tudo escala a cada ano, de milhares pra centenas de milhões. Quem está atrás ganha oportunidades de virada; quem disparou paga imposto e fiscalização.</li>'
     + '<li><b>Faliu?</b> Empréstimo de recuperação e volta pro jogo. Ninguém sai da corrida.</li>'
-    + '<li><b>🗺️ O tabuleiro evolui em 3 fases:</b> <b>Fase 1 · Vida de Adulto</b> (Monza, faculdade, primo distante). Quando <b>todos</b> completarem <b>3 voltas</b> pelo Ano Novo, o mapa vira a <b>Fase 2 · Império em Construção</b>: comprar apartamentos, concessionárias, prédios e franquias grandes — e casas ilegais (puteiro de luxo, salão de festas da noite, contrabando de cigarro de outro país, esquema de drogas ilícitas) pagando alto, com reputação despencando e risco de prisão. Depois de mais <b>4 voltas de todos</b> (7 no total), a <b>Fase 3 · Vida de Rico</b>: mansões, iates, jatos, ilha particular, empresa aérea, time de futebol, fundação de caridade, lobby político, coleção de arte — valores de milhões, ainda na realidade, com o lado sombrio em escala maior (propina, offshore, fundação de fachada). Cada fase tem visual, casas e cartas próprias, e a mudança é anunciada pra todo mundo ao mesmo tempo. Quem desconectou não trava a evolução.</li>'
+    + '<li><b>🗺️ O tabuleiro evolui em 3 fases:</b> <b>Fase 1 · Vida de Adulto</b> (Monza, faculdade, primo distante). Quando <b>todos</b> completarem <b>3 voltas</b> pelo Ano Novo, o mapa vira a <b>Fase 2 · Império em Construção</b>: comprar apartamentos, concessionárias, prédios e franquias grandes — e casas ilegais (puteiro de luxo, salão de festas da noite, contrabando de cigarro de outro país, esquema de drogas ilícitas) pagando muito mais que o caminho legal, com chance baixa de dar ruim — quando dá, perde muito e pode ir preso — e reputação despencando. Depois de mais <b>4 voltas de todos</b> (7 no total), a <b>Fase 3 · Vida de Rico</b>: mansões, iates, jatos, ilha particular, empresa aérea, time de futebol, fundação de caridade, lobby político, coleção de arte — valores de milhões, ainda na realidade, com o lado sombrio em escala maior (propina, offshore, fundação de fachada). Cada fase tem visual, casas e cartas próprias, e a mudança é anunciada pra todo mundo ao mesmo tempo. Quem desconectou não trava a evolução.</li>'
     + '<li><b>⚡ Eventos aleatórios e pós-jogada:</b> aviãozinho dropando presente, jacaré mordendo, chuva de Pix… e depois que você termina a jogada, a vida pode acontecer pra qualquer jogador: polícia pedindo documento (limpo só perde tempo; sombrio/com contrabando dá multa, apreensão e prisão), meteoro na cidade dos pais (viajar pra ajudar, gastar e perder o turno), pais deixando dívida enorme ou um bem de muito valor de herança, agiota cobrando, banco aprovando… com animação e aviso no tabuleiro de <b>todo mundo</b> ficando <b>uns 7 segundos na tela</b> (anúncio + efeito) pra todo mundo ver o que aconteceu, som 32 bits próprio e registro no chat dizendo com quem aconteceu — mesmo com o HUD dos adversários sendo mínimo.</li>'
     + '<li><b>🎲 Sua vez, sem dúvida:</b> banner gigante <b>SUA VEZ!</b>, som chiptune chamativo, botão de rolar pulsando, cartão do jogador da vez brilhando e, se a aba estiver em segundo plano, o título da aba pisca até você voltar.</li>'
     + '<li><b>💬 Chat e zoeira:</b> na aba <b>Conversa</b> do menu da partida dá pra conversar (online sincronizado, mesmo aparelho, e no teste solo os bots respondem) e <b>jogar coisas num jogador escolhido</b>: sapo 🐸, foguete 🚀, granada de zoeira 💣, tomate 🍅, torta na cara 🥧, chuva de Pix falso 💸, confete 🎉 e até um beque 🌿 (fumacinha verde, folhinhas, tela ondulando devagar e reggaezinho chiptune por poucos segundos). Quem recebe vê o efeito na tela inteira por uns 2 segundos, com som chiptune — sem mudar dinheiro nem regra, só zoeira. Limite de 4 segundos entre itens pra não virar spam, e fica registrado no chat quem jogou o quê em quem.</li>'
@@ -6607,6 +6611,15 @@ function maybeAI(){
       var others = tile.opts.map(function(o,i){ return i; }).filter(function(i){ return i!==best; });
       var idx = Math.random()<0.22 ? best
         : (Math.random()<0.65 ? others[Math.floor(Math.random()*others.length)] : best);
+      /* bot medroso diante do ilegal: ele paga muito e o risco é
+         baixo, mas bot fácil quase nunca tem coragem — quem explora
+         o Lado Sombrio é o jogador, e é assim que ele ganha do bot */
+      var isIllegalOpt = function(o){ return o.outs.some(function(x){ return (x.rep||0)<=-5; }); };
+      if(isIllegalOpt(tile.opts[idx]) && Math.random()<0.78){
+        var cleanOpts = tile.opts.map(function(o,i){ return i; })
+          .filter(function(i){ return !isIllegalOpt(tile.opts[i]); });
+        if(cleanOpts.length) idx = cleanOpts[Math.floor(Math.random()*cleanOpts.length)];
+      }
       /* bot burrinho diante do sobrenatural: quase sempre cai no pacto
          (a opção que derruba a reputação) e depois se ferra na cobrança */
       if(tile.type==='mystic'){
